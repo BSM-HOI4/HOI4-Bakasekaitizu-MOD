@@ -1,0 +1,155 @@
+# PAL リスボン宮廷シナリオ AIストラテジー
+# ルート確定旗と同意変数に連動する対FRA/ESP/PRT姿勢
+
+# 対仏協調: 同意が育つか戴冠済みならフランスに親和的
+PAL_fra_rapport = {
+  enable = {
+    original_tag = PAL
+    FRA = { exists = yes }
+    OR = {
+      has_country_flag = PAL_coronation_settled
+      has_country_flag = PAL_prefers_coronation
+      PAL_consent_ready = yes
+    }
+    NOT = { has_country_flag = PAL_refuses_union }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = befriend
+    id = "FRA"
+    value = 100
+  }
+  ai_strategy = {
+    type = antagonize
+    id = "FRA"
+    value = -80
+  }
+}
+
+# 対仏対決: 回帰派・民衆派ルートで統合拒否が確定したら警戒
+PAL_fra_hostile = {
+  enable = {
+    original_tag = PAL
+    FRA = { exists = yes }
+    has_country_flag = PAL_refuses_union
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = antagonize
+    id = "FRA"
+    value = 80
+  }
+  ai_strategy = {
+    type = contain
+    id = "FRA"
+    value = 60
+  }
+}
+
+# 帰還機会: 帝国が揺らいだらパリ回帰に備える
+PAL_return_prepare = {
+  enable = {
+    original_tag = PAL
+    has_completed_focus = PAL_return_to_paris
+    PAL_fra_weakened = yes
+    FRA = { exists = yes }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = prepare_for_war
+    id = "FRA"
+    value = 90
+  }
+  ai_strategy = {
+    type = antagonize
+    id = "FRA"
+    value = 60
+  }
+}
+
+# 対ESP: 棚上げ条約が結ばれたら亡命者同士で提携
+PAL_esp_friendly = {
+  enable = {
+    original_tag = PAL
+    ESP = { exists = yes }
+    has_country_flag = PAL_esp_treaty_settled
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = befriend
+    id = "ESP"
+    value = 80
+  }
+}
+
+# 対ESP: 拒否されたらリスボン四州の守りを固める
+PAL_esp_cautious = {
+  enable = {
+    original_tag = PAL
+    ESP = { exists = yes }
+    has_country_flag = PAL_esp_treaty_refused
+    NOT = { has_country_flag = PAL_esp_treaty_settled }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = contain
+    id = "ESP"
+    value = 50
+  }
+}
+
+# 対PRT: 二国協議成立でポルトガル同士の連帯
+PAL_prt_friendly = {
+  enable = {
+    original_tag = PAL
+    PRT = { exists = yes }
+    has_country_flag = PAL_prt_council_settled
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = befriend
+    id = "PRT"
+    value = 80
+  }
+}
+
+# 対ITA: 保証国への接近
+PAL_ita_rapport = {
+  enable = {
+    original_tag = PAL
+    ITA = { exists = yes }
+    OR = {
+      has_completed_focus = PAL_italian_shield
+      has_completed_focus = PAL_italian_guarantor
+    }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = befriend
+    id = "ITA"
+    value = 70
+  }
+}
+
+# 対GBR: 観察員派遣後は大西洋の警備で協調
+PAL_gbr_rapport = {
+  enable = {
+    original_tag = PAL
+    GBR = { exists = yes }
+    has_completed_focus = PAL_british_observer
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = befriend
+    id = "GBR"
+    value = 60
+  }
+}

@@ -1,0 +1,1474 @@
+focus_tree = {
+  # 政治・外交の各枝は共通の親を持つ。政治／産業／軍事の分野間は独立。
+  # PAL パリ議会(リスボン宮廷) シナリオ — documents/PAL_paris_lisbon_court_scenario.md
+  id = pal_focus
+  country = {
+    factor = 0
+    modifier = {
+      add = 10
+      tag = PAL
+    }
+    modifier = {
+      add = 10
+      original_tag = PAL
+    }
+  }
+  default = no
+  continuous_focus_position = {
+    x = 50
+    y = 3100
+  }
+
+  ##############################################
+  # 幹
+  ##############################################
+  focus = {
+    id = PAL_parliament_opens
+    x = 18
+    y = 0
+    icon = GFX_goal_generic_multipartism
+    cost = 5
+    ai_will_do = {
+      factor = 10
+    }
+    completion_reward = {
+      PAL_init_charter = yes
+      add_ideas = PAL_exile_parliament
+      add_political_power = 25
+    }
+  }
+
+  focus = {
+    id = PAL_charter_of_paris
+    relative_position_id = PAL_parliament_opens
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_parliament_opens
+    }
+    icon = GFX_focus_generic_diplomatic_treaty
+    cost = 5
+    ai_will_do = {
+      factor = 10
+    }
+    completion_reward = {
+      PAL_legitimacy_add_small = yes
+      add_ideas = PAL_charter_keeper
+    }
+  }
+
+  focus = {
+    id = PAL_court_without_crown
+    relative_position_id = PAL_charter_of_paris
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_charter_of_paris
+    }
+    icon = GFX_focus_generic_monarchy_2
+    cost = 5
+    ai_will_do = {
+      factor = 10
+    }
+    completion_reward = {
+      PAL_consent_add = yes
+      add_political_power = 25
+    }
+  }
+
+  focus = {
+    id = PAL_two_guarantors
+    relative_position_id = PAL_court_without_crown
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_court_without_crown
+    }
+    icon = GFX_goal_generic_alliance
+    cost = 5
+    ai_will_do = {
+      factor = 10
+    }
+    completion_reward = {
+      add_ideas = PAL_two_guarantors_idea
+      add_political_power = 25
+    }
+  }
+
+  ##############################################
+  # 博愛派列 (dominant=0)
+  ##############################################
+  focus = {
+    id = PAL_philanthropy_hall
+    relative_position_id = PAL_court_without_crown
+    x = -15
+    y = 1
+    prerequisite = {
+      focus = PAL_court_without_crown
+    }
+    mutually_exclusive = {
+      focus = PAL_returnist_faction
+      focus = PAL_lisbon_court
+      focus = PAL_sans_culottes
+    }
+    available = {
+      PAL_dominant_philanthropy = yes
+    }
+    icon = GFX_focus_generic_diplomatic_treaty
+    cost = 5
+    ai_will_do = {
+      factor = 6
+    }
+    completion_reward = {
+      add_political_power = 50
+      add_ideas = PAL_philanthropy_hall_idea
+    }
+  }
+
+  focus = {
+    id = PAL_exiles_bank
+    relative_position_id = PAL_philanthropy_hall
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_philanthropy_hall
+    }
+    icon = GFX_goal_generic_positive_trade_relations
+    cost = 5
+    ai_will_do = {
+      factor = 6
+    }
+    completion_reward = {
+      add_ideas = PAL_exiles_bank_idea
+    }
+  }
+
+  focus = {
+    id = PAL_letter_of_charter
+    relative_position_id = PAL_exiles_bank
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_exiles_bank
+    }
+    icon = GFX_focus_generic_diplomatic_treaty
+    cost = 5
+    ai_will_do = {
+      factor = 6
+    }
+    completion_reward = {
+      PAL_legitimacy_add_large = yes
+    }
+  }
+
+  focus = {
+    id = PAL_exiles_congress
+    relative_position_id = PAL_letter_of_charter
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_letter_of_charter
+    }
+    icon = GFX_goal_generic_multipartism
+    cost = 5
+    ai_will_do = {
+      factor = 6
+    }
+    completion_reward = {
+      PAL_legitimacy_add_small = yes
+      add_political_power = 25
+      add_ideas = PAL_exiles_congress_idea
+    }
+  }
+
+  focus = {
+    id = PAL_arbitration_seat
+    relative_position_id = PAL_exiles_congress
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_exiles_congress
+    }
+    icon = GFX_focus_generic_diplomatic_treaty
+    cost = 5
+    ai_will_do = {
+      factor = 6
+    }
+    completion_reward = {
+      add_ideas = PAL_arbitration_spirit
+    }
+  }
+
+  focus = {
+    id = PAL_lisbon_conference
+    relative_position_id = PAL_arbitration_seat
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_arbitration_seat
+    }
+    icon = GFX_focus_generic_diplomatic_treaty
+    cost = 5
+    ai_will_do = {
+      factor = 6
+    }
+    completion_reward = {
+      FRA = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_crown_rapport
+        }
+      }
+      ESP = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_exiles_entente
+        }
+      add_ideas = PAL_lisbon_conference_idea
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_court_of_nations
+    relative_position_id = PAL_lisbon_conference
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_lisbon_conference
+    }
+    icon = GFX_goal_generic_major_alliance
+    cost = 10
+    ai_will_do = {
+      factor = 6
+    }
+    completion_reward = {
+      add_stability = 0.1
+      add_political_power = 50
+      set_country_flag = PAL_arbitration_done
+    }
+  }
+
+  ##############################################
+  # 回帰派列 (dominant=1)
+  ##############################################
+  focus = {
+    id = PAL_returnist_faction
+    relative_position_id = PAL_court_without_crown
+    x = -11
+    y = 1
+    prerequisite = {
+      focus = PAL_court_without_crown
+    }
+    mutually_exclusive = {
+      focus = PAL_philanthropy_hall
+      focus = PAL_lisbon_court
+      focus = PAL_sans_culottes
+    }
+    available = {
+      PAL_dominant_returnist = yes
+    }
+    icon = GFX_goal_generic_national_unity
+    cost = 5
+    ai_will_do = {
+      factor = 4
+    }
+    completion_reward = {
+      add_political_power = 25
+    }
+  }
+
+  focus = {
+    id = PAL_charter_muster
+    relative_position_id = PAL_returnist_faction
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_returnist_faction
+    }
+    icon = GFX_goal_generic_demand_territory
+    cost = 5
+    ai_will_do = {
+      factor = 4
+    }
+    completion_reward = {
+      PAL_legitimacy_add_large = yes
+      add_ideas = PAL_charter_muster_idea
+    }
+  }
+
+  focus = {
+    id = PAL_italian_shield
+    relative_position_id = PAL_charter_muster
+    x = -1
+    y = 1
+    prerequisite = {
+      focus = PAL_charter_muster
+    }
+    available = {
+      ITA = { exists = yes }
+    }
+    icon = GFX_goal_generic_alliance
+    cost = 5
+    ai_will_do = {
+      factor = 4
+    }
+    completion_reward = {
+      ITA = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_guarantor_bond
+        }
+      }
+      army_experience = 10
+      add_ideas = PAL_italian_shield_idea
+      if = {
+        limit = {
+          ITA = { exists = yes }
+        }
+        ITA = {
+          country_event = { id = pal_scenario.17 hours = 6 }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_crown_petition
+    relative_position_id = PAL_charter_muster
+    x = 1
+    y = 1
+    prerequisite = {
+      focus = PAL_charter_muster
+    }
+    icon = GFX_focus_generic_monarchy_1
+    cost = 5
+    ai_will_do = {
+      factor = 4
+    }
+    completion_reward = {
+      PAL_consent_add = yes
+      set_country_flag = PAL_petition_unlocked
+    }
+  }
+
+  focus = {
+    id = PAL_senior_throne
+    relative_position_id = PAL_italian_shield
+    x = 1
+    y = 1
+    prerequisite = {
+      focus = PAL_italian_shield
+      focus = PAL_crown_petition
+    }
+    icon = GFX_focus_generic_monarchy_2
+    cost = 5
+    ai_will_do = {
+      factor = 4
+    }
+    completion_reward = {
+      PAL_consent_add = yes
+      set_country_flag = PAL_prefers_coronation
+      FRA = {
+        FRA_crown_toward_lisbon = yes
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_paris_or_nothing
+    relative_position_id = PAL_senior_throne
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_senior_throne
+    }
+    icon = GFX_goal_generic_territory_or_war
+    cost = 5
+    ai_will_do = {
+      factor = 4
+    }
+    completion_reward = {
+      add_war_support = 0.1
+      PAL_legitimacy_add_small = yes
+      set_country_flag = PAL_refuses_union
+      add_ideas = PAL_returnist_resolve_idea
+    }
+  }
+
+  focus = {
+    id = PAL_waiting_for_1648
+    relative_position_id = PAL_paris_or_nothing
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_paris_or_nothing
+    }
+    icon = GFX_goal_generic_intelligence_exchange
+    cost = 5
+    ai_will_do = {
+      factor = 4
+    }
+    completion_reward = {
+      PAL_legitimacy_add_small = yes
+      army_experience = 10
+    }
+  }
+
+  focus = {
+    id = PAL_return_to_paris
+    relative_position_id = PAL_waiting_for_1648
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_waiting_for_1648
+    }
+    available = {
+      PAL_fra_weakened = yes
+      check_variable = {
+        var = PAL_charter_legitimacy
+        value = 80
+        compare = greater_than_or_equals
+      }
+    }
+    icon = GFX_goal_generic_territory_or_war
+    cost = 10
+    ai_will_do = {
+      factor = 4
+    }
+    completion_reward = {
+      set_country_flag = PAL_return_ready
+      PAL_legitimacy_add_large = yes
+    }
+  }
+
+  ##############################################
+  # 宮廷派列 (dominant=2)
+  ##############################################
+  focus = {
+    id = PAL_lisbon_court
+    relative_position_id = PAL_court_without_crown
+    x = -7
+    y = 1
+    prerequisite = {
+      focus = PAL_court_without_crown
+    }
+    mutually_exclusive = {
+      focus = PAL_philanthropy_hall
+      focus = PAL_returnist_faction
+      focus = PAL_sans_culottes
+    }
+    available = {
+      PAL_dominant_court = yes
+    }
+    icon = GFX_focus_generic_monarchy_1
+    cost = 5
+    ai_will_do = {
+      factor = 7
+    }
+    completion_reward = {
+      add_ideas = PAL_lisbon_regency
+    }
+  }
+
+  focus = {
+    id = PAL_portuguese_learn
+    relative_position_id = PAL_lisbon_court
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_lisbon_court
+    }
+    icon = GFX_goal_generic_national_unity
+    cost = 5
+    ai_will_do = {
+      factor = 7
+    }
+    completion_reward = {
+      add_stability = 0.05
+      add_political_power = 25
+      add_ideas = PAL_portuguese_learn_idea
+    }
+  }
+
+  focus = {
+    id = PAL_azores_window
+    relative_position_id = PAL_portuguese_learn
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_portuguese_learn
+    }
+    available = {
+      PRT = { exists = yes }
+    }
+    icon = GFX_goal_generic_naval_effort2
+    cost = 5
+    ai_will_do = {
+      factor = 7
+    }
+    completion_reward = {
+      PRT = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_two_portugueses
+        }
+      add_ideas = PAL_azores_window_idea
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_west_iberian_crown
+    relative_position_id = PAL_azores_window
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_azores_window
+    }
+    icon = GFX_focus_generic_monarchy_2
+    cost = 5
+    ai_will_do = {
+      factor = 7
+    }
+    completion_reward = {
+      PAL_consent_minus = yes
+      PAL_legitimacy_add_small = yes
+      add_stability = 0.05
+      add_ideas = PAL_west_iberian_crown_idea
+    }
+  }
+
+  focus = {
+    id = PAL_charter_sale
+    relative_position_id = PAL_west_iberian_crown
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_west_iberian_crown
+    }
+    icon = GFX_focus_generic_diplomatic_treaty
+    cost = 5
+    ai_will_do = {
+      factor = 7
+    }
+    completion_reward = {
+      set_country_flag = PAL_prefers_separation
+      add_political_power = 25
+    }
+  }
+
+  focus = {
+    id = PAL_crown_of_saint
+    relative_position_id = PAL_charter_sale
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_charter_sale
+    }
+    icon = GFX_focus_generic_monarchy_1
+    cost = 5
+    ai_will_do = {
+      factor = 7
+    }
+    completion_reward = {
+      PAL_legitimacy_add_large = yes
+      add_political_power = 50
+      add_ideas = PAL_crown_of_saint_idea
+    }
+  }
+
+  focus = {
+    id = PAL_grand_lisbon
+    relative_position_id = PAL_crown_of_saint
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_crown_of_saint
+    }
+    icon = GFX_focus_generic_monarchy_1
+    cost = 10
+    ai_will_do = {
+      factor = 7
+    }
+    completion_reward = {
+      add_ideas = PAL_grand_lisbon_idea
+    }
+  }
+
+  ##############################################
+  # 民衆派列 (dominant=3)
+  ##############################################
+  focus = {
+    id = PAL_sans_culottes
+    relative_position_id = PAL_court_without_crown
+    x = -3
+    y = 1
+    prerequisite = {
+      focus = PAL_court_without_crown
+    }
+    mutually_exclusive = {
+      focus = PAL_philanthropy_hall
+      focus = PAL_returnist_faction
+      focus = PAL_lisbon_court
+    }
+    available = {
+      PAL_dominant_populist = yes
+    }
+    icon = GFX_goal_support_fascism
+    cost = 5
+    ai_will_do = {
+      factor = 1
+    }
+    completion_reward = {
+      add_popularity = {
+        ideology = communism_ideology
+        popularity = 0.15
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_peoples_tribune
+    relative_position_id = PAL_sans_culottes
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_sans_culottes
+    }
+    icon = GFX_goal_support_communism
+    cost = 5
+    ai_will_do = {
+      factor = 1
+    }
+    completion_reward = {
+      add_popularity = {
+        ideology = communism_ideology
+        popularity = 0.15
+      }
+      add_political_power = 25
+    }
+  }
+
+  focus = {
+    id = PAL_jacobin_lisbon
+    relative_position_id = PAL_peoples_tribune
+    x = -1
+    y = 1
+    prerequisite = {
+      focus = PAL_peoples_tribune
+    }
+    mutually_exclusive = {
+      focus = PAL_nationalist_mob
+    }
+    icon = GFX_goal_support_communism
+    cost = 5
+    ai_will_do = {
+      factor = 1
+    }
+    completion_reward = {
+      set_politics = { ruling_party = communism_ideology elections_allowed = no }
+      add_ideas = PAL_peoples_paris_idea
+      set_country_flag = PAL_refuses_union
+    }
+  }
+
+  focus = {
+    id = PAL_nationalist_mob
+    relative_position_id = PAL_peoples_tribune
+    x = 1
+    y = 1
+    prerequisite = {
+      focus = PAL_peoples_tribune
+    }
+    mutually_exclusive = {
+      focus = PAL_jacobin_lisbon
+    }
+    icon = GFX_goal_support_fascism
+    cost = 5
+    ai_will_do = {
+      factor = 1
+    }
+    completion_reward = {
+      set_politics = { ruling_party = fascism_ideology elections_allowed = no }
+      add_ideas = PAL_peoples_paris_idea
+      set_country_flag = PAL_refuses_union
+    }
+  }
+
+  focus = {
+    id = PAL_peoples_paris
+    relative_position_id = PAL_jacobin_lisbon
+    x = 1
+    y = 1
+    prerequisite = {
+      focus = PAL_jacobin_lisbon
+      focus = PAL_nationalist_mob
+    }
+    icon = GFX_goal_generic_national_unity
+    cost = 10
+    ai_will_do = {
+      factor = 1
+    }
+    completion_reward = {
+      add_war_support = 0.15
+      PAL_legitimacy_add_large = yes
+    }
+  }
+
+  ##############################################
+  # 外交列
+  ##############################################
+  focus = {
+    id = PAL_crown_desk
+    relative_position_id = PAL_two_guarantors
+    x = 3
+    y = 1
+    prerequisite = {
+      focus = PAL_two_guarantors
+    }
+    icon = GFX_focus_generic_diplomatic_treaty
+    cost = 5
+    ai_will_do = {
+      factor = 6
+    }
+    completion_reward = {
+      PAL_consent_add = yes
+      add_political_power = 25
+      add_ideas = PAL_crown_desk_idea
+    }
+  }
+
+  focus = {
+    id = PAL_lisbon_envoy_fra
+    relative_position_id = PAL_crown_desk
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_crown_desk
+    }
+    available = {
+      FRA = { exists = yes }
+    }
+    icon = GFX_goal_generic_intelligence_exchange
+    cost = 5
+    ai_will_do = {
+      factor = 6
+    }
+    completion_reward = {
+      PAL_consent_add = yes
+      FRA = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_crown_rapport
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_madeira_exchange
+    relative_position_id = PAL_lisbon_envoy_fra
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_lisbon_envoy_fra
+    }
+    icon = GFX_goal_generic_naval_effort2
+    cost = 5
+    ai_will_do = {
+      factor = 6
+    }
+    completion_reward = {
+      navy_experience = 10
+      697 = {
+        add_building_construction = {
+          type = naval_base
+          level = 1
+          instant_build = yes
+        }
+      if = {
+        limit = {
+          FRA = { exists = yes }
+        }
+        FRA = {
+          country_event = { id = pal_scenario.21 hours = 6 }
+        }
+      }
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_exiles_corridor
+    relative_position_id = PAL_two_guarantors
+    x = 7
+    y = 1
+    prerequisite = {
+      focus = PAL_two_guarantors
+    }
+    icon = GFX_focus_generic_diplomatic_treaty
+    cost = 5
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      PAL_legitimacy_add_small = yes
+      add_political_power = 25
+    }
+  }
+
+  focus = {
+    id = PAL_lisbon_cores_treaty
+    relative_position_id = PAL_exiles_corridor
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_exiles_corridor
+    }
+    available = {
+      ESP = { exists = yes }
+    }
+    icon = GFX_focus_generic_diplomatic_treaty
+    cost = 5
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      PAL_legitimacy_add_small = yes
+      set_country_flag = PAL_treaty_unlocked
+    }
+  }
+
+  focus = {
+    id = PAL_two_portugueses
+    relative_position_id = PAL_lisbon_cores_treaty
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_lisbon_cores_treaty
+    }
+    available = {
+      PRT = { exists = yes }
+    }
+    icon = GFX_focus_generic_diplomatic_treaty
+    cost = 5
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      PRT = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_two_portugueses
+        }
+      }
+      set_country_flag = PAL_prt_unlocked
+    }
+  }
+
+  focus = {
+    id = PAL_italian_guarantor
+    relative_position_id = PAL_two_guarantors
+    x = 11
+    y = 1
+    prerequisite = {
+      focus = PAL_two_guarantors
+    }
+    available = {
+      ITA = { exists = yes }
+    }
+    icon = GFX_goal_generic_alliance
+    cost = 5
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      ITA = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_guarantor_bond
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_british_observer
+    relative_position_id = PAL_italian_guarantor
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_italian_guarantor
+    }
+    available = {
+      GBR = { exists = yes }
+    }
+    icon = GFX_goal_generic_navy_cruiser
+    cost = 5
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      GBR = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_guarantor_bond
+        }
+      }
+      navy_experience = 10
+          if = {
+        limit = {
+          GBR = { exists = yes }
+        }
+        GBR = {
+          country_event = { id = pal_scenario.18 hours = 6 }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_andorra_seat
+    relative_position_id = PAL_british_observer
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_british_observer
+    }
+    available = {
+      ADR = { exists = yes }
+    }
+    icon = GFX_focus_generic_diplomatic_treaty
+    cost = 5
+    ai_will_do = {
+      factor = 3
+    }
+    completion_reward = {
+      PAL_legitimacy_add_small = yes
+      ADR = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_exiles_entente
+        }
+      if = {
+        limit = {
+          ADR = { exists = yes }
+        }
+        ADR = {
+          country_event = { id = pal_scenario.19 hours = 6 }
+        }
+      }
+      }
+    }
+  }
+
+  ##############################################
+  # 産業列
+  ##############################################
+  focus = {
+    id = PAL_lisbon_dockyard
+    relative_position_id = PAL_parliament_opens
+    x = 8
+    y = 6
+    prerequisite = {
+      focus = PAL_parliament_opens
+    }
+    icon = GFX_goal_generic_construct_naval_dockyard
+    cost = 5
+    ai_will_do = {
+      factor = 6
+    }
+    completion_reward = {
+      112 = {
+        add_building_construction = {
+          type = naval_base
+          level = 1
+          instant_build = yes
+        }
+      add_ideas = PAL_dockyard_idea
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_joint_dock_response
+    relative_position_id = PAL_lisbon_dockyard
+    x = -1
+    y = 1
+    prerequisite = {
+      focus = PAL_lisbon_dockyard
+    }
+    mutually_exclusive = {
+      focus = PAL_self_shipyard
+    }
+    available = {
+      FRA = { exists = yes }
+    }
+    icon = GFX_goal_generic_construct_naval_dockyard
+    cost = 5
+    ai_will_do = {
+      factor = 6
+    }
+    completion_reward = {
+      PAL_consent_add = yes
+      FRA = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_crown_rapport
+        }
+      }
+      112 = {
+        add_building_construction = {
+          type = naval_base
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_self_shipyard
+    relative_position_id = PAL_lisbon_dockyard
+    x = 1
+    y = 1
+    prerequisite = {
+      focus = PAL_lisbon_dockyard
+    }
+    mutually_exclusive = {
+      focus = PAL_joint_dock_response
+    }
+    icon = GFX_goal_generic_construct_naval_dockyard
+    cost = 5
+    ai_will_do = {
+      factor = 4
+    }
+    completion_reward = {
+      navy_experience = 15
+      112 = {
+        add_offsite_building = {
+          type = dockyard
+          level = 1
+        }
+      add_ideas = PAL_dockyard_idea
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_tungsten_window
+    relative_position_id = PAL_joint_dock_response
+    x = 1
+    y = 1
+    prerequisite = {
+      focus = PAL_joint_dock_response
+      focus = PAL_self_shipyard
+    }
+    icon = GFX_focus_generic_mining_industry
+    cost = 5
+    ai_will_do = {
+      factor = 6
+    }
+    completion_reward = {
+      112 = {
+        add_resource = {
+          type = tungsten
+          amount = 6
+        }
+      add_ideas = PAL_tungsten_window_idea
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_wolfram_refinery
+    relative_position_id = PAL_tungsten_window
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_tungsten_window
+    }
+    icon = GFX_focus_generic_military_industry
+    cost = 5
+    ai_will_do = {
+      factor = 6
+    }
+    completion_reward = {
+      112 = {
+        add_offsite_building = {
+          type = arms_factory
+          level = 1
+        }
+      add_ideas = PAL_wolfram_refinery_idea
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_port_wine
+    relative_position_id = PAL_parliament_opens
+    x = 12
+    y = 6
+    prerequisite = {
+      focus = PAL_parliament_opens
+    }
+    icon = GFX_focus_generic_economic_recovery
+    cost = 5
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      add_stability = 0.05
+      add_political_power = 25
+      180 = {
+        add_offsite_building = {
+          type = industrial_complex
+          level = 1
+        }
+      add_ideas = PAL_port_wine_idea
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_madeira_cable
+    relative_position_id = PAL_port_wine
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_port_wine
+    }
+    icon = GFX_goal_generic_naval_effort2
+    cost = 5
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      697 = {
+        add_building_construction = {
+          type = infrastructure
+          level = 2
+          instant_build = yes
+        }
+      }
+      PAL_legitimacy_add_small = yes
+      add_ideas = PAL_madeira_cable_idea
+    }
+  }
+
+  focus = {
+    id = PAL_emigrant_remit
+    relative_position_id = PAL_madeira_cable
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_madeira_cable
+    }
+    icon = GFX_goal_generic_trade
+    cost = 5
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      add_to_variable = {
+        var = Unified_Currency
+        value = 25
+      }
+      add_political_power = 25
+      add_ideas = PAL_emigrant_remit_idea
+    }
+  }
+
+  ##############################################
+  # 軍事列
+  ##############################################
+  focus = {
+    id = PAL_exile_guard
+    relative_position_id = PAL_two_guarantors
+    x = -15
+    y = 6
+    prerequisite = {
+      focus = PAL_two_guarantors
+    }
+    icon = GFX_goal_generic_allies_build_infantry
+    cost = 5
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      army_experience = 15
+      add_ideas = PAL_exile_guard_idea
+      country_event = { id = pal_scenario.20 hours = 6 }
+    }
+  }
+
+  focus = {
+    id = PAL_fortress_coast
+    relative_position_id = PAL_exile_guard
+    x = -1
+    y = 1
+    prerequisite = {
+      focus = PAL_exile_guard
+    }
+    icon = GFX_focus_generic_coastal_fort
+    cost = 5
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      112 = {
+        add_building_construction = {
+          type = coastal_bunker
+          level = 2
+          instant_build = yes
+        }
+      }
+      180 = {
+        add_building_construction = {
+          type = coastal_bunker
+          level = 1
+          instant_build = yes
+        }
+      add_ideas = PAL_fortress_coast_idea
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_atlantic_squadron
+    relative_position_id = PAL_exile_guard
+    x = 1
+    y = 1
+    prerequisite = {
+      focus = PAL_exile_guard
+    }
+    icon = GFX_goal_generic_navy_cruiser
+    cost = 5
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      navy_experience = 20
+      add_ideas = PAL_atlantic_squadron_idea
+    }
+  }
+
+  focus = {
+    id = PAL_joint_fleet_seat
+    relative_position_id = PAL_atlantic_squadron
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_atlantic_squadron
+    }
+    available = {
+      FRA = { exists = yes }
+      FRA = { has_completed_focus = FRA_lisbon_joint_fleet }
+    }
+    icon = GFX_goal_generic_navy_cruiser
+    cost = 5
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      PAL_consent_add = yes
+      navy_experience = 15
+      FRA = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_crown_rapport
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_madeira_fort
+    relative_position_id = PAL_atlantic_squadron
+    x = 1
+    y = 1
+    prerequisite = {
+      focus = PAL_atlantic_squadron
+    }
+    icon = GFX_goal_generic_fortification
+    cost = 5
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      697 = {
+        add_building_construction = {
+          type = coastal_bunker
+          level = 2
+          instant_build = yes
+        }
+      }
+      add_ideas = PAL_atlantic_watch
+      add_ideas = PAL_madeira_fort_idea
+    }
+  }
+
+  focus = {
+    id = PAL_volunteer_air
+    relative_position_id = PAL_exile_guard
+    x = 4
+    y = 2
+    prerequisite = {
+      focus = PAL_exile_guard
+    }
+    icon = GFX_goal_generic_air_fighter2
+    cost = 5
+    ai_will_do = {
+      factor = 4
+    }
+    completion_reward = {
+      air_experience = 15
+      add_ideas = PAL_volunteer_air_idea
+    }
+  }
+
+  focus = {
+    id = PAL_leaflet_squadron
+    relative_position_id = PAL_volunteer_air
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_volunteer_air
+    }
+    available = {
+      PAL_dominant_returnist = yes
+    }
+    icon = GFX_goal_generic_air_bomber
+    cost = 5
+    ai_will_do = {
+      factor = 4
+    }
+    completion_reward = {
+      add_war_support = 0.05
+      FRA = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_charter_claim
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = PAL_last_enclave
+    relative_position_id = PAL_fortress_coast
+    x = -1
+    y = 2
+    prerequisite = {
+      focus = PAL_fortress_coast
+    }
+    icon = GFX_goal_generic_fortify_city
+    cost = 5
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      set_country_flag = PAL_refuses_union
+      112 = {
+        add_building_construction = {
+          type = bunker
+          level = 1
+          instant_build = yes
+        }
+      add_ideas = PAL_last_enclave_idea
+      }
+    }
+  }
+
+  ##############################################
+  # 終局列
+  ##############################################
+  focus = {
+    id = PAL_twin_thrones
+    relative_position_id = PAL_senior_throne
+    x = 3
+    y = 4
+    prerequisite = {
+      focus = PAL_senior_throne
+    }
+    available = {
+      has_country_flag = PAL_coronation_settled
+    }
+    icon = GFX_focus_generic_monarchy_2
+    cost = 10
+    ai_will_do = {
+      factor = 4
+    }
+    completion_reward = {
+      add_stability = 0.1
+      add_political_power = 100
+      set_country_flag = PAL_crown_final
+      add_ideas = PAL_twin_thrones_idea
+    }
+  }
+
+  focus = {
+    id = PAL_arbitration_final
+    relative_position_id = PAL_court_of_nations
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_court_of_nations
+    }
+    icon = GFX_goal_generic_major_alliance
+    cost = 10
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      add_stability = 0.1
+      add_political_power = 100
+      set_country_flag = PAL_arbitration_final_done
+    }
+  }
+
+  focus = {
+    id = PAL_lisbon_empire
+    relative_position_id = PAL_grand_lisbon
+    x = 1
+    y = 1
+    prerequisite = {
+      focus = PAL_grand_lisbon
+    }
+    available = {
+      has_country_flag = PAL_prt_council_settled
+    }
+    icon = GFX_focus_generic_monarchy_1
+    cost = 10
+    ai_will_do = {
+      factor = 5
+    }
+    completion_reward = {
+      PAL_legitimacy_add_large = yes
+      add_political_power = 100
+      set_country_flag = PAL_lisbon_empire_done
+    }
+  }
+
+  focus = {
+    id = PAL_home_at_last
+    relative_position_id = PAL_return_to_paris
+    x = 0
+    y = 1
+    prerequisite = {
+      focus = PAL_return_to_paris
+    }
+    available = {
+      has_country_flag = PAL_return_ready
+    }
+    icon = GFX_goal_generic_territory_or_war
+    cost = 10
+    ai_will_do = {
+      factor = 4
+    }
+    completion_reward = {
+      country_event = { id = pal_scenario.16 hours = 6 }
+    }
+  }
+}

@@ -1,0 +1,406 @@
+# PAL リスボン宮廷シナリオ決定
+# 議席の割り振り / 王冠問題の請願 / 亡命者外交
+
+PAL_assembly_category = {
+
+  PAL_seat_philanthropy = {
+    icon = GFX_decision_generic_political_discourse
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_court_without_crown
+    }
+    available = {
+      NOT = { PAL_dominant_philanthropy = yes }
+      NOT = {
+        OR = {
+          has_completed_focus = PAL_philanthropy_hall
+          has_completed_focus = PAL_returnist_faction
+          has_completed_focus = PAL_lisbon_court
+          has_completed_focus = PAL_sans_culottes
+        }
+      }
+    }
+    cost = 50
+    complete_effect = {
+      PAL_set_dominant_philanthropy = yes
+      country_event = { id = pal_scenario.9 hours = 6 }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  PAL_seat_returnist = {
+    icon = GFX_decision_generic_nationalism
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_court_without_crown
+    }
+    available = {
+      NOT = { PAL_dominant_returnist = yes }
+      NOT = {
+        OR = {
+          has_completed_focus = PAL_philanthropy_hall
+          has_completed_focus = PAL_returnist_faction
+          has_completed_focus = PAL_lisbon_court
+          has_completed_focus = PAL_sans_culottes
+        }
+      }
+    }
+    cost = 50
+    complete_effect = {
+      PAL_set_dominant_returnist = yes
+      country_event = { id = pal_scenario.9 hours = 6 }
+    }
+    ai_will_do = { factor = 2 }
+  }
+
+  PAL_seat_court = {
+    icon = GFX_decision_generic_monarchy
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_court_without_crown
+    }
+    available = {
+      NOT = { PAL_dominant_court = yes }
+      NOT = {
+        OR = {
+          has_completed_focus = PAL_philanthropy_hall
+          has_completed_focus = PAL_returnist_faction
+          has_completed_focus = PAL_lisbon_court
+          has_completed_focus = PAL_sans_culottes
+        }
+      }
+    }
+    cost = 50
+    complete_effect = {
+      PAL_set_dominant_court = yes
+      country_event = { id = pal_scenario.9 hours = 6 }
+    }
+    ai_will_do = { factor = 4 }
+  }
+
+  PAL_seat_populist = {
+    icon = GFX_decision_generic_political_rally
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_court_without_crown
+    }
+    available = {
+      NOT = { PAL_dominant_populist = yes }
+      NOT = {
+        OR = {
+          has_completed_focus = PAL_philanthropy_hall
+          has_completed_focus = PAL_returnist_faction
+          has_completed_focus = PAL_lisbon_court
+          has_completed_focus = PAL_sans_culottes
+        }
+      }
+    }
+    cost = 50
+    complete_effect = {
+      PAL_set_dominant_populist = yes
+      country_event = { id = pal_scenario.9 hours = 6 }
+    }
+    ai_will_do = { factor = 1 }
+  }
+}
+
+PAL_crown_affairs_category = {
+
+  PAL_petition_coronation = {
+    icon = GFX_decision_generic_political_address
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_crown_petition
+      NOT = { has_country_flag = PAL_coronation_settled }
+    }
+    available = {
+      FRA = { exists = yes }
+      FRA = { has_war = no }
+      has_war = no
+      PAL_consent_ready = yes
+      PAL_legitimacy_ready = yes
+      NOT = { has_country_flag = PAL_petition_cooldown }
+    }
+    cost = 50
+    complete_effect = {
+      PAL_legitimacy_spend = yes
+      set_country_flag = {
+        flag = PAL_petition_cooldown
+        days = 90
+      }
+      FRA = {
+        country_event = { id = pal_scenario.2 hours = 6 }
+      }
+    }
+    ai_will_do = { factor = 4 }
+  }
+
+  PAL_sell_charter = {
+    icon = GFX_decision_generic_confiscation
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_charter_sale
+      NOT = { has_country_flag = PAL_charter_sold }
+      16 = { is_core_of = PAL }
+    }
+    available = {
+      FRA = { exists = yes }
+      FRA = { has_war = no }
+      FRA = { controls_state = 16 }
+      has_war = no
+      NOT = { has_country_flag = PAL_petition_cooldown }
+    }
+    cost = 50
+    complete_effect = {
+      set_country_flag = {
+        flag = PAL_petition_cooldown
+        days = 90
+      }
+      FRA = {
+        country_event = { id = pal_scenario.3 hours = 6 }
+      }
+    }
+    ai_will_do = { factor = 4 }
+  }
+
+  PAL_charter_review = {
+    icon = GFX_decision_generic_research
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_charter_of_paris
+    }
+    available = {
+      NOT = { PAL_legitimacy_ready = yes }
+    }
+    cost = 25
+    days_re_enable = 60
+    complete_effect = {
+      PAL_legitimacy_add_small = yes
+    }
+    ai_will_do = { factor = 5 }
+  }
+
+  PAL_prepare_coronation = {
+    icon = GFX_decision_generic_political_rally
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_crown_desk
+      NOT = { has_country_flag = PAL_coronation_settled }
+      NOT = { has_country_flag = PAL_refuses_union }
+    }
+    available = {
+      FRA = { exists = yes }
+      NOT = { PAL_consent_ready = yes }
+    }
+    cost = 25
+    days_re_enable = 60
+    complete_effect = {
+      PAL_consent_add = yes
+    }
+    ai_will_do = { factor = 5 }
+  }
+
+  PAL_charter_interest = {
+    icon = GFX_decision_generic_confiscation
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_letter_of_charter
+      NOT = { has_country_flag = PAL_charter_sold }
+    }
+    available = {
+      PAL_legitimacy_ready = yes
+    }
+    cost = 25
+    days_re_enable = 90
+    complete_effect = {
+      PAL_legitimacy_spend = yes
+      add_political_power = 75
+    }
+    ai_will_do = { factor = 3 }
+  }
+}
+
+PAL_exiles_affairs_category = {
+
+  PAL_hold_exiles_congress = {
+    icon = GFX_decision_generic_fundraising
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_exiles_congress
+    }
+    available = {
+      OR = {
+        ESP = { exists = yes }
+        PRT = { exists = yes }
+      }
+    }
+    cost = 50
+    days_re_enable = 180
+    complete_effect = {
+      country_event = { id = pal_scenario.1 hours = 6 }
+      PAL_legitimacy_add_small = yes
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  PAL_offer_lisbon_treaty = {
+    icon = GFX_decision_generic_protection
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_lisbon_cores_treaty
+      NOT = { has_country_flag = PAL_esp_treaty_settled }
+    }
+    available = {
+      ESP = { exists = yes }
+      ESP = { has_completed_focus = ESP_lisbon_question }
+      ESP = { has_war = no }
+      has_war = no
+      NOT = { has_country_flag = PAL_petition_cooldown }
+    }
+    cost = 50
+    complete_effect = {
+      set_country_flag = {
+        flag = PAL_petition_cooldown
+        days = 90
+      }
+      ESP = {
+        country_event = { id = pal_scenario.4 hours = 6 }
+      }
+    }
+    ai_will_do = { factor = 4 }
+  }
+
+  PAL_offer_prt_council = {
+    icon = GFX_decision_generic_form_nation
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_two_portugueses
+      NOT = { has_country_flag = PAL_prt_council_settled }
+    }
+    available = {
+      PRT = { exists = yes }
+      PRT = { has_war = no }
+      PRT = { is_subject = no }
+      has_war = no
+      NOT = { has_country_flag = PAL_petition_cooldown }
+    }
+    cost = 50
+    complete_effect = {
+      set_country_flag = {
+        flag = PAL_petition_cooldown
+        days = 90
+      }
+      PRT = {
+        country_event = { id = pal_scenario.5 hours = 6 }
+      }
+    }
+    ai_will_do = { factor = 4 }
+  }
+
+  PAL_recruit_exiles = {
+    icon = GFX_decision_generic_reorganize_irregulars
+    visible = {
+      tag = PAL
+      OR = {
+        has_completed_focus = PAL_exile_guard
+        has_completed_focus = PAL_philanthropy_hall
+      }
+    }
+    available = {
+      has_war = no
+    }
+    cost = 50
+    days_re_enable = 120
+    complete_effect = {
+      add_manpower = 500
+      PAL_legitimacy_add_small = yes
+    }
+    ai_will_do = { factor = 4 }
+  }
+
+  PAL_proclaim_empire = {
+    icon = GFX_decision_generic_independence
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_grand_lisbon
+      NOT = { has_country_flag = PAL_empire_proclaimed }
+    }
+    available = {
+      OR = {
+        PRT = { exists = no }
+        PRT = { is_subject = yes }
+      }
+    }
+    cost = 50
+    fire_only_once = yes
+    complete_effect = {
+      set_country_flag = PAL_empire_proclaimed
+      country_event = { id = pal_scenario.6 hours = 6 }
+      698 = { add_claim_by = PAL }
+      321 = { add_claim_by = PAL }
+      309 = { add_claim_by = PAL }
+      310 = { add_claim_by = PAL }
+      687 = { add_claim_by = PAL }
+      972 = { add_claim_by = PAL }
+    }
+    ai_will_do = { factor = 2 }
+  }
+}
+
+PAL_atlantic_watch_category = {
+
+  PAL_atlantic_patrol = {
+    icon = GFX_decision_generic_naval
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_atlantic_squadron
+    }
+    available = {
+      has_war = no
+    }
+    cost = 25
+    days_re_enable = 90
+    complete_effect = {
+      navy_experience = 10
+      PAL_legitimacy_add_small = yes
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  PAL_leaflet_sortie = {
+    icon = GFX_decision_generic_air
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_leaflet_squadron
+    }
+    available = {
+      FRA = { exists = yes }
+    }
+    cost = 25
+    days_re_enable = 90
+    complete_effect = {
+      air_experience = 10
+      add_war_support = 0.02
+      PAL_legitimacy_add_small = yes
+    }
+    ai_will_do = { factor = 2 }
+  }
+
+  PAL_air_volunteers_call = {
+    icon = GFX_decision_generic_air
+    visible = {
+      tag = PAL
+      has_completed_focus = PAL_volunteer_air
+    }
+    available = {
+      has_war = no
+    }
+    cost = 50
+    days_re_enable = 180
+    complete_effect = {
+      air_experience = 15
+      add_political_power = 10
+    }
+    ai_will_do = { factor = 2 }
+  }
+}

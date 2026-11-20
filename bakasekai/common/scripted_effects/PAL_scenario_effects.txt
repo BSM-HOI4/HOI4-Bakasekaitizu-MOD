@@ -1,0 +1,129 @@
+# PAL リスボン宮廷シナリオ scripted effects
+# PAL_charter_legitimacy / PAL_assembly_dominant / PAL_crown_consent の正本は PAL 国変数。
+# FRA_crown_seat の正本は FRA 国変数。PAL 側からは直接動かさず、FRA 側の FRA_crown_* 経由とする。
+
+PAL_init_charter = {
+  if = {
+    limit = {
+      NOT = { has_country_flag = PAL_charter_initialized }
+    }
+    set_country_flag = PAL_charter_initialized
+    set_variable = {
+      var = PAL_charter_legitimacy
+      value = 50
+    }
+    if = {
+      limit = {
+        NOT = { has_variable = PAL_crown_consent }
+      }
+      set_variable = {
+        var = PAL_crown_consent
+        value = 30
+      }
+    }
+    set_variable = {
+      var = PAL_assembly_dominant
+      value = 0
+    }
+  }
+}
+
+# 権利書の正統性 (0-100)
+PAL_legitimacy_add_small = {
+  add_to_variable = {
+    var = PAL_charter_legitimacy
+    value = 5
+  }
+  clamp_variable = {
+    var = PAL_charter_legitimacy
+    min = 0
+    max = 100
+  }
+}
+
+PAL_legitimacy_add_large = {
+  add_to_variable = {
+    var = PAL_charter_legitimacy
+    value = 15
+  }
+  clamp_variable = {
+    var = PAL_charter_legitimacy
+    min = 0
+    max = 100
+  }
+}
+
+PAL_legitimacy_spend = {
+  add_to_variable = {
+    var = PAL_charter_legitimacy
+    value = -20
+  }
+  clamp_variable = {
+    var = PAL_charter_legitimacy
+    min = 0
+    max = 100
+  }
+}
+
+# 権利書売却時の一括転換 (PAL scope)
+PAL_legitimacy_convert = {
+  add_political_power = 75
+  set_variable = {
+    var = PAL_charter_legitimacy
+    value = 0
+  }
+}
+
+# 王冠受容度 (0-100) PAL側管理
+PAL_consent_add = {
+  add_to_variable = {
+    var = PAL_crown_consent
+    value = 10
+  }
+  clamp_variable = {
+    var = PAL_crown_consent
+    min = 0
+    max = 100
+  }
+}
+
+PAL_consent_minus = {
+  add_to_variable = {
+    var = PAL_crown_consent
+    value = -10
+  }
+  clamp_variable = {
+    var = PAL_crown_consent
+    min = 0
+    max = 100
+  }
+}
+
+# 議会派閥 (0=博愛派 1=回帰派 2=宮廷派 3=民衆派)
+PAL_set_dominant_philanthropy = {
+  set_variable = {
+    var = PAL_assembly_dominant
+    value = 0
+  }
+}
+
+PAL_set_dominant_returnist = {
+  set_variable = {
+    var = PAL_assembly_dominant
+    value = 1
+  }
+}
+
+PAL_set_dominant_court = {
+  set_variable = {
+    var = PAL_assembly_dominant
+    value = 2
+  }
+}
+
+PAL_set_dominant_populist = {
+  set_variable = {
+    var = PAL_assembly_dominant
+    value = 3
+  }
+}
