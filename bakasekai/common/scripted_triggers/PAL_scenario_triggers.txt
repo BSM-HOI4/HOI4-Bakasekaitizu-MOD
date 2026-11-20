@@ -1,0 +1,61 @@
+# PAL リスボン宮廷シナリオ scripted triggers
+
+# 議会派閥 (0=博愛派 1=回帰派 2=宮廷派 3=民衆派、未定義=0で博愛派)
+PAL_dominant_philanthropy = {
+  check_variable = {
+    var = PAL_assembly_dominant
+    value = 0
+    compare = less_than_or_equals
+  }
+}
+
+PAL_dominant_returnist = {
+  check_variable = {
+    var = PAL_assembly_dominant
+    value = 1
+    compare = equals
+  }
+}
+
+PAL_dominant_court = {
+  check_variable = {
+    var = PAL_assembly_dominant
+    value = 2
+    compare = equals
+  }
+}
+
+PAL_dominant_populist = {
+  check_variable = {
+    var = PAL_assembly_dominant
+    value = 3
+    compare = greater_than_or_equals
+  }
+}
+
+PAL_legitimacy_ready = {
+  check_variable = {
+    var = PAL_charter_legitimacy
+    value = 50
+    compare = greater_than_or_equals
+  }
+}
+
+PAL_consent_ready = {
+  check_variable = {
+    var = PAL_crown_consent
+    value = 50
+    compare = greater_than_or_equals
+  }
+}
+
+# FRA が弱体化している (崩壊・内戦・首都州の喪失)
+PAL_fra_weakened = {
+  FRA = {
+    OR = {
+      exists = no
+      has_civil_war = yes
+      NOT = { controls_state = 16 }
+    }
+  }
+}

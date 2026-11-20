@@ -1,0 +1,583 @@
+# PAL リスボン宮廷シナリオ events
+# 同意を取る外交イベントは相手側が承認・拒否を選ぶ構造。
+# 既存 fra_scenario.10/11 (FRA -> PAL) は変更せず、PAL -> 相手の逆請願をここで定義する。
+add_namespace = pal_scenario
+
+# 亡命者会議（PAL 内部）
+country_event = {
+  id = pal_scenario.1
+  title = pal_scenario.1.t
+  desc = pal_scenario.1.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.1.a
+    PAL_legitimacy_add_small = yes
+    if = {
+      limit = {
+        ESP = { exists = yes }
+      }
+      ESP = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_exiles_entente
+        }
+      }
+    }
+    if = {
+      limit = {
+        PRT = { exists = yes }
+      }
+      PRT = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_two_portugueses
+        }
+      }
+    }
+  }
+
+  option = {
+    name = pal_scenario.1.b
+    add_political_power = 25
+  }
+}
+
+# 戴冠請願（PAL -> FRA）
+country_event = {
+  id = pal_scenario.2
+  title = pal_scenario.2.t
+  desc = pal_scenario.2.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.2.a
+    ai_chance = {
+      factor = 50
+      modifier = {
+        add = 25
+        FRA_crown_at_lisbon = yes
+      }
+    }
+    FRA_crown_toward_lisbon_large = yes
+    set_country_flag = FRA_pal_coronation_approved
+    PAL = {
+      country_event = { id = pal_scenario.7 }
+    }
+  }
+
+  option = {
+    name = pal_scenario.2.b
+    ai_chance = {
+      factor = 50
+    }
+    set_country_flag = FRA_pal_coronation_refused
+    PAL = {
+      country_event = { id = pal_scenario.8 }
+    }
+  }
+}
+
+# 権利書売却（PAL -> FRA）
+country_event = {
+  id = pal_scenario.3
+  title = pal_scenario.3.t
+  desc = pal_scenario.3.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.3.a
+    ai_chance = {
+      factor = 60
+    }
+    give_guarantee = PAL
+    set_country_flag = FRA_pal_charter_bought
+    PAL = {
+      remove_state_core = 16
+      give_guarantee = FRA
+      country_event = { id = pal_scenario.10 }
+    }
+  }
+
+  option = {
+    name = pal_scenario.3.b
+    ai_chance = {
+      factor = 40
+    }
+    set_country_flag = FRA_pal_charter_refused
+    PAL = {
+      country_event = { id = pal_scenario.11 }
+    }
+  }
+}
+
+# 亡命者条約（PAL -> ESP）
+country_event = {
+  id = pal_scenario.4
+  title = pal_scenario.4.t
+  desc = pal_scenario.4.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.4.a
+    ai_chance = {
+      factor = 60
+    }
+    set_country_flag = ESP_pal_lisbon_shelved
+    PAL = {
+      set_country_flag = PAL_esp_treaty_settled
+      country_event = { id = pal_scenario.12 }
+    }
+  }
+
+  option = {
+    name = pal_scenario.4.b
+    ai_chance = {
+      factor = 40
+    }
+    PAL = {
+      set_country_flag = PAL_esp_treaty_refused
+      country_event = { id = pal_scenario.13 }
+    }
+  }
+}
+
+# 二つのポルトガル協議（PAL -> PRT）
+country_event = {
+  id = pal_scenario.5
+  title = pal_scenario.5.t
+  desc = pal_scenario.5.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.5.a
+    ai_chance = {
+      factor = 50
+      modifier = {
+        add = 25
+        PAL = {
+          PAL_legitimacy_ready = yes
+        }
+      }
+    }
+    set_country_flag = PRT_pal_council_joined
+    give_guarantee = PAL
+    PAL = {
+      give_guarantee = PRT
+      set_country_flag = PAL_prt_council_settled
+      country_event = { id = pal_scenario.14 }
+    }
+  }
+
+  option = {
+    name = pal_scenario.5.b
+    ai_chance = {
+      factor = 50
+    }
+    PAL = {
+      set_country_flag = PAL_prt_council_refused
+      country_event = { id = pal_scenario.15 }
+    }
+  }
+}
+
+# 帝国継承宣言（PAL 内部）
+country_event = {
+  id = pal_scenario.6
+  title = pal_scenario.6.t
+  desc = pal_scenario.6.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.6.a
+    PAL_legitimacy_add_large = yes
+    if = {
+      limit = {
+        PRT = { exists = yes }
+      }
+      PRT = {
+        add_opinion_modifier = {
+          target = PAL
+          modifier = PAL_two_portugueses
+        }
+      }
+    }
+  }
+}
+
+# 戴冠請願・承認通知（PAL 内部）
+country_event = {
+  id = pal_scenario.7
+  title = pal_scenario.7.t
+  desc = pal_scenario.7.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.7.a
+    set_country_flag = PAL_coronation_settled
+    PAL_consent_add = yes
+    add_political_power = 50
+    FRA = {
+      add_opinion_modifier = {
+        target = PAL
+        modifier = PAL_crown_rapport
+      }
+    }
+  }
+}
+
+# 戴冠請願・拒否通知（PAL 内部）
+country_event = {
+  id = pal_scenario.8
+  title = pal_scenario.8.t
+  desc = pal_scenario.8.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.8.a
+    PAL_consent_minus = yes
+    add_political_power = -25
+  }
+}
+
+# 議会派閥の変動（PAL 内部）
+country_event = {
+  id = pal_scenario.9
+  title = pal_scenario.9.t
+  desc = pal_scenario.9.d
+  picture = GFX_report_event_election_vote
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.9.a
+    add_political_power = 10
+  }
+}
+
+# 権利書売却・承認通知（PAL 内部）
+country_event = {
+  id = pal_scenario.10
+  title = pal_scenario.10.t
+  desc = pal_scenario.10.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.10.a
+    set_country_flag = PAL_charter_sold
+    PAL_legitimacy_convert = yes
+    add_to_variable = {
+      var = Unified_Currency
+      value = 50
+    }
+  }
+}
+
+# 権利書売却・拒否通知（PAL 内部）
+country_event = {
+  id = pal_scenario.11
+  title = pal_scenario.11.t
+  desc = pal_scenario.11.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.11.a
+    PAL_legitimacy_add_small = yes
+    add_political_power = 10
+  }
+}
+
+# 亡命者条約・成立通知（PAL 内部）
+country_event = {
+  id = pal_scenario.12
+  title = pal_scenario.12.t
+  desc = pal_scenario.12.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.12.a
+    add_ideas = PAL_exiles_corpus
+    ESP = {
+      add_opinion_modifier = {
+        target = PAL
+        modifier = PAL_exiles_entente
+      }
+    }
+  }
+}
+
+# 亡命者条約・拒否通知（PAL 内部）
+country_event = {
+  id = pal_scenario.13
+  title = pal_scenario.13.t
+  desc = pal_scenario.13.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.13.a
+    add_war_support = 0.02
+    add_political_power = 10
+  }
+}
+
+# 二つのポルトガル協議・成立通知（PAL 内部）
+country_event = {
+  id = pal_scenario.14
+  title = pal_scenario.14.t
+  desc = pal_scenario.14.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.14.a
+    navy_experience = 10
+    PAL_legitimacy_add_small = yes
+  }
+}
+
+# 二つのポルトガル協議・拒否通知（PAL 内部）
+country_event = {
+  id = pal_scenario.15
+  title = pal_scenario.15.t
+  desc = pal_scenario.15.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.15.a
+    add_political_power = -10
+  }
+}
+
+# パリ帰還（PAL 内部・終端）
+country_event = {
+  id = pal_scenario.16
+  title = pal_scenario.16.t
+  desc = pal_scenario.16.d
+  picture = GFX_report_event_france_victory_syria
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.16.a
+    add_stability = 0.1
+    add_ideas = PAL_return_idea
+    if = {
+      limit = {
+        owns_state = 16
+      }
+      set_capital = { state = 16 }
+      set_country_flag = PAL_home_done
+    }
+    if = {
+      limit = {
+        NOT = { owns_state = 16 }
+        16 = {
+          owner = {
+            NOT = { tag = PAL }
+          }
+        }
+      }
+      16 = {
+        add_claim_by = PAL
+        owner = {
+          PAL = {
+            create_wargoal = {
+              type = take_state_focus
+              target = FROM
+              generator = { 16 }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+# イタリアの軍事顧問団（PAL -> ITA）
+country_event = {
+  id = pal_scenario.17
+  title = pal_scenario.17.t
+  desc = pal_scenario.17.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.17.a
+    ai_chance = {
+      factor = 70
+    }
+    add_opinion_modifier = {
+      target = PAL
+      modifier = PAL_guarantor_bond
+    }
+    PAL = {
+      army_experience = 10
+      PAL_legitimacy_add_small = yes
+      country_event = { id = pal_scenario.22 }
+    }
+  }
+
+  option = {
+    name = pal_scenario.17.b
+    ai_chance = {
+      factor = 30
+    }
+    PAL = {
+      army_experience = 5
+    }
+  }
+}
+
+# 英国観察員の報告（PAL -> GBR）
+country_event = {
+  id = pal_scenario.18
+  title = pal_scenario.18.t
+  desc = pal_scenario.18.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.18.a
+    ai_chance = {
+      factor = 70
+    }
+    add_opinion_modifier = {
+      target = PAL
+      modifier = PAL_guarantor_bond
+    }
+    PAL = {
+      navy_experience = 15
+      PAL_legitimacy_add_small = yes
+    }
+  }
+
+  option = {
+    name = pal_scenario.18.b
+    ai_chance = {
+      factor = 30
+    }
+    PAL = {
+      navy_experience = 5
+    }
+  }
+}
+
+# アンドラの使者（PAL -> ADR）
+country_event = {
+  id = pal_scenario.19
+  title = pal_scenario.19.t
+  desc = pal_scenario.19.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.19.a
+    ai_chance = {
+      factor = 80
+    }
+    give_guarantee = PAL
+    PAL = {
+      give_guarantee = ADR
+      PAL_legitimacy_add_small = yes
+    }
+  }
+
+  option = {
+    name = pal_scenario.19.b
+    ai_chance = {
+      factor = 20
+    }
+  }
+}
+
+# 亡命者義勇兵（PAL 内部）
+country_event = {
+  id = pal_scenario.20
+  title = pal_scenario.20.t
+  desc = pal_scenario.20.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.20.a
+    load_oob = "PAL_volunteers"
+    add_manpower = 250
+  }
+}
+
+# マデイラの共同使用（PAL -> FRA）
+country_event = {
+  id = pal_scenario.21
+  title = pal_scenario.21.t
+  desc = pal_scenario.21.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.21.a
+    ai_chance = {
+      factor = 75
+    }
+    add_opinion_modifier = {
+      target = PAL
+      modifier = PAL_crown_rapport
+    }
+    PAL = {
+      PAL_consent_add = yes
+    }
+  }
+
+  option = {
+    name = pal_scenario.21.b
+    ai_chance = {
+      factor = 25
+    }
+  }
+}
+
+# 顧問団到着通知（PAL 内部）
+country_event = {
+  id = pal_scenario.22
+  title = pal_scenario.22.t
+  desc = pal_scenario.22.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = pal_scenario.22.a
+    add_war_support = 0.02
+  }
+}
