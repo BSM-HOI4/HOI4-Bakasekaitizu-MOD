@@ -85,7 +85,8 @@ HOI4 の新機能である Math Expressions と Collections を活用し、既�
 | `bsm_resource_value` | 加盟国/全国 | 自国資源産出額（スポット価格×産出, 価格未実装時は固定単価） |
 
 - effect `bsm_econ_update_gdp`（country）: 上記設計 §3.1 の数式で `bsm_gdp_real` を更新し、末尾で `bsm_gdp_last` を退避。
-- 接続(実装済 2026-06-19): グローバル `on_monthly`(`_bsm_system.txt`)で `every_country = { bsm_econ_update_gdp = yes }`。`ucs_on_monthly` は per-country ループでない(UCに every_country 無し)ため共有ループ相乗り不可、かつ全国GDPが要るので独立 every_country にした。EA統合度/投資(F1/F5)は前月の `bsm_gdp_real` を読む。
+- 接続(実装済 2026-06-19): `on_monthly`(`_bsm_system.txt`)内の `every_country = { bsm_econ_update_gdp = yes }`。EA統合度/投資(F1/F5)は前月の `bsm_gdp_real` を読む。
+  - 2026-10-01 訂正: 実装時は `on_monthly` をグローバル1回発火とみなしていたが、実際は国ごとに発火する（`ucs_on_monthly` が各国で動くのもこのため）。そのためこの `every_country` は国ごとの発火の中で回り、GDP更新が月に国数²回走る（既知の不具合、未修正。EA文書§11）。
 
 ### F1/F5 への供給
 
@@ -479,6 +480,14 @@ new_rate =
 - `reload interface` でタブ切替が壊れないこと
 - `parent_window_name` を維持し、OE方式タブ構造を崩さないこと
 - リスト項目の重複がないこと
+
+### 実装状況 (2026-07-21)
+
+- [x] Tab5に同盟内・世界・7地域・危機・投資候補の表示モードを実装
+- [x] 危機・投資必要度・準備金支援・通貨同盟の表示列を実装
+- [x] 世界・地域・危機の抽出を名前付きCollectionsへ置換し、投資候補をEA内必要度降順で抽出
+- [x] 追加GUI文言の日本語・英語ローカライズを実装
+- [ ] HOI4実機で `reload interface`、全モードの対象、列表示、重複なしを確認
 
 ## 実装順序
 
