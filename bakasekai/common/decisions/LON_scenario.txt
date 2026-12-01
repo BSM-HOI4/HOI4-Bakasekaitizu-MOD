@@ -1,6 +1,6 @@
 LON_ts_three_sovereignties_category = {
   LON_ts_resume_constitution = {
-    icon = GFX_decision_empty
+    icon = GFX_decision_generic_political_discourse
     visible = {
       tag = LON
       has_completed_focus = LON_ts_constitution
@@ -27,7 +27,7 @@ LON_ts_three_sovereignties_category = {
     ai_will_do = { factor = 5 }
   }
   LON_ts_reconvene_conference = {
-    icon = GFX_decision_empty
+    icon = GFX_decision_generic_political_discourse
     visible = {
       tag = LON
       has_country_flag = LON_ts_conference_pending
@@ -49,7 +49,7 @@ LON_ts_three_sovereignties_category = {
     ai_will_do = { factor = 5 }
   }
   LON_ts_renew_independence = {
-    icon = GFX_decision_empty
+    icon = GFX_decision_generic_national_unity
     visible = {
       tag = LON
       has_country_flag = LON_ts_settled
@@ -70,7 +70,7 @@ LON_ts_three_sovereignties_category = {
     ai_will_do = { factor = 2 }
   }
   LON_ts_ire_offer_london_ceasefire = {
-    icon = GFX_decision_empty
+    icon = GFX_decision_generic_decision
     visible = {
       tag = IRE
       has_war_with = LON
@@ -91,7 +91,7 @@ LON_ts_three_sovereignties_category = {
     ai_will_do = { factor = 1 }
   }
   LON_ts_london_offer_britain_ceasefire = {
-    icon = GFX_decision_empty
+    icon = GFX_decision_generic_decision
     visible = {
       tag = LON
       has_war_with = GBR
@@ -112,7 +112,7 @@ LON_ts_three_sovereignties_category = {
     ai_will_do = { factor = 1 }
   }
   LON_ts_ire_offer_britain_ceasefire = {
-    icon = GFX_decision_empty
+    icon = GFX_decision_generic_decision
     visible = {
       tag = IRE
       has_war_with = GBR
@@ -133,7 +133,7 @@ LON_ts_three_sovereignties_category = {
     ai_will_do = { factor = 1 }
   }
   LON_ts_ire_negotiate_northern_ireland = {
-    icon = GFX_decision_empty
+    icon = GFX_decision_generic_political_discourse
     visible = {
       tag = IRE
       OR = {
@@ -160,5 +160,50 @@ LON_ts_three_sovereignties_category = {
       }
     }
     ai_will_do = { factor = 1 }
+  }
+  LON_ts_dec_annual_bridge_inspection = {
+    icon = generic_construction
+    visible = {
+      tag = LON
+      has_completed_focus = LON_ts_bridge_century_overhaul
+    }
+    available = {
+      has_country_flag = LON_london_bridge_exists
+    }
+    cost = 25
+    days_re_enable = 365
+    complete_effect = {
+      set_variable = {
+        var = LON_london_bridge_condition
+        value = 0
+      }
+      add_stability = 0.02
+    }
+    ai_will_do = { factor = 3 }
+  }
+  LON_ts_dec_issue_midcentury_bonds = {
+    icon = generic_industry
+    visible = {
+      tag = LON
+      has_completed_focus = LON_ts_1945_post_crisis_ledger
+    }
+    available = {
+      date > 1945.1.1
+    }
+    cost = 35
+    days_re_enable = 365
+    complete_effect = {
+      add_political_power = 45
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.02
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+    ai_will_do = { factor = 2 }
   }
 }

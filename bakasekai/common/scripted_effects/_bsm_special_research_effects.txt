@@ -35,99 +35,195 @@ bsm_sr_refresh_physics_cards = {
       has_idea = bsm_special_research_bureau
       NOT = { has_country_flag = bsm_sr_physics_research_active }
     }
-    set_temp_variable = { t_bsm_sr_offer_count = 0 }
+    set_temp_variable = { t_bsm_sr_draw_tries = 0 }
+    while_loop_effect = {
+      limit = { check_variable = { var = t_bsm_sr_draw_tries value = 3 compare = less_than } }
+      add_to_temp_variable = { t_bsm_sr_draw_tries = 1 }
       if = {
         limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_physics_field_manipulation_completed }
-          has_country_flag = bsm_sr_physics_high_energy_storage_completed
-          has_country_flag = bsm_sr_physics_predictive_ballistics_completed
+          OR = {
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_physics_field_manipulation }
+              NOT = { has_country_flag = bsm_sr_physics_field_manipulation_completed }
+              has_country_flag = bsm_sr_physics_high_energy_storage_completed
+              has_country_flag = bsm_sr_physics_predictive_ballistics_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_physics_high_energy_storage }
+              NOT = { has_country_flag = bsm_sr_physics_high_energy_storage_completed }
+              has_country_flag = bsm_sr_physics_radar_harmonics_completed
+              has_country_flag = bsm_sr_physics_rocketry_test_range_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_physics_predictive_ballistics }
+              NOT = { has_country_flag = bsm_sr_physics_predictive_ballistics_completed }
+              has_country_flag = bsm_sr_physics_cryptologic_engines_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_physics_isotope_catalogues }
+              NOT = { has_country_flag = bsm_sr_physics_isotope_catalogues_completed }
+              has_country_flag = bsm_sr_physics_applied_atomics_completed
+              has_country_flag = bsm_sr_physics_researcher_recruited
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_physics_cryptologic_engines }
+              NOT = { has_country_flag = bsm_sr_physics_cryptologic_engines_completed }
+              has_country_flag = bsm_sr_physics_computing_labs_completed
+              has_country_flag = bsm_sr_physics_researcher_recruited
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_physics_rocketry_test_range }
+              NOT = { has_country_flag = bsm_sr_physics_rocketry_test_range_completed }
+              has_country_flag = bsm_sr_physics_applied_atomics_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_physics_radar_harmonics }
+              NOT = { has_country_flag = bsm_sr_physics_radar_harmonics_completed }
+              has_country_flag = bsm_sr_physics_signal_lattice_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_physics_applied_atomics }
+              NOT = { has_country_flag = bsm_sr_physics_applied_atomics_completed }
+              has_country_flag = bsm_sr_physics_computing_labs_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_physics_signal_lattice }
+              NOT = { has_country_flag = bsm_sr_physics_signal_lattice_completed }
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_physics_computing_labs }
+              NOT = { has_country_flag = bsm_sr_physics_computing_labs_completed }
+            }
+          }
         }
-        set_country_flag = bsm_sr_offer_bsm_sr_physics_field_manipulation
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_physics_high_energy_storage_completed }
-          has_country_flag = bsm_sr_physics_radar_harmonics_completed
-          has_country_flag = bsm_sr_physics_rocketry_test_range_completed
+        random_list = {
+          18 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_physics_field_manipulation
+                has_country_flag = bsm_sr_physics_field_manipulation_completed
+                NOT = { has_country_flag = bsm_sr_physics_high_energy_storage_completed }
+                NOT = { has_country_flag = bsm_sr_physics_predictive_ballistics_completed }
+              }
+            }
+            modifier = { factor = 1.5 has_war = yes }
+            modifier = { factor = 1.5 check_variable = { var = bsm_stellaris_tradition_exploration value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_physics_field_manipulation
+          }
+          14 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_physics_high_energy_storage
+                has_country_flag = bsm_sr_physics_high_energy_storage_completed
+                NOT = { has_country_flag = bsm_sr_physics_radar_harmonics_completed }
+                NOT = { has_country_flag = bsm_sr_physics_rocketry_test_range_completed }
+              }
+            }
+            modifier = { factor = 1.5 check_variable = { var = Cultural_Degree value = 0.6 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_physics_high_energy_storage
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_physics_predictive_ballistics
+                has_country_flag = bsm_sr_physics_predictive_ballistics_completed
+                NOT = { has_country_flag = bsm_sr_physics_cryptologic_engines_completed }
+              }
+            }
+            modifier = { factor = 2.0 has_war = yes }
+            modifier = { factor = 1.5 check_variable = { var = bsm_stellaris_tradition_armaments value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_physics_predictive_ballistics
+          }
+          14 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_physics_isotope_catalogues
+                has_country_flag = bsm_sr_physics_isotope_catalogues_completed
+                NOT = { has_country_flag = bsm_sr_physics_applied_atomics_completed }
+                NOT = { has_country_flag = bsm_sr_physics_researcher_recruited }
+              }
+            }
+            modifier = { factor = 1.5 check_variable = { var = bsm_stellaris_tradition_exploration value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_physics_isotope_catalogues
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_physics_cryptologic_engines
+                has_country_flag = bsm_sr_physics_cryptologic_engines_completed
+                NOT = { has_country_flag = bsm_sr_physics_computing_labs_completed }
+                NOT = { has_country_flag = bsm_sr_physics_researcher_recruited }
+              }
+            }
+            modifier = { factor = 1.5 OR = { has_government = technicalism has_government = intellectualism } }
+            set_country_flag = bsm_sr_offer_bsm_sr_physics_cryptologic_engines
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_physics_rocketry_test_range
+                has_country_flag = bsm_sr_physics_rocketry_test_range_completed
+                NOT = { has_country_flag = bsm_sr_physics_applied_atomics_completed }
+              }
+            }
+            modifier = { factor = 2.0 has_war = yes }
+            modifier = { factor = 1.5 check_variable = { var = bsm_stellaris_tradition_armaments value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_physics_rocketry_test_range
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_physics_radar_harmonics
+                has_country_flag = bsm_sr_physics_radar_harmonics_completed
+                NOT = { has_country_flag = bsm_sr_physics_signal_lattice_completed }
+              }
+            }
+            modifier = { factor = 1.6 has_war = yes }
+            set_country_flag = bsm_sr_offer_bsm_sr_physics_radar_harmonics
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_physics_applied_atomics
+                has_country_flag = bsm_sr_physics_applied_atomics_completed
+                NOT = { has_country_flag = bsm_sr_physics_computing_labs_completed }
+              }
+            }
+            modifier = { factor = 1.5 check_variable = { var = bsm_stellaris_tradition_exploration value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_physics_applied_atomics
+          }
+          10 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_physics_signal_lattice
+                has_country_flag = bsm_sr_physics_signal_lattice_completed
+              }
+            }
+            set_country_flag = bsm_sr_offer_bsm_sr_physics_signal_lattice
+          }
+          10 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_physics_computing_labs
+                has_country_flag = bsm_sr_physics_computing_labs_completed
+              }
+            }
+            modifier = { factor = 1.5 OR = { has_government = technicalism has_government = intellectualism } }
+            set_country_flag = bsm_sr_offer_bsm_sr_physics_computing_labs
+          }
         }
-        set_country_flag = bsm_sr_offer_bsm_sr_physics_high_energy_storage
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
       }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_physics_predictive_ballistics_completed }
-          has_country_flag = bsm_sr_physics_cryptologic_engines_completed
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_physics_predictive_ballistics
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_physics_isotope_catalogues_completed }
-          has_country_flag = bsm_sr_physics_applied_atomics_completed
-          has_country_flag = bsm_sr_physics_researcher_recruited
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_physics_isotope_catalogues
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_physics_cryptologic_engines_completed }
-          has_country_flag = bsm_sr_physics_computing_labs_completed
-          has_country_flag = bsm_sr_physics_researcher_recruited
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_physics_cryptologic_engines
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_physics_rocketry_test_range_completed }
-          has_country_flag = bsm_sr_physics_applied_atomics_completed
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_physics_rocketry_test_range
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_physics_radar_harmonics_completed }
-          has_country_flag = bsm_sr_physics_signal_lattice_completed
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_physics_radar_harmonics
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_physics_applied_atomics_completed }
-          has_country_flag = bsm_sr_physics_computing_labs_completed
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_physics_applied_atomics
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_physics_signal_lattice_completed }
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_physics_signal_lattice
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_physics_computing_labs_completed }
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_physics_computing_labs
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
+    }
   }
 }
 
@@ -151,98 +247,193 @@ bsm_sr_refresh_society_cards = {
       has_idea = bsm_special_research_bureau
       NOT = { has_country_flag = bsm_sr_society_research_active }
     }
-    set_temp_variable = { t_bsm_sr_offer_count = 0 }
+    set_temp_variable = { t_bsm_sr_draw_tries = 0 }
+    while_loop_effect = {
+      limit = { check_variable = { var = t_bsm_sr_draw_tries value = 3 compare = less_than } }
+      add_to_temp_variable = { t_bsm_sr_draw_tries = 1 }
       if = {
         limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_society_strategic_culture_completed }
-          has_country_flag = bsm_sr_society_doctrinal_synthesis_completed
-          has_country_flag = bsm_sr_society_diplomatic_codes_completed
+          OR = {
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_society_strategic_culture }
+              NOT = { has_country_flag = bsm_sr_society_strategic_culture_completed }
+              has_country_flag = bsm_sr_society_doctrinal_synthesis_completed
+              has_country_flag = bsm_sr_society_diplomatic_codes_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_society_doctrinal_synthesis }
+              NOT = { has_country_flag = bsm_sr_society_doctrinal_synthesis_completed }
+              has_country_flag = bsm_sr_society_staff_simulation_completed
+              has_country_flag = bsm_sr_society_researcher_recruited
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_society_logistics_sociology }
+              NOT = { has_country_flag = bsm_sr_society_logistics_sociology_completed }
+              has_country_flag = bsm_sr_society_census_harmonization_completed
+              has_country_flag = bsm_sr_society_researcher_recruited
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_society_diplomatic_codes }
+              NOT = { has_country_flag = bsm_sr_society_diplomatic_codes_completed }
+              has_country_flag = bsm_sr_society_census_harmonization_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_society_civil_defense_model }
+              NOT = { has_country_flag = bsm_sr_society_civil_defense_model_completed }
+              has_country_flag = bsm_sr_society_public_morale_studies_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_society_public_morale_studies }
+              NOT = { has_country_flag = bsm_sr_society_public_morale_studies_completed }
+              has_country_flag = bsm_sr_society_mass_education_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_society_census_harmonization }
+              NOT = { has_country_flag = bsm_sr_society_census_harmonization_completed }
+              has_country_flag = bsm_sr_society_administrative_algorithms_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_society_staff_simulation }
+              NOT = { has_country_flag = bsm_sr_society_staff_simulation_completed }
+              has_country_flag = bsm_sr_society_administrative_algorithms_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_society_mass_education }
+              NOT = { has_country_flag = bsm_sr_society_mass_education_completed }
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_society_administrative_algorithms }
+              NOT = { has_country_flag = bsm_sr_society_administrative_algorithms_completed }
+            }
+          }
         }
-        set_country_flag = bsm_sr_offer_bsm_sr_society_strategic_culture
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_society_doctrinal_synthesis_completed }
-          has_country_flag = bsm_sr_society_staff_simulation_completed
-          has_country_flag = bsm_sr_society_researcher_recruited
+        random_list = {
+          18 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_society_strategic_culture
+                has_country_flag = bsm_sr_society_strategic_culture_completed
+                NOT = { has_country_flag = bsm_sr_society_doctrinal_synthesis_completed }
+                NOT = { has_country_flag = bsm_sr_society_diplomatic_codes_completed }
+              }
+            }
+            modifier = { factor = 1.5 has_war = yes }
+            set_country_flag = bsm_sr_offer_bsm_sr_society_strategic_culture
+          }
+          14 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_society_doctrinal_synthesis
+                has_country_flag = bsm_sr_society_doctrinal_synthesis_completed
+                NOT = { has_country_flag = bsm_sr_society_staff_simulation_completed }
+                NOT = { has_country_flag = bsm_sr_society_researcher_recruited }
+              }
+            }
+            modifier = { factor = 2.0 has_war = yes }
+            modifier = { factor = 1.5 check_variable = { var = bsm_stellaris_tradition_armaments value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_society_doctrinal_synthesis
+          }
+          14 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_society_logistics_sociology
+                has_country_flag = bsm_sr_society_logistics_sociology_completed
+                NOT = { has_country_flag = bsm_sr_society_census_harmonization_completed }
+                NOT = { has_country_flag = bsm_sr_society_researcher_recruited }
+              }
+            }
+            modifier = { factor = 1.6 OR = { has_idea = war_economy has_idea = tot_economic_mobilisation } }
+            set_country_flag = bsm_sr_offer_bsm_sr_society_logistics_sociology
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_society_diplomatic_codes
+                has_country_flag = bsm_sr_society_diplomatic_codes_completed
+                NOT = { has_country_flag = bsm_sr_society_census_harmonization_completed }
+              }
+            }
+            modifier = { factor = 1.6 check_variable = { var = bsm_stellaris_tradition_diplomacy value = 3 compare = greater_than_or_equals } }
+            modifier = { factor = 1.4 OR = { has_government = democratic_ideology has_government = philanthropy has_government = civilism } }
+            set_country_flag = bsm_sr_offer_bsm_sr_society_diplomatic_codes
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_society_civil_defense_model
+                has_country_flag = bsm_sr_society_civil_defense_model_completed
+                NOT = { has_country_flag = bsm_sr_society_public_morale_studies_completed }
+              }
+            }
+            modifier = { factor = 1.8 has_war = yes }
+            set_country_flag = bsm_sr_offer_bsm_sr_society_civil_defense_model
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_society_public_morale_studies
+                has_country_flag = bsm_sr_society_public_morale_studies_completed
+                NOT = { has_country_flag = bsm_sr_society_mass_education_completed }
+              }
+            }
+            modifier = { factor = 1.5 check_variable = { var = bsm_stellaris_tradition_harmony value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_society_public_morale_studies
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_society_census_harmonization
+                has_country_flag = bsm_sr_society_census_harmonization_completed
+                NOT = { has_country_flag = bsm_sr_society_administrative_algorithms_completed }
+              }
+            }
+            modifier = { factor = 1.5 check_variable = { var = bsm_stellaris_tradition_governance value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_society_census_harmonization
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_society_staff_simulation
+                has_country_flag = bsm_sr_society_staff_simulation_completed
+                NOT = { has_country_flag = bsm_sr_society_administrative_algorithms_completed }
+              }
+            }
+            modifier = { factor = 1.8 has_war = yes }
+            set_country_flag = bsm_sr_offer_bsm_sr_society_staff_simulation
+          }
+          10 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_society_mass_education
+                has_country_flag = bsm_sr_society_mass_education_completed
+              }
+            }
+            modifier = { factor = 1.4 check_variable = { var = Cultural_Degree value = 0.6 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_society_mass_education
+          }
+          10 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_society_administrative_algorithms
+                has_country_flag = bsm_sr_society_administrative_algorithms_completed
+              }
+            }
+            modifier = { factor = 1.5 check_variable = { var = bsm_stellaris_tradition_governance value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_society_administrative_algorithms
+          }
         }
-        set_country_flag = bsm_sr_offer_bsm_sr_society_doctrinal_synthesis
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
       }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_society_logistics_sociology_completed }
-          has_country_flag = bsm_sr_society_census_harmonization_completed
-          has_country_flag = bsm_sr_society_researcher_recruited
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_society_logistics_sociology
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_society_diplomatic_codes_completed }
-          has_country_flag = bsm_sr_society_census_harmonization_completed
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_society_diplomatic_codes
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_society_civil_defense_model_completed }
-          has_country_flag = bsm_sr_society_public_morale_studies_completed
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_society_civil_defense_model
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_society_public_morale_studies_completed }
-          has_country_flag = bsm_sr_society_mass_education_completed
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_society_public_morale_studies
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_society_census_harmonization_completed }
-          has_country_flag = bsm_sr_society_administrative_algorithms_completed
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_society_census_harmonization
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_society_staff_simulation_completed }
-          has_country_flag = bsm_sr_society_administrative_algorithms_completed
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_society_staff_simulation
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_society_mass_education_completed }
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_society_mass_education
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_society_administrative_algorithms_completed }
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_society_administrative_algorithms
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
+    }
   }
 }
 
@@ -266,99 +457,194 @@ bsm_sr_refresh_engineering_cards = {
       has_idea = bsm_special_research_bureau
       NOT = { has_country_flag = bsm_sr_engineering_research_active }
     }
-    set_temp_variable = { t_bsm_sr_offer_count = 0 }
+    set_temp_variable = { t_bsm_sr_draw_tries = 0 }
+    while_loop_effect = {
+      limit = { check_variable = { var = t_bsm_sr_draw_tries value = 3 compare = less_than } }
+      add_to_temp_variable = { t_bsm_sr_draw_tries = 1 }
       if = {
         limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_engineering_railway_systems_completed }
-          has_country_flag = bsm_sr_engineering_distributed_foundries_completed
-          has_country_flag = bsm_sr_engineering_resource_extraction_methods_completed
+          OR = {
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_engineering_railway_systems }
+              NOT = { has_country_flag = bsm_sr_engineering_railway_systems_completed }
+              has_country_flag = bsm_sr_engineering_distributed_foundries_completed
+              has_country_flag = bsm_sr_engineering_resource_extraction_methods_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_engineering_distributed_foundries }
+              NOT = { has_country_flag = bsm_sr_engineering_distributed_foundries_completed }
+              has_country_flag = bsm_sr_engineering_construction_prefabs_completed
+              has_country_flag = bsm_sr_engineering_production_line_memory_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_engineering_naval_architecture_cells }
+              NOT = { has_country_flag = bsm_sr_engineering_naval_architecture_cells_completed }
+              has_country_flag = bsm_sr_engineering_mobile_platforms_completed
+              has_country_flag = bsm_sr_engineering_researcher_recruited
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_engineering_aeronautic_tooling }
+              NOT = { has_country_flag = bsm_sr_engineering_aeronautic_tooling_completed }
+              has_country_flag = bsm_sr_engineering_mobile_platforms_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_engineering_production_line_memory }
+              NOT = { has_country_flag = bsm_sr_engineering_production_line_memory_completed }
+              has_country_flag = bsm_sr_engineering_industrial_automation_completed
+              has_country_flag = bsm_sr_engineering_researcher_recruited
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_engineering_resource_extraction_methods }
+              NOT = { has_country_flag = bsm_sr_engineering_resource_extraction_methods_completed }
+              has_country_flag = bsm_sr_engineering_materials_program_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_engineering_construction_prefabs }
+              NOT = { has_country_flag = bsm_sr_engineering_construction_prefabs_completed }
+              has_country_flag = bsm_sr_engineering_materials_program_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_engineering_mobile_platforms }
+              NOT = { has_country_flag = bsm_sr_engineering_mobile_platforms_completed }
+              has_country_flag = bsm_sr_engineering_industrial_automation_completed
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_engineering_materials_program }
+              NOT = { has_country_flag = bsm_sr_engineering_materials_program_completed }
+            }
+            AND = {
+              NOT = { has_country_flag = bsm_sr_offer_bsm_sr_engineering_industrial_automation }
+              NOT = { has_country_flag = bsm_sr_engineering_industrial_automation_completed }
+            }
+          }
         }
-        set_country_flag = bsm_sr_offer_bsm_sr_engineering_railway_systems
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_engineering_distributed_foundries_completed }
-          has_country_flag = bsm_sr_engineering_construction_prefabs_completed
-          has_country_flag = bsm_sr_engineering_production_line_memory_completed
+        random_list = {
+          18 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_engineering_railway_systems
+                has_country_flag = bsm_sr_engineering_railway_systems_completed
+                NOT = { has_country_flag = bsm_sr_engineering_distributed_foundries_completed }
+                NOT = { has_country_flag = bsm_sr_engineering_resource_extraction_methods_completed }
+              }
+            }
+            modifier = { factor = 1.6 check_variable = { var = bsm_stellaris_tradition_expansion value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_engineering_railway_systems
+          }
+          16 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_engineering_distributed_foundries
+                has_country_flag = bsm_sr_engineering_distributed_foundries_completed
+                NOT = { has_country_flag = bsm_sr_engineering_construction_prefabs_completed }
+                NOT = { has_country_flag = bsm_sr_engineering_production_line_memory_completed }
+              }
+            }
+            modifier = { factor = 1.8 OR = { has_idea = war_economy has_idea = tot_economic_mobilisation } }
+            set_country_flag = bsm_sr_offer_bsm_sr_engineering_distributed_foundries
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_engineering_naval_architecture_cells
+                has_country_flag = bsm_sr_engineering_naval_architecture_cells_completed
+                NOT = { has_country_flag = bsm_sr_engineering_mobile_platforms_completed }
+                NOT = { has_country_flag = bsm_sr_engineering_researcher_recruited }
+              }
+            }
+            modifier = { factor = 2.5 num_of_naval_factories > 2 }
+            set_country_flag = bsm_sr_offer_bsm_sr_engineering_naval_architecture_cells
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_engineering_aeronautic_tooling
+                has_country_flag = bsm_sr_engineering_aeronautic_tooling_completed
+                NOT = { has_country_flag = bsm_sr_engineering_mobile_platforms_completed }
+              }
+            }
+            modifier = { factor = 2.0 has_war = yes }
+            set_country_flag = bsm_sr_offer_bsm_sr_engineering_aeronautic_tooling
+          }
+          14 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_engineering_production_line_memory
+                has_country_flag = bsm_sr_engineering_production_line_memory_completed
+                NOT = { has_country_flag = bsm_sr_engineering_industrial_automation_completed }
+                NOT = { has_country_flag = bsm_sr_engineering_researcher_recruited }
+              }
+            }
+            modifier = { factor = 1.6 check_variable = { var = bsm_stellaris_tradition_prosperity value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_engineering_production_line_memory
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_engineering_resource_extraction_methods
+                has_country_flag = bsm_sr_engineering_resource_extraction_methods_completed
+                NOT = { has_country_flag = bsm_sr_engineering_materials_program_completed }
+              }
+            }
+            modifier = { factor = 1.5 check_variable = { var = bsm_stellaris_tradition_prosperity value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_engineering_resource_extraction_methods
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_engineering_construction_prefabs
+                has_country_flag = bsm_sr_engineering_construction_prefabs_completed
+                NOT = { has_country_flag = bsm_sr_engineering_materials_program_completed }
+              }
+            }
+            modifier = { factor = 1.6 check_variable = { var = bsm_stellaris_tradition_expansion value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_engineering_construction_prefabs
+          }
+          12 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_engineering_mobile_platforms
+                has_country_flag = bsm_sr_engineering_mobile_platforms_completed
+                NOT = { has_country_flag = bsm_sr_engineering_industrial_automation_completed }
+              }
+            }
+            modifier = { factor = 1.8 has_war = yes }
+            modifier = { factor = 1.4 check_variable = { var = bsm_stellaris_tradition_armaments value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_engineering_mobile_platforms
+          }
+          10 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_engineering_materials_program
+                has_country_flag = bsm_sr_engineering_materials_program_completed
+              }
+            }
+            modifier = { factor = 1.5 check_variable = { var = bsm_stellaris_tradition_prosperity value = 3 compare = greater_than_or_equals } }
+            set_country_flag = bsm_sr_offer_bsm_sr_engineering_materials_program
+          }
+          10 = {
+            modifier = {
+              factor = 0
+              OR = {
+                has_country_flag = bsm_sr_offer_bsm_sr_engineering_industrial_automation
+                has_country_flag = bsm_sr_engineering_industrial_automation_completed
+              }
+            }
+            modifier = { factor = 1.5 OR = { has_idea = war_economy has_idea = tot_economic_mobilisation } }
+            set_country_flag = bsm_sr_offer_bsm_sr_engineering_industrial_automation
+          }
         }
-        set_country_flag = bsm_sr_offer_bsm_sr_engineering_distributed_foundries
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
       }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_engineering_naval_architecture_cells_completed }
-          has_country_flag = bsm_sr_engineering_mobile_platforms_completed
-          has_country_flag = bsm_sr_engineering_researcher_recruited
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_engineering_naval_architecture_cells
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_engineering_aeronautic_tooling_completed }
-          has_country_flag = bsm_sr_engineering_mobile_platforms_completed
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_engineering_aeronautic_tooling
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_engineering_production_line_memory_completed }
-          has_country_flag = bsm_sr_engineering_industrial_automation_completed
-          has_country_flag = bsm_sr_engineering_researcher_recruited
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_engineering_production_line_memory
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_engineering_resource_extraction_methods_completed }
-          has_country_flag = bsm_sr_engineering_materials_program_completed
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_engineering_resource_extraction_methods
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_engineering_construction_prefabs_completed }
-          has_country_flag = bsm_sr_engineering_materials_program_completed
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_engineering_construction_prefabs
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_engineering_mobile_platforms_completed }
-          has_country_flag = bsm_sr_engineering_industrial_automation_completed
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_engineering_mobile_platforms
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_engineering_materials_program_completed }
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_engineering_materials_program
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
-      if = {
-        limit = {
-          check_variable = { var = t_bsm_sr_offer_count value = 3 compare = less_than }
-          NOT = { has_country_flag = bsm_sr_engineering_industrial_automation_completed }
-        }
-        set_country_flag = bsm_sr_offer_bsm_sr_engineering_industrial_automation
-        add_to_temp_variable = { t_bsm_sr_offer_count = 1 }
-      }
+    }
   }
 }
 
@@ -384,7 +670,7 @@ bsm_sr_refresh_rare_cards = {
         limit = {
           check_variable = { var = t_bsm_sr_offer_count value = 2 compare = less_than }
           NOT = { has_country_flag = bsm_sr_rare_autonomous_laboratories_completed }
-          check_variable = { var = Cultural_Degree value = 50 compare = greater_than_or_equals }
+          check_variable = { var = Cultural_Degree value = 0.5 compare = greater_than_or_equals }
           has_country_flag = bsm_sr_physics_computing_labs_completed
           has_country_flag = bsm_sr_society_mass_education_completed
         }
@@ -395,7 +681,7 @@ bsm_sr_refresh_rare_cards = {
         limit = {
           check_variable = { var = t_bsm_sr_offer_count value = 2 compare = less_than }
           NOT = { has_country_flag = bsm_sr_rare_logistics_grid_completed }
-          check_variable = { var = Cultural_Degree value = 50 compare = greater_than_or_equals }
+          check_variable = { var = Cultural_Degree value = 0.5 compare = greater_than_or_equals }
           has_country_flag = bsm_sr_society_administrative_algorithms_completed
           has_country_flag = bsm_sr_engineering_materials_program_completed
         }
@@ -406,7 +692,7 @@ bsm_sr_refresh_rare_cards = {
         limit = {
           check_variable = { var = t_bsm_sr_offer_count value = 2 compare = less_than }
           NOT = { has_country_flag = bsm_sr_rare_integrated_warfare_completed }
-          check_variable = { var = Cultural_Degree value = 50 compare = greater_than_or_equals }
+          check_variable = { var = Cultural_Degree value = 0.5 compare = greater_than_or_equals }
           has_country_flag = bsm_sr_society_staff_simulation_completed
           has_country_flag = bsm_sr_engineering_mobile_platforms_completed
         }
@@ -424,7 +710,7 @@ bsm_sr_refresh_capstone_cards = {
       has_idea = bsm_special_research_bureau
       NOT = { has_country_flag = bsm_sr_capstone_research_active }
       NOT = { has_country_flag = bsm_sr_capstone_integrated_research_institute_completed }
-      check_variable = { var = Cultural_Degree value = 70 compare = greater_than_or_equals }
+      check_variable = { var = Cultural_Degree value = 0.7 compare = greater_than_or_equals }
       has_country_flag = bsm_sr_physics_field_manipulation_completed
       has_country_flag = bsm_sr_society_strategic_culture_completed
       has_country_flag = bsm_sr_engineering_railway_systems_completed
@@ -954,6 +1240,10 @@ bsm_sr_complete_engineering_railway_systems = {
 bsm_sr_complete_rare_autonomous_laboratories = {
   set_country_flag = bsm_sr_rare_autonomous_laboratories_completed
   add_ideas = bsm_sr_rare_autonomous_laboratories_result
+  if = {
+    limit = { NOT = { has_idea = bsm_stellaris_trait_available_scientific_breakthrough } }
+    add_ideas = bsm_stellaris_trait_available_scientific_breakthrough
+  }
   add_tech_bonus = {
     name = bsm_sr_rare_autonomous_laboratories_bonus
     category = electronics
@@ -973,6 +1263,10 @@ bsm_sr_complete_rare_autonomous_laboratories = {
 bsm_sr_complete_rare_logistics_grid = {
   set_country_flag = bsm_sr_rare_logistics_grid_completed
   add_ideas = bsm_sr_rare_logistics_grid_result
+  if = {
+    limit = { NOT = { has_idea = bsm_stellaris_trait_available_industrial_power } }
+    add_ideas = bsm_stellaris_trait_available_industrial_power
+  }
   add_tech_bonus = {
     name = bsm_sr_rare_logistics_grid_bonus
     category = industry
@@ -986,6 +1280,10 @@ bsm_sr_complete_rare_logistics_grid = {
 bsm_sr_complete_rare_integrated_warfare = {
   set_country_flag = bsm_sr_rare_integrated_warfare_completed
   add_ideas = bsm_sr_rare_integrated_warfare_result
+  if = {
+    limit = { NOT = { has_idea = bsm_stellaris_trait_available_war_honored } }
+    add_ideas = bsm_stellaris_trait_available_war_honored
+  }
   army_experience = 35
   navy_experience = 25
   air_experience = 25
@@ -1014,6 +1312,15 @@ bsm_sr_complete_rare_integrated_warfare = {
 bsm_sr_complete_capstone_integrated_research_institute = {
   set_country_flag = bsm_sr_capstone_integrated_research_institute_completed
   add_ideas = bsm_sr_capstone_integrated_research_institute_result
+  if = {
+    limit = { NOT = { has_idea = bsm_stellaris_trait_available_technologically_advanced } }
+    add_ideas = bsm_stellaris_trait_available_technologically_advanced
+  }
+  else_if = {
+    limit = { has_variable = National_Unity_Power }
+    add_to_variable = { National_Unity_Power = 150 }
+    clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+  }
   add_research_slot = 1
   add_tech_bonus = {
     name = bsm_sr_capstone_integrated_research_institute_bonus

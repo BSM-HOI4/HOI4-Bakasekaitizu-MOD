@@ -1,0 +1,134 @@
+POS_cw_maritime_enterprise_category = {
+
+  POS_cw_dec_issue_sealand_passports = {
+    icon = generic_political_actions
+    allowed = { original_tag = POS }
+    visible = {
+      original_tag = POS
+      has_completed_focus = POS_cw_thames_estuary_clearing
+    }
+    available = {
+      has_war = no
+    }
+    cost = 25
+    days_re_enable = 365
+    complete_effect = {
+      add_political_power = 55
+      add_stability = 0.02
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  POS_cw_dec_pirate_radio_world_tour = {
+    icon = generic_propaganda
+    allowed = { original_tag = POS }
+    visible = {
+      original_tag = POS
+      has_completed_focus = POS_cw_offshore_pirate_broadcasts
+    }
+    available = {
+      always = yes
+    }
+    cost = 25
+    days_re_enable = 365
+    complete_effect = {
+      add_political_power = 30
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  POS_cw_dec_haven_data_hosting = {
+    icon = generic_research
+    allowed = { original_tag = POS }
+    visible = {
+      original_tag = POS
+      has_completed_focus = POS_cw_haven_co_offshore_servers
+    }
+    available = {
+      always = yes
+    }
+    cost = 35
+    days_re_enable = 540
+    complete_effect = {
+      add_offsite_building = {
+        type = industrial_complex
+        level = 1
+      }
+      add_political_power = 40
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  POS_cw_dec_micronation_football_cup = {
+    icon = generic_diplomatic_treaty
+    allowed = { original_tag = POS }
+    visible = {
+      original_tag = POS
+      has_completed_focus = POS_cw_micronation_consular_network
+    }
+    available = {
+      has_war = no
+    }
+    cost = 20
+    days_re_enable = 540
+    complete_effect = {
+      add_stability = 0.04
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.02
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      every_other_country = {
+        limit = {
+          OR = {
+            tag = HRH
+            tag = JEY
+            tag = GGY
+            tag = MDV
+          }
+          NOT = { has_war_with = POS }
+        }
+        add_opinion_modifier = {
+          target = POS
+          modifier = POS_cw_micronation_solidarity
+        }
+      }
+    }
+    ai_will_do = { factor = 2 }
+  }
+
+  POS_cw_dec_dogger_bank_sonar_sweep = {
+    icon = generic_naval
+    allowed = { original_tag = POS }
+    visible = {
+      original_tag = POS
+      has_completed_focus = POS_cw_1956_north_sea_monolith_watch
+    }
+    available = {
+      controls_state = 857
+    }
+    cost = 30
+    days_re_enable = 540
+    complete_effect = {
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 1
+      }
+      navy_experience = 15
+    }
+    ai_will_do = { factor = 3 }
+  }
+}

@@ -36,6 +36,12 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 150
 			custom_effect_tooltip = generic_political_awakening_tt
+			set_country_flag = bsm_generic_flavor_unlocked
+			add_to_variable = { var = National_Unity_Power value = 50 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			custom_effect_tooltip = bsm_gf_awakening_unlock_tt
+			set_temp_variable = { add_value = 30 }
+			ucs_add_Unified_Currency = yes
 		}
 	}
 
@@ -52,7 +58,7 @@ focus_tree = {
 		mutually_exclusive = { focus = generic_traditional_preparation }
 		mutually_exclusive = { focus = generic_technocratic_preparation }
 		mutually_exclusive = { focus = generic_eccentric_preparation }
-		x = 0
+		x = -4
 		y = 1
 		cost = 10
 		allow_branch = {
@@ -122,7 +128,7 @@ focus_tree = {
 		mutually_exclusive = { focus = generic_traditional_preparation }
 		mutually_exclusive = { focus = generic_technocratic_preparation }
 		mutually_exclusive = { focus = generic_eccentric_preparation }
-		x = -12
+		x = -8
 		y = 1
 		cost = 10
 		allow_branch = {
@@ -155,7 +161,7 @@ focus_tree = {
 		mutually_exclusive = { focus = generic_authoritarian_preparation }
 		mutually_exclusive = { focus = generic_technocratic_preparation }
 		mutually_exclusive = { focus = generic_eccentric_preparation }
-		x = -18
+		x = -10
 		y = 1
 		cost = 10
 		allow_branch = {
@@ -188,7 +194,7 @@ focus_tree = {
 		mutually_exclusive = { focus = generic_authoritarian_preparation }
 		mutually_exclusive = { focus = generic_traditional_preparation }
 		mutually_exclusive = { focus = generic_eccentric_preparation }
-		x = 0
+		x = -12
 		y = 1
 		cost = 10
 		allow_branch = {
@@ -220,7 +226,7 @@ focus_tree = {
 		mutually_exclusive = { focus = generic_authoritarian_preparation }
 		mutually_exclusive = { focus = generic_traditional_preparation }
 		mutually_exclusive = { focus = generic_technocratic_preparation }
-		x = 0
+		x = -14
 		y = 1
 		cost = 10
 		allow_branch = {
@@ -454,6 +460,20 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_research_slot = 1
+			add_to_variable = { var = Cultural_Degree value = 0.03 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			set_country_flag = bsm_gf_academic_focus_bonus
+			custom_effect_tooltip = bsm_gf_cd_03_academic_tt
+			if = {
+				limit = {
+					NOT = { has_country_flag = bsm_special_research_unlocked }
+				}
+				bsm_special_research_establish_bureau_effect = yes
+			}
+			else = {
+				add_to_variable = { var = bsm_stellaris_anomaly_stock_count value = 1 }
+				custom_effect_tooltip = bsm_gf_anomaly_stock_1_tt
+			}
 		}
 	}
 
@@ -470,6 +490,16 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_ideas = free_trade
+			set_temp_variable = { add_value = 50 }
+			ucs_add_Unified_Currency = yes
+			set_country_flag = bsm_gf_trade_focus_bonus
+			custom_effect_tooltip = bsm_gf_trade_synergy_tt
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_trading_hub }
+				}
+				add_ideas = bsm_stellaris_trait_available_trading_hub
+			}
 		}
 	}
 
@@ -483,7 +513,7 @@ focus_tree = {
 		mutually_exclusive = { focus = generic_democratic_path }
 		mutually_exclusive = { focus = generic_fascist_path }
 		mutually_exclusive = { focus = generic_neutrality_path }
-		x = -6
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -682,6 +712,16 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_research_slot = 1
+			add_to_variable = { var = Cultural_Degree value = 0.03 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			set_country_flag = bsm_gf_academic_focus_bonus
+			custom_effect_tooltip = bsm_gf_cd_03_academic_tt
+			if = {
+				limit = {
+					NOT = { has_country_flag = bsm_special_research_unlocked }
+				}
+				bsm_special_research_establish_bureau_effect = yes
+			}
 		}
 	}
 
@@ -698,6 +738,17 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = 150
+			add_to_variable = { var = National_Unity_Power value = 60 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			custom_effect_tooltip = bsm_gf_n60_tt
+			set_temp_variable = { add_value = 40 }
+			ucs_add_Unified_Currency = yes
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_industrial_power }
+				}
+				add_ideas = bsm_stellaris_trait_available_industrial_power
+			}
 		}
 	}
 
@@ -738,6 +789,16 @@ focus_tree = {
 				}
 			}
 			add_political_power = 50
+			set_temp_variable = { add_value = 40 }
+			ucs_add_Unified_Currency = yes
+			set_country_flag = bsm_gf_trade_focus_bonus
+			custom_effect_tooltip = bsm_gf_trade_synergy_tt
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_trading_hub }
+				}
+				add_ideas = bsm_stellaris_trait_available_trading_hub
+			}
 		}
 	}
 
@@ -765,6 +826,17 @@ focus_tree = {
 				}
 			}
 			add_political_power = 50
+			set_country_flag = bsm_gf_mine_focus_bonus
+			custom_effect_tooltip = bsm_gf_mine_synergy_tt
+			capital_scope = {
+				ROOT = {
+					set_temp_variable = { state_id = PREV }
+					set_temp_variable = { level = 1 }
+					add_gold_mine_level = yes
+				}
+			}
+			set_temp_variable = { add_value = 25 }
+			ucs_add_Unified_Currency = yes
 		}
 	}
 
@@ -785,6 +857,11 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 50
 			add_offsite_building = { type = industrial_complex level = 1 }
+			set_temp_variable = { add_value = 50 }
+			ucs_add_Unified_Currency = yes
+			add_to_variable = { bsm_stellaris_essence_minerals = 30 }
+			set_country_flag = bsm_gf_trade_focus_bonus
+			custom_effect_tooltip = bsm_gf_trade_minerals_30_tt
 		}
 	}
 
@@ -798,7 +875,7 @@ focus_tree = {
 		mutually_exclusive = { focus = generic_democratic_path }
 		mutually_exclusive = { focus = generic_communist_path }
 		mutually_exclusive = { focus = generic_neutrality_path }
-		x = -12
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -997,6 +1074,19 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = 150
+			add_to_variable = { var = National_Unity_Power value = 50 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			if = {
+				limit = {
+					NOT = { has_country_flag = Mercenary_System_Allowed }
+				}
+				mercenary_minor_relief_setup = yes
+			}
+			else = {
+				add_to_variable = { MS_max = 2 }
+				mercenary_sync_remaining = yes
+			}
+			custom_effect_tooltip = bsm_gf_n50_merc2_tt
 		}
 	}
 
@@ -1013,6 +1103,16 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = 150
+			add_to_variable = { var = National_Unity_Power value = 75 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			set_country_flag = bsm_gf_tradition_focus_bonus
+			custom_effect_tooltip = bsm_gf_n75_tradition_tt
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_militarist }
+				}
+				add_ideas = bsm_stellaris_trait_available_militarist
+			}
 		}
 	}
 
@@ -1026,7 +1126,7 @@ focus_tree = {
 		mutually_exclusive = { focus = generic_democratic_path }
 		mutually_exclusive = { focus = generic_communist_path }
 		mutually_exclusive = { focus = generic_fascist_path }
-		x = -18
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -1224,6 +1324,10 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = 150
+			add_to_variable = { var = National_Unity_Power value = 50 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			set_country_flag = bsm_gf_tradition_focus_bonus
+			custom_effect_tooltip = bsm_gf_n50_tradition_tt
 		}
 	}
 
@@ -1240,6 +1344,17 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_stability = 0.1
+			set_temp_variable = { add_value = 50 }
+			ucs_add_Unified_Currency = yes
+			add_to_variable = { var = Cultural_Degree value = 0.02 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			custom_effect_tooltip = bsm_gf_cd_02_tt
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_diplomatic }
+				}
+				add_ideas = bsm_stellaris_trait_available_diplomatic
+			}
 		}
 	}
 
@@ -1250,7 +1365,7 @@ focus_tree = {
 		id = generic_civilism_path
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = generic_political_awakening }
-		x = -24
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -1435,6 +1550,10 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.15
 			add_political_power = 100
+			add_to_variable = { var = National_Unity_Power value = 60 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			set_country_flag = bsm_gf_tradition_focus_bonus
+			custom_effect_tooltip = bsm_gf_n60_tradition_tt
 		}
 	}
 
@@ -1452,6 +1571,17 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 100
+			add_to_variable = { var = Cultural_Degree value = 0.04 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			custom_effect_tooltip = bsm_gf_cd_04_tt
+			set_temp_variable = { add_value = 40 }
+			ucs_add_Unified_Currency = yes
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_cultural_heritage }
+				}
+				add_ideas = bsm_stellaris_trait_available_cultural_heritage
+			}
 		}
 	}
 
@@ -1462,7 +1592,7 @@ focus_tree = {
 		id = generic_conservative_democracy_path
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = generic_political_awakening }
-		x = -30
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -1646,6 +1776,10 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 150
+			add_to_variable = { var = National_Unity_Power value = 60 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			set_country_flag = bsm_gf_tradition_focus_bonus
+			custom_effect_tooltip = bsm_gf_n60_tradition_tt
 		}
 	}
 
@@ -1663,6 +1797,17 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 100
+			add_to_variable = { var = Cultural_Degree value = 0.03 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			custom_effect_tooltip = bsm_gf_cd_03_tt
+			set_temp_variable = { add_value = 40 }
+			ucs_add_Unified_Currency = yes
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_diplomatic }
+				}
+				add_ideas = bsm_stellaris_trait_available_diplomatic
+			}
 		}
 	}
 
@@ -1673,7 +1818,7 @@ focus_tree = {
 		id = generic_constitutional_monarchy_path
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = generic_political_awakening }
-		x = -36
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -1857,6 +2002,10 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 150
+			add_to_variable = { var = National_Unity_Power value = 60 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			set_country_flag = bsm_gf_tradition_focus_bonus
+			custom_effect_tooltip = bsm_gf_n60_tradition_tt
 		}
 	}
 
@@ -1874,6 +2023,17 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 100
+			set_temp_variable = { add_value = 45 }
+			ucs_add_Unified_Currency = yes
+			add_to_variable = { var = Cultural_Degree value = 0.03 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			custom_effect_tooltip = bsm_gf_cd_03_tt
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_cultural_heritage }
+				}
+				add_ideas = bsm_stellaris_trait_available_cultural_heritage
+			}
 		}
 	}
 
@@ -1884,7 +2044,7 @@ focus_tree = {
 		id = generic_direct_democracy_path
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = generic_political_awakening }
-		x = -42
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -2068,6 +2228,9 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.15
 			add_political_power = 100
+			add_to_variable = { var = National_Unity_Power value = 60 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			custom_effect_tooltip = bsm_gf_n60_tt
 		}
 	}
 
@@ -2085,6 +2248,17 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 100
+			add_to_variable = { var = Cultural_Degree value = 0.04 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			custom_effect_tooltip = bsm_gf_cd_04_tt
+			set_temp_variable = { add_value = 40 }
+			ucs_add_Unified_Currency = yes
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_eco_friendly }
+				}
+				add_ideas = bsm_stellaris_trait_available_eco_friendly
+			}
 		}
 	}
 
@@ -2095,7 +2269,7 @@ focus_tree = {
 		id = generic_futurism_path
 		icon = GFX_focus_research
 		prerequisite = { focus = generic_political_awakening }
-		x = -48
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -2279,6 +2453,16 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 150
+			add_to_variable = { var = Cultural_Degree value = 0.04 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			set_country_flag = bsm_gf_academic_focus_bonus
+			custom_effect_tooltip = bsm_gf_cd_04_academic_tt
+			if = {
+				limit = {
+					NOT = { has_country_flag = bsm_special_research_unlocked }
+				}
+				bsm_special_research_establish_bureau_effect = yes
+			}
 		}
 	}
 
@@ -2296,6 +2480,16 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 100
+			set_temp_variable = { add_value = 40 }
+			ucs_add_Unified_Currency = yes
+			add_to_variable = { var = bsm_stellaris_anomaly_stock_count value = 1 }
+			custom_effect_tooltip = bsm_gf_anomaly_stock_1_tt
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_technologically_advanced }
+				}
+				add_ideas = bsm_stellaris_trait_available_technologically_advanced
+			}
 		}
 	}
 
@@ -2306,7 +2500,7 @@ focus_tree = {
 		id = generic_intellectualism_path
 		icon = GFX_focus_research
 		prerequisite = { focus = generic_political_awakening }
-		x = -54
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -2490,6 +2684,16 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 150
+			add_to_variable = { var = Cultural_Degree value = 0.04 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			set_country_flag = bsm_gf_academic_focus_bonus
+			custom_effect_tooltip = bsm_gf_cd_04_academic_tt
+			if = {
+				limit = {
+					NOT = { has_country_flag = bsm_special_research_unlocked }
+				}
+				bsm_special_research_establish_bureau_effect = yes
+			}
 		}
 	}
 
@@ -2507,6 +2711,16 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 100
+			add_to_variable = { var = Cultural_Degree value = 0.04 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			add_to_variable = { bsm_stellaris_essence_info = 40 }
+			custom_effect_tooltip = bsm_gf_cd_04_essence_info_40_tt
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_scientific_breakthrough }
+				}
+				add_ideas = bsm_stellaris_trait_available_scientific_breakthrough
+			}
 		}
 	}
 
@@ -2517,7 +2731,7 @@ focus_tree = {
 		id = generic_mythologicalism_path
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_political_awakening }
-		x = -60
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -2690,6 +2904,10 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = 150
+			add_to_variable = { var = National_Unity_Power value = 65 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			set_country_flag = bsm_gf_tradition_focus_bonus
+			custom_effect_tooltip = bsm_gf_n65_tradition_tt
 		}
 	}
 	focus = {
@@ -2706,6 +2924,17 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 150
+			add_to_variable = { var = National_Unity_Power value = 50 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			add_to_variable = { var = Cultural_Degree value = 0.02 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			custom_effect_tooltip = bsm_gf_n50_cd_02_tt
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_cultural_heritage }
+				}
+				add_ideas = bsm_stellaris_trait_available_cultural_heritage
+			}
 		}
 	}
 
@@ -2716,7 +2945,7 @@ focus_tree = {
 		id = generic_rightneutrality_path
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = generic_political_awakening }
-		x = -66
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -2889,6 +3118,10 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = 150
+			add_to_variable = { var = National_Unity_Power value = 60 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			set_country_flag = bsm_gf_tradition_focus_bonus
+			custom_effect_tooltip = bsm_gf_n60_tradition_tt
 		}
 	}
 	focus = {
@@ -2905,6 +3138,14 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 150
+			set_temp_variable = { add_value = 50 }
+			ucs_add_Unified_Currency = yes
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_war_honored }
+				}
+				add_ideas = bsm_stellaris_trait_available_war_honored
+			}
 		}
 	}
 
@@ -2915,7 +3156,7 @@ focus_tree = {
 		id = generic_anarchism_path
 		icon = GFX_goal_support_communism
 		prerequisite = { focus = generic_political_awakening }
-		x = -72
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -3088,6 +3329,19 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = 150
+			add_to_variable = { var = National_Unity_Power value = 60 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			if = {
+				limit = {
+					NOT = { has_country_flag = Mercenary_System_Allowed }
+				}
+				mercenary_minor_relief_setup = yes
+			}
+			else = {
+				add_to_variable = { MS_max = 2 }
+				mercenary_sync_remaining = yes
+			}
+			custom_effect_tooltip = bsm_gf_n60_merc2_tt
 		}
 	}
 	focus = {
@@ -3104,6 +3358,17 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 150
+			add_to_variable = { var = Cultural_Degree value = 0.03 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			custom_effect_tooltip = bsm_gf_cd_03_tt
+			set_temp_variable = { add_value = 40 }
+			ucs_add_Unified_Currency = yes
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_eco_friendly }
+				}
+				add_ideas = bsm_stellaris_trait_available_eco_friendly
+			}
 		}
 	}
 
@@ -3114,7 +3379,7 @@ focus_tree = {
 		id = generic_stupidism_path
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_political_awakening }
-		x = -78
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -3288,6 +3553,10 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_stability = 0.1
+			add_to_variable = { var = National_Unity_Power value = 70 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			add_to_variable = { var = bsm_stellaris_anomaly_stock_count value = 1 }
+			custom_effect_tooltip = bsm_gf_n70_anomaly1_tt
 		}
 	}
 	focus = {
@@ -3304,6 +3573,16 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 150
+			set_temp_variable = { add_value = 50 }
+			ucs_add_Unified_Currency = yes
+			add_to_variable = { bsm_stellaris_essence_energy = 35 }
+			custom_effect_tooltip = bsm_gf_essence_energy_35_tt
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_cultural_heritage }
+				}
+				add_ideas = bsm_stellaris_trait_available_cultural_heritage
+			}
 		}
 	}
 
@@ -3314,7 +3593,7 @@ focus_tree = {
 		id = generic_technicalism_path
 		icon = GFX_focus_research
 		prerequisite = { focus = generic_political_awakening }
-		x = -84
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -3487,6 +3766,16 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_stability = 0.1
+			add_to_variable = { var = Cultural_Degree value = 0.04 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			set_country_flag = bsm_gf_academic_focus_bonus
+			custom_effect_tooltip = bsm_gf_cd_04_academic_tt
+			if = {
+				limit = {
+					NOT = { has_country_flag = bsm_special_research_unlocked }
+				}
+				bsm_special_research_establish_bureau_effect = yes
+			}
 		}
 	}
 	focus = {
@@ -3503,6 +3792,16 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 150
+			set_temp_variable = { add_value = 50 }
+			ucs_add_Unified_Currency = yes
+			add_to_variable = { bsm_stellaris_essence_info = 40 }
+			custom_effect_tooltip = bsm_gf_essence_info_40_tt
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_technologically_advanced }
+				}
+				add_ideas = bsm_stellaris_trait_available_technologically_advanced
+			}
 		}
 	}
 
@@ -3513,7 +3812,7 @@ focus_tree = {
 		id = generic_philanthropy_path
 		icon = GFX_goal_generic_consumer_goods
 		prerequisite = { focus = generic_political_awakening }
-		x = 60
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -3584,7 +3883,7 @@ focus_tree = {
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = generic_philanthropy_humanitarian_aid }
 		prerequisite = { focus = generic_philanthropy_welfare_programs }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_philanthropy_welfare_programs
 		cost = 10
@@ -3615,7 +3914,7 @@ focus_tree = {
 		icon = GFX_focus_generic_self_management
 		prerequisite = { focus = generic_philanthropy_social_services }
 		prerequisite = { focus = generic_philanthropy_compassion }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_philanthropy_compassion
 		cost = 10
@@ -3646,7 +3945,7 @@ focus_tree = {
 		icon = GFX_goal_generic_consumer_goods
 		prerequisite = { focus = generic_philanthropy_altruism }
 		prerequisite = { focus = generic_philanthropy_peace_movement }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_philanthropy_peace_movement
 		cost = 10
@@ -3677,7 +3976,7 @@ focus_tree = {
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = generic_philanthropy_universal_care }
 		prerequisite = { focus = generic_philanthropy_brotherhood }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_philanthropy_brotherhood
 		cost = 10
@@ -3686,6 +3985,10 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = 150
+			add_to_variable = { var = Cultural_Degree value = 0.03 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			set_country_flag = bsm_gf_trade_focus_bonus
+			custom_effect_tooltip = bsm_gf_cd_03_trade_tt
 		}
 	}
 	focus = {
@@ -3702,6 +4005,17 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 150
+			add_to_variable = { var = National_Unity_Power value = 60 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			custom_effect_tooltip = bsm_gf_n60_tt
+			set_temp_variable = { add_value = 40 }
+			ucs_add_Unified_Currency = yes
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_diplomatic }
+				}
+				add_ideas = bsm_stellaris_trait_available_diplomatic
+			}
 		}
 	}
 
@@ -3712,7 +4026,7 @@ focus_tree = {
 		id = generic_transformationism_path
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_political_awakening }
-		x = 64
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -3783,7 +4097,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_transformationism_radical_reform }
 		prerequisite = { focus = generic_transformationism_artistic_revolution }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_transformationism_artistic_revolution
 		cost = 10
@@ -3814,7 +4128,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_civilian
 		prerequisite = { focus = generic_transformationism_cultural_shift }
 		prerequisite = { focus = generic_transformationism_avant_garde }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_transformationism_avant_garde
 		cost = 10
@@ -3845,7 +4159,7 @@ focus_tree = {
 		icon = GFX_focus_research
 		prerequisite = { focus = generic_transformationism_transformation }
 		prerequisite = { focus = generic_transformationism_creative_destruction }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_transformationism_creative_destruction
 		cost = 10
@@ -3876,7 +4190,7 @@ focus_tree = {
 		icon = GFX_goal_generic_intelligence_exchange
 		prerequisite = { focus = generic_transformationism_new_paradigm }
 		prerequisite = { focus = generic_transformationism_metamorphosis }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_transformationism_metamorphosis
 		cost = 10
@@ -3885,6 +4199,10 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = 150
+			add_to_variable = { var = Cultural_Degree value = 0.04 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			add_to_variable = { var = bsm_stellaris_anomaly_stock_count value = 1 }
+			custom_effect_tooltip = bsm_gf_cd_04_anomaly1_tt
 		}
 	}
 	focus = {
@@ -3901,6 +4219,17 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 150
+			add_to_variable = { var = National_Unity_Power value = 50 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			custom_effect_tooltip = bsm_gf_n50_tt
+			set_temp_variable = { add_value = 40 }
+			ucs_add_Unified_Currency = yes
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_scientific_breakthrough }
+				}
+				add_ideas = bsm_stellaris_trait_available_scientific_breakthrough
+			}
 		}
 	}
 
@@ -3911,7 +4240,7 @@ focus_tree = {
 		id = generic_ruinism_path
 		icon = GFX_goal_generic_major_war
 		prerequisite = { focus = generic_political_awakening }
-		x = 68
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -3982,7 +4311,7 @@ focus_tree = {
 		icon = GFX_goal_generic_forceful_treaty
 		prerequisite = { focus = generic_ruinism_eradication }
 		prerequisite = { focus = generic_ruinism_primitivism }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_ruinism_primitivism
 		cost = 10
@@ -4013,7 +4342,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_ruinism_anti_civilization }
 		prerequisite = { focus = generic_ruinism_destruction_cult }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_ruinism_destruction_cult
 		cost = 10
@@ -4044,7 +4373,7 @@ focus_tree = {
 		icon = GFX_goal_generic_demand_territory
 		prerequisite = { focus = generic_ruinism_chaos_worship }
 		prerequisite = { focus = generic_ruinism_apocalypse_now }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_ruinism_apocalypse_now
 		cost = 10
@@ -4075,7 +4404,7 @@ focus_tree = {
 		icon = GFX_goal_generic_major_war
 		prerequisite = { focus = generic_ruinism_total_collapse }
 		prerequisite = { focus = generic_ruinism_nihilism }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_ruinism_nihilism
 		cost = 10
@@ -4084,6 +4413,19 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_war_support = 0.15
+			add_to_variable = { var = National_Unity_Power value = 75 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			if = {
+				limit = {
+					NOT = { has_country_flag = Mercenary_System_Allowed }
+				}
+				mercenary_minor_relief_setup = yes
+			}
+			else = {
+				add_to_variable = { MS_max = 2 }
+				mercenary_sync_remaining = yes
+			}
+			custom_effect_tooltip = bsm_gf_n75_merc2_tt
 		}
 	}
 	focus = {
@@ -4100,6 +4442,16 @@ focus_tree = {
 		completion_reward = {
 			add_war_support = 0.2
 			add_political_power = 150
+			set_temp_variable = { add_value = 50 }
+			ucs_add_Unified_Currency = yes
+			add_to_variable = { bsm_stellaris_essence_energy = 40 }
+			custom_effect_tooltip = bsm_gf_essence_energy_40_tt
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_militarist }
+				}
+				add_ideas = bsm_stellaris_trait_available_militarist
+			}
 		}
 	}
 
@@ -4110,7 +4462,7 @@ focus_tree = {
 		id = generic_longitudinalism_path
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_political_awakening }
-		x = 72
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -4181,7 +4533,7 @@ focus_tree = {
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = generic_longitudinalism_top_down_control }
 		prerequisite = { focus = generic_longitudinalism_stratification }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_longitudinalism_stratification
 		cost = 10
@@ -4212,7 +4564,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_civilian
 		prerequisite = { focus = generic_longitudinalism_rank_society }
 		prerequisite = { focus = generic_longitudinalism_chain_of_command }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_longitudinalism_chain_of_command
 		cost = 10
@@ -4243,7 +4595,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = generic_longitudinalism_vertical_integration }
 		prerequisite = { focus = generic_longitudinalism_ascending_order }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_longitudinalism_ascending_order
 		cost = 10
@@ -4274,7 +4626,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_longitudinalism_summit_authority }
 		prerequisite = { focus = generic_longitudinalism_vertical_unity }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_longitudinalism_vertical_unity
 		cost = 10
@@ -4283,6 +4635,10 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = 150
+			add_to_variable = { var = National_Unity_Power value = 65 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			set_country_flag = bsm_gf_tradition_focus_bonus
+			custom_effect_tooltip = bsm_gf_n65_tradition_tt
 		}
 	}
 	focus = {
@@ -4299,6 +4655,14 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.15
 			add_political_power = 100
+			set_temp_variable = { add_value = 50 }
+			ucs_add_Unified_Currency = yes
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_industrial_power }
+				}
+				add_ideas = bsm_stellaris_trait_available_industrial_power
+			}
 		}
 	}
 
@@ -4309,7 +4673,7 @@ focus_tree = {
 		id = generic_horizontalism_path
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_political_awakening }
-		x = 76
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -4380,7 +4744,7 @@ focus_tree = {
 		icon = GFX_goal_generic_intelligence_exchange
 		prerequisite = { focus = generic_horizontalism_equal_distribution }
 		prerequisite = { focus = generic_horizontalism_lateral_cooperation }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_horizontalism_lateral_cooperation
 		cost = 10
@@ -4411,7 +4775,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_horizontalism_peer_networks }
 		prerequisite = { focus = generic_horizontalism_horizontal_organization }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_horizontalism_horizontal_organization
 		cost = 10
@@ -4442,7 +4806,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_horizontalism_distributed_power }
 		prerequisite = { focus = generic_horizontalism_collective_equality }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_horizontalism_collective_equality
 		cost = 10
@@ -4473,7 +4837,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_horizontalism_flat_democracy }
 		prerequisite = { focus = generic_horizontalism_horizontal_unity }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_horizontalism_horizontal_unity
 		cost = 10
@@ -4482,6 +4846,10 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = 150
+			add_to_variable = { var = Cultural_Degree value = 0.03 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			set_country_flag = bsm_gf_trade_focus_bonus
+			custom_effect_tooltip = bsm_gf_cd_03_trade_tt
 		}
 	}
 	focus = {
@@ -4498,6 +4866,17 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.15
 			add_political_power = 100
+			add_to_variable = { var = National_Unity_Power value = 60 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			custom_effect_tooltip = bsm_gf_n60_tt
+			set_temp_variable = { add_value = 40 }
+			ucs_add_Unified_Currency = yes
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_trading_hub }
+				}
+				add_ideas = bsm_stellaris_trait_available_trading_hub
+			}
 		}
 	}
 
@@ -4508,7 +4887,7 @@ focus_tree = {
 		id = generic_hinnulism_path
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_political_awakening }
-		x = 80
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -4579,7 +4958,7 @@ focus_tree = {
 		icon = GFX_goal_generic_consumer_goods
 		prerequisite = { focus = generic_hinnulism_overwhelming_presence }
 		prerequisite = { focus = generic_hinnulism_protective_instinct }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_hinnulism_protective_instinct
 		cost = 10
@@ -4610,7 +4989,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_hinnulism_nurturing_values }
 		prerequisite = { focus = generic_hinnulism_cultural_dominance }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_hinnulism_cultural_dominance
 		cost = 10
@@ -4641,7 +5020,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_hinnulism_soft_power }
 		prerequisite = { focus = generic_hinnulism_cultural_influence }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_hinnulism_cultural_influence
 		cost = 10
@@ -4672,7 +5051,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_hinnulism_overwhelming_appeal }
 		prerequisite = { focus = generic_hinnulism_protective_unity }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_hinnulism_protective_unity
 		cost = 10
@@ -4681,6 +5060,10 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = 150
+			add_to_variable = { var = Cultural_Degree value = 0.04 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			set_country_flag = bsm_gf_tradition_focus_bonus
+			custom_effect_tooltip = bsm_gf_cd_04_tradition_tt
 		}
 	}
 	focus = {
@@ -4697,6 +5080,17 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.15
 			add_political_power = 100
+			add_to_variable = { var = National_Unity_Power value = 60 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			custom_effect_tooltip = bsm_gf_n60_tt
+			set_temp_variable = { add_value = 40 }
+			ucs_add_Unified_Currency = yes
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_cultural_heritage }
+				}
+				add_ideas = bsm_stellaris_trait_available_cultural_heritage
+			}
 		}
 	}
 
@@ -4707,7 +5101,7 @@ focus_tree = {
 		id = generic_kyonulism_path
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_political_awakening }
-		x = 84
+		x = 0
 		y = 1
 		relative_position_id = generic_political_awakening
 		cost = 10
@@ -4778,7 +5172,7 @@ focus_tree = {
 		icon = GFX_goal_generic_consumer_goods
 		prerequisite = { focus = generic_kyonulism_overwhelming_presence }
 		prerequisite = { focus = generic_kyonulism_protective_instinct }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_kyonulism_protective_instinct
 		cost = 10
@@ -4809,7 +5203,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_kyonulism_nurturing_values }
 		prerequisite = { focus = generic_kyonulism_cultural_dominance }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_kyonulism_cultural_dominance
 		cost = 10
@@ -4840,7 +5234,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_kyonulism_soft_power }
 		prerequisite = { focus = generic_kyonulism_cultural_influence }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_kyonulism_cultural_influence
 		cost = 10
@@ -4871,7 +5265,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		prerequisite = { focus = generic_kyonulism_overwhelming_appeal }
 		prerequisite = { focus = generic_kyonulism_protective_unity }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = generic_kyonulism_protective_unity
 		cost = 10
@@ -4880,6 +5274,10 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = 150
+			add_to_variable = { var = Cultural_Degree value = 0.04 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			set_country_flag = bsm_gf_tradition_focus_bonus
+			custom_effect_tooltip = bsm_gf_cd_04_tradition_tt
 		}
 	}
 	focus = {
@@ -4896,6 +5294,17 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.15
 			add_political_power = 100
+			add_to_variable = { var = National_Unity_Power value = 60 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			custom_effect_tooltip = bsm_gf_n60_tt
+			set_temp_variable = { add_value = 40 }
+			ucs_add_Unified_Currency = yes
+			if = {
+				limit = {
+					NOT = { has_idea = bsm_stellaris_trait_available_cultural_heritage }
+				}
+				add_ideas = bsm_stellaris_trait_available_cultural_heritage
+			}
 		}
 	}
 }

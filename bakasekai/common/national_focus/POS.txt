@@ -8,11 +8,12 @@ focus_tree = {
 		}
 	}
 	default = no
+	continuous_focus_position = { x = 50 y = 1400 }
 
 	focus = {
 		id = POS_sealand_rising
 		icon = GFX_goal_generic_national_unity
-		x = 11
+		x = 10
 		y = 0
 		cost = 10
 		ai_will_do = { factor = 10 }
@@ -739,9 +740,8 @@ focus_tree = {
 	focus = {
 		id = POS_industrial_foundation
 		icon = GFX_goal_generic_construct_civilian
-		prerequisite = { focus = POS_sealand_rising }
-		x = 21
-		y = 1
+		x = 26
+		y = 0
 		cost = 10
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -754,8 +754,8 @@ focus_tree = {
 		id = POS_dockyard_expansion
 		icon = GFX_goal_generic_construct_naval_dockyard
 		prerequisite = { focus = POS_industrial_foundation }
-		x = 20
-		y = 2
+		x = 25
+		y = 1
 		cost = 10
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -768,8 +768,8 @@ focus_tree = {
 		id = POS_arms_production
 		icon = GFX_goal_generic_construct_mil_factory
 		prerequisite = { focus = POS_industrial_foundation }
-		x = 22
-		y = 2
+		x = 27
+		y = 1
 		cost = 10
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -786,8 +786,8 @@ focus_tree = {
 		id = POS_naval_construction
 		icon = GFX_goal_generic_navy_cruiser
 		prerequisite = { focus = POS_dockyard_expansion }
-		x = 20
-		y = 3
+		x = 25
+		y = 2
 		cost = 10
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -809,8 +809,8 @@ focus_tree = {
 		id = POS_fortification_program
 		icon = GFX_focus_generic_coastal_fort
 		prerequisite = { focus = POS_arms_production }
-		x = 22
-		y = 3
+		x = 27
+		y = 2
 		cost = 10
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -839,8 +839,8 @@ focus_tree = {
 		icon = GFX_goal_generic_trade
 		prerequisite = { focus = POS_naval_construction }
 		prerequisite = { focus = POS_fortification_program }
-		x = 21
-		y = 4
+		x = 26
+		y = 3
 		cost = 10
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -853,9 +853,8 @@ focus_tree = {
 	focus = {
 		id = POS_coast_guard_est
 		icon = GFX_goal_generic_navy_submarine
-		prerequisite = { focus = POS_channel_trade }
-		x = 20
-		y = 5
+		x = 31
+		y = 0
 		cost = 10
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -881,9 +880,8 @@ focus_tree = {
 	focus = {
 		id = POS_channel_defense_focus
 		icon = GFX_goal_generic_fortify_city
-		prerequisite = { focus = POS_channel_trade }
-		x = 22
-		y = 5
+		x = 33
+		y = 0
 		cost = 10
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -896,8 +894,8 @@ focus_tree = {
 		icon = GFX_goal_generic_special_forces
 		prerequisite = { focus = POS_coast_guard_est }
 		prerequisite = { focus = POS_channel_defense_focus }
-		x = 21
-		y = 6
+		x = 32
+		y = 1
 		cost = 10
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -914,8 +912,8 @@ focus_tree = {
 		id = POS_maritime_supremacy
 		icon = GFX_goal_generic_build_navy
 		prerequisite = { focus = POS_marine_forces }
-		x = 21
-		y = 7
+		x = 32
+		y = 2
 		cost = 10
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -933,4 +931,616 @@ focus_tree = {
 			}
 		}
 	}
+
+  # ============================================================
+  # 英連邦協調・1936-1956 海上公国拡張 (15 NF, 3柱統合配置)
+  # ============================================================
+
+  focus = {
+    id = POS_cw_north_sea_platform_charter
+    icon = GFX_BSM_cw_pos_charter
+    prerequisite = { focus = POS_sealand_rising }
+    x = 21
+    y = 1
+    cost = 5
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_political_power = 75
+      add_stability = 0.05
+      country_event = {
+        id = pos_bsm.1
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = POS_cw_offshore_pirate_broadcasts
+    icon = GFX_BSM_cw_pos_pirate_radio
+    x = 20
+    y = 2
+    cost = 8
+    prerequisite = { focus = POS_cw_north_sea_platform_charter }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_ideas = POS_cw_rough_tower_broadcast
+      add_tech_bonus = {
+        name = POS_cw_elec_bonus
+        bonus = 0.75
+        uses = 1
+        category = electronics
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+  }
+
+  focus = {
+    id = POS_cw_thames_estuary_clearing
+    icon = GFX_BSM_cw_pos_estuary_clearing
+    x = 22
+    y = 2
+    cost = 8
+    prerequisite = { focus = POS_cw_north_sea_platform_charter }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_offsite_building = {
+        type = industrial_complex
+        level = 1
+      }
+      if = {
+        limit = {
+          owns_state = 857
+          controls_state = 857
+        }
+        857 = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        random_owned_controlled_state = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = POS_cw_micronation_consular_network
+    icon = GFX_focus_generic_diplomatic_treaty
+    x = 21
+    y = 3
+    cost = 8
+    prerequisite = { focus = POS_cw_offshore_pirate_broadcasts }
+    prerequisite = { focus = POS_cw_thames_estuary_clearing }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_political_power = 60
+      every_other_country = {
+        limit = {
+          OR = {
+            tag = HRH
+            tag = JEY
+            tag = GGY
+            tag = MDV
+          }
+          NOT = { has_war_with = POS }
+        }
+        add_opinion_modifier = {
+          target = POS
+          modifier = POS_cw_micronation_solidarity
+        }
+        POS = {
+          add_opinion_modifier = {
+            target = PREV
+            modifier = POS_cw_micronation_solidarity
+          }
+        }
+      }
+      country_event = {
+        id = pos_bsm.4
+        hours = 8
+      }
+    }
+  }
+
+  focus = {
+    id = POS_cw_london_gbr_recognition_pact
+    icon = GFX_BSM_cw_pact_pos_gbr
+    x = 21
+    y = 4
+    cost = 8
+    prerequisite = { focus = POS_cw_micronation_consular_network }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_political_power = 60
+      add_ideas = POS_cw_north_sea_sovereign_fleet
+      if = {
+        limit = {
+          country_exists = GBR
+          NOT = { has_war_with = GBR }
+        }
+        add_opinion_modifier = {
+          target = GBR
+          modifier = POS_cw_estuary_recognition
+        }
+      }
+      if = {
+        limit = {
+          country_exists = LON
+          NOT = { has_war_with = LON }
+        }
+        add_opinion_modifier = {
+          target = LON
+          modifier = POS_cw_estuary_recognition
+        }
+      }
+      country_event = {
+        id = pos_bsm.2
+        hours = 12
+      }
+    }
+  }
+
+  focus = {
+    id = POS_cw_1948_platform_sovereignty_crisis
+    icon = GFX_goal_generic_forceful_treaty
+    x = 21
+    y = 5
+    cost = 10
+    prerequisite = { focus = POS_cw_london_gbr_recognition_pact }
+    available = {
+      date > 1945.1.1
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_war_support = 0.06
+      add_political_power = 50
+      country_event = {
+        id = pos_bsm.5
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = POS_cw_1956_north_sea_monolith_watch
+    icon = GFX_BSM_cw_pos_anomaly
+    x = 21
+    y = 6
+    cost = 10
+    prerequisite = { focus = POS_cw_1948_platform_sovereignty_crisis }
+    available = {
+      OR = {
+        has_global_flag = bsm_fe_crisis_active
+        date > 1946.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = POS_cw_north_sea_anomaly_sentinel
+      country_event = {
+        id = pos_bsm.3
+        hours = 12
+      }
+    }
+  }
+
+  focus = {
+    id = POS_cw_1956_eternal_sea_principality
+    icon = GFX_focus_research2
+    x = 21
+    y = 7
+    cost = 10
+    prerequisite = { focus = POS_cw_1956_north_sea_monolith_watch }
+    available = {
+      date > 1953.1.1
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_research_slot = 1
+      add_ideas = POS_cw_e_mare_libertas_spirit
+      country_event = {
+        id = pos_bsm.8
+        hours = 12
+      }
+    }
+  }
+
+  focus = {
+    id = POS_cw_triple_baron_title_prices
+    icon = GFX_goal_generic_gold
+    x = 19
+    y = 4
+    cost = 8
+    prerequisite = { focus = POS_cw_micronation_consular_network }
+    available = {
+      OR = {
+        has_global_flag = GBR_crown_exiled_to_canada
+        GBR = {
+          OR = {
+            has_government = communism_ideology
+            has_government = anarchism
+            has_government = fascism_ideology
+            has_government = rightneutrality
+            has_government = mythologicalism
+            has_country_flag = GBR_path_union_of_britain
+            has_country_flag = GBR_path_peoples_britannia
+            has_country_flag = GBR_path_blackshirts
+            has_country_flag = GBR_path_kings_party
+          }
+        }
+        date > 1938.6.1
+        NOT = { country_exists = GBR }
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+    ai_will_do = {
+      factor = 6
+      modifier = {
+        factor = 2.0
+        OR = {
+          has_global_flag = GBR_crown_exiled_to_canada
+          GBR = {
+            OR = {
+              has_government = communism_ideology
+              has_government = anarchism
+              has_government = fascism_ideology
+              has_government = rightneutrality
+            }
+          }
+        }
+      }
+    }
+    completion_reward = {
+      add_political_power = 80
+      add_offsite_building = {
+        type = industrial_complex
+        level = 1
+      }
+      country_event = {
+        id = pos_bsm.9
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = POS_cw_havenco_or_absurd_summit
+    icon = GFX_goal_tfv_generic_tech_sharing
+    x = 19
+    y = 6
+    cost = 8
+    prerequisite = { focus = POS_cw_triple_baron_title_prices }
+    available = {
+      OR = {
+        has_global_flag = GBR_museum_hoarding_active
+        has_global_flag = GBR_absurd_commonwealth_invited
+        GBR = {
+          OR = {
+            has_government = technicalism
+            has_government = intellectualism
+            has_government = stupidism
+            has_country_flag = GBR_path_turing_technocracy
+            has_country_flag = GBR_path_perfidious_albion
+          }
+        }
+        date > 1939.6.1
+        NOT = { country_exists = GBR }
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+    ai_will_do = {
+      factor = 6
+      modifier = {
+        factor = 2.0
+        OR = {
+          has_global_flag = GBR_museum_hoarding_active
+          has_global_flag = GBR_absurd_commonwealth_invited
+          GBR = {
+            OR = {
+              has_government = technicalism
+              has_government = stupidism
+            }
+          }
+        }
+      }
+    }
+    completion_reward = {
+      add_tech_bonus = {
+        name = POS_cw_comp_bonus
+        bonus = 0.75
+        uses = 1
+        category = computing_tech
+      }
+      country_event = {
+        id = pos_bsm.10
+        hours = 6
+      }
+    }
+  }
+
+  # 中央：産業拡張 (POS_channel_trade の直下)
+  focus = {
+    id = POS_cw_artificial_island_reclamation
+    icon = GFX_focus_generic_industry_3
+    x = 26
+    y = 4
+    cost = 8
+    prerequisite = { focus = POS_channel_trade }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      if = {
+        limit = {
+          owns_state = 857
+          controls_state = 857
+        }
+        857 = {
+          add_extra_state_shared_building_slots = 3
+          add_building_construction = {
+            type = industrial_complex
+            level = 2
+            instant_build = yes
+          }
+          add_building_construction = {
+            type = dockyard
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        random_owned_controlled_state = {
+          add_extra_state_shared_building_slots = 3
+          add_building_construction = {
+            type = industrial_complex
+            level = 2
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = POS_cw_haven_co_offshore_servers
+    icon = GFX_BSM_cw_pos_haven_vault
+    x = 26
+    y = 5
+    cost = 10
+    prerequisite = { focus = POS_cw_artificial_island_reclamation }
+    search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = POS_cw_haven_computing_vault
+      add_tech_bonus = {
+        name = POS_cw_comp_bonus
+        bonus = 0.75
+        uses = 1
+        category = computing_tech
+      }
+      add_tech_bonus = {
+        name = POS_cw_elec_bonus
+        bonus = 0.5
+        uses = 1
+        category = electronics
+      }
+      country_event = {
+        id = pos_bsm.7
+        hours = 8
+      }
+    }
+  }
+
+  focus = {
+    id = POS_cw_north_sea_energy_rig_empire
+    icon = GFX_goal_generic_oil_refinery
+    x = 26
+    y = 6
+    cost = 10
+    prerequisite = { focus = POS_cw_haven_co_offshore_servers }
+    available = {
+      date > 1947.1.1
+    }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = POS_cw_north_sea_rig_network
+      add_tech_bonus = {
+        name = POS_cw_synth_bonus
+        bonus = 0.75
+        uses = 1
+        category = synth_resources
+      }
+      if = {
+        limit = {
+          owns_state = 857
+          controls_state = 857
+        }
+        add_resource = {
+          type = oil
+          amount = 8
+          state = 857
+        }
+        857 = {
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = synthetic_refinery
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        add_offsite_building = {
+          type = industrial_complex
+          level = 1
+        }
+      }
+    }
+  }
+
+  # 右：軍事拡張 (POS_maritime_supremacy の直下)
+  focus = {
+    id = POS_cw_rough_tower_radar_array
+    icon = GFX_goal_generic_radar
+    x = 32
+    y = 3
+    cost = 8
+    prerequisite = { focus = POS_maritime_supremacy }
+    search_filters = { FOCUS_FILTER_NAVY_XP }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      navy_experience = 25
+      add_doctrine_cost_reduction = {
+        name = POS_cw_naval_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = naval_doctrine
+      }
+      if = {
+        limit = {
+          owns_state = 857
+          controls_state = 857
+        }
+        857 = {
+          add_building_construction = {
+            type = radar_station
+            level = 1
+            instant_build = yes
+          }
+          add_building_construction = {
+            type = coastal_bunker
+            level = 2
+            province = 14558
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = POS_cw_sealand_heli_raiders
+    icon = GFX_goal_generic_air_production
+    x = 31
+    y = 4
+    cost = 8
+    prerequisite = { focus = POS_cw_rough_tower_radar_array }
+    search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      army_experience = 20
+      add_ideas = POS_cw_helicopter_commandos
+      add_tech_bonus = {
+        name = POS_cw_specops_bonus
+        bonus = 0.75
+        uses = 1
+        category = para_tech
+      }
+      add_tech_bonus = {
+        name = POS_marine_bonus
+        bonus = 0.75
+        uses = 1
+        category = marines_tech
+      }
+    }
+  }
+
+  focus = {
+    id = POS_cw_unsinkable_steel_bastion
+    icon = GFX_BSM_cw_pos_sea_fortress
+    x = 33
+    y = 4
+    cost = 8
+    prerequisite = { focus = POS_cw_rough_tower_radar_array }
+    search_filters = { FOCUS_FILTER_NAVY_XP }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      navy_experience = 20
+      add_tech_bonus = {
+        name = POS_cw_asw_bonus
+        bonus = 0.75
+        uses = 1
+        category = asw_tech
+      }
+      if = {
+        limit = {
+          owns_state = 857
+          controls_state = 857
+        }
+        857 = {
+          add_building_construction = {
+            type = anti_air_building
+            level = 2
+            instant_build = yes
+          }
+          add_building_construction = {
+            type = coastal_bunker
+            level = 2
+            province = 14558
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = POS_cw_north_sea_jet_carrier_wing
+    icon = GFX_goal_generic_air_naval_bomber
+    x = 32
+    y = 5
+    cost = 10
+    prerequisite = { focus = POS_cw_sealand_heli_raiders }
+    prerequisite = { focus = POS_cw_unsinkable_steel_bastion }
+    available = {
+      date > 1948.1.1
+    }
+    search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      air_experience = 30
+      add_ideas = POS_cw_north_sea_guardian_doctrine
+      add_tech_bonus = {
+        name = POS_cw_jet_carrier_bonus
+        bonus = 0.75
+        uses = 1
+        category = naval_bomber
+      }
+      add_tech_bonus = {
+        name = POS_cw_jet_carrier_bonus
+        bonus = 0.75
+        uses = 1
+        category = jet_technology
+      }
+    }
+  }
 }

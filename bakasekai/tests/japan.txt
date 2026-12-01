@@ -1,27 +1,77 @@
-# Japan slot (JPN) — opening-phase smoke test.
-# Native HOI4 scripted test bundle. Run with automated test mode; results go to
-# logs/tests/tests_<timestamp>.log. Syntax reference: _documentation.info.
-#
-# NOTE: this is an alt-history mod, so the JPN tag is a re-assigned nation, not
-# the historical country the file name suggests. The assertion below is
-# deliberately conservative (no capitulation in the first ~5 months) so it never
-# false-fails under normal play, while still catching a nation that collapses
-# instantly due to a broken history/AI/state setup.
+# Native HOI4 scripted tests for the JPN opening.
+# Automated test mode reports results in logs/tests/tests_<timestamp>.log.
 
 last_date = "1936.7.1"
 
 tests = {
-	JPN_survives_opening = {
-		acceptable_fail_rate = 0
+  # Allow startup on_actions to finish before checking the initialized data.
+  JPN_east_asia_league_starts_with_members = {
+    acceptable_fail_rate = 0
 
-		success = {
-			date > "1936.6.1"
-		}
+    success = {
+      date > "1936.1.1"
+      date < "1936.1.8"
+      JPN = {
+        has_variable = global.bsm_ea_token_east_asia_league
+        is_in_array = {
+          bsm_ea_joined_spheres = global.bsm_ea_token_east_asia_league
+        }
+      }
+      JSH = {
+        is_in_array = {
+          bsm_ea_joined_spheres = global.bsm_ea_token_east_asia_league
+        }
+      }
+      SCC = {
+        is_in_array = {
+          bsm_ea_joined_spheres = global.bsm_ea_token_east_asia_league
+        }
+      }
+      CTO = {
+        is_in_array = {
+          bsm_ea_joined_spheres = global.bsm_ea_token_east_asia_league
+        }
+      }
+    }
+    fail = {
+      date > "1936.1.7"
+    }
 
-		fail = {
-			JPN = { has_capitulated = yes }
-		}
+    run_count = 1
+  }
 
-		run_count = 1
-	}
+  JPN_shiga_bubble_strain_is_initialized = {
+    acceptable_fail_rate = 0
+
+    success = {
+      date > "1936.1.1"
+      date < "1936.1.8"
+      JPN = {
+        has_variable = JPN_shiga_bubble_strain
+        check_variable = {
+          JPN_shiga_bubble_strain = 45
+        }
+      }
+    }
+    fail = {
+      date > "1936.1.7"
+    }
+
+    run_count = 1
+  }
+
+  JPN_survives_opening = {
+    acceptable_fail_rate = 0
+
+    success = {
+      date > "1936.6.1"
+    }
+    fail = {
+      JPN = {
+        has_capitulated = yes
+      }
+    }
+
+    run_count = 1
+  }
 }

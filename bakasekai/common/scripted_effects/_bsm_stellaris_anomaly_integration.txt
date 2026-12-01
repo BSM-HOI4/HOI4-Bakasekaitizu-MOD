@@ -7,47 +7,245 @@
 # アノマリー報酬にステラリス要素を追加
 # ------------------------------------------
 bsm_stellaris_anomaly_tradition_bonus = {
-	set_temp_variable = { t_anomaly_difficulty = 0 }
-
-	random = {
-		chance = 10
-		add_to_variable = { National_Unity_Power = 25 }
+	# 呼び出し元が t_as_cat / t_as_diff を渡していない場合は bsm_AS_cur_anomaly から取得
+	if = {
+		limit = {
+			check_variable = { t_as_cat < 1 }
+			has_variable = bsm_AS_cur_anomaly
+			check_variable = { bsm_AS_cur_anomaly > 0 }
+		}
+		set_temp_variable = { t_as_cat = global.AS_AN_cat_by_id^bsm_AS_cur_anomaly }
 	}
-	random = {
-		chance = 5
-		add_to_variable = { Cultural_Degree = 2 }
+	if = {
+		limit = {
+			check_variable = { t_as_diff < 1 }
+			has_variable = bsm_AS_cur_anomaly
+			check_variable = { bsm_AS_cur_anomaly > 0 }
+		}
+		set_temp_variable = { t_as_diff = global.AS_AN_diff_by_id^bsm_AS_cur_anomaly }
 	}
-
-	random = {
-		chance = 15
-		add_to_variable = { National_Unity_Power = 50 }
-	}
-	random = {
-		chance = 8
-		add_to_variable = { Cultural_Degree = 4 }
-	}
-
-	random = {
-		chance = 20
-		add_to_variable = { National_Unity_Power = 75 }
-	}
-	random = {
-		chance = 12
-		add_to_variable = { Cultural_Degree = 6 }
+	if = {
+		limit = { check_variable = { t_as_diff < 1 } }
+		set_temp_variable = { t_as_diff = 60 }
 	}
 
-	random = {
-		chance = 25
-		add_to_variable = { National_Unity_Power = 100 }
+	# 難易度別スケーリング (25=地獄 / 40=困難 / 60=日常 / 80,85=簡単・朝飯前)
+	set_temp_variable = { t_nup_gain = 15 }
+	set_temp_variable = { t_cd_gain = 0.01 }
+	set_temp_variable = { t_uc_gain = 0 }
+	set_temp_variable = { t_trait_chance = 5 }
+	if = {
+		limit = { check_variable = { var = t_as_diff value = 25 compare = less_than_or_equals } }
+		set_temp_variable = { t_nup_gain = 60 }
+		set_temp_variable = { t_cd_gain = 0.05 }
+		set_temp_variable = { t_uc_gain = 15 }
+		set_temp_variable = { t_trait_chance = 25 }
 	}
-	random = {
-		chance = 15
-		add_to_variable = { Cultural_Degree = 8 }
+	else_if = {
+		limit = { check_variable = { var = t_as_diff value = 40 compare = less_than_or_equals } }
+		set_temp_variable = { t_nup_gain = 40 }
+		set_temp_variable = { t_cd_gain = 0.03 }
+		set_temp_variable = { t_uc_gain = 8 }
+		set_temp_variable = { t_trait_chance = 16 }
+	}
+	else_if = {
+		limit = { check_variable = { var = t_as_diff value = 60 compare = less_than_or_equals } }
+		set_temp_variable = { t_nup_gain = 25 }
+		set_temp_variable = { t_cd_gain = 0.02 }
+		set_temp_variable = { t_trait_chance = 10 }
 	}
 
-	random = {
-		chance = 5
-		add_ideas = bsm_stellaris_trait_available_technologically_advanced
+	if = {
+		limit = { has_variable = National_Unity_Power }
+		add_to_variable = { National_Unity_Power = t_nup_gain }
+	}
+	if = {
+		limit = { has_variable = Cultural_Degree }
+		add_to_variable = { Cultural_Degree = t_cd_gain }
+	}
+	if = {
+		limit = {
+			has_variable = Unified_Currency
+			check_variable = { t_uc_gain > 0 }
+		}
+		add_to_variable = { Unified_Currency = t_uc_gain }
+		clamp_variable = { var = Unified_Currency min = -100000 max = 100000 }
+	}
+
+	# カテゴリ別報酬＋確率で追加特性アンロック
+	set_temp_variable_to_random = { var = t_roll min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { t_as_cat = 1 } }
+		# 政治
+		add_political_power = 15
+		if = {
+			limit = { check_variable = { t_roll < t_trait_chance } }
+			if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_diplomatic } }
+				add_ideas = bsm_stellaris_trait_available_diplomatic
+			}
+			else_if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_cultural_heritage } }
+				add_ideas = bsm_stellaris_trait_available_cultural_heritage
+			}
+			else_if = {
+				limit = { has_variable = National_Unity_Power }
+				add_to_variable = { National_Unity_Power = 20 }
+			}
+		}
+	}
+	else_if = {
+		limit = { check_variable = { t_as_cat = 2 } }
+		# 陸軍
+		army_experience = 8
+		if = {
+			limit = { check_variable = { t_roll < t_trait_chance } }
+			if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_militarist } }
+				add_ideas = bsm_stellaris_trait_available_militarist
+			}
+			else_if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_war_honored } }
+				add_ideas = bsm_stellaris_trait_available_war_honored
+			}
+			else_if = {
+				limit = { has_variable = National_Unity_Power }
+				add_to_variable = { National_Unity_Power = 20 }
+			}
+		}
+	}
+	else_if = {
+		limit = { check_variable = { t_as_cat = 3 } }
+		# 海軍
+		navy_experience = 8
+		if = {
+			limit = { check_variable = { t_roll < t_trait_chance } }
+			if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_naval_supremacy } }
+				add_ideas = bsm_stellaris_trait_available_naval_supremacy
+			}
+			else_if = {
+				limit = { has_variable = National_Unity_Power }
+				add_to_variable = { National_Unity_Power = 20 }
+			}
+		}
+	}
+	else_if = {
+		limit = { check_variable = { t_as_cat = 4 } }
+		# 空軍
+		air_experience = 8
+		if = {
+			limit = { check_variable = { t_roll < t_trait_chance } }
+			if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_war_honored } }
+				add_ideas = bsm_stellaris_trait_available_war_honored
+			}
+			else_if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_technologically_advanced } }
+				add_ideas = bsm_stellaris_trait_available_technologically_advanced
+			}
+			else_if = {
+				limit = { has_variable = National_Unity_Power }
+				add_to_variable = { National_Unity_Power = 20 }
+			}
+		}
+	}
+	else_if = {
+		limit = { check_variable = { t_as_cat = 5 } }
+		# 信仰
+		add_stability = 0.01
+		if = {
+			limit = { has_variable = Cultural_Degree }
+			add_to_variable = { Cultural_Degree = 0.01 }
+		}
+		if = {
+			limit = { check_variable = { t_roll < t_trait_chance } }
+			if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_eco_friendly } }
+				add_ideas = bsm_stellaris_trait_available_eco_friendly
+			}
+			else_if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_cultural_heritage } }
+				add_ideas = bsm_stellaris_trait_available_cultural_heritage
+			}
+			else_if = {
+				limit = { has_variable = National_Unity_Power }
+				add_to_variable = { National_Unity_Power = 20 }
+			}
+		}
+	}
+	else_if = {
+		limit = { check_variable = { t_as_cat = 6 } }
+		# 文明
+		if = {
+			limit = { has_variable = Cultural_Degree }
+			add_to_variable = { Cultural_Degree = 0.015 }
+		}
+		if = {
+			limit = { has_variable = National_Unity_Power }
+			add_to_variable = { National_Unity_Power = 10 }
+		}
+		if = {
+			limit = { check_variable = { t_roll < t_trait_chance } }
+			if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_scientific_breakthrough } }
+				add_ideas = bsm_stellaris_trait_available_scientific_breakthrough
+			}
+			else_if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_technologically_advanced } }
+				add_ideas = bsm_stellaris_trait_available_technologically_advanced
+			}
+			else_if = {
+				limit = { has_variable = National_Unity_Power }
+				add_to_variable = { National_Unity_Power = 20 }
+			}
+		}
+	}
+	else_if = {
+		limit = { check_variable = { t_as_cat = 7 } }
+		# 経済
+		if = {
+			limit = { has_variable = Unified_Currency }
+			add_to_variable = { Unified_Currency = 10 }
+			clamp_variable = { var = Unified_Currency min = -100000 max = 100000 }
+		}
+		if = {
+			limit = { check_variable = { t_roll < t_trait_chance } }
+			if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_industrial_power } }
+				add_ideas = bsm_stellaris_trait_available_industrial_power
+			}
+			else_if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_trading_hub } }
+				add_ideas = bsm_stellaris_trait_available_trading_hub
+			}
+			else_if = {
+				limit = { has_variable = National_Unity_Power }
+				add_to_variable = { National_Unity_Power = 20 }
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { check_variable = { t_roll < t_trait_chance } }
+			if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_technologically_advanced } }
+				add_ideas = bsm_stellaris_trait_available_technologically_advanced
+			}
+			else_if = {
+				limit = { NOT = { has_idea = bsm_stellaris_trait_available_scientific_breakthrough } }
+				add_ideas = bsm_stellaris_trait_available_scientific_breakthrough
+			}
+		}
+	}
+
+	if = {
+		limit = { has_variable = Cultural_Degree }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+	}
+	if = {
+		limit = { has_variable = National_Unity_Power }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
 	}
 }
 
@@ -55,26 +253,51 @@ bsm_stellaris_anomaly_tradition_bonus = {
 # アノマリー研究速度計算（更新版）
 # ------------------------------------------
 bsm_stellaris_anomaly_research_speed_calc = {
-	set_temp_variable = { t_cd = Cultural_Degree }
-	divide_temp_variable = { t_cd = 100 }
+	set_variable = { bsm_stellaris_anomaly_research_bonus = 0 }
+	if = {
+		limit = { has_variable = Cultural_Degree }
+		set_temp_variable = { t_cd = Cultural_Degree }
+		multiply_temp_variable = { t_cd = 0.2 }
+		add_to_variable = { bsm_stellaris_anomaly_research_bonus = t_cd }
+	}
 
-	set_variable = { bsm_stellaris_anomaly_research_bonus = t_cd }
+	if = {
+		limit = { has_variable = bsm_stellaris_tradition_exploration }
+		set_temp_variable = { t_exploration = bsm_stellaris_tradition_exploration }
+		multiply_temp_variable = { t_exploration = 0.06 }
+		add_to_variable = { bsm_stellaris_anomaly_research_bonus = t_exploration }
+	}
+	if = {
+		limit = { has_variable = bsm_stellaris_tradition_harmony }
+		set_temp_variable = { t_harmony = bsm_stellaris_tradition_harmony }
+		multiply_temp_variable = { t_harmony = 0.04 }
+		add_to_variable = { bsm_stellaris_anomaly_research_bonus = t_harmony }
+	}
+	if = {
+		limit = { has_variable = bsm_stellaris_tradition_governance }
+		set_temp_variable = { t_governance = bsm_stellaris_tradition_governance }
+		multiply_temp_variable = { t_governance = 0.03 }
+		add_to_variable = { bsm_stellaris_anomaly_research_bonus = t_governance }
+	}
+	if = {
+		limit = { has_variable = bsm_stellaris_tradition_prosperity }
+		set_temp_variable = { t_prosperity = bsm_stellaris_tradition_prosperity }
+		multiply_temp_variable = { t_prosperity = 0.03 }
+		add_to_variable = { bsm_stellaris_anomaly_research_bonus = t_prosperity }
+	}
 
-	set_temp_variable = { t_exploration = bsm_stellaris_tradition_exploration }
-	multiply_temp_variable = { t_exploration = 0.06 }
-	add_to_variable = { bsm_stellaris_anomaly_research_bonus = t_exploration }
+	if = {
+		limit = { has_idea = bsm_stellaris_trait_technologically_advanced }
+		add_to_variable = { bsm_stellaris_anomaly_research_bonus = 0.10 }
+	}
+	if = {
+		limit = { has_idea = bsm_stellaris_trait_scientific_breakthrough }
+		add_to_variable = { bsm_stellaris_anomaly_research_bonus = 0.12 }
+	}
+	if = {
+		limit = { has_idea = bsm_stellaris_ascension_park_1 }
+		add_to_variable = { bsm_stellaris_anomaly_research_bonus = 0.15 }
+	}
 
-	set_temp_variable = { t_harmony = bsm_stellaris_tradition_harmony }
-	multiply_temp_variable = { t_harmony = 0.04 }
-	add_to_variable = { bsm_stellaris_anomaly_research_bonus = t_harmony }
-
-	set_temp_variable = { t_governance = bsm_stellaris_tradition_governance }
-	multiply_temp_variable = { t_governance = 0.03 }
-	add_to_variable = { bsm_stellaris_anomaly_research_bonus = t_governance }
-
-	set_temp_variable = { t_prosperity = bsm_stellaris_tradition_prosperity }
-	multiply_temp_variable = { t_prosperity = 0.03 }
-	add_to_variable = { bsm_stellaris_anomaly_research_bonus = t_prosperity }
-
-	clamp_variable = { var = bsm_stellaris_anomaly_research_bonus min = 0.01 max = 0.5 }
+	clamp_variable = { var = bsm_stellaris_anomaly_research_bonus min = 0.01 max = 0.75 }
 }

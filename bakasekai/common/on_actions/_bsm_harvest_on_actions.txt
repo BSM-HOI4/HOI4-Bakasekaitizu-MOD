@@ -1,0 +1,23 @@
+# Optional Harvest System on_actions
+# Strictly gated on bsm_harvest_system_rule = BSM_HARVEST_ENABLED (zero work when disabled).
+# Periodic monthly dispatch (global.month = 4 / 8 / 12) runs from _bsm_system.txt pass (5)
+# immediately after global.month is incremented, avoiding alphabetical load-order 1-month shift.
+
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = bsm_harvest_system_rule
+						option = BSM_HARVEST_ENABLED
+					}
+				}
+				random_country = {
+					limit = { always = yes }
+					bsm_harvest_startup = yes
+				}
+			}
+		}
+	}
+}

@@ -46,14 +46,15 @@ guiTypes = {
 			pdx_tooltip = "CLOSE"
 		}
 
-		# ----- タイトル (青バー上・白jiskan) -----
+		# ----- タイトル (紺バー上・白見出し) -----
 		instantTextboxType = {
 			name = "title"
-			position = { x = 0 y = 5 }
-			font = "bsm_30_black"
+			position = { x = 0 y = 7 }
+			font = "bsm_w95_gui__hoi_24header__white"
 			text = "BSM_ECONOMIC_ALLIANCE_INFO_TITLE"
 			maxWidth = 840
 			format = center
+			alwaystransparent = yes
 		}
 
 		# =====================================================
@@ -62,38 +63,39 @@ guiTypes = {
 		instantTextboxType = {
 			name = "header_alliance_name"
 			position = { x = 20 y = 46 }
-			font = "hoi_16mbs"
-			text = "[THIS.GetFlag] [THIS.GetEAName]"
-			maxWidth = 360
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "[GetEAHeaderNameText]"
+			maxWidth = 342
 			format = left
 		}
 		instantTextboxType = {
 			name = "header_no_alliance"
 			position = { x = 20 y = 46 }
-			font = "hoi_16mbs"
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[GetNoAllianceText]"
-			maxWidth = 400
+			maxWidth = 342
 			format = left
+			pdx_tooltip = "BSM_EA_NO_ALLIANCE_GUIDE_TT"
 		}
 		# 前後ナビゲーション (複数所属時)
 		containerWindowType = {
 			name = "bsm_ea_nav_container"
-			position = { x = 392 y = 42 }
-			size = { width = 145 height = 30 }
+			position = { x = 368 y = 42 }
+			size = { width = 172 height = 30 }
 
 			buttonType = {
 				name = "bsm_ea_prev_button"
 				position = { x = 0 y = 0 }
 				quadTextureSprite = "GFX_bsm_ea_btn_83x29"
-				buttonFont = "hoi_16mbs"
+				buttonFont = "bsm_w95_gui__hoi_16mbs__black"
 				text = "◀"
 				pdx_tooltip = "BSM_EA_PREV_TOOLTIP"
 			}
 			buttonType = {
 				name = "bsm_ea_next_button"
-				position = { x = 62 y = 0 }
+				position = { x = 89 y = 0 }
 				quadTextureSprite = "GFX_bsm_ea_btn_83x29"
-				buttonFont = "hoi_16mbs"
+				buttonFont = "bsm_w95_gui__hoi_16mbs__black"
 				text = "▶"
 				pdx_tooltip = "BSM_EA_NEXT_TOOLTIP"
 			}
@@ -101,10 +103,10 @@ guiTypes = {
 		# UC残高 + 先月増減
 		instantTextboxType = {
 			name = "header_uc"
-			position = { x = 540 y = 46 }
-			font = "hoi_16mbs"
+			position = { x = 544 y = 46 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[GetEAHeaderUCText]"
-			maxWidth = 280
+			maxWidth = 276
 			format = right
 		}
 
@@ -115,40 +117,45 @@ guiTypes = {
 			name = "bsm_ea_tab_parliament_button"
 			position = { x = 12 y = 80 }
 			quadTextureSprite = "GFX_bsm_ea_tab"
-			buttonFont = "hoi_16mbs"
+			buttonFont = "bsm_w95_gui__hoi_16mbs__black"
 			text = "BSM_EA_TAB_PARLIAMENT"
+			pdx_tooltip = "BSM_EA_TAB_PARLIAMENT_TT"
 			clicksound = decisions_ui_button
 		}
 		buttonType = {
 			name = "bsm_ea_tab_economy_button"
 			position = { x = 156 y = 80 }
 			quadTextureSprite = "GFX_bsm_ea_tab"
-			buttonFont = "hoi_16mbs"
+			buttonFont = "bsm_w95_gui__hoi_16mbs__black"
 			text = "BSM_EA_TAB_ECONOMY"
+			pdx_tooltip = "BSM_EA_TAB_ECONOMY_TT"
 			clicksound = decisions_ui_button
 		}
 		buttonType = {
 			name = "bsm_ea_tab_diplomacy_button"
 			position = { x = 300 y = 80 }
 			quadTextureSprite = "GFX_bsm_ea_tab"
-			buttonFont = "hoi_16mbs"
+			buttonFont = "bsm_w95_gui__hoi_16mbs__black"
 			text = "BSM_EA_TAB_DIPLOMACY"
+			pdx_tooltip = "BSM_EA_TAB_DIPLOMACY_TT"
 			clicksound = decisions_ui_button
 		}
 		buttonType = {
 			name = "bsm_ea_tab_ranking_button"
 			position = { x = 444 y = 80 }
 			quadTextureSprite = "GFX_bsm_ea_tab"
-			buttonFont = "hoi_16mbs"
+			buttonFont = "bsm_w95_gui__hoi_16mbs__black"
 			text = "BSM_EA_TAB_RANKING"
+			pdx_tooltip = "BSM_EA_TAB_RANKING_TT"
 			clicksound = decisions_ui_button
 		}
 		buttonType = {
 			name = "bsm_ea_tab_currency_button"
 			position = { x = 588 y = 80 }
 			quadTextureSprite = "GFX_bsm_ea_tab"
-			buttonFont = "hoi_16mbs"
+			buttonFont = "bsm_w95_gui__hoi_16mbs__black"
 			text = "NC_TAB_CURRENCY_TITLE"
+			pdx_tooltip = "BSM_EA_TAB_CURRENCY_TT"
 			clicksound = decisions_ui_button
 		}
 	}
@@ -167,45 +174,60 @@ guiTypes = {
 			quadTextureSprite = "GFX_tiled_window_transparent"
 		}
 
-		# ステータス
+		# ステータス & 指標バー
 		instantTextboxType = {
 			name = "maturity_label"
 			position = { x = 6 y = 8 }
-			font = "hoi_16mbs"
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "BSM_EA_MATURITY_LABEL"
-			maxWidth = 80
+			maxWidth = 60
 			format = left
+			pdx_tooltip = "BSM_EA_MATURITY_TT"
 		}
 		instantTextboxType = {
 			name = "maturity_value"
-			position = { x = 88 y = 8 }
-			font = "hoi_16mbs"
-			text = "[?bsm_ea_selected_maturity|Y0]/5"
-			maxWidth = 60
+			position = { x = 68 y = 8 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "[?bsm_ea_selected_maturity|0Y]/5"
+			maxWidth = 44
 			format = left
+			pdx_tooltip = "BSM_EA_MATURITY_TT"
+		}
+		instantTextboxType = {
+			name = "metrics_summary"
+			position = { x = 116 y = 8 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "BSM_EA_METRICS_BAR"
+			maxWidth = 412
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+			pdx_tooltip = "BSM_EA_METRICS_TT"
 		}
 		instantTextboxType = {
 			name = "governance_label"
-			position = { x = 200 y = 8 }
-			font = "hoi_16mbs"
+			position = { x = 532 y = 8 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "BSM_EA_GOV_LABEL"
-			maxWidth = 60
+			maxWidth = 46
 			format = left
 		}
 		buttonType = {
 			name = "bsm_ea_governance_leader_button"
-			position = { x = 266 y = 4 }
+			position = { x = 582 y = 3 }
 			quadTextureSprite = "GFX_bsm_ea_btn_83x29"
-			buttonFont = "hoi_16mbs"
+			buttonFont = "bsm_w95_gui__hoi_16mbs__black"
 			text = "BSM_EA_GOV_LEADER"
+			pdx_tooltip = "BSM_EA_GOV_LEADER_TT"
 			clicksound = decisions_ui_button
 		}
 		buttonType = {
 			name = "bsm_ea_governance_democratic_button"
-			position = { x = 356 y = 4 }
+			position = { x = 670 y = 3 }
 			quadTextureSprite = "GFX_bsm_ea_btn_83x29"
-			buttonFont = "hoi_16mbs"
+			buttonFont = "bsm_w95_gui__hoi_16mbs__black"
 			text = "BSM_EA_GOV_DEMO"
+			pdx_tooltip = "BSM_EA_GOV_DEMO_TT"
 			clicksound = decisions_ui_button
 		}
 
@@ -218,7 +240,7 @@ guiTypes = {
 			instantTextboxType = {
 				name = "t"
 				position = { x = 10 y = 3 }
-				font = "bsm_16_black"
+				font = "bsm_w95_gui__hoi_16mbs__white"
 				text = "BSM_EA_SEATS_HEADER"
 				maxWidth = 380
 				format = left
@@ -228,13 +250,13 @@ guiTypes = {
 		containerWindowType = {
 			name = "seat_diagram_container"
 			position = { x = 6 y = 58 }
-			size = { width = 398 height = 172 }
+			size = { width = 398 height = 148 }
 			background = { name = "Background" quadTextureSprite = "GFX_bsm_ea_chamber" }
 
 			gridboxType = {
 				name = "economic_alliance_seat_diagram"
-				position = { x = 16 y = 14 }
-				size = { width = 366 height = 146 }
+				position = { x = 16 y = 12 }
+				size = { width = 366 height = 124 }
 				slotsize = { width = 10 height = 10 }
 				max_slots_horizontal = 36
 				add_horizontal = yes
@@ -250,7 +272,7 @@ guiTypes = {
 			instantTextboxType = {
 				name = "t"
 				position = { x = 10 y = 3 }
-				font = "bsm_16_black"
+				font = "bsm_w95_gui__hoi_16mbs__white"
 				text = "BSM_EA_SEAT_LEGEND_LABEL"
 				maxWidth = 380
 				format = left
@@ -259,7 +281,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "member_legend_container"
 			position = { x = 410 y = 58 }
-			size = { width = 396 height = 172 }
+			size = { width = 396 height = 148 }
 			background = { name = "Background" quadTextureSprite = "GFX_bsm_ea_inset" }
 
 			# 列見出し (固定)
@@ -268,16 +290,16 @@ guiTypes = {
 				position = { x = 6 y = 5 }
 				size = { width = 372 height = 18 }
 				background = { name = "bg" quadTextureSprite = "GFX_bsm_ea_band_grey" }
-				instantTextboxType = { name = "c1" position = { x = 22 y = 1 } font = "hoi_16mbs" text = "BSM_EA_COL_COUNTRY" maxWidth = 120 format = left }
-				instantTextboxType = { name = "c2" position = { x = 148 y = 1 } font = "hoi_16mbs" text = "BSM_EA_COL_SEATS" maxWidth = 44 format = center }
-				instantTextboxType = { name = "c3" position = { x = 196 y = 1 } font = "hoi_16mbs" text = "BSM_EA_COL_INFLUENCE" maxWidth = 80 format = left }
-				instantTextboxType = { name = "c4" position = { x = 300 y = 1 } font = "hoi_16mbs" text = "BSM_EA_COL_PCT" maxWidth = 44 format = right }
+				instantTextboxType = { name = "c1" position = { x = 18 y = 1 } font = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_COL_COUNTRY" maxWidth = 172 maxHeight = 18 format = left fixedsize = yes }
+				instantTextboxType = { name = "c2" position = { x = 192 y = 1 } font = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_COL_SEATS" maxWidth = 34 maxHeight = 18 format = center fixedsize = yes }
+				instantTextboxType = { name = "c3" position = { x = 230 y = 1 } font = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_COL_INFLUENCE" maxWidth = 80 maxHeight = 18 format = center fixedsize = yes }
+				instantTextboxType = { name = "c4" position = { x = 314 y = 1 } font = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_COL_PCT" maxWidth = 44 maxHeight = 18 format = right fixedsize = yes }
 			}
 			# スクロールリスト
 			containerWindowType = {
 				name = "member_legend_scroll"
 				position = { x = 6 y = 26 }
-				size = { width = 384 height = 142 }
+				size = { width = 384 height = 118 }
 				verticalScrollbar = "right_vertical_slider"
 				vertical_scroll_step = 24
 				smooth_scrolling = yes
@@ -285,7 +307,7 @@ guiTypes = {
 				gridboxType = {
 					name = "economic_alliance_member_legend_list"
 					position = { x = 0 y = 0 }
-					size = { width = 366 height = 142 }
+					size = { width = 366 height = 118 }
 					slotsize = { width = 366 height = 24 }
 					max_slots_horizontal = 1
 					add_horizontal = no
@@ -294,64 +316,88 @@ guiTypes = {
 			}
 		}
 
-		# ----- 議題(同盟目標)セクション -----
+		# ----- 議題(同盟目標)セクション: 3x3 グリッド (01..09) -----
 		containerWindowType = {
 			name = "goals_band"
-			position = { x = 6 y = 236 }
+			position = { x = 6 y = 212 }
 			size = { width = 800 height = 22 }
 			background = { name = "bg" quadTextureSprite = "GFX_bsm_ea_band_blue" }
 			instantTextboxType = {
 				name = "t"
 				position = { x = 10 y = 3 }
-				font = "bsm_16_black"
+				font = "bsm_w95_gui__hoi_16mbs__white"
 				text = "BSM_EA_AGENDA_HEADER"
 				maxWidth = 780
 				format = left
 			}
 		}
-		instantTextboxType = {
-			name = "goals_active_label"
-			position = { x = 6 y = 262 }
-			font = "hoi_16mbs"
-			text = "BSM_EA_GOALS_ACTIVE"
-			maxWidth = 200
-			format = left
-		}
-		instantTextboxType = { name = "goal_01_active" position = { x = 20 y = 282 } font = "hoi_16mbs" text = "BSM_EA_GOAL_01_NAME" maxWidth = 380 format = left }
-		instantTextboxType = { name = "goal_02_active" position = { x = 410 y = 282 } font = "hoi_16mbs" text = "BSM_EA_GOAL_02_NAME" maxWidth = 380 format = left }
-		instantTextboxType = { name = "goal_03_active" position = { x = 20 y = 300 } font = "hoi_16mbs" text = "BSM_EA_GOAL_03_NAME" maxWidth = 380 format = left }
-		instantTextboxType = { name = "goal_04_active" position = { x = 410 y = 300 } font = "hoi_16mbs" text = "BSM_EA_GOAL_04_NAME" maxWidth = 380 format = left }
-		instantTextboxType = { name = "goal_05_active" position = { x = 20 y = 318 } font = "hoi_16mbs" text = "BSM_EA_GOAL_05_NAME" maxWidth = 380 format = left }
-		instantTextboxType = { name = "goal_06_active" position = { x = 410 y = 318 } font = "hoi_16mbs" text = "BSM_EA_GOAL_06_NAME" maxWidth = 380 format = left }
 
-		instantTextboxType = {
-			name = "goals_available_label"
-			position = { x = 6 y = 340 }
-			font = "hoi_16mbs"
-			text = "BSM_EA_GOALS_AVAILABLE"
-			maxWidth = 200
-			format = left
-		}
-		buttonType = { name = "bsm_ea_goal_01_button" position = { x = 6 y = 360 }   quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "hoi_16mbs" text = "BSM_EA_GOAL_01_NAME" pdx_tooltip = "BSM_EA_GOAL_01_DESC" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_ea_goal_02_button" position = { x = 412 y = 360 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "hoi_16mbs" text = "BSM_EA_GOAL_02_NAME" pdx_tooltip = "BSM_EA_GOAL_02_DESC" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_ea_goal_03_button" position = { x = 6 y = 392 }   quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "hoi_16mbs" text = "BSM_EA_GOAL_03_NAME" pdx_tooltip = "BSM_EA_GOAL_03_DESC" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_ea_goal_04_button" position = { x = 412 y = 392 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "hoi_16mbs" text = "BSM_EA_GOAL_04_NAME" pdx_tooltip = "BSM_EA_GOAL_04_DESC" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_ea_goal_05_button" position = { x = 6 y = 424 }   quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "hoi_16mbs" text = "BSM_EA_GOAL_05_NAME" pdx_tooltip = "BSM_EA_GOAL_05_DESC" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_ea_goal_06_button" position = { x = 412 y = 424 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "hoi_16mbs" text = "BSM_EA_GOAL_06_NAME" pdx_tooltip = "BSM_EA_GOAL_06_DESC" clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_ea_goal_01_button" position = { x = 12 y = 242 }  quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_GOAL_01_NAME" pdx_tooltip = "BSM_EA_GOAL_01_DESC" clicksound = decisions_ui_button }
+		instantTextboxType = { name = "goal_01_status" position = { x = 12 y = 273 }  font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEAGoal01Status]" maxWidth = 202 maxHeight = 18 format = center fixedsize = yes }
+		buttonType = { name = "bsm_ea_goal_02_button" position = { x = 298 y = 242 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_GOAL_02_NAME" pdx_tooltip = "BSM_EA_GOAL_02_DESC" clicksound = decisions_ui_button }
+		instantTextboxType = { name = "goal_02_status" position = { x = 298 y = 273 } font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEAGoal02Status]" maxWidth = 202 maxHeight = 18 format = center fixedsize = yes }
+		buttonType = { name = "bsm_ea_goal_03_button" position = { x = 584 y = 242 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_GOAL_03_NAME" pdx_tooltip = "BSM_EA_GOAL_03_DESC" clicksound = decisions_ui_button }
+		instantTextboxType = { name = "goal_03_status" position = { x = 584 y = 273 } font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEAGoal03Status]" maxWidth = 202 maxHeight = 18 format = center fixedsize = yes }
+
+		buttonType = { name = "bsm_ea_goal_04_button" position = { x = 12 y = 302 }  quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_GOAL_04_NAME" pdx_tooltip = "BSM_EA_GOAL_04_DESC" clicksound = decisions_ui_button }
+		instantTextboxType = { name = "goal_04_status" position = { x = 12 y = 333 }  font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEAGoal04Status]" maxWidth = 202 maxHeight = 18 format = center fixedsize = yes }
+		buttonType = { name = "bsm_ea_goal_05_button" position = { x = 298 y = 302 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_GOAL_05_NAME" pdx_tooltip = "BSM_EA_GOAL_05_DESC" clicksound = decisions_ui_button }
+		instantTextboxType = { name = "goal_05_status" position = { x = 298 y = 333 } font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEAGoal05Status]" maxWidth = 202 maxHeight = 18 format = center fixedsize = yes }
+		buttonType = { name = "bsm_ea_goal_06_button" position = { x = 584 y = 302 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_GOAL_06_NAME" pdx_tooltip = "BSM_EA_GOAL_06_DESC" clicksound = decisions_ui_button }
+		instantTextboxType = { name = "goal_06_status" position = { x = 584 y = 333 } font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEAGoal06Status]" maxWidth = 202 maxHeight = 18 format = center fixedsize = yes }
+
+		buttonType = { name = "bsm_ea_goal_07_button" position = { x = 12 y = 362 }  quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_GOAL_07_NAME" pdx_tooltip = "BSM_EA_GOAL_07_DESC" clicksound = decisions_ui_button }
+		instantTextboxType = { name = "goal_07_status" position = { x = 12 y = 393 }  font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEAGoal07Status]" maxWidth = 202 maxHeight = 18 format = center fixedsize = yes }
+		buttonType = { name = "bsm_ea_goal_08_button" position = { x = 298 y = 362 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_GOAL_08_NAME" pdx_tooltip = "BSM_EA_GOAL_08_DESC" clicksound = decisions_ui_button }
+		instantTextboxType = { name = "goal_08_status" position = { x = 298 y = 393 } font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEAGoal08Status]" maxWidth = 202 maxHeight = 18 format = center fixedsize = yes }
+		buttonType = { name = "bsm_ea_goal_09_button" position = { x = 584 y = 362 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_GOAL_09_NAME" pdx_tooltip = "BSM_EA_GOAL_09_DESC" clicksound = decisions_ui_button }
+		instantTextboxType = { name = "goal_09_status" position = { x = 584 y = 393 } font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEAGoal09Status]" maxWidth = 202 maxHeight = 18 format = center fixedsize = yes }
 
 		# 投票セクション
 		containerWindowType = {
 			name = "vote_container"
-			position = { x = 6 y = 456 }
-			size = { width = 800 height = 38 }
+			position = { x = 6 y = 444 }
+			size = { width = 800 height = 46 }
 			background = { name = "Background" quadTextureSprite = "GFX_bsm_ea_inset" }
 
-			instantTextboxType = { name = "vote_header" position = { x = 10 y = 11 } font = "hoi_16mbs" text = "BSM_EA_VOTE_HEADER" maxWidth = 120 format = left }
-			instantTextboxType = { name = "vote_days"   position = { x = 134 y = 11 } font = "hoi_16mbs" text = "[GetEAVoteDaysText]" maxWidth = 120 format = left }
-			instantTextboxType = { name = "vote_status" position = { x = 256 y = 11 } font = "hoi_16mbs" text = "[GetEAVoteStatusText]" maxWidth = 240 format = left }
-			buttonType = { name = "bsm_ea_vote_yes_button"     position = { x = 520 y = 5 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "hoi_16mbs" text = "BSM_EA_VOTE_YES" clicksound = decisions_ui_button }
-			buttonType = { name = "bsm_ea_vote_no_button"      position = { x = 612 y = 5 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "hoi_16mbs" text = "BSM_EA_VOTE_NO" clicksound = decisions_ui_button }
-			buttonType = { name = "bsm_ea_vote_abstain_button" position = { x = 704 y = 5 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "hoi_16mbs" text = "BSM_EA_VOTE_ABSTAIN" clicksound = decisions_ui_button }
+			instantTextboxType = { name = "vote_goal_name" position = { x = 10 y = 5 }  font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEAVoteGoalName]"   maxWidth = 220 maxHeight = 18 format = left fixedsize = yes }
+			instantTextboxType = { name = "vote_days"      position = { x = 10 y = 24 } font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEAVoteDaysText]"   maxWidth = 140 maxHeight = 18 format = left fixedsize = yes }
+			instantTextboxType = { name = "vote_status"    position = { x = 236 y = 14 } font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEAVoteStatusText]" maxWidth = 270 maxHeight = 20 format = left fixedsize = yes }
+			buttonType = { name = "bsm_ea_vote_yes_button"     position = { x = 520 y = 8 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_VOTE_YES"     pdx_tooltip = "BSM_EA_VOTE_YES_TT"     clicksound = decisions_ui_button }
+			buttonType = { name = "bsm_ea_vote_no_button"      position = { x = 612 y = 8 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_VOTE_NO"      pdx_tooltip = "BSM_EA_VOTE_NO_TT"      clicksound = decisions_ui_button }
+			buttonType = { name = "bsm_ea_vote_abstain_button" position = { x = 704 y = 8 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_VOTE_ABSTAIN" pdx_tooltip = "BSM_EA_VOTE_ABSTAIN_TT" clicksound = decisions_ui_button }
+		}
+
+		# 未加盟時ガイド（最前面に配置）
+		containerWindowType = {
+			name = "bsm_ea_no_alliance_guide_box"
+			position = { x = 6 y = 34 }
+			size = { width = 800 height = 456 }
+			background = { name = "Background" quadTextureSprite = "GFX_bsm_ea_inset" }
+
+			containerWindowType = {
+				name = "guide_band"
+				position = { x = 0 y = 0 }
+				size = { width = 800 height = 22 }
+				background = { name = "bg" quadTextureSprite = "GFX_bsm_ea_band_blue" }
+				instantTextboxType = {
+					name = "t"
+					position = { x = 10 y = 3 }
+					font = "bsm_w95_gui__hoi_16mbs__white"
+					text = "BSM_EA_GUIDE_HEADER"
+					maxWidth = 780
+					format = left
+				}
+			}
+			instantTextboxType = {
+				name = "guide_text"
+				position = { x = 18 y = 34 }
+				font = "bsm_w95_gui__hoi_16mbs__black"
+				text = "BSM_EA_ONBOARDING_GUIDE"
+				maxWidth = 764
+				maxHeight = 408
+				format = left
+			}
 		}
 	}
 
@@ -375,7 +421,7 @@ guiTypes = {
 			instantTextboxType = {
 				name = "t"
 				position = { x = 10 y = 3 }
-				font = "bsm_16_black"
+				font = "bsm_w95_gui__hoi_16mbs__white"
 				text = "[GetEAUCBalanceText]"
 				maxWidth = 780
 				format = left
@@ -384,74 +430,84 @@ guiTypes = {
 		instantTextboxType = {
 			name = "uc_buff_breakdown"
 			position = { x = 6 y = 34 }
-			font = "hoi_16mbs"
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[GetEAUCBuffText]"
-			maxWidth = 790
+			maxWidth = 796
 			format = left
 		}
 
-		# 全体方針
+		# 全体方針 + 準備金拠出
 		containerWindowType = {
 			name = "policy_band"
-			position = { x = 6 y = 60 }
+			position = { x = 6 y = 58 }
 			size = { width = 800 height = 22 }
 			background = { name = "bg" quadTextureSprite = "GFX_bsm_ea_band_blue" }
-			instantTextboxType = { name = "t" position = { x = 10 y = 3 } font = "bsm_16_black" text = "BSM_EA_POLICY_HEADER" maxWidth = 780 format = left }
+			instantTextboxType = { name = "t" position = { x = 10 y = 3 } font = "bsm_w95_gui__hoi_16mbs__white" text = "BSM_EA_POLICY_HEADER" maxWidth = 780 format = left }
 		}
 		instantTextboxType = {
 			name = "policy_value"
-			position = { x = 10 y = 88 }
-			font = "hoi_16mbs"
+			position = { x = 10 y = 86 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[GetEAPolicyText]"
-			maxWidth = 300
+			maxWidth = 230
 			format = left
 		}
 		buttonType = {
 			name = "bsm_ea_policy_toggle_button"
-			position = { x = 380 y = 84 }
+			position = { x = 250 y = 82 }
 			quadTextureSprite = "GFX_bsm_ea_btn_202x29"
-			buttonFont = "hoi_16mbs"
+			buttonFont = "bsm_w95_gui__hoi_16mbs__black"
 			text = "BSM_EA_POLICY_TOGGLE"
 			pdx_tooltip = "BSM_EA_POLICY_TOGGLE_TT"
 			clicksound = decisions_ui_button
 		}
+		buttonType = {
+			name = "bsm_ea_action_contribute_reserve_button"
+			position = { x = 530 y = 82 }
+			quadTextureSprite = "GFX_bsm_ea_btn_202x29"
+			buttonFont = "bsm_w95_gui__hoi_16mbs__black"
+			text = "BSM_EA_ACTION_RESERVE"
+			pdx_tooltip = "BSM_EA_ACTION_RESERVE_DESC"
+			clicksound = decisions_ui_button
+		}
 		instantTextboxType = {
 			name = "policy_desc"
-			position = { x = 6 y = 116 }
-			font = "hoi_16mbs"
+			position = { x = 6 y = 114 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[GetEAPolicyDescText]"
-			maxWidth = 790
+			maxWidth = 796
+			maxHeight = 34
 			format = left
 		}
 
 		# アクション
 		containerWindowType = {
 			name = "actions_band"
-			position = { x = 6 y = 152 }
+			position = { x = 6 y = 150 }
 			size = { width = 800 height = 22 }
 			background = { name = "bg" quadTextureSprite = "GFX_bsm_ea_band_blue" }
-			instantTextboxType = { name = "t" position = { x = 10 y = 3 } font = "bsm_16_black" text = "BSM_EA_ACTIONS_HEADER" maxWidth = 780 format = left }
+			instantTextboxType = { name = "t" position = { x = 10 y = 3 } font = "bsm_w95_gui__hoi_16mbs__white" text = "BSM_EA_ACTIONS_HEADER" maxWidth = 780 format = left }
 		}
 		instantTextboxType = {
 			name = "action_target_label"
-			position = { x = 6 y = 180 }
-			font = "hoi_16mbs"
+			position = { x = 6 y = 178 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "BSM_EA_ACTION_TARGET"
 			maxWidth = 80
 			format = left
 		}
 		instantTextboxType = {
 			name = "action_target_value"
-			position = { x = 100 y = 180 }
-			font = "hoi_16mbs"
+			position = { x = 100 y = 178 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[GetEASelectedTargetName]"
-			maxWidth = 400
+			maxWidth = 500
 			format = left
 		}
 		containerWindowType = {
 			name = "target_list_container"
-			position = { x = 6 y = 204 }
-			size = { width = 800 height = 62 }
+			position = { x = 6 y = 202 }
+			size = { width = 800 height = 148 }
 			verticalScrollbar = "right_vertical_slider"
 			vertical_scroll_step = 30
 			smooth_scrolling = yes
@@ -460,7 +516,7 @@ guiTypes = {
 			gridBoxType = {
 				name = "economic_alliance_target_list"
 				position = { x = 4 y = 4 }
-				size = { width = 776 height = 54 }
+				size = { width = 776 height = 140 }
 				slotsize = { width = 776 height = 28 }
 				add_horizontal = no
 				format = "UPPER_LEFT"
@@ -468,12 +524,54 @@ guiTypes = {
 			}
 		}
 
-		buttonType = { name = "bsm_ea_action_oda_button"        position = { x = 6 y = 276 }   quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "hoi_16mbs" text = "BSM_EA_ACTION_ODA"        pdx_tooltip = "BSM_EA_ACTION_ODA_DESC"        clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_ea_action_loan_long_button"  position = { x = 280 y = 276 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "hoi_16mbs" text = "BSM_EA_ACTION_LOAN_LONG"  pdx_tooltip = "BSM_EA_ACTION_LOAN_LONG_DESC"  clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_ea_action_loan_short_button" position = { x = 554 y = 276 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "hoi_16mbs" text = "BSM_EA_ACTION_LOAN_SHORT" pdx_tooltip = "BSM_EA_ACTION_LOAN_SHORT_DESC" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_ea_action_debt_relief_button" position = { x = 6 y = 312 }  quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "hoi_16mbs" text = "BSM_EA_ACTION_DEBT_RELIEF" pdx_tooltip = "BSM_EA_ACTION_DEBT_RELIEF_DESC" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_ea_action_infra_button"      position = { x = 280 y = 312 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "hoi_16mbs" text = "BSM_EA_ACTION_INFRA"      pdx_tooltip = "BSM_EA_ACTION_INFRA_DESC"      clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_ea_action_tech_button"       position = { x = 554 y = 312 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "hoi_16mbs" text = "BSM_EA_ACTION_TECH"       pdx_tooltip = "BSM_EA_ACTION_TECH_DESC"       clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_ea_action_oda_button"         position = { x = 6 y = 360 }   quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_ACTION_ODA"         pdx_tooltip = "BSM_EA_ACTION_ODA_DESC"         clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_ea_action_loan_long_button"   position = { x = 280 y = 360 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_ACTION_LOAN_LONG"   pdx_tooltip = "BSM_EA_ACTION_LOAN_LONG_DESC"   clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_ea_action_loan_short_button"  position = { x = 554 y = 360 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_ACTION_LOAN_SHORT"  pdx_tooltip = "BSM_EA_ACTION_LOAN_SHORT_DESC"  clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_ea_action_debt_relief_button" position = { x = 6 y = 398 }   quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_ACTION_DEBT_RELIEF" pdx_tooltip = "BSM_EA_ACTION_DEBT_RELIEF_DESC" clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_ea_action_infra_button"       position = { x = 280 y = 398 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_ACTION_INFRA"       pdx_tooltip = "BSM_EA_ACTION_INFRA_DESC"       clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_ea_action_tech_button"        position = { x = 554 y = 398 } quadTextureSprite = "GFX_bsm_ea_btn_202x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_ACTION_TECH"        pdx_tooltip = "BSM_EA_ACTION_TECH_DESC"        clicksound = decisions_ui_button }
+
+		instantTextboxType = {
+			name = "actions_hint"
+			position = { x = 8 y = 438 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "BSM_EA_ACTIONS_HINT"
+			maxWidth = 794
+			maxHeight = 52
+			format = left
+		}
+
+		# 未加盟時ガイド（最前面に配置）
+		containerWindowType = {
+			name = "bsm_ea_no_alliance_econ_guide"
+			position = { x = 6 y = 56 }
+			size = { width = 800 height = 434 }
+			background = { name = "Background" quadTextureSprite = "GFX_bsm_ea_inset" }
+
+			containerWindowType = {
+				name = "econ_guide_band"
+				position = { x = 0 y = 0 }
+				size = { width = 800 height = 22 }
+				background = { name = "bg" quadTextureSprite = "GFX_bsm_ea_band_blue" }
+				instantTextboxType = {
+					name = "t"
+					position = { x = 10 y = 3 }
+					font = "bsm_w95_gui__hoi_16mbs__white"
+					text = "BSM_EA_GUIDE_HEADER"
+					maxWidth = 780
+					format = left
+				}
+			}
+			instantTextboxType = {
+				name = "econ_guide_text"
+				position = { x = 18 y = 34 }
+				font = "bsm_w95_gui__hoi_16mbs__black"
+				text = "BSM_EA_ONBOARDING_GUIDE"
+				maxWidth = 764
+				maxHeight = 386
+				format = left
+			}
+		}
 	}
 
 	# =====================================================
@@ -493,7 +591,7 @@ guiTypes = {
 			position = { x = 6 y = 6 }
 			size = { width = 800 height = 22 }
 			background = { name = "bg" quadTextureSprite = "GFX_bsm_ea_band_blue" }
-			instantTextboxType = { name = "t" position = { x = 10 y = 3 } font = "bsm_16_black" text = "BSM_EA_MY_ALLIANCES_HEADER" maxWidth = 780 format = left }
+			instantTextboxType = { name = "t" position = { x = 10 y = 3 } font = "bsm_w95_gui__hoi_16mbs__white" text = "BSM_EA_MY_ALLIANCES_HEADER" maxWidth = 780 format = left }
 		}
 		containerWindowType = {
 			name = "player_alliance_list_container"
@@ -521,10 +619,10 @@ guiTypes = {
 			position = { x = 6 y = 128 }
 			size = { width = 800 height = 22 }
 			background = { name = "bg" quadTextureSprite = "GFX_bsm_ea_band_blue" }
-			instantTextboxType = { name = "t" position = { x = 10 y = 3 } font = "bsm_16_black" text = "BSM_EA_OFFICIALS_HEADER" maxWidth = 780 format = left }
+			instantTextboxType = { name = "t" position = { x = 10 y = 3 } font = "bsm_w95_gui__hoi_16mbs__white" text = "BSM_EA_OFFICIALS_HEADER" maxWidth = 780 format = left }
 		}
-		instantTextboxType = { name = "chair_line"    position = { x = 16 y = 156 } font = "hoi_16mbs" text = "[GetEAChairText]" maxWidth = 780 format = left }
-		instantTextboxType = { name = "diplomat_line" position = { x = 16 y = 178 } font = "hoi_16mbs" text = "[GetEADiplomatText]" maxWidth = 780 format = left }
+		instantTextboxType = { name = "chair_line"    position = { x = 16 y = 156 } font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEAChairText]" maxWidth = 780 format = left }
+		instantTextboxType = { name = "diplomat_line" position = { x = 16 y = 178 } font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEADiplomatText]" maxWidth = 780 format = left }
 
 		# 外交担当の任命
 		containerWindowType = {
@@ -532,12 +630,12 @@ guiTypes = {
 			position = { x = 6 y = 202 }
 			size = { width = 800 height = 22 }
 			background = { name = "bg" quadTextureSprite = "GFX_bsm_ea_band_blue" }
-			instantTextboxType = { name = "t" position = { x = 10 y = 3 } font = "bsm_16_black" text = "BSM_EA_APPOINT_LABEL" maxWidth = 780 format = left }
+			instantTextboxType = { name = "t" position = { x = 10 y = 3 } font = "bsm_w95_gui__hoi_16mbs__white" text = "BSM_EA_APPOINT_LABEL" maxWidth = 780 format = left }
 		}
 		containerWindowType = {
 			name = "appoint_list_container"
 			position = { x = 6 y = 228 }
-			size = { width = 800 height = 62 }
+			size = { width = 800 height = 74 }
 			verticalScrollbar = "right_vertical_slider"
 			vertical_scroll_step = 30
 			smooth_scrolling = yes
@@ -546,7 +644,7 @@ guiTypes = {
 			gridBoxType = {
 				name = "economic_alliance_appoint_list"
 				position = { x = 4 y = 4 }
-				size = { width = 776 height = 54 }
+				size = { width = 776 height = 66 }
 				slotsize = { width = 776 height = 28 }
 				add_horizontal = no
 				format = "UPPER_LEFT"
@@ -555,23 +653,62 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "bsm_ea_assign_diplomat_button"
-			position = { x = 6 y = 300 }
+			position = { x = 6 y = 310 }
 			quadTextureSprite = "GFX_bsm_ea_btn_202x29"
-			buttonFont = "hoi_16mbs"
+			buttonFont = "bsm_w95_gui__hoi_16mbs__black"
 			text = "BSM_EA_ASSIGN_DIPLOMAT"
 			pdx_tooltip = "BSM_EA_ASSIGN_DIPLOMAT_TT"
 			clicksound = decisions_ui_button
 		}
-
-		# 離脱
+		buttonType = {
+			name = "bsm_ea_claim_leadership_button"
+			position = { x = 280 y = 310 }
+			quadTextureSprite = "GFX_bsm_ea_btn_202x29"
+			buttonFont = "bsm_w95_gui__hoi_16mbs__black"
+			text = "BSM_EA_CLAIM_LEADER"
+			pdx_tooltip = "BSM_EA_CLAIM_LEADER_TT"
+			clicksound = decisions_ui_button
+		}
 		buttonType = {
 			name = "bsm_ea_leave_button"
-			position = { x = 6 y = 344 }
+			position = { x = 554 y = 310 }
 			quadTextureSprite = "GFX_bsm_ea_btn_202x29"
-			buttonFont = "hoi_16mbs"
+			buttonFont = "bsm_w95_gui__hoi_16mbs__black"
 			text = "BSM_EA_LEAVE_BUTTON"
 			pdx_tooltip = "BSM_EA_LEAVE_TOOLTIP"
 			clicksound = decisions_ui_button
+		}
+
+		# 外交・加入導線ガイド
+		containerWindowType = {
+			name = "diplomacy_guide_box"
+			position = { x = 6 y = 348 }
+			size = { width = 800 height = 142 }
+			background = { name = "Background" quadTextureSprite = "GFX_bsm_ea_inset" }
+
+			containerWindowType = {
+				name = "diplomacy_guide_band"
+				position = { x = 0 y = 0 }
+				size = { width = 800 height = 22 }
+				background = { name = "bg" quadTextureSprite = "GFX_bsm_ea_band_blue" }
+				instantTextboxType = {
+					name = "t"
+					position = { x = 10 y = 3 }
+					font = "bsm_w95_gui__hoi_16mbs__white"
+					text = "BSM_EA_DIPLOMACY_GUIDE_HEADER"
+					maxWidth = 780
+					format = left
+				}
+			}
+			instantTextboxType = {
+				name = "diplomacy_guide_text"
+				position = { x = 14 y = 30 }
+				font = "bsm_w95_gui__hoi_16mbs__black"
+				text = "BSM_EA_DIPLOMACY_GUIDE"
+				maxWidth = 772
+				maxHeight = 104
+				format = left
+			}
 		}
 	}
 
@@ -591,7 +728,7 @@ guiTypes = {
 			position = { x = 6 y = 6 }
 			size = { width = 800 height = 22 }
 			background = { name = "bg" quadTextureSprite = "GFX_bsm_ea_band_blue" }
-			instantTextboxType = { name = "t" position = { x = 10 y = 3 } font = "bsm_16_black" text = "BSM_EA_RANKING_HEADER" maxWidth = 780 format = left }
+			instantTextboxType = { name = "t" position = { x = 10 y = 3 } font = "bsm_w95_gui__hoi_16mbs__white" text = "BSM_EA_RANKING_HEADER" maxWidth = 780 format = left }
 		}
 		# 列ヘッダー
 		containerWindowType = {
@@ -600,14 +737,14 @@ guiTypes = {
 			size = { width = 800 height = 20 }
 			background = { name = "bg" quadTextureSprite = "GFX_bsm_ea_band_grey" }
 
-			instantTextboxType = { name = "rank_label"  position = { x = 30 y = 1 } font = "hoi_16mbs" text = "BSM_EA_RANK_LABEL"  maxWidth = 50 format = center }
-			instantTextboxType = { name = "name_label"  position = { x = 80 y = 1 } font = "hoi_16mbs" text = "BSM_EA_NAME_LABEL"  maxWidth = 480 format = left }
-			instantTextboxType = { name = "power_label" position = { x = 656 y = 1 } font = "hoi_16mbs" text = "BSM_EA_POWER_LABEL" maxWidth = 120 format = right }
+			instantTextboxType = { name = "rank_label"  position = { x = 30 y = 1 } font = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_RANK_LABEL"  maxWidth = 50 format = center }
+			instantTextboxType = { name = "name_label"  position = { x = 80 y = 1 } font = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_NAME_LABEL"  maxWidth = 480 format = left }
+			instantTextboxType = { name = "power_label" position = { x = 656 y = 1 } font = "bsm_w95_gui__hoi_16mbs__black" text = "BSM_EA_POWER_LABEL" maxWidth = 120 format = right }
 		}
 		containerWindowType = {
 			name = "ranking_container"
 			position = { x = 6 y = 54 }
-			size = { width = 800 height = 438 }
+			size = { width = 800 height = 364 }
 			verticalScrollbar = "right_vertical_slider"
 			vertical_scroll_step = 30
 			smooth_scrolling = yes
@@ -616,11 +753,48 @@ guiTypes = {
 			gridboxType = {
 				name = "economic_alliance_ranking_list"
 				position = { x = 4 y = 4 }
-				size = { width = 776 height = 430 }
+				size = { width = 776 height = 356 }
 				slotsize = { width = 772 height = 30 }
 				add_horizontal = no
 				format = "UPPER_LEFT"
 				max_slots_horizontal = 1
+			}
+		}
+
+		# 選択中経済圏への対抗・加盟バー
+		containerWindowType = {
+			name = "ranking_action_bar"
+			position = { x = 6 y = 424 }
+			size = { width = 800 height = 66 }
+			background = { name = "Background" quadTextureSprite = "GFX_bsm_ea_inset" }
+
+			instantTextboxType = {
+				name = "rival_selected_text"
+				position = { x = 14 y = 14 }
+				font = "bsm_w95_gui__hoi_16mbs__black"
+				text = "[GetEARivalSelectedText]"
+				maxWidth = 340
+				maxHeight = 40
+				format = left
+				fixedsize = yes
+			}
+			buttonType = {
+				name = "bsm_ea_ranking_join_button"
+				position = { x = 364 y = 18 }
+				quadTextureSprite = "GFX_bsm_ea_btn_202x29"
+				buttonFont = "bsm_w95_gui__hoi_16mbs__black"
+				text = "BSM_EA_RANKING_JOIN"
+				pdx_tooltip = "BSM_EA_RANKING_JOIN_TT"
+				clicksound = decisions_ui_button
+			}
+			buttonType = {
+				name = "bsm_ea_rival_tariff_button"
+				position = { x = 580 y = 18 }
+				quadTextureSprite = "GFX_bsm_ea_btn_202x29"
+				buttonFont = "bsm_w95_gui__hoi_16mbs__black"
+				text = "BSM_EA_RIVAL_TARIFF"
+				pdx_tooltip = "BSM_EA_RIVAL_TARIFF_TT"
+				clicksound = decisions_ui_button
 			}
 		}
 	}
@@ -643,16 +817,15 @@ guiTypes = {
 			size = { width = 798 height = 20 }
 			background = { name = "bg" quadTextureSprite = "GFX_bsm_ea_band_grey" }
 
-			instantTextboxType = { name = "nc_hdr_flag"      position = { x = 6 y = 1 }   font = "hoi_16mbs" text = "" maxWidth = 30 }
-			instantTextboxType = { name = "nc_hdr_currency"  position = { x = 38 y = 1 }  font = "hoi_16mbs" text = "" maxWidth = 62 }
-			instantTextboxType = { name = "nc_hdr_name"      position = { x = 102 y = 1 } font = "hoi_16mbs" text = "NC_COL_COUNTRY" maxWidth = 128 }
-			instantTextboxType = { name = "nc_hdr_rate"      position = { x = 232 y = 1 } font = "hoi_16mbs" text = "NC_COL_RATE" maxWidth = 62 format = right }
-			instantTextboxType = { name = "nc_hdr_rel"       position = { x = 298 y = 1 } font = "hoi_16mbs" text = "NC_COL_REL" maxWidth = 62 format = right }
-			instantTextboxType = { name = "nc_hdr_delta"     position = { x = 364 y = 1 } font = "hoi_16mbs" text = "NC_COL_DELTA" maxWidth = 58 format = center }
-			instantTextboxType = { name = "nc_hdr_crisis"    position = { x = 426 y = 1 } font = "hoi_16mbs" text = "NC_COL_CRISIS" maxWidth = 78 format = center }
-			instantTextboxType = { name = "nc_hdr_investment" position = { x = 508 y = 1 } font = "hoi_16mbs" text = "NC_COL_INVESTMENT" maxWidth = 76 format = center }
-			instantTextboxType = { name = "nc_hdr_reserve"   position = { x = 588 y = 1 } font = "hoi_16mbs" text = "NC_COL_RESERVE_SUPPORT" maxWidth = 78 format = center }
-			instantTextboxType = { name = "nc_hdr_union"     position = { x = 670 y = 1 } font = "hoi_16mbs" text = "NC_COL_CURRENCY_UNION" maxWidth = 108 format = center }
+			instantTextboxType = { name = "nc_hdr_currency"   position = { x = 10 y = 1 }  font = "bsm_w95_gui__hoi_16mbs__black" text = "NC_COL_CURRENCY"         maxWidth = 68  maxHeight = 18 format = left   fixedsize = yes }
+			instantTextboxType = { name = "nc_hdr_name"       position = { x = 80 y = 1 }  font = "bsm_w95_gui__hoi_16mbs__black" text = "NC_COL_COUNTRY"          maxWidth = 138 maxHeight = 18 format = left   fixedsize = yes }
+			instantTextboxType = { name = "nc_hdr_rate"       position = { x = 220 y = 1 } font = "bsm_w95_gui__hoi_16mbs__black" text = "NC_COL_RATE"             maxWidth = 76  maxHeight = 18 format = right  fixedsize = yes }
+			instantTextboxType = { name = "nc_hdr_rel"        position = { x = 300 y = 1 } font = "bsm_w95_gui__hoi_16mbs__black" text = "NC_COL_REL"              maxWidth = 84  maxHeight = 18 format = right  fixedsize = yes }
+			instantTextboxType = { name = "nc_hdr_delta"      position = { x = 388 y = 1 } font = "bsm_w95_gui__hoi_16mbs__black" text = "NC_COL_DELTA"            maxWidth = 60  maxHeight = 18 format = center fixedsize = yes }
+			instantTextboxType = { name = "nc_hdr_crisis"     position = { x = 450 y = 1 } font = "bsm_w95_gui__hoi_16mbs__black" text = "NC_COL_CRISIS"           maxWidth = 60  maxHeight = 18 format = center fixedsize = yes }
+			instantTextboxType = { name = "nc_hdr_investment" position = { x = 512 y = 1 } font = "bsm_w95_gui__hoi_16mbs__black" text = "NC_COL_INVESTMENT"       maxWidth = 84  maxHeight = 18 format = center fixedsize = yes }
+			instantTextboxType = { name = "nc_hdr_reserve"    position = { x = 598 y = 1 } font = "bsm_w95_gui__hoi_16mbs__black" text = "NC_COL_RESERVE_SUPPORT"  maxWidth = 84  maxHeight = 18 format = center fixedsize = yes pdx_tooltip = "NC_COL_RESERVE_SUPPORT_TT" }
+			instantTextboxType = { name = "nc_hdr_union"      position = { x = 684 y = 1 } font = "bsm_w95_gui__hoi_16mbs__black" text = "NC_COL_CURRENCY_UNION"   maxWidth = 82  maxHeight = 18 format = center fixedsize = yes }
 		}
 
 		# レートリスト (スクロール可能)
@@ -667,7 +840,7 @@ guiTypes = {
 			background = { name = "Background" quadTextureSprite = "GFX_bsm_ea_inset" }
 			gridboxType = {
 				name = "nc_rate_list"
-				position = { x = 6 y = 6 }
+				position = { x = 4 y = 6 }
 				size = { width = 782 height = 358 }
 				slotsize = { width = 780 height = 40 }
 				max_slots_horizontal = 1
@@ -677,17 +850,17 @@ guiTypes = {
 		}
 
 		# 表示モード (同盟 / 世界 / 危機 / 投資候補) と地域フィルタ
-		buttonType = { name = "bsm_nc_filter_alliance_button"   position = { x = 6 y = 410 }   quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "hoi_16mbs" text = "NC_TAB_FILTER_ALLIANCE" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_nc_filter_world_button"      position = { x = 94 y = 410 }  quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "hoi_16mbs" text = "NC_TAB_FILTER_WORLD" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_nc_filter_crisis_button"     position = { x = 182 y = 410 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "hoi_16mbs" text = "NC_TAB_FILTER_CRISIS" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_nc_filter_investment_button" position = { x = 270 y = 410 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "hoi_16mbs" text = "NC_TAB_FILTER_INVESTMENT" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_nc_filter_asia_button"     position = { x = 6 y = 450 }   quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "hoi_16mbs" text = "NC_TAB_FILTER_ASIA" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_nc_filter_europe_button"   position = { x = 94 y = 450 }  quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "hoi_16mbs" text = "NC_TAB_FILTER_EUROPE" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_nc_filter_namerica_button" position = { x = 182 y = 450 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "hoi_16mbs" text = "NC_TAB_FILTER_NAMERICA" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_nc_filter_samerica_button" position = { x = 270 y = 450 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "hoi_16mbs" text = "NC_TAB_FILTER_SAMERICA" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_nc_filter_africa_button"   position = { x = 358 y = 450 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "hoi_16mbs" text = "NC_TAB_FILTER_AFRICA" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_nc_filter_meast_button"    position = { x = 446 y = 450 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "hoi_16mbs" text = "NC_TAB_FILTER_MEAST" clicksound = decisions_ui_button }
-		buttonType = { name = "bsm_nc_filter_oceania_button"  position = { x = 534 y = 450 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "hoi_16mbs" text = "NC_TAB_FILTER_OCEANIA" clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_nc_filter_alliance_button"   position = { x = 6 y = 410 }   quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "NC_TAB_FILTER_ALLIANCE" pdx_tooltip = "NC_TAB_FILTER_ALLIANCE_TT" clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_nc_filter_world_button"      position = { x = 94 y = 410 }  quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "NC_TAB_FILTER_WORLD" pdx_tooltip = "NC_TAB_FILTER_WORLD_TT" clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_nc_filter_crisis_button"     position = { x = 182 y = 410 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "NC_TAB_FILTER_CRISIS" pdx_tooltip = "NC_TAB_FILTER_CRISIS_TT" clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_nc_filter_investment_button" position = { x = 270 y = 410 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "NC_TAB_FILTER_INVESTMENT" pdx_tooltip = "NC_TAB_FILTER_INVESTMENT_TT" clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_nc_filter_asia_button"     position = { x = 6 y = 450 }   quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "NC_TAB_FILTER_ASIA" pdx_tooltip = "NC_TAB_FILTER_ASIA_TT" clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_nc_filter_europe_button"   position = { x = 94 y = 450 }  quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "NC_TAB_FILTER_EUROPE" pdx_tooltip = "NC_TAB_FILTER_EUROPE_TT" clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_nc_filter_namerica_button" position = { x = 182 y = 450 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "NC_TAB_FILTER_NAMERICA" pdx_tooltip = "NC_TAB_FILTER_NAMERICA_TT" clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_nc_filter_samerica_button" position = { x = 270 y = 450 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "NC_TAB_FILTER_SAMERICA" pdx_tooltip = "NC_TAB_FILTER_SAMERICA_TT" clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_nc_filter_africa_button"   position = { x = 358 y = 450 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "NC_TAB_FILTER_AFRICA" pdx_tooltip = "NC_TAB_FILTER_AFRICA_TT" clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_nc_filter_meast_button"    position = { x = 446 y = 450 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "NC_TAB_FILTER_MEAST" pdx_tooltip = "NC_TAB_FILTER_MEAST_TT" clicksound = decisions_ui_button }
+		buttonType = { name = "bsm_nc_filter_oceania_button"  position = { x = 534 y = 450 } quadTextureSprite = "GFX_bsm_ea_btn_83x29" buttonFont = "bsm_w95_gui__hoi_16mbs__black" text = "NC_TAB_FILTER_OCEANIA" pdx_tooltip = "NC_TAB_FILTER_OCEANIA_TT" clicksound = decisions_ui_button }
 	}
 
 	# =====================================================
@@ -725,35 +898,52 @@ guiTypes = {
 		}
 		instantTextboxType = {
 			name = "legend_member_name"
-			position = { x = 20 y = 4 }
-			font = "hoi_16mbs"
+			position = { x = 18 y = 4 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[THIS.GetFlag] [THIS.GetAdjective]"
-			maxWidth = 124
+			maxWidth = 172
+			maxHeight = 20
 			format = left
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "legend_member_seats"
-			position = { x = 148 y = 4 }
-			font = "hoi_16mbs"
-			text = "[?bsm_ea_member_seats|Y0]"
-			maxWidth = 44
+			position = { x = 192 y = 4 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "[?bsm_ea_member_seats|0Y]"
+			maxWidth = 34
+			maxHeight = 20
 			format = center
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		iconType = {
 			name = "bsm_ea_legend_bar"
-			position = { x = 196 y = 7 }
+			position = { x = 230 y = 6 }
 			spriteType = "GFX_bsm_ea_influence_bar"
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "legend_member_influence"
-			position = { x = 300 y = 4 }
-			font = "hoi_16mbs"
-			text = "[?bsm_ea_influence_pct|Y0]%"
-			maxWidth = 44
+			position = { x = 314 y = 4 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "[?bsm_ea_influence_pct|0Y]"
+			maxWidth = 32
+			maxHeight = 20
 			format = right
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "legend_member_pct"
+			position = { x = 350 y = 4 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "%"
+			maxWidth = 12
+			maxHeight = 20
+			format = left
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 	}
@@ -775,7 +965,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "alliance_name"
 			position = { x = 12 y = 7 }
-			font = "hoi_16mbs"
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[THIS.GetFlag] [THIS.GetEAName]"
 			maxWidth = 480
 			format = left
@@ -784,8 +974,8 @@ guiTypes = {
 		instantTextboxType = {
 			name = "alliance_members"
 			position = { x = 536 y = 7 }
-			font = "hoi_16mbs"
-			text = "[?bsm_ea_mem_count|Y0] 国"
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "[?bsm_ea_mem_count|0Y] 国"
 			maxWidth = 80
 			format = center
 			alwaystransparent = yes
@@ -793,8 +983,8 @@ guiTypes = {
 		instantTextboxType = {
 			name = "alliance_power"
 			position = { x = 646 y = 7 }
-			font = "hoi_16mbs"
-			text = "[?bsm_ea_total_power|Y0]"
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "[?bsm_ea_total_power|0Y]"
 			maxWidth = 120
 			format = right
 			alwaystransparent = yes
@@ -815,14 +1005,14 @@ guiTypes = {
 			size = { x = 776 y = 30 }
 			pdx_tooltip = "BSM_EA_MEMBER_TOOLTIP"
 		}
-		instantTextboxType = { name = "member_name"      position = { x = 12 y = 7 }  font = "hoi_16mbs" text = "[THIS.GetFlag] [THIS.GetAdjective]" maxWidth = 310 format = left alwaystransparent = yes }
-		instantTextboxType = { name = "member_seats"     position = { x = 330 y = 7 } font = "hoi_16mbs" text = "[?bsm_ea_member_seats|Y0]" maxWidth = 90 format = left alwaystransparent = yes }
-		instantTextboxType = { name = "member_influence" position = { x = 440 y = 7 } font = "hoi_16mbs" text = "[?bsm_ea_influence_pct|Y0]%" maxWidth = 90 format = left alwaystransparent = yes }
-		instantTextboxType = { name = "member_power"     position = { x = 540 y = 7 } font = "hoi_16mbs" text = "[?bsm_ea_member_power|Y0]" maxWidth = 100 format = left alwaystransparent = yes }
-		instantTextboxType = { name = "member_role"      position = { x = 650 y = 7 } font = "hoi_16mbs" text = "[GetEAMemberRoleBadge]" maxWidth = 120 format = left alwaystransparent = yes }
+		instantTextboxType = { name = "member_name"      position = { x = 12 y = 7 }  font = "bsm_w95_gui__hoi_16mbs__black" text = "[THIS.GetFlag] [THIS.GetAdjective]" maxWidth = 310 format = left alwaystransparent = yes }
+		instantTextboxType = { name = "member_seats"     position = { x = 330 y = 7 } font = "bsm_w95_gui__hoi_16mbs__black" text = "[?bsm_ea_member_seats|0Y]" maxWidth = 90 format = left alwaystransparent = yes }
+		instantTextboxType = { name = "member_influence" position = { x = 440 y = 7 } font = "bsm_w95_gui__hoi_16mbs__black" text = "[?bsm_ea_influence_pct|0Y] %" maxWidth = 90 format = left alwaystransparent = yes }
+		instantTextboxType = { name = "member_power"     position = { x = 540 y = 7 } font = "bsm_w95_gui__hoi_16mbs__black" text = "[?bsm_ea_member_power|0Y]" maxWidth = 100 format = left alwaystransparent = yes }
+		instantTextboxType = { name = "member_role"      position = { x = 650 y = 7 } font = "bsm_w95_gui__hoi_16mbs__black" text = "[GetEAMemberRoleBadge]" maxWidth = 120 format = left alwaystransparent = yes }
 	}
 
-	# Entry: ターゲット/任命選択行 (width=256)
+	# Entry: ターゲット/任命選択行 (width=776)
 	containerWindowType = {
 		name = "economic_alliance_target_entry"
 		position = { x = 0 y = 0 }
@@ -839,22 +1029,74 @@ guiTypes = {
 		instantTextboxType = {
 			name = "target_name"
 			position = { x = 10 y = 6 }
-			font = "hoi_16mbs"
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[THIS.GetFlag] [THIS.GetAdjective]"
-			maxWidth = 758
+			maxWidth = 230
+			maxHeight = 20
+			fixedsize = yes
 			format = left
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "target_uc"
+			position = { x = 246 y = 6 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "UC:[?Unified_Currency|0Y]"
+			maxWidth = 115
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "target_trust"
+			position = { x = 368 y = 6 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "信頼:[?bsm_ea_trust|0]"
+			maxWidth = 95
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "target_crisis"
+			position = { x = 470 y = 6 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "[GetEAMemberCrisisTag]"
+			maxWidth = 150
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "target_role"
+			position = { x = 630 y = 6 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "[GetEAMemberRoleBadge]"
+			maxWidth = 136
+			maxHeight = 20
+			fixedsize = yes
+			format = right
 			alwaystransparent = yes
 		}
 	}
 
-	# Entry: ランキング行 (width=772, 順位メダル付き)
+	# Entry: ランキング行 (width=772, 順位メダル付き・クリックで選択可能)
 	containerWindowType = {
 		name = "economic_alliance_ranking_entry"
 		position = { x = 0 y = 0 }
 		size = { width = 772 height = 30 }
 		clipping = yes
 
-		background = { name = "Background" quadTextureSprite = "GFX_bsm_ea_row" }
+		buttonType = {
+			name = "bsm_ea_ranking_entry_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_bsm_ea_row"
+			size = { x = 772 y = 30 }
+			pdx_tooltip = "BSM_EA_RANKING_TOOLTIP"
+		}
 		iconType = {
 			name = "rank_medal"
 			position = { x = 6 y = 6 }
@@ -864,8 +1106,8 @@ guiTypes = {
 		instantTextboxType = {
 			name = "rank"
 			position = { x = 30 y = 6 }
-			font = "hoi_16mbs"
-			text = "[?bsm_ea_rank|Y0]"
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "[?bsm_ea_rank|0Y]"
 			maxWidth = 50
 			format = center
 			alwaystransparent = yes
@@ -873,7 +1115,7 @@ guiTypes = {
 		instantTextboxType = {
 			name = "name"
 			position = { x = 80 y = 6 }
-			font = "hoi_16mbs"
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[THIS.GetFlag] [THIS.GetEAName]"
 			maxWidth = 540
 			format = left
@@ -883,8 +1125,8 @@ guiTypes = {
 		instantTextboxType = {
 			name = "power"
 			position = { x = 632 y = 6 }
-			font = "hoi_16mbs"
-			text = "[?bsm_ea_total_power|Y0]"
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "[?bsm_ea_total_power|0Y]"
 			maxWidth = 120
 			format = right
 			alwaystransparent = yes
@@ -907,69 +1149,127 @@ guiTypes = {
 			size = { x = 780 y = 40 }
 			pdx_tooltip = "nc_relrate_tooltip"
 		}
-		iconType = {
-			name = "nc_entry_flag"
-			position = { x = 4 y = 8 }
-			spriteType = "GFX_text_resource_unity"
-			scale = 0.5
-			alwaystransparent = yes
-		}
 		instantTextboxType = {
 			name = "nc_entry_icon"
-			position = { x = 38 y = 6 }
-			font = "bsm_24_blk"
+			position = { x = 6 y = 2 }
+			font = "bsm_w95_gui__hoi_18mbs__black"
 			text = "[THIS.GetNCIcon]"
-			maxWidth = 58
-			maxHeight = 40
+			maxWidth = 68
+			maxHeight = 20
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "nc_entry_tier"
-			position = { x = 38 y = 24 }
-			font = "hoi_16mbs"
+			position = { x = 6 y = 22 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[THIS.GetNCTier]"
-			maxWidth = 58
+			maxWidth = 68
+			maxHeight = 18
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "nc_entry_name"
-			position = { x = 102 y = 10 }
-			font = "hoi_16mbs"
+			position = { x = 76 y = 10 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[THIS.GetFlag] [THIS.GetAdjective]"
-			maxWidth = 128
+			maxWidth = 138
+			maxHeight = 20
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "nc_entry_rate"
-			position = { x = 232 y = 10 }
-			font = "hoi_16mbs"
+			position = { x = 216 y = 10 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[?bsm_nc_rate|2]"
-			maxWidth = 62
+			maxWidth = 76
+			maxHeight = 20
 			format = right
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "nc_entry_rel"
-			position = { x = 298 y = 10 }
-			font = "hoi_16mbs"
+			position = { x = 296 y = 10 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[?bsm_nc_rel_rate|3]"
-			maxWidth = 62
+			maxWidth = 84
+			maxHeight = 20
 			format = right
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextboxType = {
 			name = "nc_entry_delta"
-			position = { x = 364 y = 10 }
-			font = "hoi_16mbs"
+			position = { x = 384 y = 10 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
 			text = "[?bsm_nc_rate_delta|2+]"
-			maxWidth = 58
+			maxWidth = 60
+			maxHeight = 20
 			format = center
+			fixedsize = yes
 			alwaystransparent = yes
 		}
-		instantTextboxType = { name = "nc_entry_crisis" position = { x = 426 y = 10 } font = "hoi_16mbs" text = "NC_ENTRY_CRISIS" maxWidth = 78 format = center alwaystransparent = yes }
-		instantTextboxType = { name = "nc_entry_investment" position = { x = 508 y = 10 } font = "hoi_16mbs" text = "[?bsm_ea_investment_need_score|0]" maxWidth = 76 format = center alwaystransparent = yes }
-		instantTextboxType = { name = "nc_entry_reserve_yes" position = { x = 588 y = 10 } font = "hoi_16mbs" text = "NC_RESERVE_SUPPORT_AVAILABLE" maxWidth = 78 format = center alwaystransparent = yes }
-		instantTextboxType = { name = "nc_entry_reserve_no" position = { x = 588 y = 10 } font = "hoi_16mbs" text = "NC_RESERVE_SUPPORT_UNAVAILABLE" maxWidth = 78 format = center alwaystransparent = yes }
-		instantTextboxType = { name = "nc_entry_union" position = { x = 670 y = 4 } font = "hoi_16mbs" text = "NC_ENTRY_CURRENCY_UNION" maxWidth = 108 maxHeight = 36 format = center alwaystransparent = yes }
+		instantTextboxType = {
+			name = "nc_entry_crisis"
+			position = { x = 446 y = 4 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "NC_ENTRY_CRISIS"
+			maxWidth = 60
+			maxHeight = 36
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "nc_entry_investment"
+			position = { x = 508 y = 10 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "[?bsm_ea_investment_need_score|0]"
+			maxWidth = 84
+			maxHeight = 20
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "nc_entry_reserve_yes"
+			position = { x = 594 y = 2 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "NC_RESERVE_SUPPORT_AVAILABLE"
+			maxWidth = 84
+			maxHeight = 36
+			format = center
+			vertical_alignment = center
+			fixedsize = yes
+			pdx_tooltip = "NC_RESERVE_SUPPORT_YES_TT"
+			pdx_tooltip_delayed = "NC_RESERVE_SUPPORT_DELAYED_TT"
+		}
+		instantTextboxType = {
+			name = "nc_entry_reserve_no"
+			position = { x = 594 y = 2 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "NC_RESERVE_SUPPORT_UNAVAILABLE"
+			maxWidth = 84
+			maxHeight = 36
+			format = center
+			vertical_alignment = center
+			fixedsize = yes
+			pdx_tooltip = "NC_RESERVE_SUPPORT_NO_TT"
+			pdx_tooltip_delayed = "NC_RESERVE_SUPPORT_DELAYED_TT"
+		}
+		instantTextboxType = {
+			name = "nc_entry_union"
+			position = { x = 680 y = 4 }
+			font = "bsm_w95_gui__hoi_16mbs__black"
+			text = "NC_ENTRY_CURRENCY_UNION"
+			maxWidth = 82
+			maxHeight = 36
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
 	}
 }

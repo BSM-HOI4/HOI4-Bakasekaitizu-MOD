@@ -193,3 +193,34 @@ defined_text = {
 	}
 	text = { trigger = { always = yes } localization_key = nc_union_status_none }
 }
+
+# --- 準備金支援 状態・不可理由 (Tab5 ツールチップ用) ---
+defined_text = {
+	name = GetNCReserveSupportStatus
+	text = {
+		trigger = { check_variable = { bsm_nc_gui_reserve_support = 1 } }
+		localization_key = NC_RESERVE_STATUS_YES
+	}
+	text = { trigger = { always = yes } localization_key = NC_RESERVE_STATUS_NO }
+}
+
+defined_text = {
+	name = GetNCReserveNoReason
+	text = {
+		trigger = {
+			NOT = { has_variable = bsm_ea_sphere }
+		}
+		localization_key = NC_RESERVE_NO_NOT_MEMBER
+	}
+	text = {
+		trigger = {
+			NOT = { check_variable = { bsm_nc_stability < 30 } }
+			NOT = { check_variable = { Unified_Currency < 0 } }
+		}
+		localization_key = NC_RESERVE_NO_NOT_CRISIS
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = NC_RESERVE_NO_LOW_RESERVE
+	}
+}

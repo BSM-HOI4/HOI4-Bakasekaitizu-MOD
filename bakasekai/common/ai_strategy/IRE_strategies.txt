@@ -1,0 +1,108 @@
+IRE_balanced_atlantic_diplomacy = {
+  allowed = {
+    original_tag = IRE
+  }
+  enable = {
+    OR = {
+      country_exists = LON
+      country_exists = GBR
+    }
+    NOT = {
+      has_war_with = LON
+      has_war_with = GBR
+    }
+  }
+  abort = {
+    OR = {
+      has_war_with = LON
+      has_war_with = GBR
+    }
+  }
+  ai_strategy = {
+    type = befriend
+    id = "LON"
+    value = 30
+  }
+  ai_strategy = {
+    type = befriend
+    id = "GBR"
+    value = 25
+  }
+  ai_strategy = {
+    type = befriend
+    id = "CAN"
+    value = 25
+  }
+}
+
+IRE_guard_celtic_sea = {
+  allowed = {
+    original_tag = IRE
+  }
+  enable = {
+    OR = {
+      has_global_flag = bsm_fe_crisis_active
+      has_global_flag = bsm_fe_first_awakened
+      has_war = yes
+      date > 1946.1.1
+    }
+  }
+  abort = {
+    is_subject = yes
+    has_war = no
+    NOT = { has_global_flag = bsm_fe_crisis_active }
+    NOT = { has_global_flag = bsm_fe_first_awakened }
+  }
+  ai_strategy = {
+    type = garrison
+    value = 35
+  }
+}
+
+IRE_emerald_defense_posture = {
+  allowed = { original_tag = IRE }
+  enable = {
+    original_tag = IRE
+  }
+  abort = { always = no }
+
+  ai_strategy = { type = role_ratio id = infantry value = 75 }
+  ai_strategy = { type = role_ratio id = garrison value = 25 }
+  ai_strategy = { type = role_ratio id = armor value = -50 }
+  ai_strategy = { type = unit_ratio id = screen_ship value = 35 }
+  ai_strategy = { type = unit_ratio id = fighter value = 45 }
+  ai_strategy = { type = unit_ratio id = convoy value = 20 }
+  ai_strategy = { type = area_priority id = UK value = 115 }
+  ai_strategy = { type = area_priority id = english_channel_canal value = 75 }
+}
+
+IRE_reconciliation_route_strategy = {
+  allowed = { original_tag = IRE }
+  enable = {
+    original_tag = IRE
+    has_completed_focus = IRE_cw_london_dublin_reconciliation
+    NOT = {
+      has_war_with = LON
+      has_war_with = GBR
+    }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = befriend id = "LON" value = 45 }
+  ai_strategy = { type = support id = "LON" value = 35 }
+  ai_strategy = { type = befriend id = "GBR" value = 40 }
+  ai_strategy = { type = support id = "GBR" value = 30 }
+}
+
+IRE_nonaligned_atlantic_route_strategy = {
+  allowed = { original_tag = IRE }
+  enable = {
+    original_tag = IRE
+    has_completed_focus = IRE_cw_nonaligned_atlantic_league
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = befriend id = "CAN" value = 55 }
+  ai_strategy = { type = befriend id = "USA" value = 50 }
+  ai_strategy = { type = garrison value = 45 }
+}

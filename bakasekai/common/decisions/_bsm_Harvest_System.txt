@@ -1,299 +1,527 @@
-# bsm_food_reform = {
-# 	Research_in_agriculture_and_forestry = {
-# 		cost = 40
-# 		days_remove = 60
-# 		fire_only_once = yes
-# 		modifier = {
-# 			research_speed_factor = -0.05
-# 		}
-# 		ai_will_do = {
-# 			factor = 10000
-# 		}
-# 		remove_effect = {
-# 			add_political_power = 60
-# 			set_country_flag = HS_AF
-# 		}
-# 	}
-# 	Research_of_new_farming_methods = {
-# 		cost = 60
-# 		days_remove = 60
-# 		fire_only_once = yes
-# 		modifier = {
-# 			research_speed_factor = -0.05
-# 		}
-# 		visible = {
-# 			has_country_flag = HS_AF
-# 		}
-# 		ai_will_do = {
-# 			factor = 10000
-# 		}
-# 		remove_effect = {
-# 			add_political_power = 60
-# 			set_country_flag = HS_NFM
-# 		}
-# 	}
-# 	Introduction_of_new_farming_methods = {
-# 		cost = 120
-# 		fire_only_once = yes
-# 		visible = {
-# 			AND = {
-# 				has_country_flag = HS_NFM
-# 			}
-# 		}
-# 		ai_will_do = {
-# 			factor = 100
-# 		}
-# 		remove_effect = {
-# 			add_political_power = 60
-# 			country_event = {
-# 				id = bsm_HS.1
-# 			}
-# 		}
-# 	}
-# 	Negotiations_with_relevant_ministries = {
-# 		cost = 220
-# 		visible = {
-# 			AND = {
-# 				has_country_flag = HS_NFM
-# 				has_country_flag = HS_START
-# 				has_country_flag = HS_START_EVENT
-# 			}
-# 		}
-# 		# days_mission_timeout = 14
-# 		complete_effect = {
-# 			HS_Yield_calculation = yes
-# 			HS_Fishing_calculation = yes
-# 			country_event = {
-# 				id = bsm_HS.3
-# 			}
-# 		}
-# 		days_remove = 365
-# 	}
-# 	Establishment_of_agricultural_research_centres = {
-# 		cost = 120
-# 		days_remove = 120
-# 		fire_only_once = yes
-# 		modifier = {
-# 			research_speed_factor = -0.05
-# 			production_speed_buildings_factor = -0.05
-# 		}
-# 		ai_will_do = {
-# 			factor = 100
-# 		}
-# 		visible = {
-# 			has_country_flag = HS_AF
-# 		}
-# 		remove_effect = {
-# 			add_political_power = 100
-# 		}
-		
-# 	}
-# 	Fertiliser_production = {
-# 		cost = 120
-# 		days_remove = 120
-# 		visible = {
-# 			has_country_flag = HS_AF
-# 		}
-# 		ai_will_do = {
-# 			factor = 100
-# 		}
-# 		modifier = {
-# 			industrial_capacity_factory = -0.05
-# 		}
-# 		remove_effect = {
-# 			if = {
-# 				limit = {
-# 					has_idea = HS_Fertilizers_1
-# 				}
-# 				hidden_effect = {
-# 					add_to_variable = {
-# 						ROOT.HS_farm_dev^6 = 10
-# 					}
-# 				}
-# 				add_political_power = 100
-# 			}
-# 			else_if = {
-# 				limit = {
-# 					has_idea = HS_Fertilizers_2
-# 				}
-# 				hidden_effect = {
-# 					add_to_variable = {
-# 						ROOT.HS_farm_dev^6 = 15
-# 					}
-# 				}
-# 				add_political_power = 100
-# 			}
-# 			else_if = {
-# 				limit = {
-# 					has_idea = HS_Fertilizers_3
-# 				}
-# 				hidden_effect = {
-# 					add_to_variable = {
-# 						ROOT.HS_farm_dev^6 = 20
-# 					}
-# 				}
-# 				add_political_power = 100
-# 			}
-# 			else_if = {
-# 				limit = {
-# 					has_idea = HS_Fertilizers_4
-# 				}
-# 				hidden_effect = {
-# 					add_to_variable = {
-# 						ROOT.HS_farm_dev^6 = 25
-# 					}
-# 				}
-# 				add_political_power = 100
-# 			}
-# 			else = {
-# 				add_political_power = 100
-# 				add_ideas = {
-# 					HS_Fertilizers_1
-# 				}
-# 			}
-# 		}
-# 	}
-# 	Fertiliser_research_1 = {
-# 		cost = 120
-# 		visible = {
-# 			has_idea = HS_Fertilizers_1
-# 		}
-# 		days_remove = 80
-# 		ai_will_do = {
-# 			factor = 100
-# 		}
-# 		modifier = {
-# 			research_speed_factor = -0.05
-# 		}
-# 		remove_effect = {
-# 			swap_ideas = {
-# 				remove_idea = HS_Fertilizers_1
-# 				add_idea = HS_Fertilizers_2
-# 			}
-# 		}
-# 	}
-# 	Fertiliser_research_2 = {
-# 		cost = 120
-# 		visible = {
-# 			has_idea = HS_DARC
-# 			has_idea = HS_Fertilizers_2
-# 		}
-# 		ai_will_do = {
-# 			factor = 100
-# 		}
-# 		days_remove = 120
-# 		modifier = {
-# 			research_speed_factor = -0.05
-# 		}
-# 		remove_effect = {
-# 			swap_ideas = {
-# 				remove_idea = HS_Fertilizers_2
-# 				add_idea = HS_Fertilizers_3
-# 			}
-# 		}
-# 	}
-# 	Fertiliser_research_3 = {
-# 		cost = 120
-# 		visible = {
-# 			has_idea = HS_Fertilizers_3
-# 		}
-# 		days_remove = 120
-# 		modifier = {
-# 			research_speed_factor = -0.05
-# 		}
-# 		ai_will_do = {
-# 			factor = 100
-# 		}
-# 		remove_effect = {
-# 			swap_ideas = {
-# 				remove_idea = HS_Fertilizers_3
-# 				add_idea = HS_Fertilizers_4
-# 			}
-# 		}
-# 	}
-# }
+bsm_food_reform = {
+	Research_in_agriculture_and_forestry = {
+		icon = generic_research
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		visible = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+		}
+		modifier = {
+			research_speed_factor = -0.03
+		}
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				factor = 0
+				has_political_power < 100
+			}
+		}
+		remove_effect = {
+			set_country_flag = HS_AF
+			add_stability = 0.01
+			hidden_effect = {
+				bsm_harvest_recalculate_forecasts = yes
+			}
+		}
+	}
 
-# bsm_Harvest_develop = {
-# 	random_state_farm_dev = {
-# 		cost = 60
-# 		days_remove = 30
-# 		modifier = {
-# 			consumer_goods_factor = 0.01
-# 		}
-# 		ai_will_do = {
-# 			factor = 100
-# 		}
-# 		visible = {
-# 			AND = {
-# 				has_country_flag = HS_dev
-# 				var:HS_farm_dev^7 = {
-# 					check_variable = {
-# 						HS_nomal_farm < 8
-# 					}
-# 				}
-# 			}
-# 		}
-# 		complete_effect = {
-# 			clr_country_flag = HS_dev
-# 		}
-# 		remove_effect = {
-# 			add_political_power = 30
-# 			var:HS_farm_dev^7 = {
-# 				add_to_variable = {
-# 					HS_nomal_farm = 1
-# 				}
-# 				add_to_variable = {
-# 					HS_farmland = 1
-# 				}
-# 			}
-# 			hidden_effect = {
-# 				ROOT = {
-# 					HS_sttttttate = yes
-# 					set_country_flag = HS_dev
-# 					HS_Yield_calculation = yes
-# 				}
-# 			}
-# 		}
-# 	}
-# 	random_state_L_farm_dev = {
-# 		cost = 120
-# 		days_remove = 60
-# 		modifier = {
-# 			consumer_goods_factor = 0.01
-# 		}
-# 		ai_will_do = {
-# 			factor = 80
-# 		}
-# 		visible = {
-# 			AND = {
-# 				has_country_flag = HS_dev
-# 				var:HS_farm_dev^7 = {
-# 					check_variable = {
-# 						HS_L_farm < 4
-# 					}
-# 				}
-# 			}
-# 		}
-# 		complete_effect = {
-# 			clr_country_flag = HS_dev
-# 		}
-# 		remove_effect = {
-# 			add_political_power = 60
-# 			var:HS_farm_dev^7 = {
-# 				add_to_variable = {
-# 					HS_L_farm = 1
-# 				}
-# 				add_to_variable = {
-# 					HS_farmland = 4
-# 				}
-# 			}
-# 			hidden_effect = {
-# 				ROOT = {
-# 					HS_sttttttate = yes
-# 					set_country_flag = HS_dev
-# 					HS_Yield_calculation = yes
-# 				}
-# 			}
-# 		}
-# 	}
-# }
+	Establishment_of_agricultural_research_centres = {
+		icon = generic_construction
+		cost = 75
+		days_remove = 90
+		fire_only_once = yes
+		visible = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+			has_country_flag = HS_AF
+			NOT = { has_idea = HS_DARC }
+		}
+		modifier = {
+			research_speed_factor = -0.03
+			production_speed_buildings_factor = -0.03
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 0
+				has_political_power < 130
+			}
+		}
+		remove_effect = {
+			country_event = { id = bsm_HS.4 }
+		}
+	}
+
+	Research_of_new_farming_methods = {
+		icon = generic_research
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		visible = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+			has_country_flag = HS_AF
+		}
+		modifier = {
+			research_speed_factor = -0.03
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 0
+				has_political_power < 120
+			}
+		}
+		remove_effect = {
+			set_country_flag = HS_NFM
+		}
+	}
+
+	Introduction_of_new_farming_methods = {
+		icon = generic_industry
+		cost = 75
+		days_remove = 30
+		fire_only_once = yes
+		visible = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+			has_country_flag = HS_NFM
+		}
+		available = {
+			NOT = { has_idea = HS_New_farming_methods }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 0
+				has_political_power < 130
+			}
+		}
+		remove_effect = {
+			country_event = { id = bsm_HS.1 }
+		}
+	}
+
+	Negotiations_with_relevant_ministries = {
+		icon = generic_political_actions
+		cost = 25
+		visible = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+			has_country_flag = HS_AF
+		}
+		available = {
+			NOT = { has_country_flag = bsm_harvest_negotiation_cd }
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = {
+					flag = bsm_harvest_negotiation_cd
+					days = 360
+					value = 1
+				}
+			}
+			country_event = { id = bsm_HS.0 }
+		}
+	}
+
+	Fertiliser_production = {
+		icon = generic_industry
+		cost = 60
+		days_remove = 60
+		fire_only_once = yes
+		visible = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+			has_country_flag = HS_AF
+			NOT = { has_idea = HS_Fertilizers_1 }
+			NOT = { has_idea = HS_Fertilizers_2 }
+			NOT = { has_idea = HS_Fertilizers_3 }
+			NOT = { has_idea = HS_Fertilizers_4 }
+		}
+		modifier = {
+			industrial_capacity_factory = -0.03
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 0
+				has_political_power < 120
+			}
+		}
+		remove_effect = {
+			add_ideas = HS_Fertilizers_1
+			hidden_effect = {
+				bsm_harvest_recalculate_forecasts = yes
+			}
+		}
+	}
+
+	Fertiliser_research_1 = {
+		icon = generic_research
+		cost = 75
+		days_remove = 75
+		fire_only_once = yes
+		visible = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+			has_idea = HS_Fertilizers_1
+		}
+		modifier = {
+			research_speed_factor = -0.03
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 0
+				has_political_power < 140
+			}
+		}
+		remove_effect = {
+			swap_ideas = {
+				remove_idea = HS_Fertilizers_1
+				add_idea = HS_Fertilizers_2
+			}
+			hidden_effect = {
+				bsm_harvest_recalculate_forecasts = yes
+			}
+		}
+	}
+
+	Fertiliser_research_2 = {
+		icon = generic_research
+		cost = 75
+		days_remove = 75
+		fire_only_once = yes
+		visible = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+			has_idea = HS_DARC
+			has_idea = HS_Fertilizers_2
+		}
+		modifier = {
+			research_speed_factor = -0.03
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 0
+				has_political_power < 140
+			}
+		}
+		remove_effect = {
+			swap_ideas = {
+				remove_idea = HS_Fertilizers_2
+				add_idea = HS_Fertilizers_3
+			}
+			hidden_effect = {
+				bsm_harvest_recalculate_forecasts = yes
+			}
+		}
+	}
+
+	Fertiliser_research_3 = {
+		icon = generic_research
+		cost = 75
+		days_remove = 75
+		fire_only_once = yes
+		visible = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+			has_idea = HS_Fertilizers_3
+		}
+		modifier = {
+			research_speed_factor = -0.03
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 0
+				has_political_power < 140
+			}
+		}
+		remove_effect = {
+			swap_ideas = {
+				remove_idea = HS_Fertilizers_3
+				add_idea = HS_Fertilizers_4
+			}
+			hidden_effect = {
+				bsm_harvest_recalculate_forecasts = yes
+			}
+		}
+	}
+
+	HS_emergency_grain_relief = {
+		icon = generic_political_actions
+		cost = 35
+		days_remove = 30
+		visible = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+			OR = {
+				has_idea = HS_harvest_poor
+				has_idea = HS_harvest_crisis
+			}
+		}
+		available = {
+			NOT = { has_country_flag = bsm_harvest_relief_cd }
+			OR = {
+				has_country_flag = stop_Unified_Currency_gain
+				custom_trigger_tooltip = {
+					tooltip = tt_bsm_harvest_has_30_uc
+					check_variable = { Unified_Currency > 29 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 4
+				has_idea = HS_harvest_crisis
+			}
+			modifier = {
+				factor = 0
+				has_political_power < 60
+			}
+		}
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = {
+					flag = bsm_harvest_relief_cd
+					days = 120
+					value = 1
+				}
+			}
+			if = {
+				limit = { NOT = { has_country_flag = stop_Unified_Currency_gain } }
+				custom_effect_tooltip = tt_bsm_harvest_spend_30_uc
+				hidden_effect = {
+					add_to_variable = { Unified_Currency = -30 }
+					clamp_variable = { var = Unified_Currency min = -100000 max = 100000 }
+				}
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { has_idea = HS_harvest_crisis }
+				swap_ideas = {
+					remove_idea = HS_harvest_crisis
+					add_idea = HS_harvest_poor
+				}
+				hidden_effect = {
+					set_variable = { bsm_harvest_status = 1 }
+				}
+				add_stability = 0.02
+			}
+			else_if = {
+				limit = { has_idea = HS_harvest_poor }
+				swap_ideas = {
+					remove_idea = HS_harvest_poor
+					add_idea = HS_harvest_normal
+				}
+				hidden_effect = {
+					set_variable = { bsm_harvest_status = 2 }
+				}
+				add_stability = 0.02
+			}
+		}
+	}
+
+	HS_inspect_harvest_report = {
+		icon = generic_political_actions
+		cost = 0
+		days_re_enable = 120
+		visible = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+			is_ai = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			hidden_effect = {
+				bsm_harvest_recalculate_forecasts = yes
+			}
+			country_event = { id = bsm_HS.5 }
+		}
+	}
+}
+
+bsm_Harvest_develop = {
+	random_state_farm_dev = {
+		icon = generic_construction
+		cost = 40
+		days_remove = 45
+		modifier = {
+			consumer_goods_factor = 0.01
+		}
+		visible = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tt_bsm_harvest_dev_farmland_cap
+				check_variable = { bsm_harvest_dev_farmland < 80 }
+			}
+			NOT = { has_country_flag = bsm_harvest_dev_cd }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				OR = {
+					has_idea = HS_harvest_poor
+					has_idea = HS_harvest_crisis
+				}
+			}
+			modifier = {
+				factor = 0
+				has_political_power < 150
+			}
+		}
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = {
+					flag = bsm_harvest_dev_cd
+					days = 45
+					value = 1
+				}
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = tt_bsm_harvest_dev_farmland_2
+			hidden_effect = {
+				add_to_variable = { bsm_harvest_dev_farmland = 2 }
+				bsm_harvest_recalculate_forecasts = yes
+			}
+		}
+	}
+
+	random_state_L_farm_dev = {
+		icon = generic_construction
+		cost = 80
+		days_remove = 75
+		modifier = {
+			consumer_goods_factor = 0.02
+		}
+		visible = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tt_bsm_harvest_dev_farmland_cap
+				check_variable = { bsm_harvest_dev_farmland < 80 }
+			}
+			NOT = { has_country_flag = bsm_harvest_L_dev_cd }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				has_political_power < 200
+			}
+		}
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = {
+					flag = bsm_harvest_L_dev_cd
+					days = 75
+					value = 1
+				}
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = tt_bsm_harvest_dev_farmland_6
+			hidden_effect = {
+				add_to_variable = { bsm_harvest_dev_farmland = 6 }
+				bsm_harvest_recalculate_forecasts = yes
+			}
+		}
+	}
+
+	HS_fishery_dev = {
+		icon = generic_naval
+		cost = 50
+		days_remove = 60
+		modifier = {
+			consumer_goods_factor = 0.01
+		}
+		visible = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tt_bsm_harvest_dev_fishery_cap
+				check_variable = { bsm_harvest_dev_fishery < 60 }
+			}
+			NOT = { has_country_flag = bsm_harvest_fish_cd }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				OR = {
+					has_idea = HS_harvest_poor
+					has_idea = HS_harvest_crisis
+				}
+			}
+			modifier = {
+				factor = 0
+				has_political_power < 150
+			}
+		}
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = {
+					flag = bsm_harvest_fish_cd
+					days = 60
+					value = 1
+				}
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = tt_bsm_harvest_dev_fishery_2
+			hidden_effect = {
+				add_to_variable = { bsm_harvest_dev_fishery = 2 }
+				bsm_harvest_recalculate_forecasts = yes
+			}
+		}
+	}
+}

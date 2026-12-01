@@ -4,6 +4,7 @@ scripted_gui = {
 		context_type = player_context
 		parent_window_name = "countrypoliticsview"
 		window_name = "bsm_ea_button_container"
+		ai_enabled = { always = no }
 		visible = {
 			always = yes
 		}
@@ -31,6 +32,7 @@ scripted_gui = {
 	bsm_economic_alliance_window_sgui = {
 		context_type = player_context
 		window_name = "bsm_economic_alliance_window"
+		ai_enabled = { always = no }
 		visible = {
 			check_variable = { bsm_ea_window_open = 1 }
 		}
@@ -51,6 +53,7 @@ scripted_gui = {
 			}
 			bsm_ea_tab_ranking_button_click = {
 				set_variable = { bsm_ea_active_tab = 4 }
+				bsm_ea_sort_sphere_list = yes
 			}
 			bsm_ea_tab_currency_button_click = {
 				set_variable = { bsm_ea_active_tab = 5 }
@@ -69,11 +72,11 @@ scripted_gui = {
 		}
 		triggers = {
 			# --- アクティブタブを無効化(=選択フレーム表示)。現在地のタブはクリック不可 ---
-			bsm_ea_tab_parliament_button_enabled = { NOT = { check_variable = { bsm_ea_active_tab = 1 } } }
-			bsm_ea_tab_economy_button_enabled    = { NOT = { check_variable = { bsm_ea_active_tab = 2 } } }
-			bsm_ea_tab_diplomacy_button_enabled  = { NOT = { check_variable = { bsm_ea_active_tab = 3 } } }
-			bsm_ea_tab_ranking_button_enabled    = { NOT = { check_variable = { bsm_ea_active_tab = 4 } } }
-			bsm_ea_tab_currency_button_enabled   = { NOT = { check_variable = { bsm_ea_active_tab = 5 } } }
+			bsm_ea_tab_parliament_button_click_enabled = { NOT = { check_variable = { bsm_ea_active_tab = 1 } } }
+			bsm_ea_tab_economy_button_click_enabled    = { NOT = { check_variable = { bsm_ea_active_tab = 2 } } }
+			bsm_ea_tab_diplomacy_button_click_enabled  = { NOT = { check_variable = { bsm_ea_active_tab = 3 } } }
+			bsm_ea_tab_ranking_button_click_enabled    = { NOT = { check_variable = { bsm_ea_active_tab = 4 } } }
+			bsm_ea_tab_currency_button_click_enabled   = { NOT = { check_variable = { bsm_ea_active_tab = 5 } } }
 
 			# --- 上部バー ---
 			header_alliance_name_visible = { check_variable = { bsm_ea_joined_spheres^num > 0 } }
@@ -95,6 +98,7 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "bsm_ea_tab_parliament"
 		parent_window_name = bsm_economic_alliance_window
+		ai_enabled = { always = no }
 		visible = {
 			check_variable = { bsm_ea_window_open = 1 }
 			check_variable = { bsm_ea_active_tab = 1 }
@@ -141,6 +145,21 @@ scripted_gui = {
 				bsm_ea_set_goal_or_vote = yes
 				bsm_ea_refresh_selection_data = yes
 			}
+			bsm_ea_goal_07_button_click = {
+				set_temp_variable = { bsm_ea_goal_token = token:bsm_ea_goal_07_resource_security }
+				bsm_ea_set_goal_or_vote = yes
+				bsm_ea_refresh_selection_data = yes
+			}
+			bsm_ea_goal_08_button_click = {
+				set_temp_variable = { bsm_ea_goal_token = token:bsm_ea_goal_08_strategic_stockpile }
+				bsm_ea_set_goal_or_vote = yes
+				bsm_ea_refresh_selection_data = yes
+			}
+			bsm_ea_goal_09_button_click = {
+				set_temp_variable = { bsm_ea_goal_token = token:bsm_ea_goal_09_energy_settlement }
+				bsm_ea_set_goal_or_vote = yes
+				bsm_ea_refresh_selection_data = yes
+			}
 
 			# --- 投票ボタン ---
 			bsm_ea_vote_yes_button_click = {
@@ -157,14 +176,25 @@ scripted_gui = {
 			}
 		}
 		triggers = {
-			# --- 運営モード: 盟主のみ ---
+			# --- 未加盟ガイド ---
+			bsm_ea_no_alliance_guide_box_visible = {
+				NOT = { check_variable = { bsm_ea_joined_spheres^num > 0 } }
+			}
+
+			# --- 運営モード: 加盟時は常に表示、操作は盟主のみ ---
 			bsm_ea_governance_leader_button_visible = {
-				check_variable = { bsm_ea_is_selected_leader = 1 }
 				check_variable = { bsm_ea_joined_spheres^num > 0 }
 			}
-			bsm_ea_governance_democratic_button_visible = {
+			bsm_ea_governance_leader_button_click_enabled = {
 				check_variable = { bsm_ea_is_selected_leader = 1 }
+				NOT = { check_variable = { bsm_ea_selected_governance_mode = 1 } }
+			}
+			bsm_ea_governance_democratic_button_visible = {
 				check_variable = { bsm_ea_joined_spheres^num > 0 }
+			}
+			bsm_ea_governance_democratic_button_click_enabled = {
+				check_variable = { bsm_ea_is_selected_leader = 1 }
+				NOT = { check_variable = { bsm_ea_selected_governance_mode = 2 } }
 			}
 
 			# --- 投票セクション: 投票中のみ ---
@@ -173,21 +203,89 @@ scripted_gui = {
 				check_variable = { bsm_ea_joined_spheres^num > 0 }
 			}
 
-			# --- 目標ボタン: 成熟度条件 & 盟主 ---
-			bsm_ea_goal_01_button_visible = { check_variable = { bsm_ea_goal_01_available = 1 } check_variable = { bsm_ea_is_selected_leader = 1 } }
-			bsm_ea_goal_02_button_visible = { check_variable = { bsm_ea_goal_02_available = 1 } check_variable = { bsm_ea_is_selected_leader = 1 } }
-			bsm_ea_goal_03_button_visible = { check_variable = { bsm_ea_goal_03_available = 1 } check_variable = { bsm_ea_is_selected_leader = 1 } }
-			bsm_ea_goal_04_button_visible = { check_variable = { bsm_ea_goal_04_available = 1 } check_variable = { bsm_ea_is_selected_leader = 1 } }
-			bsm_ea_goal_05_button_visible = { check_variable = { bsm_ea_goal_05_available = 1 } check_variable = { bsm_ea_is_selected_leader = 1 } }
-			bsm_ea_goal_06_button_visible = { check_variable = { bsm_ea_goal_06_available = 1 } check_variable = { bsm_ea_is_selected_leader = 1 } }
+			# --- 目標ボタン: 常に9種表示し、解放/権限に応じてグレーアウト ---
+			bsm_ea_goal_01_button_visible = { check_variable = { bsm_ea_joined_spheres^num > 0 } }
+			bsm_ea_goal_02_button_visible = { check_variable = { bsm_ea_joined_spheres^num > 0 } }
+			bsm_ea_goal_03_button_visible = { check_variable = { bsm_ea_joined_spheres^num > 0 } }
+			bsm_ea_goal_04_button_visible = { check_variable = { bsm_ea_joined_spheres^num > 0 } }
+			bsm_ea_goal_05_button_visible = { check_variable = { bsm_ea_joined_spheres^num > 0 } }
+			bsm_ea_goal_06_button_visible = { check_variable = { bsm_ea_joined_spheres^num > 0 } }
+			bsm_ea_goal_07_button_visible = { check_variable = { bsm_ea_joined_spheres^num > 0 } }
+			bsm_ea_goal_08_button_visible = { check_variable = { bsm_ea_joined_spheres^num > 0 } }
+			bsm_ea_goal_09_button_visible = { check_variable = { bsm_ea_joined_spheres^num > 0 } }
 
-			# 設定済み目標表示
-			goal_01_active_visible = { check_variable = { bsm_ea_goal_01_active = 1 } }
-			goal_02_active_visible = { check_variable = { bsm_ea_goal_02_active = 1 } }
-			goal_03_active_visible = { check_variable = { bsm_ea_goal_03_active = 1 } }
-			goal_04_active_visible = { check_variable = { bsm_ea_goal_04_active = 1 } }
-			goal_05_active_visible = { check_variable = { bsm_ea_goal_05_active = 1 } }
-			goal_06_active_visible = { check_variable = { bsm_ea_goal_06_active = 1 } }
+			bsm_ea_goal_01_button_click_enabled = {
+				check_variable = { bsm_ea_goal_01_available = 1 }
+				check_variable = { bsm_ea_gui_vote_active = 0 }
+				OR = {
+					check_variable = { bsm_ea_is_selected_leader = 1 }
+					check_variable = { bsm_ea_selected_governance_mode = 2 }
+				}
+			}
+			bsm_ea_goal_02_button_click_enabled = {
+				check_variable = { bsm_ea_goal_02_available = 1 }
+				check_variable = { bsm_ea_gui_vote_active = 0 }
+				OR = {
+					check_variable = { bsm_ea_is_selected_leader = 1 }
+					check_variable = { bsm_ea_selected_governance_mode = 2 }
+				}
+			}
+			bsm_ea_goal_03_button_click_enabled = {
+				check_variable = { bsm_ea_goal_03_available = 1 }
+				check_variable = { bsm_ea_gui_vote_active = 0 }
+				OR = {
+					check_variable = { bsm_ea_is_selected_leader = 1 }
+					check_variable = { bsm_ea_selected_governance_mode = 2 }
+				}
+			}
+			bsm_ea_goal_04_button_click_enabled = {
+				check_variable = { bsm_ea_goal_04_available = 1 }
+				check_variable = { bsm_ea_gui_vote_active = 0 }
+				OR = {
+					check_variable = { bsm_ea_is_selected_leader = 1 }
+					check_variable = { bsm_ea_selected_governance_mode = 2 }
+				}
+			}
+			bsm_ea_goal_05_button_click_enabled = {
+				check_variable = { bsm_ea_goal_05_available = 1 }
+				check_variable = { bsm_ea_gui_vote_active = 0 }
+				OR = {
+					check_variable = { bsm_ea_is_selected_leader = 1 }
+					check_variable = { bsm_ea_selected_governance_mode = 2 }
+				}
+			}
+			bsm_ea_goal_06_button_click_enabled = {
+				check_variable = { bsm_ea_goal_06_available = 1 }
+				check_variable = { bsm_ea_gui_vote_active = 0 }
+				OR = {
+					check_variable = { bsm_ea_is_selected_leader = 1 }
+					check_variable = { bsm_ea_selected_governance_mode = 2 }
+				}
+			}
+			bsm_ea_goal_07_button_click_enabled = {
+				check_variable = { bsm_ea_goal_07_available = 1 }
+				check_variable = { bsm_ea_gui_vote_active = 0 }
+				OR = {
+					check_variable = { bsm_ea_is_selected_leader = 1 }
+					check_variable = { bsm_ea_selected_governance_mode = 2 }
+				}
+			}
+			bsm_ea_goal_08_button_click_enabled = {
+				check_variable = { bsm_ea_goal_08_available = 1 }
+				check_variable = { bsm_ea_gui_vote_active = 0 }
+				OR = {
+					check_variable = { bsm_ea_is_selected_leader = 1 }
+					check_variable = { bsm_ea_selected_governance_mode = 2 }
+				}
+			}
+			bsm_ea_goal_09_button_click_enabled = {
+				check_variable = { bsm_ea_goal_09_available = 1 }
+				check_variable = { bsm_ea_gui_vote_active = 0 }
+				OR = {
+					check_variable = { bsm_ea_is_selected_leader = 1 }
+					check_variable = { bsm_ea_selected_governance_mode = 2 }
+				}
+			}
 		}
 		properties = {
 			bsm_ea_seat_dot = {
@@ -218,21 +316,31 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "bsm_ea_tab_economy"
 		parent_window_name = bsm_economic_alliance_window
+		ai_enabled = { always = no }
 		visible = {
 			check_variable = { bsm_ea_window_open = 1 }
 			check_variable = { bsm_ea_active_tab = 2 }
 		}
 		effects = {
-			# ターゲット選択（target_list, change_scope=yes → THIS=クリックした加盟国）
+			# ターゲット選択（target_list, change_scope=yes → THIS=クリックした加盟国。自国除外）
 			bsm_ea_target_entry_button_click = {
-				# 動的リスト change_scope=yes: THIS=クリックした加盟国 / FROM=プレイヤー
-				save_global_event_target_as = bsm_ea_selected_member
-				FROM = { set_variable = { bsm_ea_has_selected_member = 1 } }
+				if = {
+					limit = { NOT = { tag = FROM } }
+					save_global_event_target_as = bsm_ea_selected_member
+					FROM = { set_variable = { bsm_ea_has_selected_member = 1 } }
+				}
 			}
 
 			# --- 全体方針トグル ---
 			bsm_ea_policy_toggle_button_click = {
 				bsm_ea_toggle_policy = yes
+				bsm_ea_refresh_selection_data = yes
+			}
+
+			# --- 同盟準備金への任意拠出 ---
+			bsm_ea_action_contribute_reserve_button_click = {
+				bsm_ea_action_contribute_reserve = yes
+				bsm_ea_select_sphere_for_gui = yes
 				bsm_ea_refresh_selection_data = yes
 			}
 
@@ -263,47 +371,78 @@ scripted_gui = {
 			}
 		}
 		triggers = {
-			# --- 全体方針トグル: 盟主のみ ---
+			# --- 未加盟ガイド ---
+			bsm_ea_no_alliance_econ_guide_visible = {
+				NOT = { check_variable = { bsm_ea_joined_spheres^num > 0 } }
+			}
+
+			# --- 全体方針トグル: 加盟時表示、操作は盟主のみ ---
 			bsm_ea_policy_toggle_button_visible = {
-				check_variable = { bsm_ea_is_selected_leader = 1 }
 				check_variable = { bsm_ea_joined_spheres^num > 0 }
+			}
+			bsm_ea_policy_toggle_button_click_enabled = {
+				check_variable = { bsm_ea_is_selected_leader = 1 }
+			}
+
+			# --- 準備金拠出ボタン ---
+			bsm_ea_action_contribute_reserve_button_visible = {
+				check_variable = { bsm_ea_joined_spheres^num > 0 }
+			}
+			bsm_ea_action_contribute_reserve_button_click_enabled = {
+				check_variable = { Unified_Currency > 49 }
+				OR = {
+					NOT = { has_variable = bsm_ea_cd_reserve }
+					check_variable = { bsm_ea_cd_reserve = 0 }
+				}
 			}
 
 			# --- アクションボタン有効化条件 ---
-			bsm_ea_action_oda_button_enabled = {
+			bsm_ea_action_oda_button_click_enabled = {
 				check_variable = { bsm_ea_has_selected_member = 1 }
+				has_event_target = bsm_ea_selected_member
+				NOT = { event_target:bsm_ea_selected_member = { tag = ROOT } }
 				check_variable = { Unified_Currency > 49 }
 				check_variable = { bsm_ea_cd_oda = 0 }
 			}
-			bsm_ea_action_loan_long_button_enabled = {
+			bsm_ea_action_loan_long_button_click_enabled = {
 				check_variable = { bsm_ea_has_selected_member = 1 }
+				has_event_target = bsm_ea_selected_member
+				NOT = { event_target:bsm_ea_selected_member = { tag = ROOT } }
 				check_variable = { Unified_Currency > 99 }
 				check_variable = { bsm_ea_cd_loan_long = 0 }
 			}
-			bsm_ea_action_loan_short_button_enabled = {
+			bsm_ea_action_loan_short_button_click_enabled = {
 				check_variable = { bsm_ea_has_selected_member = 1 }
+				has_event_target = bsm_ea_selected_member
+				NOT = { event_target:bsm_ea_selected_member = { tag = ROOT } }
 				check_variable = { Unified_Currency > 199 }
 				check_variable = { bsm_ea_cd_loan_short = 0 }
 			}
-			bsm_ea_action_debt_relief_button_enabled = {
+			bsm_ea_action_debt_relief_button_click_enabled = {
 				check_variable = { bsm_ea_has_selected_member = 1 }
+				has_event_target = bsm_ea_selected_member
+				NOT = { event_target:bsm_ea_selected_member = { tag = ROOT } }
 				check_variable = { Unified_Currency > 299 }
 				check_variable = { bsm_ea_cd_debt_relief = 0 }
 			}
-			bsm_ea_action_infra_button_enabled = {
+			bsm_ea_action_infra_button_click_enabled = {
 				check_variable = { bsm_ea_has_selected_member = 1 }
+				has_event_target = bsm_ea_selected_member
+				NOT = { event_target:bsm_ea_selected_member = { tag = ROOT } }
 				check_variable = { Unified_Currency > 149 }
 				check_variable = { bsm_ea_cd_infra = 0 }
 			}
-			bsm_ea_action_tech_button_enabled = {
+			bsm_ea_action_tech_button_click_enabled = {
 				check_variable = { bsm_ea_has_selected_member = 1 }
+				has_event_target = bsm_ea_selected_member
+				NOT = { event_target:bsm_ea_selected_member = { tag = ROOT } }
 				check_variable = { Unified_Currency > 249 }
 				check_variable = { bsm_ea_cd_tech = 0 }
 			}
 		}
 		dynamic_lists = {
 			economic_alliance_target_list = {
-				array = global.bsm_ea_gui_display_list
+				array = global.bsm_ea_gui_other_members_list
 				change_scope = yes
 				country_scope_entry_container = "economic_alliance_target_entry"
 			}
@@ -313,6 +452,7 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "bsm_ea_tab_diplomacy"
 		parent_window_name = bsm_economic_alliance_window
+		ai_enabled = { always = no }
 		visible = {
 			check_variable = { bsm_ea_window_open = 1 }
 			check_variable = { bsm_ea_active_tab = 3 }
@@ -323,7 +463,13 @@ scripted_gui = {
 				# THIS=クリックした盟主 / FROM=プレイヤー
 				save_global_event_target_as = bsm_ea_clicked_leader
 				FROM = {
-					set_variable = { bsm_ea_selected_token = event_target:bsm_ea_clicked_leader.bsm_ea_sphere }
+					if = {
+						limit = { event_target:bsm_ea_clicked_leader = { has_variable = bsm_ea_leader_of } }
+						set_variable = { bsm_ea_selected_token = event_target:bsm_ea_clicked_leader.bsm_ea_leader_of }
+					}
+					else = {
+						set_variable = { bsm_ea_selected_token = event_target:bsm_ea_clicked_leader.bsm_ea_sphere }
+					}
 					bsm_ea_select_sphere_for_gui = yes
 					bsm_ea_refresh_selection_data = yes
 				}
@@ -341,6 +487,11 @@ scripted_gui = {
 				bsm_ea_refresh_selection_data = yes
 			}
 
+			# --- 盟主交代要求 ---
+			bsm_ea_claim_leadership_button_click = {
+				bsm_ea_claim_leadership = yes
+			}
+
 			# --- 離脱ボタン ---
 			bsm_ea_leave_button_click = {
 				bsm_ea_leave_sphere_action = yes
@@ -348,13 +499,23 @@ scripted_gui = {
 			}
 		}
 		triggers = {
-			# --- 任命ボタン: 盟主 & 対象選択済み ---
+			# --- 任命ボタン: 加盟中表示、盟主 & 対象選択済みで有効 ---
 			bsm_ea_assign_diplomat_button_visible = {
-				check_variable = { bsm_ea_is_selected_leader = 1 }
 				check_variable = { bsm_ea_joined_spheres^num > 0 }
 			}
-			bsm_ea_assign_diplomat_button_enabled = {
+			bsm_ea_assign_diplomat_button_click_enabled = {
+				check_variable = { bsm_ea_is_selected_leader = 1 }
 				check_variable = { bsm_ea_has_selected_member = 1 }
+			}
+
+			# --- 盟主交代要求ボタン: 非盟主の加盟国のみ表示 ---
+			bsm_ea_claim_leadership_button_visible = {
+				check_variable = { bsm_ea_joined_spheres^num > 0 }
+				check_variable = { bsm_ea_is_selected_leader = 0 }
+			}
+			bsm_ea_claim_leadership_button_click_enabled = {
+				check_variable = { bsm_ea_gui_can_claim_leader = 1 }
+				has_political_power > 99
 			}
 
 			# --- 離脱ボタン: 加盟中のみ ---
@@ -379,9 +540,75 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "bsm_ea_tab_ranking"
 		parent_window_name = bsm_economic_alliance_window
+		ai_enabled = { always = no }
 		visible = {
 			check_variable = { bsm_ea_window_open = 1 }
 			check_variable = { bsm_ea_active_tab = 4 }
+		}
+		effects = {
+			bsm_ea_ranking_entry_button_click = {
+				save_global_event_target_as = bsm_ea_selected_rival_leader
+				FROM = {
+					set_variable = { bsm_ea_selected_rival_leader = PREV }
+					set_variable = { bsm_ea_has_selected_rival = 1 }
+				}
+				if = {
+					limit = { has_variable = bsm_ea_leader_of }
+					FROM = { set_variable = { bsm_ea_selected_rival_token = PREV.bsm_ea_leader_of } }
+				}
+				else_if = {
+					limit = { has_variable = bsm_ea_sphere }
+					FROM = { set_variable = { bsm_ea_selected_rival_token = PREV.bsm_ea_sphere } }
+				}
+			}
+			bsm_ea_ranking_join_button_click = {
+				bsm_ea_ranking_join_request = yes
+				bsm_update_ea_gui_data = yes
+			}
+			bsm_ea_rival_tariff_button_click = {
+				bsm_ea_rival_tariff_retaliation = yes
+				bsm_update_ea_gui_data = yes
+			}
+		}
+		triggers = {
+			bsm_ea_ranking_join_button_click_enabled = {
+				check_variable = { bsm_ea_has_selected_rival = 1 }
+				has_variable = bsm_ea_selected_rival_leader
+				has_variable = bsm_ea_selected_rival_token
+				has_war = no
+				has_political_power > 9
+				check_variable = { Unified_Currency > 24 }
+				var:bsm_ea_selected_rival_leader = {
+					exists = yes
+					has_variable = bsm_ea_is_leader
+					NOT = { tag = ROOT }
+					NOT = { has_war_with = ROOT }
+				}
+				NOT = { is_in_array = { bsm_ea_joined_spheres = var:bsm_ea_selected_rival_token } }
+				NOT = {
+					AND = {
+						has_idea = recently_left_economic_alliance
+						check_variable = { bsm_ea_recently_left_token = var:bsm_ea_selected_rival_token }
+					}
+				}
+			}
+			bsm_ea_rival_tariff_button_click_enabled = {
+				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_leader_of
+				check_variable = { bsm_ea_has_selected_rival = 1 }
+				has_variable = bsm_ea_selected_rival_leader
+				has_political_power > 49
+				check_variable = { Unified_Currency > 74 }
+				OR = {
+					NOT = { has_variable = bsm_ea_cd_tariff }
+					check_variable = { bsm_ea_cd_tariff = 0 }
+				}
+				var:bsm_ea_selected_rival_leader = {
+					exists = yes
+					has_variable = bsm_ea_is_leader
+					NOT = { tag = ROOT }
+				}
+			}
 		}
 		properties = {
 			rank_medal = {
@@ -400,6 +627,7 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "bsm_ea_tab_currency"
 		parent_window_name = bsm_economic_alliance_window
+		ai_enabled = { always = no }
 		visible = {
 			check_variable = { bsm_ea_window_open = 1 }
 			check_variable = { bsm_ea_active_tab = 5 }
@@ -452,17 +680,17 @@ scripted_gui = {
 		}
 		triggers = {
 			# アクティブなフィルタのボタンは無効化(グレーアウト)して選択中を示す
-			bsm_nc_filter_alliance_button_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 0 } } }
-			bsm_nc_filter_world_button_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 1 } } }
-			bsm_nc_filter_asia_button_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 2 } } }
-			bsm_nc_filter_europe_button_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 3 } } }
-			bsm_nc_filter_namerica_button_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 4 } } }
-			bsm_nc_filter_samerica_button_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 5 } } }
-			bsm_nc_filter_africa_button_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 6 } } }
-			bsm_nc_filter_meast_button_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 7 } } }
-			bsm_nc_filter_oceania_button_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 8 } } }
-			bsm_nc_filter_crisis_button_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 9 } } }
-			bsm_nc_filter_investment_button_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 10 } } }
+			bsm_nc_filter_alliance_button_click_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 0 } } }
+			bsm_nc_filter_world_button_click_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 1 } } }
+			bsm_nc_filter_asia_button_click_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 2 } } }
+			bsm_nc_filter_europe_button_click_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 3 } } }
+			bsm_nc_filter_namerica_button_click_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 4 } } }
+			bsm_nc_filter_samerica_button_click_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 5 } } }
+			bsm_nc_filter_africa_button_click_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 6 } } }
+			bsm_nc_filter_meast_button_click_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 7 } } }
+			bsm_nc_filter_oceania_button_click_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 8 } } }
+			bsm_nc_filter_crisis_button_click_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 9 } } }
+			bsm_nc_filter_investment_button_click_enabled = { NOT = { check_variable = { bsm_nc_filter_mode = 10 } } }
 			nc_entry_reserve_yes_visible = { check_variable = { bsm_nc_gui_reserve_support = 1 } }
 			nc_entry_reserve_no_visible = { NOT = { check_variable = { bsm_nc_gui_reserve_support = 1 } } }
 		}

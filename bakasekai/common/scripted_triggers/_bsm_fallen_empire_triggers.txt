@@ -1,23 +1,75 @@
 is_fallen_empire = {
-    OR = {
-        has_idea = fallen_empire_machine
-        has_idea = fallen_empire_xenophobe
-        has_idea = fallen_empire_isolationist
-        has_idea = fallen_empire_watchers
-    }
+  OR = {
+    has_idea = fallen_empire_machine
+    has_idea = fallen_empire_xenophobe
+    has_idea = fallen_empire_isolationist
+    has_idea = fallen_empire_watchers
+  }
+}
+
+is_awakened_empire = {
+  OR = {
+    has_idea = awakened_empire_xenophobe
+    has_idea = awakened_empire_isolationist
+    has_idea = awakened_empire_watchers
+  }
+}
+
+is_ancient_civilization = {
+  OR = {
+    is_fallen_empire = yes
+    is_awakened_empire = yes
+  }
+}
+
+_bsm_fe_is_active_actor = {
+  exists = yes
+  NOT = {
+    has_country_flag = management_system
+  }
+  is_ancient_civilization = yes
 }
 
 is_fallen_empire_neighbor = {
-    any_neighbor_country = {
-        is_fallen_empire = yes
+  any_neighbor_country = {
+    is_ancient_civilization = yes
+    NOT = {
+      has_country_flag = management_system
     }
+  }
 }
 
 _bsm_fe_can_give_gift = {
-    is_fallen_empire = yes
+  exists = yes
+  is_fallen_empire = yes
+  NOT = {
+    has_country_flag = management_system
+  }
+  has_war = no
+  NOT = {
+    has_country_flag = bsm_fe_gift_cooldown
+  }
 }
 
 _bsm_fe_can_receive_gift = {
-    is_fallen_empire = no
-    is_ai = yes
+  exists = yes
+  is_ancient_civilization = no
+  NOT = {
+    has_country_flag = management_system
+  }
+  NOT = {
+    has_country_flag = bsm_fe_received_recent_gift
+  }
+}
+
+_bsm_fe_world_is_mostly_peaceful = {
+  OR = {
+    threat < 0.45
+    NOT = {
+      any_country = {
+        is_major = yes
+        has_war = yes
+      }
+    }
+  }
 }

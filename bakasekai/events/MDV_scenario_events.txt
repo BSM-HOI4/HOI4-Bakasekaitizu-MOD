@@ -1,0 +1,208 @@
+add_namespace = mdv_bsm
+
+country_event = {
+  id = mdv_bsm.1
+  title = mdv_bsm.1.t
+  desc = mdv_bsm.1.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = mdv_bsm.1.a
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = mdv_bsm.2
+  title = mdv_bsm.2.t
+  desc = mdv_bsm.2.desc
+  picture = GFX_report_event_election_vote
+  is_triggered_only = yes
+
+  option = {
+    name = mdv_bsm.2.a
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = mdv_bsm.3
+  title = mdv_bsm.3.t
+  desc = mdv_bsm.3.desc
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+
+  option = {
+    name = mdv_bsm.3.a
+    add_political_power = 40
+    add_stability = 0.03
+  }
+}
+
+country_event = {
+  id = mdv_bsm.4
+  title = mdv_bsm.4.t
+  desc = mdv_bsm.4.desc
+  picture = GFX_report_event_generic_naval_treaty
+  is_triggered_only = yes
+
+  option = {
+    name = mdv_bsm.4.a
+    navy_experience = 20
+  }
+}
+
+country_event = {
+  id = mdv_bsm.5
+  title = mdv_bsm.5.t
+  desc = mdv_bsm.5.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = mdv_bsm.5.a
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = MDV_commonwealth_atoll_pledge
+      }
+      GBR = {
+        add_opinion_modifier = {
+          target = MDV
+          modifier = MDV_commonwealth_atoll_pledge
+        }
+      }
+    }
+  }
+}
+
+country_event = {
+  id = mdv_bsm.6
+  title = mdv_bsm.6.t
+  desc = mdv_bsm.6.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = mdv_bsm.6.a
+    ai_chance = {
+      factor = 80
+    }
+    add_opinion_modifier = {
+      target = MDV
+      modifier = MDV_indian_ocean_trade_accord
+    }
+    MDV = {
+      add_opinion_modifier = {
+        target = IND
+        modifier = MDV_indian_ocean_trade_accord
+      }
+    }
+  }
+
+  option = {
+    name = mdv_bsm.6.b
+    ai_chance = {
+      factor = 20
+    }
+    add_political_power = 15
+  }
+}
+
+country_event = {
+  id = mdv_bsm.7
+  title = mdv_bsm.7.t
+  desc = mdv_bsm.7.desc
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = mdv_bsm.7.a
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 1
+    }
+    country_event = {
+      id = mdv_bsm.8
+      days = 14
+    }
+  }
+}
+
+country_event = {
+  id = mdv_bsm.8
+  title = mdv_bsm.8.t
+  desc = mdv_bsm.8.desc
+  picture = GFX_report_event_generic_army
+  is_triggered_only = yes
+
+  option = {
+    name = mdv_bsm.8.a
+    add_war_support = 0.05
+    add_political_power = 35
+  }
+}
+
+country_event = {
+  id = mdv_bsm.9
+  title = mdv_bsm.9.t
+  desc = mdv_bsm.9.desc
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = mdv_bsm.9.a
+    ai_chance = {
+      factor = 60
+      modifier = {
+        factor = 2.0
+        has_global_flag = GBR_museum_hoarding_active
+      }
+    }
+    add_ideas = MDV_cw_coral_relic_sovereignty
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 2
+    }
+    add_war_support = 0.06
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = MDV_shiga_sea_route_dispute
+      }
+    }
+  }
+
+  option = {
+    name = mdv_bsm.9.b
+    ai_chance = { factor = 40 }
+    add_ideas = MDV_cw_indian_ocean_haven_pivot
+    add_offsite_building = {
+      type = dockyard
+      level = 1
+    }
+    add_equipment_to_stockpile = {
+      type = convoy_1
+      amount = 25
+    }
+    if = {
+      limit = {
+        country_exists = IND
+        NOT = { has_war_with = IND }
+      }
+      add_opinion_modifier = {
+        target = IND
+        modifier = MDV_indian_ocean_trade_accord
+      }
+    }
+  }
+}

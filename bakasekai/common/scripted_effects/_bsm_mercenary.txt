@@ -1,10 +1,18 @@
 # 傭兵システム用スクリプト効果
 
+# 傭兵残り雇用可能枠を同期 (MS_remaining = max(0, MS_max - MS_sum_num))
+mercenary_sync_remaining = {
+	set_variable = { MS_remaining = MS_max }
+	subtract_from_variable = { MS_remaining = MS_sum_num }
+	clamp_variable = { var = MS_remaining min = 0 max = 100 }
+}
+
 # 傭兵の月次維持費計算
 mercenary_monthly_maintenance = {
 	# MS_sum_numは傭兵の大隊数を表す
 	# 2大隊 = 1中隊、4大隊 = 1連隊として計算
 	# 維持費：大隊あたり2.5金/月（中隊=5金/月、連隊=10金/月）
+	mercenary_sync_remaining = yes
 
 	if = {
 		limit = {
@@ -14,28 +22,37 @@ mercenary_monthly_maintenance = {
 		# 維持費 = MS_sum_num × 2.5
 		set_variable = { mercenary_maintenance = MS_sum_num }
 		multiply_variable = { mercenary_maintenance = 2.5 }
+		set_variable = { mercenary_cost = mercenary_maintenance }
 
 		# 金が足りない場合の処理
 		if = {
 			limit = {
-				NOT = { check_variable = { Unified_Currency > mercenary_maintenance } }
+				check_variable = { Unified_Currency < mercenary_maintenance }
 			}
-			# 金が不足している場合、傭兵の士気低下イベント
+			# 金が不足している場合、傭兵の士気低下と未払いカウント蓄積
 			custom_effect_tooltip = tt_mercenary_unpaid
 			add_stability = -0.02
 			add_war_support = -0.02
+			add_to_variable = { mercenary_unpaid_months = 1 }
+			if = {
+				limit = {
+					check_variable = { var = mercenary_unpaid_months value = 3 compare = greater_than_or_equals }
+				}
+				set_variable = { mercenary_unpaid_months = 0 }
+				country_event = { id = bsm_mercenary.1 }
+			}
 		}
 		else = {
 			# 維持費を支払う
 			subtract_from_variable = { Unified_Currency = mercenary_maintenance }
-
-			# ログ出力（デバッグ用）
-			# log = "[GetDateText]: [This.GetName] 傭兵維持費 [?mercenary_maintenance] 金を支払いました（大隊数: [?MS_sum_num]）"
+			set_variable = { mercenary_unpaid_months = 0 }
 		}
 	}
 	else = {
-		# 傭兵がいない場合は維持費0
+		# 傭兵がいない場合は維持費・未払いともに0
 		set_variable = { mercenary_maintenance = 0 }
+		set_variable = { mercenary_cost = 0 }
+		set_variable = { mercenary_unpaid_months = 0 }
 	}
 }
 
@@ -45,6 +62,9 @@ mercenary_system_init = {
 	set_variable = { MS_max = 10 }
 	set_variable = { MS_sum_num = 0 }
 	set_variable = { mercenary_maintenance = 0 }
+	set_variable = { mercenary_cost = 0 }
+	set_variable = { mercenary_unpaid_months = 0 }
+	mercenary_sync_remaining = yes
 }
 
 # 中小国救済: 傭兵・金経済システムを中小国へ開放する初期設定
@@ -53,6 +73,8 @@ mercenary_minor_relief_setup = {
 	set_country_flag = Mercenary_System_Allowed
 	set_variable = { MS_sum_num = 0 }
 	set_variable = { mercenary_maintenance = 0 }
+	set_variable = { mercenary_cost = 0 }
+	set_variable = { mercenary_unpaid_months = 0 }
 	# 国家規模に応じた傭兵雇用上限（中小国ほど手厚く救済する）
 	set_variable = { MS_max = 6 }
 	if = {
@@ -64,4 +86,5 @@ mercenary_minor_relief_setup = {
 		limit = { num_of_controlled_states < 8 }
 		set_variable = { MS_max = 8 }
 	}
+	mercenary_sync_remaining = yes
 }

@@ -1,0 +1,307 @@
+add_namespace = ire_bsm
+
+country_event = {
+  id = ire_bsm.1
+  title = ire_bsm.1.t
+  desc = ire_bsm.1.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = ire_bsm.1.a
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = ire_bsm.2
+  title = ire_bsm.2.t
+  desc = ire_bsm.2.desc
+  picture = GFX_report_event_election_vote
+  is_triggered_only = yes
+
+  option = {
+    name = ire_bsm.2.a
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = ire_bsm.3
+  title = ire_bsm.3.t
+  desc = ire_bsm.3.desc
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+
+  option = {
+    name = ire_bsm.3.a
+    add_political_power = 40
+    add_stability = 0.03
+  }
+}
+
+country_event = {
+  id = ire_bsm.4
+  title = ire_bsm.4.t
+  desc = ire_bsm.4.desc
+  picture = GFX_report_event_generic_naval_treaty
+  is_triggered_only = yes
+
+  option = {
+    name = ire_bsm.4.a
+    navy_experience = 20
+  }
+}
+
+country_event = {
+  id = ire_bsm.5
+  title = ire_bsm.5.t
+  desc = ire_bsm.5.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ire_bsm.5.a
+    if = {
+      limit = {
+        country_exists = LON
+        NOT = { has_war_with = LON }
+      }
+      add_opinion_modifier = {
+        target = LON
+        modifier = IRE_dublin_london_reconciliation
+      }
+      LON = {
+        add_opinion_modifier = {
+          target = IRE
+          modifier = IRE_dublin_london_reconciliation
+        }
+      }
+    }
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = IRE_dublin_london_reconciliation
+      }
+      GBR = {
+        add_opinion_modifier = {
+          target = IRE
+          modifier = IRE_dublin_london_reconciliation
+        }
+      }
+    }
+  }
+}
+
+country_event = {
+  id = ire_bsm.6
+  title = ire_bsm.6.t
+  desc = ire_bsm.6.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ire_bsm.6.a
+    ai_chance = {
+      factor = 75
+      modifier = {
+        factor = 1.5
+        IRE = { has_country_flag = IRE_AI_1937_CONSTITUTION }
+      }
+    }
+    add_opinion_modifier = {
+      target = IRE
+      modifier = IRE_northern_border_transit_accord
+    }
+    IRE = {
+      add_opinion_modifier = {
+        target = ROOT
+        modifier = IRE_northern_border_transit_accord
+      }
+    }
+  }
+
+  option = {
+    name = ire_bsm.6.b
+    ai_chance = {
+      factor = 25
+      modifier = {
+        factor = 1.5
+        IRE = { has_country_flag = IRE_AI_NEUTRAL_COALITION }
+      }
+    }
+    add_political_power = 15
+  }
+}
+
+country_event = {
+  id = ire_bsm.7
+  title = ire_bsm.7.t
+  desc = ire_bsm.7.desc
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = ire_bsm.7.a
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 1
+    }
+    country_event = {
+      id = ire_bsm.8
+      days = 14
+    }
+  }
+}
+
+country_event = {
+  id = ire_bsm.8
+  title = ire_bsm.8.t
+  desc = ire_bsm.8.desc
+  picture = GFX_report_event_generic_army
+  is_triggered_only = yes
+
+  option = {
+    name = ire_bsm.8.a
+    add_war_support = 0.05
+    add_political_power = 30
+  }
+}
+
+country_event = {
+  id = ire_bsm.9
+  title = ire_bsm.9.t
+  desc = ire_bsm.9.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ire_bsm.9.a
+    ai_chance = {
+      factor = 30
+      modifier = {
+        factor = 3
+        GBR = { has_government = anarchism }
+      }
+    }
+    set_politics = {
+      ruling_party = anarchism
+      elections_allowed = yes
+    }
+    add_popularity = {
+      ideology = anarchism
+      popularity = 0.25
+    }
+    promote_character = {
+      character = IRE_james_larkin
+      ideology = Anarcho_syndicalism
+    }
+    add_ideas = IRE_cw_connolly_red_communes_idea
+  }
+
+  option = {
+    name = ire_bsm.9.b
+    ai_chance = {
+      factor = 20
+      modifier = {
+        factor = 3
+        GBR = { has_government = communism_ideology }
+      }
+    }
+    set_politics = {
+      ruling_party = communism_ideology
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = communism_ideology
+      popularity = 0.25
+    }
+    promote_character = {
+      character = IRE_james_larkin
+      ideology = marxism
+    }
+    add_ideas = IRE_cw_connolly_red_communes_idea
+  }
+
+  option = {
+    name = ire_bsm.9.c
+    ai_chance = { factor = 50 }
+    add_ideas = IRE_cw_connolly_red_communes_idea
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = IRE_new_commonwealth_association
+      }
+    }
+  }
+}
+
+country_event = {
+  id = ire_bsm.10
+  title = ire_bsm.10.t
+  desc = ire_bsm.10.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = ire_bsm.10.a
+    ai_chance = {
+      factor = 70
+      modifier = {
+        factor = 2
+        OR = {
+          has_government = anarchism
+          has_government = communism_ideology
+        }
+      }
+    }
+    add_opinion_modifier = {
+      target = IRE
+      modifier = IRE_northern_border_transit_accord
+    }
+    IRE = {
+      add_opinion_modifier = {
+        target = ROOT
+        modifier = IRE_northern_border_transit_accord
+      }
+      add_political_power = 25
+    }
+  }
+
+  option = {
+    name = ire_bsm.10.b
+    ai_chance = { factor = 30 }
+    add_political_power = 15
+  }
+}
+
+country_event = {
+  id = ire_bsm.11
+  title = ire_bsm.11.t
+  desc = ire_bsm.11.desc
+  picture = GFX_report_event_generic_army
+  is_triggered_only = yes
+
+  option = {
+    name = ire_bsm.11.a
+    ai_chance = { factor = 75 }
+    add_ideas = IRE_cw_800_years_bulwark_idea
+    add_war_support = 0.06
+  }
+
+  option = {
+    name = ire_bsm.11.b
+    ai_chance = { factor = 25 }
+    add_ideas = IRE_cw_800_years_bulwark_idea
+    add_stability = 0.05
+    add_political_power = 40
+  }
+}

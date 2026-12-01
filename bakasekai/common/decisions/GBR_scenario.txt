@@ -1,0 +1,665 @@
+# GBR イギリス・英連邦外交ディシジョン
+
+GBR_commonwealth_diplomacy_category = {
+
+  # 1. 自治領への回状送付（個別協議）
+  GBR_dec_send_circular = {
+    icon = GFX_decision_generic_political_discourse
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      has_completed_focus = GBR_dominion_circular
+    }
+    available = {
+      has_war = no
+    }
+    target_trigger = {
+      FROM = {
+        GBR_is_commonwealth_negotiation_target = yes
+        exists = yes
+        NOT = { has_war_with = ROOT }
+        NOT = { has_country_flag = GBR_circular_answered }
+        NOT = { has_country_flag = GBR_circular_pending }
+      }
+    }
+    cost = 20
+    days_re_enable = 60
+    fire_only_once = no
+    complete_effect = {
+      FROM = {
+        set_country_flag = {
+          flag = GBR_circular_pending
+          days = 30
+          value = 1
+        }
+        country_event = {
+          id = gbr_scenario.3
+          hours = 6
+        }
+      }
+    }
+    ai_will_do = { factor = 5 }
+  }
+
+  # 2. 連邦王国への昇格と自由な英連邦参加打診
+  GBR_dec_grant_commonwealth_realm = {
+    icon = GFX_decision_generic_national_unity
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      has_completed_focus = GBR_dominion_charter
+    }
+    available = {
+      has_war = no
+    }
+    target_trigger = {
+      FROM = {
+        GBR_is_commonwealth_negotiation_target = yes
+        exists = yes
+        is_subject_of = ROOT
+        NOT = { has_autonomy_state = commonwealth_realm }
+        NOT = { has_war_with = ROOT }
+        NOT = { has_country_flag = GBR_realm_offer_pending }
+        NOT = { has_country_flag = GBR_realm_offer_refused }
+      }
+    }
+    cost = 35
+    days_re_enable = 90
+    fire_only_once = no
+    complete_effect = {
+      FROM = {
+        set_country_flag = {
+          flag = GBR_realm_offer_pending
+          days = 30
+          value = 1
+        }
+        country_event = {
+          id = gbr_scenario.5
+          hours = 6
+        }
+      }
+    }
+    ai_will_do = { factor = 4 }
+  }
+
+  # 3. 帝国会議への代表招請（従属国および旧自治領への条件付き招請）
+  GBR_dec_invite_imperial_conference = {
+    icon = GFX_decision_generic_decision
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      has_completed_focus = GBR_imperial_conference
+    }
+    available = {
+      has_war = no
+    }
+    target_trigger = {
+      FROM = {
+        GBR_is_commonwealth_negotiation_target = yes
+        exists = yes
+        NOT = { has_war_with = ROOT }
+        NOT = { has_country_flag = GBR_federation_signatory_flag }
+        NOT = { has_country_flag = GBR_federation_pending }
+        OR = {
+          is_subject_of = ROOT
+          has_opinion = {
+            target = ROOT
+            value > 19
+          }
+          is_in_faction_with = ROOT
+        }
+      }
+    }
+    cost = 30
+    days_re_enable = 60
+    fire_only_once = no
+    complete_effect = {
+      FROM = {
+        set_country_flag = {
+          flag = GBR_federation_pending
+          days = 30
+          value = 1
+        }
+        country_event = {
+          id = gbr_scenario.6
+          hours = 6
+        }
+      }
+    }
+    ai_will_do = { factor = 5 }
+  }
+
+  # 4. 共通予算・共同参謀の個別協議
+  GBR_dec_offer_common_budget = {
+    icon = GFX_decision_generic_decision
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      has_completed_focus = GBR_common_budget
+    }
+    available = {
+      has_war = no
+    }
+    target_trigger = {
+      FROM = {
+        has_country_flag = GBR_federation_signatory_flag
+        exists = yes
+        NOT = { has_war_with = ROOT }
+        NOT = { has_country_flag = GBR_common_budget_joined }
+        NOT = { has_country_flag = GBR_common_budget_pending }
+      }
+    }
+    cost = 25
+    days_re_enable = 60
+    fire_only_once = no
+    complete_effect = {
+      FROM = {
+        set_country_flag = {
+          flag = GBR_common_budget_pending
+          days = 30
+          value = 1
+        }
+        country_event = {
+          id = gbr_scenario.7
+          hours = 6
+        }
+      }
+    }
+    ai_will_do = { factor = 4 }
+  }
+
+  # 5. 王冠の下の従属関係再交渉（拒否時は制裁・最後通牒）
+  GBR_dec_renegotiate_crown_ties = {
+    icon = GFX_decision_generic_political_discourse
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      has_completed_focus = GBR_crown_reintegration
+    }
+    available = {
+      has_war = no
+    }
+    target_trigger = {
+      FROM = {
+        OR = {
+          tag = LON
+          tag = JEY
+          tag = GGY
+          tag = GIB
+          tag = ERO
+          tag = MDV
+        }
+        exists = yes
+        NOT = { has_war_with = ROOT }
+        NOT = { has_country_flag = GBR_crown_reintegrated }
+        NOT = { has_country_flag = GBR_crown_ultimatum_pending }
+      }
+    }
+    cost = 45
+    days_re_enable = 90
+    fire_only_once = no
+    complete_effect = {
+      FROM = {
+        set_country_flag = {
+          flag = GBR_crown_ultimatum_pending
+          days = 30
+          value = 1
+        }
+        country_event = {
+          id = gbr_scenario.11
+          hours = 6
+        }
+      }
+    }
+    ai_will_do = { factor = 2 }
+  }
+
+  # 6. 帝国通商の再契約（同意国と個別協定）
+  GBR_dec_renew_trade_partner = {
+    icon = GFX_decision_generic_national_unity
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      has_completed_focus = GBR_renew_trade
+    }
+    available = {
+      has_war = no
+    }
+    target_trigger = {
+      FROM = {
+        GBR_is_commonwealth_negotiation_target = yes
+        exists = yes
+        NOT = { has_war_with = ROOT }
+        NOT = { has_country_flag = GBR_trade_renewed_flag }
+        NOT = { has_country_flag = GBR_trade_offer_pending }
+      }
+    }
+    cost = 25
+    days_re_enable = 90
+    fire_only_once = no
+    complete_effect = {
+      FROM = {
+        set_country_flag = {
+          flag = GBR_trade_offer_pending
+          days = 30
+          value = 1
+        }
+        country_event = {
+          id = gbr_scenario.31
+          hours = 6
+        }
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+}
+
+GBR_home_and_london_category = {
+
+  # 7. 所有港湾の修繕支援（海図と国庫の照合で解禁）
+  GBR_dec_port_repair_support = {
+    icon = generic_industry
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      has_completed_focus = GBR_charts_and_treasury
+    }
+    available = {
+      OR = {
+        AND = {
+          owns_state = 127
+          controls_state = 127
+        }
+        AND = {
+          owns_state = 123
+          controls_state = 123
+        }
+        AND = {
+          owns_state = 132
+          controls_state = 132
+        }
+      }
+    }
+    cost = 35
+    days_remove = 60
+    days_re_enable = 180
+    fire_only_once = no
+    complete_effect = {
+      if = {
+        limit = {
+          owns_state = 127
+          controls_state = 127
+        }
+        127 = {
+          add_building_construction = {
+            type = naval_base
+            level = 1
+            instant_build = yes
+            province = 3501
+          }
+        }
+      }
+      else_if = {
+        limit = {
+          owns_state = 132
+          controls_state = 132
+        }
+        132 = {
+          add_building_construction = {
+            type = naval_base
+            level = 1
+            instant_build = yes
+            province = 6384
+          }
+        }
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  # 8. LONへの共同橋梁修繕の公式提案
+  GBR_dec_propose_joint_bridge_repair = {
+    icon = GFX_decision_generic_decision
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      has_completed_focus = GBR_bridges_and_representation
+      country_exists = LON
+    }
+    available = {
+      has_war = no
+      LON = {
+        has_war = no
+        NOT = { has_country_flag = LON_ts_bridge_settled }
+        NOT = { has_country_flag = LON_ts_bridge_pending }
+      }
+    }
+    cost = 25
+    days_re_enable = 90
+    fire_only_once = no
+    complete_effect = {
+      LON = {
+        country_event = {
+          id = gbr_scenario.201
+          hours = 6
+        }
+      }
+    }
+    ai_will_do = { factor = 4 }
+  }
+
+  # 9. 北部119協議の英国発招集（既存LON.53フローへ合流）
+  GBR_dec_convene_northern_talks = {
+    icon = GFX_decision_generic_political_discourse
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      OR = {
+        has_completed_focus = GBR_northern_security
+        has_completed_focus = GBR_free_commonwealth
+      }
+      country_exists = IRE
+      country_exists = LON
+      OR = {
+        owns_state = 119
+        LON = { owns_state = 119 }
+      }
+    }
+    available = {
+      has_war = no
+      LON = { has_war = no }
+      IRE = { has_war = no }
+      NOT = { has_country_flag = LON_ts_north_pending }
+    }
+    cost = 50
+    days_re_enable = 180
+    fire_only_once = no
+    complete_effect = {
+      set_country_flag = LON_ts_north_pending
+      country_event = {
+        id = LON.53
+        hours = 6
+      }
+    }
+    ai_will_do = { factor = 2 }
+  }
+
+  # 10. 5年ごとの英連邦首脳会議（1940-1956 長期持続・平時/戦時両用）
+  GBR_dec_host_quinquennial_summit = {
+    icon = GFX_decision_generic_national_unity
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      OR = {
+        has_completed_focus = GBR_1940_crown_transition
+        has_completed_focus = GBR_beveridge_and_nhs
+        has_completed_focus = GBR_second_shiga_monetary_accord
+      }
+    }
+    available = {
+      date > 1940.1.1
+    }
+    cost = 40
+    days_re_enable = 1460
+    fire_only_once = no
+    complete_effect = {
+      add_political_power = 40
+      add_stability = 0.02
+      every_country = {
+        limit = {
+          GBR_is_commonwealth_negotiation_target = yes
+          exists = yes
+          NOT = { has_war_with = ROOT }
+          OR = {
+            is_subject_of = ROOT
+            is_in_faction_with = ROOT
+            has_country_flag = GBR_commonwealth_partner_flag
+            has_country_flag = GBR_federation_signatory_flag
+          }
+        }
+        add_political_power = 25
+        add_opinion_modifier = {
+          target = ROOT
+          modifier = GBR_commonwealth_dialogue
+        }
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  # 11. 原子力・ジェット産学研究助成（長期技術投資）
+  GBR_dec_atomic_and_jet_grants = {
+    icon = generic_research
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      has_completed_focus = GBR_tube_alloys_initiative
+    }
+    available = {
+      date > 1943.1.1
+    }
+    cost = 45
+    days_re_enable = 365
+    fire_only_once = no
+    complete_effect = {
+      add_tech_bonus = {
+        name = GBR_midcentury_aero_atomic_grant
+        bonus = 0.5
+        uses = 1
+        category = jet_technology
+      }
+      add_tech_bonus = {
+        name = GBR_midcentury_nuclear_grant
+        bonus = 0.5
+        uses = 1
+        category = nuclear
+      }
+    }
+    ai_will_do = { factor = 2 }
+  }
+
+  # 12. 大英博物館・古代文明情勢分析（1941-1956 古代文明対応）
+  GBR_dec_ancient_intelligence_briefing = {
+    icon = generic_political_actions
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      has_completed_focus = GBR_ancient_archive_desk
+    }
+    available = {
+      OR = {
+        date > 1941.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    cost = 30
+    days_re_enable = 365
+    fire_only_once = no
+    complete_effect = {
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 1
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.02
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+}
+
+GBR_ideology_and_eccentric_category = {
+
+  # 13. 王室ヨット『ブリタニア号』帝国巡幸（王党派）
+  GBR_dec_royal_yacht_imperial_tour = {
+    icon = GFX_decision_generic_national_unity
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      OR = {
+        has_completed_focus = GBR_the_kings_party
+        has_completed_focus = GBR_crown_reintegration
+      }
+    }
+    available = {
+      has_war = no
+    }
+    cost = 25
+    days_re_enable = 365
+    fire_only_once = no
+    complete_effect = {
+      add_stability = 0.03
+      add_war_support = 0.02
+      every_other_country = {
+        limit = {
+          GBR_is_commonwealth_negotiation_target = yes
+          exists = yes
+          NOT = { has_war_with = ROOT }
+        }
+        add_opinion_modifier = {
+          target = ROOT
+          modifier = GBR_commonwealth_dialogue
+        }
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  # 14. 黒シャツ隊・ドーバー海峡沿岸演習（黒シャツ路線）
+  GBR_dec_blackshirt_coastal_drills = {
+    icon = GFX_decision_generic_political_discourse
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      has_completed_focus = GBR_blackshirt_channel_wall
+    }
+    available = {
+      has_political_power > 24
+    }
+    cost = 25
+    days_re_enable = 240
+    fire_only_once = no
+    complete_effect = {
+      army_experience = 15
+      add_war_support = 0.03
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  # 15. TUC全英職場評議会・共同生産大会（サンディカリスト路線）
+  GBR_dec_tuc_syndicalist_congress = {
+    icon = GFX_decision_generic_decision
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      has_completed_focus = GBR_union_of_britain_tuc
+    }
+    available = {
+      has_political_power > 24
+    }
+    cost = 25
+    days_re_enable = 240
+    fire_only_once = no
+    complete_effect = {
+      add_stability = 0.03
+      add_political_power = 45
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  # 16. 真理省・チョコレート配給「30gから20gへ増量」発表（オセアニア路線）
+  GBR_dec_newspeak_chocolate_ration = {
+    icon = GFX_decision_generic_political_discourse
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      has_completed_focus = GBR_ministry_of_truth_bbc
+    }
+    available = {
+      has_political_power > 14
+    }
+    cost = 15
+    days_re_enable = 180
+    fire_only_once = no
+    complete_effect = {
+      add_stability = 0.05
+      add_war_support = 0.03
+    }
+    ai_will_do = { factor = 4 }
+  }
+
+  # 17. 大英博物館「文化的緊急一時保護」遠征（チューリング技術官僚路線）
+  GBR_dec_museum_artifact_acquisition = {
+    icon = generic_research
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      has_completed_focus = GBR_british_museum_acquisitions
+    }
+    available = {
+      has_political_power > 29
+    }
+    cost = 30
+    days_re_enable = 365
+    fire_only_once = no
+    complete_effect = {
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 1
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.02
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      random_other_country = {
+        limit = {
+          GBR_is_commonwealth_negotiation_target = yes
+          exists = yes
+        }
+        add_opinion_modifier = {
+          target = ROOT
+          modifier = GBR_museum_hoarding_outrage
+        }
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  # 18. コーギー枢密院・国王御用達ビスケット配給（愚策省・コーギー路線）
+  GBR_dec_issue_corgi_royal_warrant = {
+    icon = GFX_decision_generic_national_unity
+    allowed = { original_tag = GBR }
+    visible = {
+      original_tag = GBR
+      OR = {
+        has_completed_focus = GBR_corgi_privy_council
+        has_country_leader = {
+          character = GBR_corgi_council
+          ruling_only = yes
+        }
+      }
+    }
+    available = {
+      has_political_power > 19
+    }
+    cost = 20
+    days_re_enable = 240
+    fire_only_once = no
+    complete_effect = {
+      add_stability = 0.04
+      add_political_power = 35
+    }
+    ai_will_do = { factor = 4 }
+  }
+}

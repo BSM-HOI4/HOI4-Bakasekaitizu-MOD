@@ -24,10 +24,18 @@ bsm_generic_modifiers_update_population = {
 }
 
 bsm_generic_modifiers_update = {
+	set_temp_variable = { t_gm_dirty = 0 }
 	if = {
 		limit = { NOT = { has_dynamic_modifier = { modifier = bsm_generic_scaled_modifier } } }
 		add_dynamic_modifier = { modifier = bsm_generic_scaled_modifier }
+		set_temp_variable = { t_gm_dirty = 1 }
 	}
+
+	set_temp_variable = { t_prev_cg = bsm_scaled_consumer_goods_factories }
+	set_temp_variable = { t_prev_pp = bsm_scaled_political_power_gain }
+	set_temp_variable = { t_prev_cp = bsm_scaled_command_power_gain }
+	set_temp_variable = { t_prev_ppc = bsm_scaled_political_power_cost }
+	set_temp_variable = { t_prev_pop = bsm_scaled_monthly_population }
 
 	set_temp_variable = { bsm_gm_temp = bsm_gm_population_millions }
 	multiply_temp_variable = { bsm_gm_temp = modifier@bsm_consumer_goods_factories_per_million_population }
@@ -60,7 +68,19 @@ bsm_generic_modifiers_update = {
 		set_variable = { bsm_scaled_monthly_population = bsm_gm_temp }
 	}
 
-	force_update_dynamic_modifier = yes
+	if = {
+		limit = {
+			OR = {
+				check_variable = { t_gm_dirty = 1 }
+				NOT = { check_variable = { bsm_scaled_consumer_goods_factories = t_prev_cg } }
+				NOT = { check_variable = { bsm_scaled_political_power_gain = t_prev_pp } }
+				NOT = { check_variable = { bsm_scaled_command_power_gain = t_prev_cp } }
+				NOT = { check_variable = { bsm_scaled_political_power_cost = t_prev_ppc } }
+				NOT = { check_variable = { bsm_scaled_monthly_population = t_prev_pop } }
+			}
+		}
+		force_update_dynamic_modifier = yes
+	}
 }
 
 bsm_generic_modifiers_monthly_events = {

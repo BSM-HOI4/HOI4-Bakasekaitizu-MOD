@@ -1,0 +1,3241 @@
+# GBR イギリス 1936-1956 国家方針ツリー — 日の沈まぬ国の住所録（5路線・3柱構成）
+
+focus_tree = {
+  id = GBR_address_book_focus
+  country = {
+    factor = 0
+    modifier = {
+      add = 20
+      tag = GBR
+    }
+  }
+  default = no
+  continuous_focus_position = {
+    x = 50
+    y = 1950
+  }
+
+  # ============================================================
+  # 導入：帝国の住所録 (3)
+  # ============================================================
+
+  focus = {
+    id = GBR_address_book
+    icon = GFX_goal_ENG_lady_britannia
+    x = 13
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 30 }
+    completion_reward = {
+      GBR_init_scenario_vars = yes
+      add_political_power = 50
+      add_ideas = GBR_imperial_registry
+      unlock_decision_category_tooltip = GBR_commonwealth_diplomacy_category
+      country_event = {
+        id = gbr_scenario.1
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_westminster_authority
+    icon = GFX_BSM_cw_gbr_charter
+    x = 11
+    y = 1
+    cost = 5
+    prerequisite = { focus = GBR_address_book }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 20 }
+    completion_reward = {
+      add_stability = 0.03
+      add_political_power = 25
+    }
+  }
+
+  focus = {
+    id = GBR_charts_and_treasury
+    icon = GFX_goal_generic_economics_reform
+    x = 15
+    y = 1
+    cost = 5
+    prerequisite = { focus = GBR_address_book }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 20 }
+    completion_reward = {
+      add_ideas = GBR_treasury_ledger
+      unlock_decision_category_tooltip = GBR_home_and_london_category
+    }
+  }
+
+  # ============================================================
+  # 対外外交・古代文明監視 (11)
+  # ============================================================
+
+  focus = {
+    id = GBR_dover_question
+    icon = GFX_goal_ENG_reassess_continental_commitments
+    x = 27
+    y = 1
+    cost = 5
+    prerequisite = { focus = GBR_address_book }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      if = {
+        limit = {
+          country_exists = FRA
+          NOT = { has_war_with = FRA }
+        }
+        FRA = {
+          country_event = {
+            id = gbr_scenario.22
+            days = 3
+          }
+        }
+      }
+      else = {
+        add_political_power = 40
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_channel_navigation
+    icon = GFX_goal_sea_navy
+    x = 26
+    y = 2
+    cost = 5
+    prerequisite = { focus = GBR_dover_question }
+    mutually_exclusive = { focus = GBR_demand_dover }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      if = {
+        limit = {
+          country_exists = FRA
+          NOT = { has_war_with = FRA }
+        }
+        FRA = {
+          country_event = {
+            id = gbr_scenario.23
+            days = 3
+          }
+        }
+      }
+      else = {
+        add_ideas = GBR_channel_navigation_pact
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_demand_dover
+    icon = GFX_goal_ENG_prevent_a_continental_hegemony
+    x = 28
+    y = 2
+    cost = 10
+    prerequisite = { focus = GBR_dover_question }
+    mutually_exclusive = { focus = GBR_channel_navigation }
+    search_filters = { FOCUS_FILTER_ANNEXATION }
+    ai_will_do = { factor = 4 }
+    completion_reward = {
+      add_war_support = 0.05
+      if = {
+        limit = {
+          country_exists = FRA
+          NOT = { has_war_with = FRA }
+          FRA = {
+            owns_state = 835
+            controls_state = 835
+          }
+        }
+        set_country_flag = GBR_dover_claim_pending
+        FRA = {
+          country_event = {
+            id = gbr_scenario.24
+            days = 3
+          }
+        }
+      }
+      else = {
+        add_political_power = 40
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_island_charters
+    icon = GFX_goal_ENG_steady_as_she_goes
+    x = 31
+    y = 1
+    cost = 5
+    prerequisite = { focus = GBR_address_book }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = GBR_channel_island_charter
+      if = {
+        limit = {
+          country_exists = JEY
+          NOT = { has_war_with = JEY }
+        }
+        JEY = {
+          country_event = {
+            id = gbr_scenario.26
+            days = 3
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = GGY
+          NOT = { has_war_with = GGY }
+        }
+        GGY = {
+          country_event = {
+            id = gbr_scenario.27
+            days = 3
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_gibraltar_gateway
+    icon = GFX_BSM_cw_pact_gib_gbr
+    x = 30
+    y = 2
+    cost = 5
+    prerequisite = { focus = GBR_island_charters }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      if = {
+        limit = {
+          country_exists = GIB
+          NOT = { has_war_with = GIB }
+        }
+        GIB = {
+          country_event = {
+            id = gbr_scenario.28
+            days = 3
+          }
+        }
+      }
+      else_if = {
+        limit = {
+          owns_state = 118
+          controls_state = 118
+        }
+        add_ideas = GBR_gibraltar_base_accord
+      }
+      else = {
+        navy_experience = 15
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_ocean_waystations
+    icon = GFX_focus_generic_cruiser2
+    x = 32
+    y = 2
+    cost = 5
+    prerequisite = { focus = GBR_island_charters }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = GBR_ocean_waystation_network
+      if = {
+        limit = {
+          country_exists = MDV
+          NOT = { has_war_with = MDV }
+        }
+        MDV = {
+          country_event = {
+            id = gbr_scenario.29
+            days = 3
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = ERO
+          NOT = { has_war_with = ERO }
+        }
+        ERO = {
+          country_event = {
+            id = gbr_scenario.30
+            days = 3
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_ancient_archive_desk
+    icon = GFX_goal_generic_secret_documents
+    x = 31
+    y = 3
+    cost = 10
+    prerequisite = {
+      focus = GBR_gibraltar_gateway
+      focus = GBR_ocean_waystations
+    }
+    available = {
+      OR = {
+        date > 1940.1.1
+        has_global_flag = bsm_fe_first_awakened
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = GBR_ancient_archive_spirit
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 2
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      country_event = {
+        id = gbr_scenario.809
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_polar_and_anomaly_watch
+    icon = GFX_BSM_cw_gbr_anomaly
+    x = 31
+    y = 4
+    cost = 10
+    prerequisite = { focus = GBR_ancient_archive_desk }
+    available = {
+      OR = {
+        date > 1945.1.1
+        has_global_flag = bsm_fe_first_awakened
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_war_support = 0.05
+      add_tech_bonus = {
+        name = GBR_polar_watch_radar_bonus
+        bonus = 0.75
+        uses = 1
+        category = radar_tech
+      }
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = radar_station
+            size > 0
+          }
+        }
+        add_building_construction = {
+          type = radar_station
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_ancient_diplomacy_protocol
+    icon = GFX_goal_generic_foreign_diplomacy2
+    x = 31
+    y = 5
+    cost = 10
+    prerequisite = { focus = GBR_polar_and_anomaly_watch }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      country_event = {
+        id = gbr_scenario.818
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_sovereign_ancient_shield
+    icon = GFX_goal_generic_fortification
+    x = 31
+    y = 6
+    cost = 10
+    prerequisite = { focus = GBR_ancient_diplomacy_protocol }
+    available = {
+      OR = {
+        date > 1950.1.1
+        has_global_flag = bsm_fe_first_awakened
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GBR_royal_ancient_shield
+      if = {
+        limit = {
+          has_global_flag = bsm_fe_first_awakened
+          NOT = { has_idea = bsm_fe_sovereign_deterrence }
+        }
+        add_ideas = bsm_fe_sovereign_deterrence
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_space_and_anomaly_horizon
+    icon = GFX_goal_generic_double_research
+    x = 31
+    y = 7
+    cost = 10
+    prerequisite = { focus = GBR_sovereign_ancient_shield }
+    available = {
+      OR = {
+        date > 1954.1.1
+        has_global_flag = bsm_fe_first_awakened
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = GBR_blue_streak_rocketry
+        bonus = 1.0
+        uses = 1
+        category = rocketry
+      }
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 3
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.05
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      country_event = {
+        id = gbr_scenario.828
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 路線1：従来路線・ウェストミンスターの継続 (3 + 8 + 8 + 8 = 27)
+  # ============================================================
+
+  focus = {
+    id = GBR_steady_as_she_goes
+    icon = GFX_goal_tfv_strengthen_commonwealth_ties
+    x = 3
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = GBR_westminster_authority
+      focus = GBR_charts_and_treasury
+    }
+    mutually_exclusive = { focus = GBR_the_kings_party }
+    mutually_exclusive = { focus = GBR_organize_the_blackshirts }
+    mutually_exclusive = { focus = GBR_concessions_to_trade_unions }
+    mutually_exclusive = { focus = GBR_eccentric_britannia }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 18 }
+    completion_reward = {
+      add_ideas = GBR_steady_parliamentary_course
+      add_political_power = 50
+      add_stability = 0.03
+    }
+  }
+
+  focus = {
+    id = GBR_dominion_circular
+    icon = GFX_goal_generic_foreign_diplomacy
+    x = 2
+    y = 3
+    cost = 5
+    prerequisite = { focus = GBR_steady_as_she_goes }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+      add_political_power = 25
+      every_other_country = {
+        limit = {
+          is_subject_of = GBR
+          NOT = { has_war_with = GBR }
+        }
+        country_event = {
+          id = gbr_scenario.3
+          days = 3
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_two_londons
+    icon = GFX_goal_tfv_sever_ties_with_uk
+    x = 4
+    y = 3
+    cost = 5
+    prerequisite = { focus = GBR_steady_as_she_goes }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+      if = {
+        limit = {
+          country_exists = LON
+          NOT = { has_war_with = LON }
+          LON = {
+            NOT = { has_country_flag = LON_ts_started }
+          }
+        }
+        LON = {
+          country_event = {
+            id = gbr_scenario.2
+            days = 2
+          }
+        }
+      }
+      else = {
+        add_political_power = 40
+        add_stability = 0.02
+      }
+    }
+  }
+
+  # --- 1A：自由な英連邦・福祉国家路線 (x=1) ---
+
+  focus = {
+    id = GBR_dominion_charter
+    icon = GFX_goal_constitution
+    x = 1
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = GBR_dominion_circular
+      focus = GBR_two_londons
+    }
+    mutually_exclusive = { focus = GBR_imperial_conference }
+    mutually_exclusive = { focus = GBR_home_budget }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      set_country_flag = GBR_path_steady_commonwealth
+      add_ideas = GBR_dominion_charter_idea
+      set_country_flag = GBR_charter_proclaimed
+    }
+  }
+
+  focus = {
+    id = GBR_bridges_and_representation
+    icon = GFX_goal_generic_citizens
+    x = 1
+    y = 5
+    cost = 5
+    prerequisite = { focus = GBR_dominion_charter }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      set_country_flag = GBR_bridge_joint_offer
+      add_political_power = 25
+      if = {
+        limit = {
+          country_exists = LON
+          NOT = { has_war_with = LON }
+          LON = {
+            NOT = { has_country_flag = LON_ts_bridge_settled }
+            NOT = { has_country_flag = LON_ts_bridge_pending }
+          }
+        }
+        LON = {
+          country_event = {
+            id = gbr_scenario.201
+            days = 3
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_dublin_conference
+    icon = GFX_goal_generic_peaceful_diplomacy
+    x = 1
+    y = 6
+    cost = 5
+    prerequisite = { focus = GBR_bridges_and_representation }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      set_country_flag = GBR_dublin_talks_initiated
+      if = {
+        limit = {
+          country_exists = LON
+          NOT = { has_war_with = LON }
+          has_war = no
+        }
+        LON = {
+          country_event = {
+            id = gbr_scenario.4
+            days = 3
+          }
+        }
+      }
+      else_if = {
+        limit = {
+          country_exists = IRE
+          NOT = { has_war_with = IRE }
+          has_war = no
+        }
+        IRE = {
+          country_event = {
+            id = gbr_scenario.401
+            days = 3
+          }
+        }
+      }
+      else = {
+        add_political_power = 50
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_free_commonwealth
+    icon = GFX_focus_generic_self_management
+    x = 1
+    y = 7
+    cost = 10
+    prerequisite = { focus = GBR_dublin_conference }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_ideas = GBR_free_commonwealth_idea
+      set_country_flag = GBR_free_commonwealth_founded
+      if = {
+        limit = {
+          has_dlc = "Together for Victory"
+        }
+        add_to_tech_sharing_group = commonwealth_research
+      }
+      every_other_country = {
+        limit = {
+          OR = {
+            has_country_flag = GBR_commonwealth_partner_flag
+            has_country_flag = LON_ts_accord
+            has_idea = LON_ts_three_party_accord
+          }
+          NOT = { has_war_with = GBR }
+        }
+        if = {
+          limit = {
+            NOT = { has_idea = GBR_free_commonwealth_partner }
+          }
+          add_ideas = GBR_free_commonwealth_partner
+        }
+        GBR_sync_commonwealth_membership = yes
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_beveridge_and_nhs
+    icon = GFX_goal_medicine
+    x = 1
+    y = 8
+    cost = 10
+    prerequisite = { focus = GBR_free_commonwealth }
+    available = {
+      OR = {
+        date > 1941.1.1
+        has_war = yes
+        threat > 0.35
+      }
+    }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_stability = 0.05
+      add_ideas = GBR_national_health_service
+      country_event = {
+        id = gbr_scenario.900
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_postwar_colonial_settlement
+    icon = GFX_focus_eng_decolonization
+    x = 1
+    y = 9
+    cost = 10
+    prerequisite = { focus = GBR_beveridge_and_nhs }
+    available = {
+      OR = {
+        date > 1945.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      country_event = {
+        id = gbr_scenario.814
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_commonwealth_1950_charter
+    icon = GFX_BSM_cw_gbr_new_commonwealth
+    x = 1
+    y = 10
+    cost = 10
+    prerequisite = { focus = GBR_postwar_colonial_settlement }
+    available = {
+      OR = {
+        date > 1948.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = GBR_new_commonwealth_charter_idea
+      country_event = {
+        id = gbr_scenario.816
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_1956_address_book_completed
+    icon = GFX_focus_eng_the_sun_never_sets
+    x = 1
+    y = 11
+    cost = 10
+    prerequisite = { focus = GBR_commonwealth_1950_charter }
+    available = {
+      OR = {
+        date > 1954.6.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_ideas = GBR_new_century_address_book
+      add_political_power = 100
+      country_event = {
+        id = gbr_scenario.830
+        hours = 6
+      }
+    }
+  }
+
+  # --- 1B：自発的帝国連邦・エリザベス朝路線 (x=3) ---
+
+  focus = {
+    id = GBR_imperial_conference
+    icon = GFX_focus_eng_move_to_secure_the_dominions
+    x = 3
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = GBR_dominion_circular
+      focus = GBR_two_londons
+    }
+    mutually_exclusive = { focus = GBR_dominion_charter }
+    mutually_exclusive = { focus = GBR_home_budget }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      set_country_flag = GBR_path_steady_federation
+      set_country_flag = GBR_imperial_conference_convened
+      add_political_power = 40
+      every_other_country = {
+        limit = {
+          is_subject_of = GBR
+          NOT = { has_war_with = GBR }
+        }
+        country_event = {
+          id = gbr_scenario.6
+          days = 3
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_representative_seats
+    icon = GFX_goal_generic_democracy
+    x = 3
+    y = 5
+    cost = 5
+    prerequisite = { focus = GBR_imperial_conference }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = GBR_imperial_parliament_seats
+      every_other_country = {
+        limit = {
+          has_country_flag = GBR_federation_signatory_flag
+          NOT = { has_war_with = GBR }
+        }
+        add_opinion_modifier = {
+          target = GBR
+          modifier = GBR_dominion_charter_goodwill
+        }
+        add_stability = 0.03
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_common_budget
+    icon = GFX_goal_generic_banking
+    x = 3
+    y = 6
+    cost = 5
+    prerequisite = { focus = GBR_representative_seats }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = GBR_federation_common_budget
+      every_other_country = {
+        limit = {
+          has_country_flag = GBR_federation_signatory_flag
+          NOT = { has_war_with = GBR }
+        }
+        country_event = {
+          id = gbr_scenario.7
+          days = 3
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_voluntary_federation
+    icon = GFX_focus_eng_imperial_federation
+    x = 3
+    y = 7
+    cost = 10
+    prerequisite = { focus = GBR_common_budget }
+    available = {
+      GBR_has_federation_quorum = yes
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GBR_voluntary_federation_idea
+      set_country_flag = GBR_voluntary_federation_formed
+      if = {
+        limit = {
+          has_dlc = "Together for Victory"
+        }
+        add_to_tech_sharing_group = commonwealth_research
+      }
+      every_other_country = {
+        limit = {
+          has_country_flag = GBR_federation_signatory_flag
+          NOT = { has_war_with = GBR }
+        }
+        GBR_sync_commonwealth_membership = yes
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_1940_crown_transition
+    icon = GFX_focus_eng_god_save_the_king
+    x = 3
+    y = 8
+    cost = 10
+    prerequisite = { focus = GBR_voluntary_federation }
+    available = {
+      OR = {
+        date > 1939.6.1
+        has_war = yes
+        threat > 0.30
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_political_power = 60
+      country_event = {
+        id = gbr_scenario.800
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_festival_of_britain
+    icon = GFX_focus_generic_the_giant_wakes
+    x = 3
+    y = 9
+    cost = 10
+    prerequisite = { focus = GBR_1940_crown_transition }
+    available = {
+      OR = {
+        date > 1949.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_stability = 0.05
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.04
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      country_event = {
+        id = gbr_scenario.820
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_new_elizabethan_coronation
+    icon = GFX_focus_generic_royal_wedding
+    x = 3
+    y = 10
+    cost = 10
+    prerequisite = { focus = GBR_festival_of_britain }
+    available = {
+      OR = {
+        date > 1952.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      if = {
+        limit = { has_idea = george_v }
+        remove_ideas = george_v
+      }
+      if = {
+        limit = { has_idea = ENG_george_vi }
+        remove_ideas = ENG_george_vi
+      }
+      add_ideas = GBR_elizabeth_ii_crown
+      country_event = {
+        id = gbr_scenario.822
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_1955_commonwealth_summit
+    icon = GFX_focus_eng_unite_the_anglosphere
+    x = 3
+    y = 11
+    cost = 10
+    prerequisite = { focus = GBR_new_elizabethan_coronation }
+    available = {
+      OR = {
+        date > 1954.6.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GBR_new_century_address_book
+      country_event = {
+        id = gbr_scenario.826
+        hours = 6
+      }
+    }
+  }
+
+  # --- 1C：本土優先・栄光ある孤立2.0路線 (x=5) ---
+
+  focus = {
+    id = GBR_home_budget
+    icon = GFX_goal_generic_business_bills
+    x = 5
+    y = 4
+    cost = 5
+    prerequisite = {
+      focus = GBR_dominion_circular
+      focus = GBR_two_londons
+    }
+    mutually_exclusive = { focus = GBR_dominion_charter }
+    mutually_exclusive = { focus = GBR_imperial_conference }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      set_country_flag = GBR_path_steady_home_isles
+      add_timed_idea = {
+        idea = GBR_home_priority_budget
+        days = 365
+      }
+      add_stability = 0.03
+    }
+  }
+
+  focus = {
+    id = GBR_island_self_government
+    icon = GFX_goal_generic_internal_democracy
+    x = 5
+    y = 5
+    cost = 5
+    prerequisite = { focus = GBR_home_budget }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      if = {
+        limit = {
+          country_exists = IRE
+          NOT = { has_war_with = IRE }
+        }
+        IRE = {
+          country_event = {
+            id = gbr_scenario.140
+            days = 3
+          }
+        }
+      }
+      else_if = {
+        limit = {
+          country_exists = LON
+          NOT = { has_war_with = LON }
+          has_war = no
+          LON = {
+            owns_state = 134
+            owns_state = 135
+          }
+        }
+        LON = {
+          country_event = {
+            id = gbr_scenario.14
+            days = 3
+          }
+        }
+      }
+      else = {
+        add_political_power = 50
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_disperse_capital
+    icon = GFX_focus_generic_public_works_A
+    x = 5
+    y = 6
+    cost = 5
+    prerequisite = { focus = GBR_island_self_government }
+    available = {
+      GBR_has_backup_capital_candidate = yes
+    }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      GBR_prepare_backup_capital = yes
+      add_political_power = 40
+    }
+  }
+
+  focus = {
+    id = GBR_return_london
+    icon = GFX_BSM_cw_pact_gbr_lon
+    x = 5
+    y = 7
+    cost = 10
+    prerequisite = { focus = GBR_disperse_capital }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      if = {
+        limit = {
+          GBR_can_execute_london_exchange = yes
+          NOT = { has_country_flag = GBR_london_exchanged }
+          NOT = { has_country_flag = GBR_london_exchange_pending }
+        }
+        set_country_flag = GBR_london_exchange_pending
+        LON = {
+          clr_country_flag = GBR_london_exchange_lon_consent
+          country_event = {
+            id = gbr_scenario.15
+            days = 3
+          }
+        }
+      }
+      else = {
+        add_ideas = GBR_home_renewal_idea
+        add_political_power = 50
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_second_shiga_monetary_accord
+    icon = GFX_focus_generic_treaty
+    x = 5
+    y = 8
+    cost = 10
+    prerequisite = { focus = GBR_return_london }
+    available = {
+      OR = {
+        date > 1944.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GBR_second_shiga_accord_idea
+      country_event = {
+        id = gbr_scenario.812
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_sterling_bsm_stabilization
+    icon = GFX_goal_generic_gold
+    x = 5
+    y = 9
+    cost = 10
+    prerequisite = { focus = GBR_second_shiga_monetary_accord }
+    available = {
+      OR = {
+        date > 1946.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = GBR_sterling_bsm_anchor
+      GBR_sync_commonwealth_membership = yes
+    }
+  }
+
+  focus = {
+    id = GBR_splendid_isolation_reborn
+    icon = GFX_goal_generic_neutrality_focus
+    x = 5
+    y = 10
+    cost = 10
+    prerequisite = { focus = GBR_sterling_bsm_stabilization }
+    available = {
+      OR = {
+        date > 1950.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GBR_splendid_isolation_idea
+      country_event = {
+        id = gbr_scenario.905
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_1956_home_isles_triumphant
+    icon = GFX_focus_generic_home_defense
+    x = 5
+    y = 11
+    cost = 10
+    prerequisite = { focus = GBR_splendid_isolation_reborn }
+    available = {
+      OR = {
+        date > 1954.6.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = GBR_home_isles_triumphant_idea
+      add_political_power = 100
+      country_event = {
+        id = gbr_scenario.906
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 路線2：王党派・エドワード8世専制帝国 (x=7..9, 10 NF)
+  # ============================================================
+
+  focus = {
+    id = GBR_the_kings_party
+    icon = GFX_focus_eng_the_kings_party
+    x = 8
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = GBR_westminster_authority
+      focus = GBR_charts_and_treasury
+    }
+    mutually_exclusive = { focus = GBR_steady_as_she_goes }
+    mutually_exclusive = { focus = GBR_organize_the_blackshirts }
+    mutually_exclusive = { focus = GBR_concessions_to_trade_unions }
+    mutually_exclusive = { focus = GBR_eccentric_britannia }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      set_country_flag = GBR_path_kings_party
+      add_ideas = GBR_kings_party_cabinet_idea
+      country_event = {
+        id = gbr_scenario.920
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_review_privileges
+    icon = GFX_goal_generic_repeal_opressive_law
+    x = 8
+    y = 3
+    cost = 5
+    prerequisite = { focus = GBR_the_kings_party }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_political_power = 100
+      set_country_flag = GBR_privileges_reviewed
+      every_other_country = {
+        limit = {
+          is_subject_of = GBR
+        }
+        add_opinion_modifier = {
+          target = GBR
+          modifier = GBR_privilege_audit_friction
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_dominion_oversight
+    icon = GFX_goal_centralize_power
+    x = 7
+    y = 4
+    cost = 5
+    prerequisite = { focus = GBR_review_privileges }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = GBR_dominion_oversight_idea
+      set_country_flag = GBR_oversight_active
+    }
+  }
+
+  focus = {
+    id = GBR_royal_prerogative_lords
+    icon = GFX_goal_generic_aristocratic_cooperation
+    x = 9
+    y = 4
+    cost = 5
+    prerequisite = { focus = GBR_review_privileges }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = GBR_lords_royal_prerogative_idea
+      add_political_power = 75
+    }
+  }
+
+  focus = {
+    id = GBR_northern_security
+    icon = GFX_focus_ENG_home_defense
+    x = 7
+    y = 5
+    cost = 5
+    prerequisite = { focus = GBR_dominion_oversight }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      if = {
+        limit = {
+          119 = {
+            owner = {
+              NOT = { tag = GBR }
+              NOT = { has_war_with = GBR }
+            }
+          }
+        }
+        119 = {
+          owner = {
+            country_event = {
+              id = gbr_scenario.10
+              days = 3
+            }
+          }
+        }
+      }
+      else_if = {
+        limit = {
+          owns_state = 119
+          controls_state = 119
+        }
+        119 = {
+          add_building_construction = {
+            type = bunker
+            level = 2
+            instant_build = yes
+            province = 3379
+          }
+        }
+        add_ideas = GBR_northern_garrison_pact
+      }
+      else = {
+        army_experience = 15
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_canterbury_divine_right
+    icon = GFX_goal_christianity_and_state
+    x = 9
+    y = 5
+    cost = 5
+    prerequisite = { focus = GBR_royal_prerogative_lords }
+    search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = GBR_divine_right_canterbury_idea
+      country_event = {
+        id = gbr_scenario.922
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_crown_reintegration
+    icon = GFX_focus_eng_bring_the_dominions_back_into_the_fold
+    x = 8
+    y = 6
+    cost = 10
+    prerequisite = { focus = GBR_northern_security }
+    prerequisite = { focus = GBR_canterbury_divine_right }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      set_country_flag = GBR_crown_reintegration_active
+      add_war_support = 0.08
+      unlock_decision_tooltip = GBR_dec_renegotiate_crown_ties
+      if = {
+        limit = {
+          country_exists = LON
+          NOT = { has_war_with = LON }
+        }
+        LON = {
+          country_event = {
+            id = gbr_scenario.11
+            days = 3
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_god_save_the_emperor
+    icon = GFX_focus_generic_monarchy_1
+    x = 8
+    y = 7
+    cost = 10
+    prerequisite = { focus = GBR_crown_reintegration }
+    available = {
+      OR = {
+        date > 1940.1.1
+        has_war = yes
+        threat > 0.30
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_political_power = 75
+      country_event = {
+        id = gbr_scenario.924
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_rule_britannia_restored
+    icon = GFX_goal_ENG_pride_of_the_fleet
+    x = 8
+    y = 8
+    cost = 10
+    prerequisite = { focus = GBR_god_save_the_emperor }
+    available = {
+      OR = {
+        date > 1945.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      navy_experience = 40
+      add_war_support = 0.08
+      add_offsite_building = {
+        type = dockyard
+        level = 2
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_1956_eternal_crown
+    icon = GFX_focus_generic_monarchy_2
+    x = 8
+    y = 9
+    cost = 10
+    prerequisite = { focus = GBR_rule_britannia_restored }
+    available = {
+      OR = {
+        date > 1952.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = GBR_imperial_crown_eternal_idea
+      add_political_power = 100
+      country_event = {
+        id = gbr_scenario.926
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 路線3：黒シャツ隊・大ブリタニア帝国 (x=11..13, 10 NF)
+  # ============================================================
+
+  focus = {
+    id = GBR_organize_the_blackshirts
+    icon = GFX_focus_eng_organise_the_blackshirts
+    x = 12
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = GBR_westminster_authority
+      focus = GBR_charts_and_treasury
+    }
+    mutually_exclusive = { focus = GBR_steady_as_she_goes }
+    mutually_exclusive = { focus = GBR_the_kings_party }
+    mutually_exclusive = { focus = GBR_concessions_to_trade_unions }
+    mutually_exclusive = { focus = GBR_eccentric_britannia }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      set_country_flag = GBR_path_blackshirts
+      add_ideas = GBR_blackshirt_paramilitary_idea
+      country_event = {
+        id = gbr_scenario.930
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_march_on_downing_street
+    icon = GFX_focus_eng_british_path_to_fascism
+    x = 12
+    y = 3
+    cost = 5
+    prerequisite = { focus = GBR_organize_the_blackshirts }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_war_support = 0.08
+      country_event = {
+        id = gbr_scenario.931
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_corporate_state_britain
+    icon = GFX_goal_fascist_factory
+    x = 11
+    y = 4
+    cost = 5
+    prerequisite = { focus = GBR_march_on_downing_street }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = GBR_corporate_state_britain_idea
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = arms_factory
+            size > 1
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = arms_factory
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_secure_the_dominions_by_force
+    icon = GFX_1_6_goal_ENG_attack_dominions
+    x = 13
+    y = 4
+    cost = 5
+    prerequisite = { focus = GBR_march_on_downing_street }
+    search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_war_support = 0.08
+      country_event = {
+        id = gbr_scenario.932
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_blackshirt_channel_wall
+    icon = GFX_focus_generic_coastal_fort
+    x = 11
+    y = 5
+    cost = 5
+    prerequisite = { focus = GBR_corporate_state_britain }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_ideas = GBR_blackshirt_channel_wall_idea
+      if = {
+        limit = {
+          owns_state = 127
+          controls_state = 127
+        }
+        127 = {
+          add_building_construction = {
+            type = coastal_bunker
+            level = 2
+            instant_build = yes
+            province = { all_provinces = yes limit_to_coastal = yes }
+          }
+        }
+      }
+      if = {
+        limit = {
+          owns_state = 123
+          controls_state = 123
+        }
+        123 = {
+          add_building_construction = {
+            type = coastal_bunker
+            level = 2
+            instant_build = yes
+            province = { all_provinces = yes limit_to_coastal = yes }
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_empire_free_trade_autarky
+    icon = GFX_goal_generic_fascist_bills
+    x = 13
+    y = 5
+    cost = 5
+    prerequisite = { focus = GBR_secure_the_dominions_by_force }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = GBR_empire_autarky_idea
+      add_political_power = 50
+    }
+  }
+
+  focus = {
+    id = GBR_imperium_britannicum
+    icon = GFX_goal_extensive_conscription_fascism
+    x = 12
+    y = 6
+    cost = 10
+    prerequisite = { focus = GBR_blackshirt_channel_wall }
+    prerequisite = { focus = GBR_empire_free_trade_autarky }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GBR_imperium_britannicum_idea
+      country_event = {
+        id = gbr_scenario.934
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_mosley_europe_a_nation
+    icon = GFX_goal_generic_major_alliance
+    x = 12
+    y = 7
+    cost = 10
+    prerequisite = { focus = GBR_imperium_britannicum }
+    available = {
+      OR = {
+        date > 1941.1.1
+        has_war = yes
+        threat > 0.30
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_political_power = 75
+      country_event = {
+        id = gbr_scenario.935
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_britannian_atomic_fist
+    icon = GFX_goal_generic_secret_weapon
+    x = 12
+    y = 8
+    cost = 10
+    prerequisite = { focus = GBR_mosley_europe_a_nation }
+    available = {
+      OR = {
+        date > 1945.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      army_experience = 30
+      add_tech_bonus = {
+        name = GBR_britannian_nuclear_fist_bonus
+        bonus = 0.75
+        uses = 1
+        category = nuclear
+      }
+      add_tech_bonus = {
+        name = GBR_britannian_rocket_fist_bonus
+        bonus = 0.75
+        uses = 1
+        category = rocketry
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_1956_iron_britannia
+    icon = GFX_goal_generic_army_elite
+    x = 12
+    y = 9
+    cost = 10
+    prerequisite = { focus = GBR_britannian_atomic_fist }
+    available = {
+      OR = {
+        date > 1952.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = GBR_iron_britannia_1956_idea
+      add_political_power = 100
+      country_event = {
+        id = gbr_scenario.936
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 路線4：赤いブリテン・王室カナダ亡命 (2 + 6 + 6 = 14)
+  # ============================================================
+
+  focus = {
+    id = GBR_concessions_to_trade_unions
+    icon = GFX_focus_eng_concessions_to_the_trade_unions
+    x = 16
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = GBR_westminster_authority
+      focus = GBR_charts_and_treasury
+    }
+    mutually_exclusive = { focus = GBR_steady_as_she_goes }
+    mutually_exclusive = { focus = GBR_the_kings_party }
+    mutually_exclusive = { focus = GBR_organize_the_blackshirts }
+    mutually_exclusive = { focus = GBR_eccentric_britannia }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_ideas = GBR_trade_union_congress_spirit
+      country_event = {
+        id = gbr_scenario.940
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_british_revolution
+    icon = GFX_goal_communist_revolt
+    x = 16
+    y = 3
+    cost = 5
+    prerequisite = { focus = GBR_concessions_to_trade_unions }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      set_global_flag = GBR_crown_exiled_to_canada
+      if = {
+        limit = { has_idea = george_v }
+        remove_ideas = george_v
+      }
+      if = {
+        limit = { has_idea = ENG_george_vi }
+        remove_ideas = ENG_george_vi
+      }
+      country_event = {
+        id = gbr_scenario.941
+        hours = 6
+      }
+    }
+  }
+
+  # --- 4A：ブリテン連合・TUCアナルコ・サンディカリズム (x=15) ---
+
+  focus = {
+    id = GBR_union_of_britain_tuc
+    icon = GFX_goal_generic_worker_support
+    x = 15
+    y = 4
+    cost = 5
+    prerequisite = { focus = GBR_british_revolution }
+    mutually_exclusive = { focus = GBR_vanguard_of_the_proletariat }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      set_country_flag = GBR_path_union_of_britain
+      add_ideas = GBR_union_of_britain_communes_idea
+      country_event = {
+        id = gbr_scenario.943
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_devolve_celtic_communes
+    icon = GFX_focus_generic_socialist_action
+    x = 15
+    y = 5
+    cost = 5
+    prerequisite = { focus = GBR_union_of_britain_tuc }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_stability = 0.05
+      country_event = {
+        id = gbr_scenario.944
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_syndicalist_workplace_democracy
+    icon = GFX_goal_generic_communist_industries
+    x = 15
+    y = 6
+    cost = 10
+    prerequisite = { focus = GBR_devolve_celtic_communes }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GBR_syndicalist_workplace_democracy_idea
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = industrial_complex
+            size > 1
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = industrial_complex
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_abolish_the_empire_free_peoples
+    icon = GFX_goal_generic_ban_aristocrats
+    x = 15
+    y = 7
+    cost = 10
+    prerequisite = { focus = GBR_syndicalist_workplace_democracy }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_political_power = 75
+      country_event = {
+        id = gbr_scenario.945
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_red_commonwealth_internationale
+    icon = GFX_goal_generic_red_freedom
+    x = 15
+    y = 8
+    cost = 10
+    prerequisite = { focus = GBR_abolish_the_empire_free_peoples }
+    available = {
+      OR = {
+        date > 1944.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_political_power = 50
+      add_war_support = 0.05
+      add_tech_bonus = {
+        name = GBR_red_commonwealth_science
+        bonus = 0.75
+        uses = 1
+        category = industry
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_1956_red_dawn_britannia
+    icon = GFX_goal_generic_socialism_fist
+    x = 15
+    y = 9
+    cost = 10
+    prerequisite = { focus = GBR_red_commonwealth_internationale }
+    available = {
+      OR = {
+        date > 1952.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = GBR_red_dawn_britannia_idea
+      add_political_power = 100
+      country_event = {
+        id = gbr_scenario.946
+        hours = 6
+      }
+    }
+  }
+
+  # --- 4B：大ブリタニア人民共和国・オセアニア路線 (x=17) ---
+
+  focus = {
+    id = GBR_vanguard_of_the_proletariat
+    icon = GFX_goal_communist_visible_hand
+    x = 17
+    y = 4
+    cost = 5
+    prerequisite = { focus = GBR_british_revolution }
+    mutually_exclusive = { focus = GBR_union_of_britain_tuc }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      set_country_flag = GBR_path_peoples_britannia
+      add_political_power = 75
+      country_event = {
+        id = gbr_scenario.950
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_ministry_of_truth_bbc
+    icon = GFX_goal_generic_control_the_radio
+    x = 17
+    y = 5
+    cost = 5
+    prerequisite = { focus = GBR_vanguard_of_the_proletariat }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GBR_ministry_of_truth_bbc_idea
+      country_event = {
+        id = gbr_scenario.951
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_five_year_heavy_industry
+    icon = GFX_goal_generic_soviet_construction
+    x = 17
+    y = 6
+    cost = 10
+    prerequisite = { focus = GBR_ministry_of_truth_bbc }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GBR_five_year_heavy_industry_idea
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = arms_factory
+            size > 1
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = arms_factory
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_liberate_the_home_of_marx
+    icon = GFX_focus_eng_liberate_the_home_of_marx
+    x = 17
+    y = 7
+    cost = 10
+    prerequisite = { focus = GBR_five_year_heavy_industry }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ANNEXATION }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_war_support = 0.08
+      country_event = {
+        id = gbr_scenario.952
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_peoples_atomic_committee
+    icon = GFX_focus_generic_socialist_science
+    x = 17
+    y = 8
+    cost = 10
+    prerequisite = { focus = GBR_liberate_the_home_of_marx }
+    available = {
+      OR = {
+        date > 1944.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      army_experience = 25
+      air_experience = 25
+      add_tech_bonus = {
+        name = GBR_peoples_atomic_bonus
+        bonus = 1.0
+        uses = 1
+        category = nuclear
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_1956_oceania_eternal
+    icon = GFX_goal_generic_censorship
+    x = 17
+    y = 9
+    cost = 10
+    prerequisite = { focus = GBR_peoples_atomic_committee }
+    available = {
+      OR = {
+        date > 1952.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = GBR_oceania_eternal_idea
+      add_political_power = 100
+      country_event = {
+        id = gbr_scenario.953
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 路線5：奇抜なるブリタニア（BSM独自イデオロギー）(1 + 7 + 7 = 15)
+  # ============================================================
+
+  focus = {
+    id = GBR_eccentric_britannia
+    icon = GFX_goal_changing_times
+    x = 21
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = GBR_westminster_authority
+      focus = GBR_charts_and_treasury
+    }
+    mutually_exclusive = { focus = GBR_steady_as_she_goes }
+    mutually_exclusive = { focus = GBR_the_kings_party }
+    mutually_exclusive = { focus = GBR_organize_the_blackshirts }
+    mutually_exclusive = { focus = GBR_concessions_to_trade_unions }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_ideas = GBR_eccentric_awakening_idea
+      country_event = {
+        id = gbr_scenario.960
+        hours = 6
+      }
+    }
+  }
+
+  # --- 5A：ブレッチリー・チューリング技術官僚体制 (x=20) ---
+
+  focus = {
+    id = GBR_bletchley_technocracy
+    icon = GFX_focus_generic_cryptologic_bomb
+    x = 20
+    y = 3
+    cost = 5
+    prerequisite = { focus = GBR_eccentric_britannia }
+    mutually_exclusive = { focus = GBR_ministry_of_silly_policies }
+    search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      set_country_flag = GBR_path_turing_technocracy
+      add_ideas = GBR_bletchley_technocracy_idea
+      country_event = {
+        id = gbr_scenario.961
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_british_museum_acquisitions
+    icon = GFX_goal_research_silver
+    x = 20
+    y = 4
+    cost = 5
+    prerequisite = { focus = GBR_bletchley_technocracy }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GBR_british_museum_hoarding_idea
+      country_event = {
+        id = gbr_scenario.962
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_turing_universal_machine
+    icon = GFX_goal_decryption
+    x = 20
+    y = 5
+    cost = 10
+    prerequisite = { focus = GBR_british_museum_acquisitions }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GBR_turing_universal_machine_idea
+      add_tech_bonus = {
+        name = GBR_turing_machine_bonus
+        bonus = 1.0
+        uses = 1
+        category = computing_tech
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_oxford_cambridge_synapse
+    icon = GFX_focus_research
+    x = 20
+    y = 6
+    cost = 10
+    prerequisite = { focus = GBR_turing_universal_machine }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_research_slot = 1
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.04
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      country_event = {
+        id = gbr_scenario.964
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_imperial_metric_heresy
+    icon = GFX_goal_generic_engineering
+    x = 20
+    y = 7
+    cost = 10
+    prerequisite = { focus = GBR_oxford_cambridge_synapse }
+    available = {
+      OR = {
+        date > 1942.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = GBR_imperial_metric_heresy_idea
+      country_event = {
+        id = gbr_scenario.965
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_cybernetic_commonwealth
+    icon = GFX_goal_research_silver_cooperation
+    x = 20
+    y = 8
+    cost = 10
+    prerequisite = { focus = GBR_imperial_metric_heresy }
+    available = {
+      OR = {
+        date > 1947.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_political_power = 75
+      add_tech_bonus = {
+        name = GBR_cybernetic_electronics_bonus
+        bonus = 1.0
+        uses = 1
+        category = electronics
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_1956_silicon_britannia
+    icon = GFX_focus_research2
+    x = 20
+    y = 9
+    cost = 10
+    prerequisite = { focus = GBR_cybernetic_commonwealth }
+    available = {
+      OR = {
+        date > 1952.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = GBR_silicon_britannia_idea
+      add_political_power = 100
+      country_event = {
+        id = gbr_scenario.966
+        hours = 6
+      }
+    }
+  }
+
+  # --- 5B：狡猾なるアルビオン・コーギー枢密院路線 (x=22) ---
+
+  focus = {
+    id = GBR_ministry_of_silly_policies
+    icon = GFX_goal_generic_election_chaos
+    x = 22
+    y = 3
+    cost = 5
+    prerequisite = { focus = GBR_eccentric_britannia }
+    mutually_exclusive = { focus = GBR_bletchley_technocracy }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      set_country_flag = GBR_path_perfidious_albion
+      add_ideas = GBR_ministry_of_silly_policies_idea
+      country_event = {
+        id = gbr_scenario.980
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_culinary_deterrence
+    icon = GFX_goal_generic_wheat
+    x = 22
+    y = 4
+    cost = 5
+    prerequisite = { focus = GBR_ministry_of_silly_policies }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = GBR_culinary_deterrence_idea
+      country_event = {
+        id = gbr_scenario.981
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_triple_tongue_diplomacy
+    icon = GFX_goal_generic_backstab
+    x = 22
+    y = 5
+    cost = 10
+    prerequisite = { focus = GBR_culinary_deterrence }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_political_power = 100
+      country_event = {
+        id = gbr_scenario.982
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_mandatory_queuing_and_tea
+    icon = GFX_goal_generic_Coffee_Plantations
+    x = 22
+    y = 6
+    cost = 10
+    prerequisite = { focus = GBR_triple_tongue_diplomacy }
+    search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GBR_mandatory_queuing_tea_idea
+      country_event = {
+        id = gbr_scenario.983
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_corgi_privy_council
+    icon = GFX_goal_generic_penguin
+    x = 22
+    y = 7
+    cost = 10
+    prerequisite = { focus = GBR_mandatory_queuing_and_tea }
+    available = {
+      OR = {
+        date > 1942.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_political_power = 75
+      country_event = {
+        id = gbr_scenario.984
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_commonwealth_of_absurdity
+    icon = GFX_goal_generic_dangerous_deal
+    x = 22
+    y = 8
+    cost = 10
+    prerequisite = { focus = GBR_corgi_privy_council }
+    available = {
+      OR = {
+        date > 1947.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_stability = 0.05
+      country_event = {
+        id = gbr_scenario.985
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_1956_fog_in_channel
+    icon = GFX_goal_northern_lights
+    x = 22
+    y = 9
+    cost = 10
+    prerequisite = { focus = GBR_commonwealth_of_absurdity }
+    available = {
+      OR = {
+        date > 1952.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = GBR_fog_in_channel_idea
+      add_political_power = 100
+      country_event = {
+        id = gbr_scenario.986
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 中央柱（経済・産業）：x=36..38, y=0..7 (12 NF)
+  # ============================================================
+
+  focus = {
+    id = GBR_city_treasury_compact
+    icon = GFX_goal_stock_exchange
+    x = 37
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 12 }
+    completion_reward = {
+      if = {
+        limit = {
+          country_exists = LON
+          NOT = { has_war_with = LON }
+        }
+        LON = {
+          country_event = {
+            id = gbr_scenario.18
+            days = 3
+          }
+        }
+      }
+      else = {
+        add_timed_idea = {
+          idea = GBR_domestic_bond_program
+          days = 365
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_midlands_investment
+    icon = GFX_focus_generic_industry_1
+    x = 36
+    y = 1
+    cost = 5
+    prerequisite = { focus = GBR_city_treasury_compact }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 12 }
+    completion_reward = {
+      if = {
+        limit = {
+          owns_state = 128
+          controls_state = 128
+        }
+        128 = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      else_if = {
+        limit = {
+          owns_state = 129
+          controls_state = 129
+        }
+        129 = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        add_political_power = 50
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_northern_industry
+    icon = GFX_goal_generic_strenght_through_industry
+    x = 38
+    y = 1
+    cost = 5
+    prerequisite = { focus = GBR_city_treasury_compact }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 12 }
+    completion_reward = {
+      if = {
+        limit = {
+          owns_state = 130
+          controls_state = 130
+        }
+        130 = {
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      if = {
+        limit = {
+          owns_state = 132
+          controls_state = 132
+        }
+        132 = {
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      add_tech_bonus = {
+        name = GBR_northern_industry_bonus
+        bonus = 1.0
+        uses = 1
+        category = industry
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_port_railways
+    icon = GFX_goal_generic_train
+    x = 36
+    y = 2
+    cost = 5
+    prerequisite = { focus = GBR_midlands_investment }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      if = {
+        limit = {
+          owns_state = 127
+          controls_state = 127
+          owns_state = 126
+          controls_state = 126
+        }
+        build_railway = {
+          level = 2
+          path = { 3501 13070 11333 6103 }
+        }
+      }
+      if = {
+        limit = {
+          owns_state = 130
+          controls_state = 130
+          owns_state = 132
+          controls_state = 132
+        }
+        build_railway = {
+          level = 3
+          path = { 9315 6318 6384 }
+        }
+      }
+      if = {
+        limit = {
+          owns_state = 131
+          controls_state = 131
+          owns_state = 130
+          controls_state = 130
+        }
+        build_railway = {
+          level = 3
+          path = { 9315 9379 9332 11270 351 }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_merchant_shipbuilding
+    icon = GFX_focus_generic_shipbuilding
+    x = 38
+    y = 2
+    cost = 5
+    prerequisite = { focus = GBR_northern_industry }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_timed_idea = {
+        idea = GBR_merchant_shipbuilding_idea
+        days = 365
+      }
+      add_equipment_to_stockpile = {
+        type = convoy
+        amount = 40
+        producer = GBR
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_renew_trade
+    icon = GFX_goal_generic_deals
+    x = 37
+    y = 3
+    cost = 10
+    prerequisite = { focus = GBR_port_railways }
+    prerequisite = { focus = GBR_merchant_shipbuilding }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_ideas = GBR_renewed_imperial_trade
+      set_country_flag = GBR_trade_renewal_active
+      unlock_decision_tooltip = GBR_dec_renew_trade_partner
+    }
+  }
+
+  focus = {
+    id = GBR_imperial_convoy_grid
+    icon = GFX_goal_liberty_ships
+    x = 36
+    y = 4
+    cost = 10
+    prerequisite = { focus = GBR_renew_trade }
+    available = {
+      OR = {
+        date > 1939.6.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_equipment_to_stockpile = {
+        type = convoy_1
+        amount = 120
+      }
+      random_owned_controlled_state = {
+        limit = {
+          is_coastal = yes
+          free_building_slots = {
+            building = dockyard
+            size > 1
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = dockyard
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_imperial_radar_and_computing
+    icon = GFX_goal_generic_radar2
+    x = 38
+    y = 4
+    cost = 10
+    prerequisite = { focus = GBR_renew_trade }
+    available = {
+      OR = {
+        date > 1939.6.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = GBR_bletchley_network
+      add_tech_bonus = {
+        name = GBR_bletchley_radar_bonus
+        bonus = 0.75
+        uses = 1
+        category = radar_tech
+      }
+      add_tech_bonus = {
+        name = GBR_bletchley_computing_bonus
+        bonus = 0.75
+        uses = 1
+        category = computing_tech
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_shadow_factory_conversion
+    icon = GFX_goal_generic_underground_factories
+    x = 36
+    y = 5
+    cost = 10
+    prerequisite = { focus = GBR_imperial_convoy_grid }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      if = {
+        limit = { has_war = yes }
+        random_owned_controlled_state = {
+          limit = {
+            free_building_slots = {
+              building = arms_factory
+              size > 1
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = arms_factory
+            level = 2
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        random_owned_controlled_state = {
+          limit = {
+            free_building_slots = {
+              building = industrial_complex
+              size > 1
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 2
+            instant_build = yes
+          }
+        }
+      }
+      add_tech_bonus = {
+        name = GBR_shadow_industry_bonus
+        bonus = 0.5
+        uses = 1
+        category = industry
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_dual_readiness_act
+    icon = GFX_goal_ENG_imperial_conscription
+    x = 38
+    y = 5
+    cost = 10
+    prerequisite = { focus = GBR_imperial_radar_and_computing }
+    search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      if = {
+        limit = { has_idea = ENG_the_war_to_end_all_wars }
+        remove_ideas = ENG_the_war_to_end_all_wars
+      }
+      add_ideas = GBR_dual_readiness_spirit
+      if = {
+        limit = { has_war = yes }
+        add_war_support = 0.08
+        random_owned_controlled_state = {
+          limit = {
+            free_building_slots = {
+              building = arms_factory
+              size > 1
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = arms_factory
+            level = 2
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        add_stability = 0.05
+        random_owned_controlled_state = {
+          limit = {
+            free_building_slots = {
+              building = industrial_complex
+              size > 1
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_jet_age_waystations
+    icon = GFX_BSM_cw_gbr_jet_horizon
+    x = 37
+    y = 6
+    cost = 10
+    prerequisite = { focus = GBR_shadow_factory_conversion }
+    prerequisite = { focus = GBR_dual_readiness_act }
+    available = {
+      OR = {
+        date > 1950.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GBR_jet_age_waystations_idea
+      add_tech_bonus = {
+        name = GBR_jet_airliner_bonus
+        bonus = 1.0
+        uses = 1
+        category = jet_technology
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_waystation_crisis_1954
+    icon = GFX_focus_eng_global_defense
+    x = 37
+    y = 7
+    cost = 10
+    prerequisite = { focus = GBR_jet_age_waystations }
+    available = {
+      OR = {
+        date > 1953.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      country_event = {
+        id = gbr_scenario.824
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 右柱（軍事）：x=42..48, y=0..8 (13 NF)
+  # ============================================================
+
+  focus = {
+    id = GBR_admiralty_review
+    icon = GFX_goal_ENG_coa_navy
+    x = 44
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      navy_experience = 35
+      add_doctrine_cost_reduction = {
+        name = GBR_admiralty_doc_bonus
+        cost_reduction = 0.5
+        uses = 1
+        category = naval_doctrine
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_atlantic_escorts
+    icon = GFX_BSM_cw_gbr_atlantic_citadel
+    x = 42
+    y = 1
+    cost = 5
+    prerequisite = { focus = GBR_admiralty_review }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = GBR_atlantic_escort_command
+      add_tech_bonus = {
+        name = GBR_escort_asw_bonus
+        bonus = 1.0
+        uses = 1
+        category = dd_tech
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_irish_sea_patrol
+    icon = GFX_goal_coastal_navy
+    x = 44
+    y = 1
+    cost = 5
+    prerequisite = { focus = GBR_admiralty_review }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      if = {
+        limit = {
+          country_exists = LON
+          NOT = { has_war_with = LON }
+        }
+        LON = {
+          country_event = {
+            id = gbr_scenario.20
+            days = 3
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = IRE
+          NOT = { has_war_with = IRE }
+        }
+        IRE = {
+          country_event = {
+            id = gbr_scenario.20
+            days = 3
+          }
+        }
+      }
+      if = {
+        limit = {
+          NOT = { country_exists = LON }
+          NOT = { country_exists = IRE }
+        }
+        navy_experience = 20
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_global_anchorages
+    icon = GFX_1_6_goal_ENG_service_overseas
+    x = 46
+    y = 1
+    cost = 5
+    prerequisite = { focus = GBR_admiralty_review }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      if = {
+        limit = {
+          owns_state = 116
+          controls_state = 116
+        }
+        116 = {
+          add_building_construction = {
+            type = naval_base
+            level = 2
+            instant_build = yes
+            province = 12003
+          }
+        }
+      }
+      if = {
+        limit = {
+          owns_state = 696
+          controls_state = 696
+        }
+        696 = {
+          add_building_construction = {
+            type = naval_base
+            level = 1
+            instant_build = yes
+            province = 13010
+          }
+        }
+      }
+      if = {
+        limit = {
+          owns_state = 709
+          controls_state = 709
+        }
+        709 = {
+          add_building_construction = {
+            type = naval_base
+            level = 1
+            instant_build = yes
+            province = 2188
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_home_air_defence
+    icon = GFX_goal_ENG_coa_air_force
+    x = 48
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      air_experience = 25
+      if = {
+        limit = {
+          owns_state = 127
+          controls_state = 127
+        }
+        127 = {
+          add_building_construction = {
+            type = anti_air_building
+            level = 2
+            instant_build = yes
+          }
+          add_building_construction = {
+            type = radar_station
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      add_tech_bonus = {
+        name = GBR_radar_air_bonus
+        bonus = 1.0
+        uses = 1
+        category = radar_tech
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_expeditionary_standards
+    icon = GFX_goal_ENG_coa_army
+    x = 48
+    y = 1
+    cost = 5
+    prerequisite = { focus = GBR_home_air_defence }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      army_experience = 25
+      add_tech_bonus = {
+        name = GBR_inf_support_bonus
+        bonus = 1.0
+        uses = 1
+        category = support_tech
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_joint_landing_exercises
+    icon = GFX_goal_generic_amphibious_assault
+    x = 47
+    y = 2
+    cost = 5
+    prerequisite = { focus = GBR_global_anchorages }
+    prerequisite = { focus = GBR_expeditionary_standards }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      army_experience = 15
+      navy_experience = 15
+      air_experience = 15
+      add_tech_bonus = {
+        name = GBR_marine_landing_bonus
+        bonus = 1.0
+        uses = 1
+        category = marine_tech
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_two_island_defence
+    icon = GFX_goal_generic_city_chain_forts
+    x = 45
+    y = 3
+    cost = 10
+    prerequisite = { focus = GBR_irish_sea_patrol }
+    prerequisite = { focus = GBR_joint_landing_exercises }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = GBR_home_island_fortress
+      if = {
+        limit = {
+          any_other_country = {
+            OR = {
+              tag = LON
+              tag = IRE
+            }
+            has_country_flag = GBR_irish_sea_patrol_agreed
+            NOT = { has_war_with = GBR }
+          }
+        }
+        every_other_country = {
+          limit = {
+            OR = {
+              tag = LON
+              tag = IRE
+            }
+            has_country_flag = GBR_irish_sea_patrol_agreed
+            NOT = { has_war_with = GBR }
+          }
+          add_ideas = GBR_irish_sea_security_idea
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_jet_and_carrier_doctrine
+    icon = GFX_goal_carrier
+    x = 45
+    y = 4
+    cost = 10
+    prerequisite = { focus = GBR_two_island_defence }
+    available = {
+      OR = {
+        date > 1939.6.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      air_experience = 25
+      navy_experience = 25
+      add_tech_bonus = {
+        name = GBR_jet_pioneer_bonus
+        bonus = 0.75
+        uses = 1
+        category = jet_technology
+      }
+      add_tech_bonus = {
+        name = GBR_naval_doctrine_tech_bonus
+        bonus = 0.5
+        uses = 1
+        category = naval_equipment
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_global_air_corridors
+    icon = GFX_goal_generic_airport
+    x = 45
+    y = 5
+    cost = 10
+    prerequisite = { focus = GBR_jet_and_carrier_doctrine }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = GBR_air_corridor_bonus
+        bonus = 0.75
+        uses = 1
+        category = air_equipment
+      }
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = air_base
+            size > 1
+          }
+        }
+        add_building_construction = {
+          type = air_base
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_tube_alloys_initiative
+    icon = GFX_goal_generic_nuclear_energy
+    x = 45
+    y = 6
+    cost = 10
+    prerequisite = { focus = GBR_global_air_corridors }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = GBR_tube_alloys_bonus
+        bonus = 0.75
+        uses = 1
+        category = nuclear
+      }
+      country_event = {
+        id = gbr_scenario.808
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_british_atomic_deterrent
+    icon = GFX_goal_proving_grounds
+    x = 45
+    y = 7
+    cost = 10
+    prerequisite = { focus = GBR_tube_alloys_initiative }
+    available = {
+      OR = {
+        date > 1945.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GBR_atomic_commission
+      add_tech_bonus = {
+        name = GBR_atomic_commission_bonus
+        bonus = 1.0
+        uses = 1
+        category = nuclear
+      }
+    }
+  }
+
+  focus = {
+    id = GBR_v_bomber_and_guided_weapons
+    icon = GFX_goal_generic_air_strategic_bomber_new
+    x = 45
+    y = 8
+    cost = 10
+    prerequisite = { focus = GBR_british_atomic_deterrent }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = GBR_v_force_deterrence
+      add_tech_bonus = {
+        name = GBR_v_bomber_bonus
+        bonus = 0.75
+        uses = 1
+        category = cat_strategic_bomber
+      }
+      add_tech_bonus = {
+        name = GBR_guided_weapons_bonus
+        bonus = 0.75
+        uses = 1
+        category = rocketry
+      }
+    }
+  }
+}

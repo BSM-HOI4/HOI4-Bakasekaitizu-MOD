@@ -1,0 +1,66 @@
+# POS (シーランド公国) AI ストラテジー
+
+# 北海海上要塞プラットフォーム編成
+POS_platform_fortress_posture = {
+  allowed = { original_tag = POS }
+  enable = {
+    original_tag = POS
+  }
+  abort = { always = no }
+
+  ai_strategy = { type = role_ratio id = armor value = -100 }
+  ai_strategy = { type = role_ratio id = garrison value = 45 }
+  ai_strategy = { type = role_ratio id = infantry value = 55 }
+  ai_strategy = { type = garrison value = 80 }
+  ai_strategy = { type = unit_ratio id = screen_ship value = 45 }
+  ai_strategy = { type = unit_ratio id = fighter value = 40 }
+  ai_strategy = { type = unit_ratio id = convoy value = 20 }
+  ai_strategy = { type = area_priority id = UK value = 120 }
+  ai_strategy = { type = area_priority id = english_channel_canal value = 120 }
+}
+
+# テムズ河口外交（協調 vs 海峡対抗）
+POS_thames_estuary_diplomacy = {
+  allowed = { original_tag = POS }
+  enable = {
+    original_tag = POS
+    NOT = { has_completed_focus = POS_resist_channel_powers }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = befriend id = "LON" value = 65 }
+  ai_strategy = { type = befriend id = "GBR" value = 55 }
+  ai_strategy = { type = befriend id = "HRH" value = 45 }
+  ai_strategy = { type = befriend id = "JEY" value = 40 }
+  ai_strategy = { type = befriend id = "GGY" value = 40 }
+}
+
+POS_resist_channel_powers_strategy = {
+  allowed = { original_tag = POS }
+  enable = {
+    original_tag = POS
+    has_completed_focus = POS_resist_channel_powers
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = antagonize id = "GBR" value = 45 }
+  ai_strategy = { type = prepare_for_war id = "GBR" value = 30 }
+}
+
+# 没落帝国危機: 北海モノリス警戒
+POS_north_sea_monolith_watch = {
+  allowed = { original_tag = POS }
+  enable = {
+    original_tag = POS
+    OR = {
+      has_global_flag = bsm_fe_crisis_active
+      has_global_flag = bsm_fe_first_awakened
+      has_global_flag = bsm_fe_war_in_heaven_active
+    }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = garrison value = 95 }
+  ai_strategy = { type = protect id = "LON" value = 50 }
+  ai_strategy = { type = protect id = "GBR" value = 45 }
+}

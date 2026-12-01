@@ -1,0 +1,290 @@
+add_namespace = ast_bsm
+
+country_event = {
+  id = ast_bsm.1
+  title = ast_bsm.1.t
+  desc = ast_bsm.1.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = ast_bsm.1.a
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = ast_bsm.2
+  title = ast_bsm.2.t
+  desc = ast_bsm.2.desc
+  picture = GFX_report_event_election_vote
+  is_triggered_only = yes
+
+  option = {
+    name = ast_bsm.2.a
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = ast_bsm.3
+  title = ast_bsm.3.t
+  desc = ast_bsm.3.desc
+  picture = GFX_report_event_election_vote
+  is_triggered_only = yes
+
+  option = {
+    name = ast_bsm.3.a
+    ai_chance = { factor = 65 }
+    promote_character = AST_ben_chifley
+    add_political_power = 40
+  }
+
+  option = {
+    name = ast_bsm.3.b
+    ai_chance = { factor = 35 }
+    add_stability = 0.05
+  }
+}
+
+country_event = {
+  id = ast_bsm.4
+  title = ast_bsm.4.t
+  desc = ast_bsm.4.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ast_bsm.4.a
+    add_war_support = 0.05
+    add_political_power = 30
+  }
+}
+
+country_event = {
+  id = ast_bsm.5
+  title = ast_bsm.5.t
+  desc = ast_bsm.5.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = ast_bsm.5.a
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.03
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+}
+
+country_event = {
+  id = ast_bsm.6
+  title = ast_bsm.6.t
+  desc = ast_bsm.6.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ast_bsm.6.a
+    every_country = {
+      limit = {
+        OR = {
+          tag = GBR
+          tag = ERO
+          tag = HRH
+          tag = UTP
+          tag = MDV
+        }
+        exists = yes
+        NOT = { has_war_with = AST }
+      }
+      add_opinion_modifier = {
+        target = AST
+        modifier = AST_cw_pacific_brotherhood
+      }
+    }
+  }
+}
+
+country_event = {
+  id = ast_bsm.7
+  title = ast_bsm.7.t
+  desc = ast_bsm.7.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = ast_bsm.7.a
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = ast_bsm.8
+  title = ast_bsm.8.t
+  desc = ast_bsm.8.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = ast_bsm.8.a
+    ai_chance = { factor = 55 }
+    if = {
+      limit = { country_exists = SPL }
+      add_opinion_modifier = {
+        target = SPL
+        modifier = AST_cw_polar_accord
+      }
+    }
+  }
+
+  option = {
+    name = ast_bsm.8.b
+    ai_chance = { factor = 45 }
+    add_ideas = bsm_fe_sovereign_deterrence
+  }
+}
+
+country_event = {
+  id = ast_bsm.9
+  title = ast_bsm.9.t
+  desc = ast_bsm.9.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = ast_bsm.9.a
+    ai_chance = { factor = 60 }
+    if = {
+      limit = {
+        NOT = { has_idea = bsm_fe_non_aligned_league_idea }
+      }
+      add_ideas = bsm_fe_non_aligned_league_idea
+    }
+  }
+
+  option = {
+    name = ast_bsm.9.b
+    ai_chance = { factor = 40 }
+    add_war_support = 0.05
+  }
+}
+
+country_event = {
+  id = ast_bsm.10
+  title = ast_bsm.10.t
+  desc = ast_bsm.10.desc
+  picture = GFX_news_event_005
+  is_triggered_only = yes
+
+  option = {
+    name = ast_bsm.10.a
+    add_stability = 0.05
+  }
+}
+
+country_event = {
+  id = ast_bsm.11
+  title = ast_bsm.11.t
+  desc = ast_bsm.11.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = ast_bsm.11.a
+    ai_chance = {
+      factor = 35
+      modifier = {
+        factor = 2
+        GBR = {
+          OR = {
+            has_government = technicalism
+            has_government = intellectualism
+          }
+        }
+      }
+    }
+    add_ideas = AST_cw_pacific_technocracy_idea
+    add_tech_bonus = {
+      name = AST_cw_pacific_comp_bonus
+      bonus = 0.75
+      uses = 1
+      category = computing_tech
+    }
+  }
+
+  option = {
+    name = ast_bsm.11.b
+    ai_chance = {
+      factor = 20
+      modifier = {
+        factor = 3
+        GBR = {
+          OR = {
+            has_government = anarchism
+            has_government = communism_ideology
+          }
+        }
+      }
+    }
+    set_politics = {
+      ruling_party = communism_ideology
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = communism_ideology
+      popularity = 0.25
+    }
+    promote_character = AST_richard_dixon
+    add_ideas = AST_cw_red_wharfies_union_idea
+  }
+
+  option = {
+    name = ast_bsm.11.c
+    ai_chance = { factor = 45 }
+    add_ideas = AST_cw_loyalist_bastion_idea
+    add_war_support = 0.05
+  }
+}
+
+country_event = {
+  id = ast_bsm.12
+  title = ast_bsm.12.t
+  desc = ast_bsm.12.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ast_bsm.12.a
+    ai_chance = { factor = 75 }
+    add_ideas = AST_cw_tasman_sanity_sanctuary_idea
+    add_tech_bonus = {
+      name = AST_cw_exile_electronics
+      bonus = 0.5
+      uses = 1
+      category = electronics
+    }
+  }
+
+  option = {
+    name = ast_bsm.12.b
+    ai_chance = { factor = 25 }
+    add_ideas = AST_cw_tasman_sanity_sanctuary_idea
+    add_political_power = 50
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = AST_cw_pacific_brotherhood
+      }
+    }
+  }
+}

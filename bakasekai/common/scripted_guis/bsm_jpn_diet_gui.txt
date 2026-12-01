@@ -1,0 +1,691 @@
+scripted_gui = {
+  bsm_jpn_diet_decision_banner = {
+    context_type = decision_category
+    window_name = "bsm_jpn_diet_decision_banner"
+    ai_enabled = {
+      always = no
+    }
+    visible = {
+      JPN_diet_is_open = yes
+    }
+    effects = {
+      jpn_diet_open_click = {
+        JPN_initialize_domestic_system = yes
+        set_variable = {
+          JPN_diet_tab = 1
+        }
+        set_variable = {
+          JPN_diet_window_open = 1
+        }
+      }
+    }
+  }
+
+  bsm_jpn_imperial_diet = {
+    context_type = player_context
+    window_name = "_bsm_jpn_imperial_diet_window"
+    ai_enabled = {
+      always = no
+    }
+    visible = {
+      JPN_diet_is_open = yes
+      check_variable = {
+        JPN_diet_window_open = 1
+      }
+    }
+    effects = {
+      jpn_diet_close_click = {
+        set_variable = {
+          JPN_diet_window_open = 0
+        }
+        clear_array = JPN_diet_subjects
+      }
+      jpn_diet_select_diet_click = {
+        set_variable = {
+          JPN_diet_tab = 1
+        }
+      }
+      jpn_diet_select_subjects_click = {
+        clear_array = JPN_diet_subjects
+        every_subject_country = {
+          limit = {
+            is_subject_of = PREV
+          }
+          add_to_array = {
+            PREV.JPN_diet_subjects = THIS
+          }
+        }
+        set_variable = {
+          JPN_diet_tab = 2
+        }
+      }
+    }
+    triggers = {
+      jpn_diet_select_diet_click_enabled = {
+        NOT = {
+          check_variable = {
+            JPN_diet_tab = 1
+          }
+        }
+      }
+      jpn_diet_select_subjects_click_enabled = {
+        NOT = {
+          check_variable = {
+            JPN_diet_tab = 2
+          }
+        }
+      }
+    }
+  }
+
+  bsm_jpn_diet_tab_1 = {
+    context_type = player_context
+    window_name = "_bsm_jpn_diet_tab_1"
+    parent_window_name = _bsm_jpn_imperial_diet_window
+    ai_enabled = {
+      always = no
+    }
+    visible = {
+      JPN_diet_is_open = yes
+      check_variable = {
+        JPN_diet_window_open = 1
+      }
+      check_variable = {
+        JPN_diet_tab = 1
+      }
+    }
+    effects = {
+      jpn_diet_adjust_zaibatsu_click = {
+        if = {
+          limit = {
+            has_political_power > 24
+            NOT = {
+              has_country_flag = JPN_diet_zaibatsu_cooldown
+            }
+            check_variable = {
+              JPN_shiga_bubble_strain > 20
+            }
+          }
+          add_political_power = -25
+          JPN_diet_adjust_zaibatsu = yes
+        }
+      }
+      jpn_diet_adjust_bureaucracy_click = {
+        if = {
+          limit = {
+            has_political_power > 24
+            NOT = {
+              has_country_flag = JPN_diet_bureaucracy_cooldown
+            }
+            check_variable = {
+              JPN_shiga_bubble_strain > 20
+            }
+            check_variable = {
+              JPN_power_bureaucracy > 35
+            }
+          }
+          add_political_power = -25
+          JPN_diet_adjust_bureaucracy = yes
+        }
+      }
+      jpn_diet_adjust_military_click = {
+        if = {
+          limit = {
+            has_political_power > 24
+            NOT = {
+              has_country_flag = JPN_diet_military_cooldown
+            }
+            check_variable = {
+              JPN_power_military < 90
+            }
+            check_variable = {
+              JPN_shiga_bubble_strain < 70
+            }
+          }
+          add_political_power = -25
+          JPN_diet_adjust_military = yes
+        }
+      }
+      jpn_diet_adjust_public_click = {
+        if = {
+          limit = {
+            has_political_power > 24
+            NOT = {
+              has_country_flag = JPN_diet_public_cooldown
+            }
+            check_variable = {
+              JPN_power_public < 90
+            }
+          }
+          add_political_power = -25
+          JPN_diet_adjust_public = yes
+        }
+      }
+    }
+    triggers = {
+      jpn_diet_adjust_zaibatsu_click_enabled = {
+        has_political_power > 24
+        NOT = {
+          has_country_flag = JPN_diet_zaibatsu_cooldown
+        }
+        check_variable = {
+          JPN_shiga_bubble_strain > 20
+        }
+      }
+      jpn_diet_adjust_bureaucracy_click_enabled = {
+        has_political_power > 24
+        NOT = {
+          has_country_flag = JPN_diet_bureaucracy_cooldown
+        }
+        check_variable = {
+          JPN_shiga_bubble_strain > 20
+        }
+        check_variable = {
+          JPN_power_bureaucracy > 35
+        }
+      }
+      jpn_diet_adjust_military_click_enabled = {
+        has_political_power > 24
+        NOT = {
+          has_country_flag = JPN_diet_military_cooldown
+        }
+        check_variable = {
+          JPN_power_military < 90
+        }
+        check_variable = {
+          JPN_shiga_bubble_strain < 70
+        }
+      }
+      jpn_diet_adjust_public_click_enabled = {
+        has_political_power > 24
+        NOT = {
+          has_country_flag = JPN_diet_public_cooldown
+        }
+        check_variable = {
+          JPN_power_public < 90
+        }
+      }
+    }
+  }
+
+  bsm_jpn_diet_tab_2 = {
+    context_type = player_context
+    window_name = "_bsm_jpn_diet_tab_2"
+    parent_window_name = _bsm_jpn_imperial_diet_window
+    ai_enabled = {
+      always = no
+    }
+    visible = {
+      JPN_diet_is_open = yes
+      check_variable = {
+        JPN_diet_window_open = 1
+      }
+      check_variable = {
+        JPN_diet_tab = 2
+      }
+    }
+    effects = {
+      jpn_diet_subject_refresh_click = {
+        clear_array = JPN_diet_subjects
+        every_subject_country = {
+          limit = {
+            is_subject_of = PREV
+          }
+          add_to_array = {
+            PREV.JPN_diet_subjects = THIS
+          }
+        }
+      }
+      # In country array rows, THIS is the selected subject and FROM is Japan.
+      jpn_subject_devolve_click = {
+        if = {
+          limit = {
+            is_subject_of = FROM
+          }
+          if = {
+            limit = {
+              FROM = {
+                JPN_diet_is_open = yes
+                has_war = no
+                has_political_power > 24
+                has_country_flag = bsm_jpn_modern_flag
+              }
+            }
+            if = {
+              limit = {
+                has_autonomy_state = bsm_jpn_tokubetsu_shi
+              }
+              FROM = {
+                add_political_power = -25
+                set_autonomy = {
+                  target = PREV
+                  autonomy_state = bsm_jpn_prefecture
+                }
+              }
+            }
+            else_if = {
+              limit = {
+                has_autonomy_state = bsm_jpn_tokubetsu_ku
+              }
+              FROM = {
+                add_political_power = -25
+                set_autonomy = {
+                  target = PREV
+                  autonomy_state = bsm_jpn_tokubetsu_shi
+                }
+              }
+            }
+          }
+          else_if = {
+            limit = {
+              FROM = {
+                JPN_diet_is_open = yes
+                has_war = no
+                has_political_power > 24
+                has_country_flag = bsm_jpn_bakufu_flag
+              }
+            }
+            if = {
+              limit = {
+                has_autonomy_state = bsm_jpn_han
+              }
+              FROM = {
+                add_political_power = -25
+                set_autonomy = {
+                  target = PREV
+                  autonomy_state = bsm_jpn_tozama
+                }
+              }
+            }
+            else_if = {
+              limit = {
+                has_autonomy_state = bsm_jpn_fudai
+              }
+              FROM = {
+                add_political_power = -25
+                set_autonomy = {
+                  target = PREV
+                  autonomy_state = bsm_jpn_han
+                }
+              }
+            }
+            else_if = {
+              limit = {
+                has_autonomy_state = bsm_jpn_tenryo
+              }
+              FROM = {
+                add_political_power = -25
+                set_autonomy = {
+                  target = PREV
+                  autonomy_state = bsm_jpn_fudai
+                }
+              }
+            }
+            else_if = {
+              limit = {
+                has_autonomy_state = bsm_jpn_ryoseikoku
+              }
+              FROM = {
+                add_political_power = -25
+                set_autonomy = {
+                  target = PREV
+                  autonomy_state = bsm_jpn_han
+                }
+              }
+            }
+          }
+        }
+      }
+      jpn_subject_centralize_click = {
+        if = {
+          limit = {
+            is_subject_of = FROM
+          }
+          if = {
+            limit = {
+              FROM = {
+                JPN_diet_is_open = yes
+                has_war = no
+                has_political_power > 34
+                has_country_flag = bsm_jpn_modern_flag
+              }
+            }
+            if = {
+              limit = {
+                has_autonomy_state = bsm_jpn_prefecture
+              }
+              FROM = {
+                add_political_power = -35
+                set_autonomy = {
+                  target = PREV
+                  autonomy_state = bsm_jpn_tokubetsu_shi
+                }
+              }
+            }
+            else_if = {
+              limit = {
+                has_autonomy_state = bsm_jpn_tokubetsu_shi
+              }
+              FROM = {
+                add_political_power = -35
+                set_autonomy = {
+                  target = PREV
+                  autonomy_state = bsm_jpn_tokubetsu_ku
+                }
+              }
+            }
+          }
+          else_if = {
+            limit = {
+              FROM = {
+                JPN_diet_is_open = yes
+                has_war = no
+                has_political_power > 34
+                has_country_flag = bsm_jpn_bakufu_flag
+              }
+            }
+            if = {
+              limit = {
+                has_autonomy_state = bsm_jpn_tozama
+              }
+              FROM = {
+                add_political_power = -35
+                set_autonomy = {
+                  target = PREV
+                  autonomy_state = bsm_jpn_han
+                }
+              }
+            }
+            else_if = {
+              limit = {
+                has_autonomy_state = bsm_jpn_han
+              }
+              FROM = {
+                add_political_power = -35
+                set_autonomy = {
+                  target = PREV
+                  autonomy_state = bsm_jpn_fudai
+                }
+              }
+            }
+            else_if = {
+              limit = {
+                has_autonomy_state = bsm_jpn_fudai
+              }
+              FROM = {
+                add_political_power = -35
+                set_autonomy = {
+                  target = PREV
+                  autonomy_state = bsm_jpn_tenryo
+                }
+              }
+            }
+          }
+        }
+      }
+      jpn_subject_adopt_click = {
+        if = {
+          limit = {
+            is_subject_of = FROM
+            JPN_subject_uses_modern_system = no
+            FROM = {
+              JPN_diet_is_open = yes
+              has_war = no
+              has_political_power > 24
+              has_country_flag = bsm_jpn_modern_flag
+            }
+          }
+          FROM = {
+            add_political_power = -25
+            set_autonomy = {
+              target = PREV
+              autonomy_state = bsm_jpn_prefecture
+            }
+          }
+        }
+        else_if = {
+          limit = {
+            is_subject_of = FROM
+            JPN_subject_uses_bakufu_system = no
+            FROM = {
+              JPN_diet_is_open = yes
+              has_war = no
+              has_political_power > 24
+              has_country_flag = bsm_jpn_bakufu_flag
+            }
+          }
+          FROM = {
+            add_political_power = -25
+            set_autonomy = {
+              target = PREV
+              autonomy_state = bsm_jpn_tozama
+            }
+          }
+        }
+      }
+      jpn_subject_convert_ryoseikoku_click = {
+        if = {
+          limit = {
+            is_subject_of = FROM
+            FROM = {
+              JPN_diet_is_open = yes
+              has_war = no
+              has_political_power > 34
+              has_country_flag = JPN_ryoseikoku_unlocked
+            }
+            NOT = {
+              has_autonomy_state = bsm_jpn_ryoseikoku
+            }
+          }
+          FROM = {
+            add_political_power = -35
+            set_autonomy = {
+              target = PREV
+              autonomy_state = bsm_jpn_ryoseikoku
+            }
+          }
+        }
+      }
+    }
+    triggers = {
+      jpn_diet_subject_modern_visible = {
+        has_country_flag = bsm_jpn_modern_flag
+      }
+      jpn_diet_subject_bakufu_visible = {
+        has_country_flag = bsm_jpn_bakufu_flag
+      }
+      jpn_diet_subject_other_visible = {
+        NOR = {
+          has_country_flag = bsm_jpn_modern_flag
+          has_country_flag = bsm_jpn_bakufu_flag
+        }
+      }
+      jpn_diet_subject_empty_visible = {
+        check_variable = {
+          JPN_diet_subjects^num = 0
+        }
+      }
+      jpn_subject_name_visible = {
+        is_subject_of = FROM
+      }
+      jpn_subject_level_bsm_jpn_prefecture_visible = {
+        is_subject_of = FROM
+        has_autonomy_state = bsm_jpn_prefecture
+      }
+      jpn_subject_level_bsm_jpn_tokubetsu_shi_visible = {
+        is_subject_of = FROM
+        has_autonomy_state = bsm_jpn_tokubetsu_shi
+      }
+      jpn_subject_level_bsm_jpn_tokubetsu_ku_visible = {
+        is_subject_of = FROM
+        has_autonomy_state = bsm_jpn_tokubetsu_ku
+      }
+      jpn_subject_level_bsm_jpn_tozama_visible = {
+        is_subject_of = FROM
+        has_autonomy_state = bsm_jpn_tozama
+      }
+      jpn_subject_level_bsm_jpn_han_visible = {
+        is_subject_of = FROM
+        has_autonomy_state = bsm_jpn_han
+      }
+      jpn_subject_level_bsm_jpn_fudai_visible = {
+        is_subject_of = FROM
+        has_autonomy_state = bsm_jpn_fudai
+      }
+      jpn_subject_level_bsm_jpn_tenryo_visible = {
+        is_subject_of = FROM
+        has_autonomy_state = bsm_jpn_tenryo
+      }
+      jpn_subject_level_bsm_jpn_ryoseikoku_visible = {
+        is_subject_of = FROM
+        has_autonomy_state = bsm_jpn_ryoseikoku
+      }
+      jpn_subject_level_autonomy_integrated_puppet_visible = {
+        is_subject_of = FROM
+        has_autonomy_state = autonomy_integrated_puppet
+      }
+      jpn_subject_level_autonomy_puppet_visible = {
+        is_subject_of = FROM
+        has_autonomy_state = autonomy_puppet
+      }
+      jpn_subject_level_autonomy_colony_visible = {
+        is_subject_of = FROM
+        has_autonomy_state = autonomy_colony
+      }
+      jpn_subject_level_autonomy_dominion_visible = {
+        is_subject_of = FROM
+        has_autonomy_state = autonomy_dominion
+      }
+      jpn_subject_level_other_visible = {
+        is_subject_of = FROM
+        NOR = {
+          has_autonomy_state = bsm_jpn_prefecture
+          has_autonomy_state = bsm_jpn_tokubetsu_shi
+          has_autonomy_state = bsm_jpn_tokubetsu_ku
+          has_autonomy_state = bsm_jpn_tozama
+          has_autonomy_state = bsm_jpn_han
+          has_autonomy_state = bsm_jpn_fudai
+          has_autonomy_state = bsm_jpn_tenryo
+          has_autonomy_state = bsm_jpn_ryoseikoku
+          has_autonomy_state = autonomy_integrated_puppet
+          has_autonomy_state = autonomy_puppet
+          has_autonomy_state = autonomy_colony
+          has_autonomy_state = autonomy_dominion
+        }
+      }
+      jpn_subject_devolve_click_enabled = {
+        FROM = {
+          has_war = no
+          has_political_power > 24
+        }
+      }
+      jpn_subject_devolve_visible = {
+        is_subject_of = FROM
+        OR = {
+          AND = {
+            FROM = {
+              JPN_diet_is_open = yes
+              has_country_flag = bsm_jpn_modern_flag
+            }
+            OR = {
+              has_autonomy_state = bsm_jpn_tokubetsu_shi
+              has_autonomy_state = bsm_jpn_tokubetsu_ku
+            }
+          }
+          AND = {
+            FROM = {
+              JPN_diet_is_open = yes
+              has_country_flag = bsm_jpn_bakufu_flag
+            }
+            OR = {
+              has_autonomy_state = bsm_jpn_han
+              has_autonomy_state = bsm_jpn_fudai
+              has_autonomy_state = bsm_jpn_tenryo
+              has_autonomy_state = bsm_jpn_ryoseikoku
+            }
+          }
+        }
+      }
+      jpn_subject_centralize_click_enabled = {
+        FROM = {
+          has_war = no
+          has_political_power > 34
+        }
+      }
+      jpn_subject_centralize_visible = {
+        is_subject_of = FROM
+        OR = {
+          AND = {
+            FROM = {
+              JPN_diet_is_open = yes
+              has_country_flag = bsm_jpn_modern_flag
+            }
+            OR = {
+              has_autonomy_state = bsm_jpn_prefecture
+              has_autonomy_state = bsm_jpn_tokubetsu_shi
+            }
+          }
+          AND = {
+            FROM = {
+              JPN_diet_is_open = yes
+              has_country_flag = bsm_jpn_bakufu_flag
+            }
+            OR = {
+              has_autonomy_state = bsm_jpn_tozama
+              has_autonomy_state = bsm_jpn_han
+              has_autonomy_state = bsm_jpn_fudai
+            }
+          }
+        }
+      }
+      jpn_subject_adopt_click_enabled = {
+        FROM = {
+          has_war = no
+          has_political_power > 24
+        }
+      }
+      jpn_subject_adopt_visible = {
+        is_subject_of = FROM
+        OR = {
+          AND = {
+            JPN_subject_uses_modern_system = no
+            FROM = {
+              JPN_diet_is_open = yes
+              has_country_flag = bsm_jpn_modern_flag
+            }
+          }
+          AND = {
+            JPN_subject_uses_bakufu_system = no
+            FROM = {
+              JPN_diet_is_open = yes
+              has_country_flag = bsm_jpn_bakufu_flag
+            }
+          }
+        }
+      }
+      jpn_subject_convert_ryoseikoku_click_enabled = {
+        FROM = {
+          has_war = no
+          has_political_power > 34
+        }
+      }
+      jpn_subject_convert_ryoseikoku_visible = {
+        is_subject_of = FROM
+        FROM = {
+          JPN_diet_is_open = yes
+          has_country_flag = JPN_ryoseikoku_unlocked
+        }
+        NOT = {
+          has_autonomy_state = bsm_jpn_ryoseikoku
+        }
+      }
+    }
+    dynamic_lists = {
+      jpn_subject_ledger_grid = {
+        array = JPN_diet_subjects
+        change_scope = yes
+        country_scope_entry_container = "_bsm_jpn_subject_entry"
+      }
+    }
+  }
+}

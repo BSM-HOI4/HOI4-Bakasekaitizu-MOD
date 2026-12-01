@@ -18,6 +18,22 @@ shared_focus = {
 			planning_skill = 2
 			logistics_skill = 2
 		}
+		add_to_variable = { var = National_Unity_Power value = 30 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		custom_effect_tooltip = bsm_gf_n30_mercenary_tt
+		if = {
+			limit = {
+				NOT = { has_country_flag = Mercenary_System_Allowed }
+			}
+			mercenary_minor_relief_setup = yes
+		}
+		else = {
+			add_to_variable = { MS_max = 1 }
+			mercenary_sync_remaining = yes
+		}
+		hidden_effect = {
+			set_country_flag = bsm_generic_flavor_unlocked
+		}
 	}
 }
 
@@ -154,6 +170,10 @@ shared_focus = {
 	completion_reward = {
 		army_experience = 30
 		air_experience = 30
+		add_to_variable = { var = National_Unity_Power value = 40 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		set_country_flag = bsm_gf_tradition_focus_bonus
+		custom_effect_tooltip = bsm_gf_n40_tradition_tt
 	}
 }
 
@@ -1296,6 +1316,15 @@ shared_focus = {
 			uses = 1
 			category = nuclear
 		}
+		add_to_variable = { var = Cultural_Degree value = 0.03 }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+		custom_effect_tooltip = bsm_gf_cd_03_tt
+		if = {
+			limit = {
+				NOT = { has_country_flag = bsm_special_research_unlocked }
+			}
+			bsm_special_research_establish_bureau_effect = yes
+		}
 	}
 }
 # Army Tree
@@ -1330,6 +1359,19 @@ shared_focus = {
 			uses = 1
 			category = land_doctrine
 		}
+		add_to_variable = { var = National_Unity_Power value = 40 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		if = {
+			limit = {
+				NOT = { has_country_flag = Mercenary_System_Allowed }
+			}
+			mercenary_minor_relief_setup = yes
+		}
+		else = {
+			add_to_variable = { MS_max = 1 }
+			mercenary_sync_remaining = yes
+		}
+		custom_effect_tooltip = bsm_gf_n40_merc1_tt
 	}
 }
 
@@ -1584,6 +1626,23 @@ shared_focus = {
 			category = marine_tech
 			category = para_tech
 		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = Mercenary_System_Allowed }
+			}
+			mercenary_minor_relief_setup = yes
+		}
+		else = {
+			add_to_variable = { MS_max = 2 }
+			mercenary_sync_remaining = yes
+		}
+		custom_effect_tooltip = bsm_gf_merc2_tt
+		if = {
+			limit = {
+				NOT = { has_idea = bsm_stellaris_trait_available_war_honored }
+			}
+			add_ideas = bsm_stellaris_trait_available_war_honored
+		}
 	}
 }
 
@@ -1677,6 +1736,9 @@ shared_focus = {
 			uses = 2
 			category = air_doctrine
 		}
+		add_to_variable = { var = Cultural_Degree value = 0.02 }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+		custom_effect_tooltip = bsm_gf_cd_02_tt
 	}
 }
 
@@ -2076,6 +2138,14 @@ shared_focus = {
 				}
 			}
 		}
+		set_temp_variable = { add_value = 30 }
+		ucs_add_Unified_Currency = yes
+		if = {
+			limit = {
+				NOT = { has_idea = bsm_stellaris_trait_available_naval_supremacy }
+			}
+			add_ideas = bsm_stellaris_trait_available_naval_supremacy
+		}
 	}
 }
 
@@ -2370,8 +2440,14 @@ shared_focus = {
 		add_political_power = 120
 		custom_effect_tooltip = Gtya_des
 		set_country_flag = First_time
+		add_to_variable = { var = National_Unity_Power value = 50 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		custom_effect_tooltip = bsm_gf_n50_tt
+		set_temp_variable = { add_value = 30 }
+		ucs_add_Unified_Currency = yes
 		hidden_effect = {
 			set_country_flag = ALLOW_GATYA
+			set_country_flag = bsm_generic_flavor_unlocked
 		}
 	}
 }
@@ -2760,6 +2836,9 @@ shared_focus = {
 	available_if_capitulated = yes
 	completion_reward = {
 		add_ideas = deterrence
+		set_temp_variable = { add_value = 40 }
+		ucs_add_Unified_Currency = yes
+		set_country_flag = bsm_gf_trade_focus_bonus
 	}
 }
 
@@ -2779,6 +2858,17 @@ shared_focus = {
 	available_if_capitulated = yes
 	completion_reward = {
 		add_ideas = volunteer_corps_focus
+		custom_effect_tooltip = bsm_gf_merc2_tt
+		if = {
+			limit = {
+				NOT = { has_country_flag = Mercenary_System_Allowed }
+			}
+			mercenary_minor_relief_setup = yes
+		}
+		else = {
+			add_to_variable = { MS_max = 2 }
+			mercenary_sync_remaining = yes
+		}
 	}
 }
 
@@ -2877,6 +2967,15 @@ shared_focus = {
 				}
 			}
 		}
+		add_to_variable = { var = National_Unity_Power value = 60 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		custom_effect_tooltip = bsm_gf_n60_tt
+		if = {
+			limit = {
+				NOT = { has_idea = bsm_stellaris_trait_available_diplomatic }
+			}
+			add_ideas = bsm_stellaris_trait_available_diplomatic
+		}
 	}
 }
 
@@ -2946,6 +3045,15 @@ shared_focus = {
 			}
 		}
 		custom_effect_tooltip = kamikaze_focus_tooltip
+		add_to_variable = { var = National_Unity_Power value = 80 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		custom_effect_tooltip = bsm_gf_n80_tt
+		if = {
+			limit = {
+				NOT = { has_idea = bsm_stellaris_trait_available_militarist }
+			}
+			add_ideas = bsm_stellaris_trait_available_militarist
+		}
 	}
 }
 
@@ -3006,6 +3114,15 @@ shared_focus = {
 				category = infantry_weapons
 				category = artillery
 			}
+		}
+		add_to_variable = { var = Cultural_Degree value = 0.04 }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+		custom_effect_tooltip = bsm_gf_cd_04_tt
+		if = {
+			limit = {
+				has_country_flag = bsm_special_research_unlocked
+			}
+			bsm_sr_refresh_all_cards = yes
 		}
 	}
 }

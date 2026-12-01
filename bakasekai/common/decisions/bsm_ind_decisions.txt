@@ -1,4 +1,4 @@
-﻿###########################################################################
+###########################################################################
 # インド自治領 - 専用決定
 # bsm_ind_decisions.txt
 ###########################################################################
@@ -85,13 +85,13 @@ IND_national_reconstruction = {
 		available = {
 			original_tag = IND
 			has_country_flag = IND_independent
-			has_completed_focus = RAJ_five_year_plan
+			has_completed_focus = IND_cw_five_year_industrial_grid
 			has_war = no
 		}
 		visible = {
 			original_tag = IND
 			has_country_flag = IND_independent
-			has_completed_focus = RAJ_national_planning_committee
+			has_completed_focus = IND_cw_bsm_root
 		}
 		cost = 150
 		days_remove = 180
@@ -107,7 +107,7 @@ IND_national_reconstruction = {
 			factor = 3
 			modifier = {
 				factor = 0
-				NOT = { has_completed_focus = RAJ_five_year_plan }
+				NOT = { has_completed_focus = IND_cw_five_year_industrial_grid }
 			}
 		}
 	}
@@ -119,12 +119,12 @@ IND_national_reconstruction = {
 		available = {
 			original_tag = IND
 			has_country_flag = IND_independent
-			has_completed_focus = RAJ_preamble_to_the_constitution_of_india
+			has_completed_focus = IND_cw_nehru_republic_charter
 		}
 		visible = {
 			original_tag = IND
 			has_country_flag = IND_independent
-			has_completed_focus = RAJ_preamble_to_the_constitution_of_india
+			has_completed_focus = IND_cw_nehru_republic_charter
 		}
 		cost = 75
 		days_remove = 90
@@ -183,5 +183,29 @@ IND_national_reconstruction = {
 			add_political_power = -25
 		}
 		ai_will_do = { factor = 3 }
+	}
+}
+
+political_actions = {
+
+	# 制憲協議会の招集（インド岐路イベントの起動）
+	IND_convene_constitutional_consultation = {
+		icon = generic_political_actions
+		allowed = { original_tag = IND }
+		available = {
+			original_tag = IND
+			NOT = { has_country_flag = IND_constitutional_consultation_held }
+		}
+		visible = {
+			original_tag = IND
+			NOT = { has_country_flag = IND_constitutional_consultation_held }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = IND_constitutional_consultation_held
+			country_event = { id = bsm_ind.1 }
+		}
+		ai_will_do = { factor = 1 }
 	}
 }

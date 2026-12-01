@@ -12,6 +12,11 @@ shared_focus = {
 			uses = 2
 			category = industry
 		}
+		set_temp_variable = { add_value = 30 }
+		ucs_add_Unified_Currency = yes
+		hidden_effect = {
+			set_country_flag = bsm_generic_flavor_unlocked
+		}
 	}
 }
 
@@ -35,6 +40,10 @@ shared_focus = {
 			add_extra_state_shared_building_slots = 2
 		}
 		add_ideas = GER_autarky_idea
+		add_to_variable = { var = National_Unity_Power value = 40 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		set_country_flag = bsm_gf_mine_focus_bonus
+		custom_effect_tooltip = bsm_gf_n40_unlock_mine_tt
 		custom_effect_tooltip = available_political_advisor
 		show_ideas_tooltip = HRE_dummy_captain_of_industry
 		show_ideas_tooltip = HRE_dummy_war_industrialist
@@ -58,6 +67,10 @@ shared_focus = {
 	}
 	completion_reward = {
 		unlock_decision_category_tooltip = invest_decisions
+		set_temp_variable = { add_value = 40 }
+		ucs_add_Unified_Currency = yes
+		set_country_flag = bsm_gf_trade_focus_bonus
+		custom_effect_tooltip = bsm_gf_trade_synergy_tt
 		custom_effect_tooltip = available_political_advisor
 		show_ideas_tooltip = HRE_dummy_external_technology_company
 	}
@@ -783,6 +796,10 @@ shared_focus = {
 	}
 	completion_reward = {
 		add_research_slot = 1
+		add_to_variable = { var = Cultural_Degree value = 0.02 }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+		set_country_flag = bsm_gf_academic_focus_bonus
+		custom_effect_tooltip = bsm_gf_cd_02_academic_tt
 	}
 }
 
@@ -801,6 +818,18 @@ shared_focus = {
 	}
 	completion_reward = {
 		add_research_slot = 1
+		add_to_variable = { var = Cultural_Degree value = 0.03 }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+		custom_effect_tooltip = bsm_gf_cd_03_tt
+		if = {
+			limit = {
+				NOT = { has_country_flag = bsm_special_research_unlocked }
+			}
+			bsm_special_research_establish_bureau_effect = yes
+		}
+		else = {
+			bsm_sr_refresh_all_cards = yes
+		}
 	}
 }
 
@@ -918,6 +947,10 @@ shared_focus = {
 				instant_build = yes
 			}
 		}
+		add_to_variable = { var = Cultural_Degree value = 0.02 }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+		add_to_variable = { bsm_stellaris_essence_info = 25 }
+		custom_effect_tooltip = bsm_gf_cd_02_essence_info_tt
 	}
 }
 
@@ -996,6 +1029,14 @@ shared_focus = {
 		swap_ideas = {
 			add_idea = HRE_central_industry_idea_3
 			remove_idea = HRE_central_industry_idea_2
+		}
+		set_temp_variable = { add_value = 50 }
+		ucs_add_Unified_Currency = yes
+		if = {
+			limit = {
+				NOT = { has_idea = bsm_stellaris_trait_available_industrial_power }
+			}
+			add_ideas = bsm_stellaris_trait_available_industrial_power
 		}
 	}
 }
@@ -1076,6 +1117,14 @@ shared_focus = {
 			add_idea = HRE_separate_industry_idea_3
 			remove_idea = HRE_separate_industry_idea_2
 		}
+		set_temp_variable = { add_value = 50 }
+		ucs_add_Unified_Currency = yes
+		if = {
+			limit = {
+				NOT = { has_idea = bsm_stellaris_trait_available_industrial_power }
+			}
+			add_ideas = bsm_stellaris_trait_available_industrial_power
+		}
 	}
 }
 # Industry Tree
@@ -1109,6 +1158,8 @@ shared_focus = {
 			uses = 2
 			category = industry
 		}
+		set_temp_variable = { add_value = 40 }
+		ucs_add_Unified_Currency = yes
 	}
 	ai_will_do = {
 		factor = 3
@@ -1505,6 +1556,9 @@ shared_focus = {
 				instant_build = yes
 			}
 		}
+		add_to_variable = { var = National_Unity_Power value = 40 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		custom_effect_tooltip = bsm_gf_n40_tt
 	}
 }
 
@@ -2063,6 +2117,8 @@ shared_focus = {
 				instant_build = yes
 			}
 		}
+		set_temp_variable = { add_value = 40 }
+		ucs_add_Unified_Currency = yes
 	}
 }
 
@@ -2476,6 +2532,19 @@ shared_focus = {
 	available_if_capitulated = yes
 	completion_reward = {
 		add_research_slot = 1
+		add_to_variable = { var = Cultural_Degree value = 0.03 }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+		custom_effect_tooltip = bsm_gf_cd_03_tt
+		if = {
+			limit = {
+				NOT = { has_country_flag = bsm_special_research_unlocked }
+			}
+			bsm_special_research_establish_bureau_effect = yes
+		}
+		else = {
+			add_to_variable = { var = bsm_stellaris_anomaly_stock_count value = 1 }
+			custom_effect_tooltip = bsm_gf_anomaly_stock_1_tt
+		}
 	}
 }
 
@@ -2500,6 +2569,15 @@ shared_focus = {
 	available_if_capitulated = yes
 	completion_reward = {
 		add_research_slot = 1
+		add_to_variable = { var = Cultural_Degree value = 0.03 }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+		custom_effect_tooltip = bsm_gf_cd_03_tt
+		if = {
+			limit = {
+				NOT = { has_idea = bsm_stellaris_trait_available_technologically_advanced }
+			}
+			add_ideas = bsm_stellaris_trait_available_technologically_advanced
+		}
 	}
 }
 
@@ -2524,6 +2602,9 @@ shared_focus = {
 	available_if_capitulated = yes
 	completion_reward = {
 		add_research_slot = 1
+		add_to_variable = { var = Cultural_Degree value = 0.04 }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+		custom_effect_tooltip = bsm_gf_cd_04_tt
 	}
 }
 
@@ -2642,6 +2723,14 @@ shared_focus = {
 			category = nuclear
 			category = rocketry
 		}
+		if = {
+			limit = {
+				NOT = { has_idea = bsm_stellaris_trait_available_scientific_breakthrough }
+			}
+			add_ideas = bsm_stellaris_trait_available_scientific_breakthrough
+		}
+		add_to_variable = { var = bsm_stellaris_anomaly_stock_count value = 1 }
+		custom_effect_tooltip = bsm_gf_anomaly_stock_1_tt
 	}
 	ai_will_do = {
 		factor = 1

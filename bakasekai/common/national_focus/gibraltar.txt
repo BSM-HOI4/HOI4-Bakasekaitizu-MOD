@@ -1,0 +1,835 @@
+focus_tree = {
+  id = GIB_commonwealth_focus
+  country = {
+    factor = 0
+    modifier = {
+      add = 20
+      tag = GIB
+    }
+  }
+  default = no
+  continuous_focus_position = { x = 50 y = 1200 }
+
+  # ============================================================
+  # 政治路線 (x=2..10, y=0..4)
+  # ============================================================
+
+  focus = {
+    id = GIB_cw_rock_governors_council
+    icon = GFX_BSM_cw_gib_charter
+    x = 5
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_political_power = 75
+      add_stability = 0.05
+      country_event = {
+        id = gib_bsm.1
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_crown_fortress_mandate
+    icon = GFX_focus_generic_monarchy_1
+    x = 2
+    y = 1
+    cost = 5
+    prerequisite = { focus = GIB_cw_rock_governors_council }
+    mutually_exclusive = { focus = GIB_cw_joshua_hassan_aacr }
+    mutually_exclusive = { focus = GIB_cw_mediterranean_free_senate }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_ideas = GIB_cw_governor_fortress_rule
+      add_popularity = {
+        ideology = constitutional_monarchy
+        popularity = 0.15
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_joshua_hassan_aacr
+    icon = GFX_goal_generic_democracy
+    x = 4
+    y = 1
+    cost = 5
+    prerequisite = { focus = GIB_cw_rock_governors_council }
+    mutually_exclusive = { focus = GIB_cw_crown_fortress_mandate }
+    mutually_exclusive = { focus = GIB_cw_mediterranean_free_senate }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      set_politics = {
+        ruling_party = democratic_ideology
+        elections_allowed = yes
+      }
+      add_popularity = {
+        ideology = democratic_ideology
+        popularity = 0.25
+      }
+      promote_character = {
+        character = GIB_joshua_hassan
+        ideology = liberalism
+      }
+      add_ideas = GIB_cw_aacr_civic_charter
+    }
+  }
+
+  focus = {
+    id = GIB_cw_mediterranean_free_senate
+    icon = GFX_goal_constitution
+    x = 6
+    y = 1
+    cost = 5
+    prerequisite = { focus = GIB_cw_rock_governors_council }
+    mutually_exclusive = { focus = GIB_cw_crown_fortress_mandate }
+    mutually_exclusive = { focus = GIB_cw_joshua_hassan_aacr }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      set_politics = {
+        ruling_party = neutrality_ideology
+        elections_allowed = no
+      }
+      add_popularity = {
+        ideology = neutrality_ideology
+        popularity = 0.25
+      }
+      promote_character = {
+        character = GIB_joshua_hassan
+        ideology = oligarchism
+      }
+      add_ideas = GIB_cw_rock_merchant_senate
+    }
+  }
+
+  focus = {
+    id = GIB_cw_civic_education_union
+    icon = GFX_goal_generic_education
+    x = 3
+    y = 2
+    cost = 8
+    prerequisite = {
+      focus = GIB_cw_crown_fortress_mandate
+      focus = GIB_cw_joshua_hassan_aacr
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = GIB_cw_comp_bonus
+        bonus = 0.75
+        uses = 1
+        category = computing_tech
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_legislative_council_1950
+    icon = GFX_goal_generic_election
+    x = 5
+    y = 2
+    cost = 8
+    prerequisite = {
+      focus = GIB_cw_joshua_hassan_aacr
+      focus = GIB_cw_mediterranean_free_senate
+    }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_political_power = 90
+      add_stability = 0.05
+    }
+  }
+
+  focus = {
+    id = GIB_cw_constitutional_port_hub
+    icon = GFX_goal_generic_double_research
+    x = 4
+    y = 3
+    cost = 8
+    prerequisite = {
+      focus = GIB_cw_civic_education_union
+      focus = GIB_cw_legislative_council_1950
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_research_slot = 1
+      if = {
+        limit = {
+          owns_state = 118
+          controls_state = 118
+        }
+        118 = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        random_owned_controlled_state = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      country_event = {
+        id = gib_bsm.2
+        hours = 12
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_1956_mediterranean_crossroad
+    icon = GFX_focus_generic_self_management
+    x = 4
+    y = 4
+    cost = 10
+    prerequisite = { focus = GIB_cw_constitutional_port_hub }
+    available = {
+      OR = {
+        date > 1948.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_political_power = 100
+      add_stability = 0.05
+      add_ideas = GIB_cw_1956_rock_renaissance
+      country_event = {
+        id = gib_bsm.3
+        hours = 12
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_barbary_macaques_omen
+    icon = GFX_goal_generic_national_unity
+    x = 6
+    y = 4
+    cost = 7
+    prerequisite = { focus = GIB_cw_constitutional_port_hub }
+    available = {
+      OR = {
+        has_global_flag = GBR_absurd_commonwealth_invited
+        has_global_flag = GBR_crown_exiled_to_canada
+        has_global_flag = GBR_museum_hoarding_active
+        GBR = {
+          OR = {
+            has_government = communism_ideology
+            has_government = anarchism
+            has_government = fascism_ideology
+            has_government = rightneutrality
+            has_government = technicalism
+            has_government = stupidism
+            has_country_flag = GBR_path_blackshirts
+            has_country_flag = GBR_path_kings_party
+            has_country_flag = GBR_path_union_of_britain
+            has_country_flag = GBR_path_peoples_britannia
+            has_country_flag = GBR_path_turing_technocracy
+            has_country_flag = GBR_path_perfidious_albion
+          }
+        }
+        date > 1938.6.1
+        NOT = { country_exists = GBR }
+      }
+    }
+    search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = {
+      factor = 7
+      modifier = {
+        factor = 2.0
+        OR = {
+          has_global_flag = GBR_absurd_commonwealth_invited
+          has_global_flag = GBR_crown_exiled_to_canada
+          GBR = {
+            OR = {
+              has_government = fascism_ideology
+              has_government = stupidism
+              has_government = technicalism
+            }
+          }
+        }
+      }
+    }
+    completion_reward = {
+      add_stability = 0.05
+      add_war_support = 0.05
+      country_event = {
+        id = gib_bsm.9
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 経済路線 (x=13..17, y=0..3)
+  # ============================================================
+
+  focus = {
+    id = GIB_cw_dockyard_drydock_guild
+    icon = GFX_focus_generic_shipbuilding
+    x = 18
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GIB_cw_strait_coaling_hub
+      if = {
+        limit = {
+          owns_state = 118
+          controls_state = 118
+        }
+        118 = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = dockyard
+            level = 1
+            instant_build = yes
+          }
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        random_owned_controlled_state = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_shiga_strait_clearing
+    icon = GFX_goal_generic_banking
+    x = 17
+    y = 1
+    cost = 8
+    prerequisite = { focus = GIB_cw_dockyard_drydock_guild }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_political_power = 50
+      add_offsite_building = {
+        type = industrial_complex
+        level = 1
+      }
+      add_tech_bonus = {
+        name = GIB_cw_clearing_ind
+        bonus = 0.75
+        uses = 1
+        category = industry
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_rock_desalination_reservoirs
+    icon = GFX_goal_refining
+    x = 19
+    y = 1
+    cost = 8
+    prerequisite = { focus = GIB_cw_dockyard_drydock_guild }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = GIB_cw_synth_bonus
+        bonus = 0.75
+        uses = 1
+        category = synth_resources
+      }
+      if = {
+        limit = {
+          owns_state = 118
+          controls_state = 118
+        }
+        118 = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = fuel_silo
+            level = 1
+            instant_build = yes
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_north_front_jet_hub
+    icon = GFX_BSM_cw_gib_north_front_jet
+    x = 18
+    y = 2
+    cost = 8
+    prerequisite = { focus = GIB_cw_shiga_strait_clearing }
+    prerequisite = { focus = GIB_cw_rock_desalination_reservoirs }
+    available = {
+      OR = {
+        date > 1944.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = GIB_cw_jet_hub_tech
+        bonus = 0.75
+        uses = 1
+        category = jet_technology
+      }
+      if = {
+        limit = {
+          owns_state = 118
+          controls_state = 118
+        }
+        118 = {
+          add_building_construction = {
+            type = air_base
+            level = 2
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_pillars_hercules_freeport
+    icon = GFX_goal_stock_exchange
+    x = 18
+    y = 3
+    cost = 10
+    prerequisite = { focus = GIB_cw_north_front_jet_hub }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_research_slot = 1
+      if = {
+        limit = {
+          owns_state = 118
+          controls_state = 118
+        }
+        118 = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+          add_building_construction = {
+            type = dockyard
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        random_owned_controlled_state = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  # ============================================================
+  # 軍事路線 (x=20..26, y=0..3)
+  # ============================================================
+
+  focus = {
+    id = GIB_cw_great_siege_tunnel_expansion
+    icon = GFX_BSM_cw_gib_rock_tunnels
+    x = 25
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      army_experience = 15
+      navy_experience = 15
+      air_experience = 15
+      if = {
+        limit = {
+          owns_state = 118
+          controls_state = 118
+        }
+        118 = {
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+          add_building_construction = {
+            type = bunker
+            level = 2
+            province = 4135
+            instant_build = yes
+          }
+          add_building_construction = {
+            type = coastal_bunker
+            level = 2
+            province = 4135
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_gibraltar_regiment_modernization
+    icon = GFX_goal_generic_artillery_improved
+    x = 23
+    y = 1
+    cost = 8
+    prerequisite = { focus = GIB_cw_great_siege_tunnel_expansion }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      army_experience = 25
+      add_manpower = 20000
+      add_doctrine_cost_reduction = {
+        name = GIB_cw_land_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = land_doctrine
+      }
+      add_tech_bonus = {
+        name = GIB_cw_art_tech
+        bonus = 0.75
+        uses = 1
+        category = artillery
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_force_h_flagship_bastion
+    icon = GFX_BSM_cw_gib_force_h_bastion
+    x = 25
+    y = 1
+    cost = 8
+    prerequisite = { focus = GIB_cw_great_siege_tunnel_expansion }
+    search_filters = { FOCUS_FILTER_NAVY_XP }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      navy_experience = 30
+      add_doctrine_cost_reduction = {
+        name = GIB_cw_naval_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = naval_doctrine
+      }
+      add_tech_bonus = {
+        name = GIB_cw_dd_tech
+        bonus = 0.75
+        uses = 1
+        category = dd_tech
+      }
+      if = {
+        limit = {
+          owns_state = 118
+          controls_state = 118
+        }
+        118 = {
+          add_building_construction = {
+            type = naval_base
+            level = 2
+            province = 4135
+            instant_build = yes
+          }
+        }
+      }
+      country_event = {
+        id = gib_bsm.4
+        hours = 12
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_north_front_runway_squadrons
+    icon = GFX_goal_generic_air_fighter2_new
+    x = 27
+    y = 1
+    cost = 8
+    prerequisite = { focus = GIB_cw_great_siege_tunnel_expansion }
+    search_filters = { FOCUS_FILTER_AIR_XP }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      air_experience = 25
+      add_doctrine_cost_reduction = {
+        name = GIB_cw_air_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = air_doctrine
+      }
+      add_tech_bonus = {
+        name = GIB_cw_fighter_tech
+        bonus = 0.75
+        uses = 1
+        category = light_fighter
+      }
+      if = {
+        limit = {
+          owns_state = 118
+          controls_state = 118
+        }
+        118 = {
+          add_building_construction = {
+            type = air_base
+            level = 2
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_rock_surface_radar_array
+    icon = GFX_goal_fortify_city_AA
+    x = 24
+    y = 2
+    cost = 8
+    prerequisite = {
+      focus = GIB_cw_gibraltar_regiment_modernization
+      focus = GIB_cw_force_h_flagship_bastion
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = GIB_cw_radar_tech_bonus
+        bonus = 0.75
+        uses = 1
+        category = radar_tech
+      }
+      if = {
+        limit = {
+          owns_state = 118
+          controls_state = 118
+        }
+        118 = {
+          add_building_construction = {
+            type = radar_station
+            level = 1
+            instant_build = yes
+          }
+          add_building_construction = {
+            type = anti_air_building
+            level = 2
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_force_h_jet_modernization
+    icon = GFX_goal_generic_air_naval_bomber2_new
+    x = 26
+    y = 2
+    cost = 8
+    prerequisite = {
+      focus = GIB_cw_force_h_flagship_bastion
+      focus = GIB_cw_north_front_runway_squadrons
+    }
+    available = {
+      OR = {
+        date > 1945.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_AIR_XP }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      navy_experience = 25
+      air_experience = 25
+      add_tech_bonus = {
+        name = GIB_cw_nav_bomber_bonus
+        bonus = 0.75
+        uses = 1
+        category = naval_bomber
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_mediterranean_sentinel_fortress
+    icon = GFX_focus_generic_coastal_fort
+    x = 25
+    y = 3
+    cost = 8
+    prerequisite = { focus = GIB_cw_rock_surface_radar_array }
+    prerequisite = { focus = GIB_cw_force_h_jet_modernization }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      army_experience = 20
+      navy_experience = 20
+      add_ideas = GIB_cw_unbroken_rock_doctrine
+    }
+  }
+
+  # ============================================================
+  # 外交・没落帝国監視路線 (x=29..33, y=0..2)
+  # ============================================================
+
+  focus = {
+    id = GIB_cw_gatekeeper_strait_accord
+    icon = GFX_BSM_cw_pact_gib_gbr
+    x = 12
+    y = 1
+    cost = 5
+    prerequisite = { focus = GIB_cw_rock_governors_council }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_political_power = 50
+      country_event = {
+        id = gib_bsm.5
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_iberia_trade_bridge
+    icon = GFX_goal_liberty_ships
+    x = 11
+    y = 2
+    cost = 8
+    prerequisite = { focus = GIB_cw_gatekeeper_strait_accord }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_equipment_to_stockpile = {
+        type = convoy_1
+        amount = 25
+      }
+      if = {
+        limit = {
+          country_exists = GBR
+          NOT = { has_war_with = GBR }
+        }
+        GBR = {
+          country_event = {
+            id = gib_bsm.6
+            hours = 12
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_commonwealth_med_dispatch
+    icon = GFX_goal_tfv_strengthen_commonwealth_ties
+    x = 13
+    y = 2
+    cost = 8
+    prerequisite = { focus = GIB_cw_gatekeeper_strait_accord }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_political_power = 50
+      if = {
+        limit = {
+          country_exists = LON
+          NOT = { has_war_with = LON }
+        }
+        add_opinion_modifier = {
+          target = LON
+          modifier = GIB_mediterranean_convoy_link
+        }
+      }
+      if = {
+        limit = {
+          country_exists = MDV
+          NOT = { has_war_with = MDV }
+        }
+        add_opinion_modifier = {
+          target = MDV
+          modifier = GIB_mediterranean_convoy_link
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = GIB_cw_hercules_pillars_anomaly_watch
+    icon = GFX_BSM_cw_gib_anomaly
+    x = 12
+    y = 3
+    cost = 8
+    prerequisite = {
+      focus = GIB_cw_iberia_trade_bridge
+      focus = GIB_cw_commonwealth_med_dispatch
+    }
+    available = {
+      OR = {
+        has_global_flag = bsm_fe_crisis_active
+        date > 1945.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = GIB_cw_strait_anomaly_sentinel
+      country_event = {
+        id = gib_bsm.7
+        hours = 12
+      }
+    }
+  }
+}

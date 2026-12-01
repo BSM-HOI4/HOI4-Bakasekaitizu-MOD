@@ -1,0 +1,913 @@
+# Commonwealth 14-nation AI plan assignment (1936-1956)
+# Runs once from on_startup and respects game rules and is_historical_focus_on.
+
+bsm_cw_assign_ai_plans = {
+  if = {
+    limit = {
+      country_exists = GBR
+    }
+    GBR = {
+      if = {
+        limit = {
+          is_ai = yes
+          NOT = { has_country_flag = bsm_cw_ai_plan_assigned }
+        }
+        set_country_flag = bsm_cw_ai_plan_assigned
+        if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_GBR_AI_BEHAVIOR
+              option = FREE_COMMONWEALTH
+            }
+          }
+          set_country_flag = GBR_AI_FREE_COMMONWEALTH
+          set_country_flag = GBR_AI_DOVER_ENTENTE
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_GBR_AI_BEHAVIOR
+              option = VOLUNTARY_FEDERATION
+            }
+          }
+          set_country_flag = GBR_AI_VOLUNTARY_FEDERATION
+          set_country_flag = GBR_AI_DOVER_ENTENTE
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_GBR_AI_BEHAVIOR
+              option = CROWN_CENTRALIZATION
+            }
+          }
+          set_country_flag = GBR_AI_CROWN_CENTRALIZATION
+          set_country_flag = GBR_AI_DOVER_RIVALRY
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_GBR_AI_BEHAVIOR
+              option = ISLAND_HOME_BUDGET
+            }
+          }
+          set_country_flag = GBR_AI_HOME_BUDGET
+          set_country_flag = GBR_AI_DOVER_ENTENTE
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_GBR_AI_BEHAVIOR
+              option = BLACKSHIRTS
+            }
+          }
+          set_country_flag = GBR_AI_BLACKSHIRTS
+          set_country_flag = GBR_AI_DOVER_RIVALRY
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_GBR_AI_BEHAVIOR
+              option = UNION_OF_BRITAIN
+            }
+          }
+          set_country_flag = GBR_AI_UNION_OF_BRITAIN
+          set_country_flag = GBR_AI_DOVER_ENTENTE
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_GBR_AI_BEHAVIOR
+              option = PEOPLES_BRITANNIA
+            }
+          }
+          set_country_flag = GBR_AI_PEOPLES_BRITANNIA
+          set_country_flag = GBR_AI_DOVER_RIVALRY
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_GBR_AI_BEHAVIOR
+              option = TURING_TECHNOCRACY
+            }
+          }
+          set_country_flag = GBR_AI_TURING_TECHNOCRACY
+          set_country_flag = GBR_AI_DOVER_ENTENTE
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_GBR_AI_BEHAVIOR
+              option = PERFIDIOUS_ALBION
+            }
+          }
+          set_country_flag = GBR_AI_PERFIDIOUS_ALBION
+          set_country_flag = GBR_AI_DOVER_ENTENTE
+        }
+        else_if = {
+          limit = {
+            NOT = {
+              has_game_rule = {
+                rule = BSM_GBR_AI_BEHAVIOR
+                option = RANDOM
+              }
+            }
+            is_historical_focus_on = yes
+          }
+          set_country_flag = GBR_AI_FREE_COMMONWEALTH
+          set_country_flag = GBR_AI_DOVER_ENTENTE
+        }
+        else = {
+          random_list = {
+            25 = {
+              set_country_flag = GBR_AI_FREE_COMMONWEALTH
+              set_country_flag = GBR_AI_DOVER_ENTENTE
+            }
+            15 = {
+              set_country_flag = GBR_AI_VOLUNTARY_FEDERATION
+              set_country_flag = GBR_AI_DOVER_ENTENTE
+            }
+            10 = {
+              set_country_flag = GBR_AI_HOME_BUDGET
+              set_country_flag = GBR_AI_DOVER_ENTENTE
+            }
+            12 = {
+              set_country_flag = GBR_AI_CROWN_CENTRALIZATION
+              set_country_flag = GBR_AI_DOVER_RIVALRY
+            }
+            10 = {
+              set_country_flag = GBR_AI_BLACKSHIRTS
+              set_country_flag = GBR_AI_DOVER_RIVALRY
+            }
+            8 = {
+              set_country_flag = GBR_AI_UNION_OF_BRITAIN
+              set_country_flag = GBR_AI_DOVER_ENTENTE
+            }
+            7 = {
+              set_country_flag = GBR_AI_PEOPLES_BRITANNIA
+              set_country_flag = GBR_AI_DOVER_RIVALRY
+            }
+            7 = {
+              set_country_flag = GBR_AI_TURING_TECHNOCRACY
+              set_country_flag = GBR_AI_DOVER_ENTENTE
+            }
+            6 = {
+              set_country_flag = GBR_AI_PERFIDIOUS_ALBION
+              set_country_flag = GBR_AI_DOVER_ENTENTE
+            }
+          }
+        }
+      }
+    }
+  }
+
+  if = {
+    limit = {
+      country_exists = LON
+    }
+    LON = {
+      if = {
+        limit = {
+          is_ai = yes
+          NOT = { has_country_flag = bsm_cw_ai_plan_assigned }
+        }
+        set_country_flag = bsm_cw_ai_plan_assigned
+        if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_LON_AI_BEHAVIOR
+              option = ACCORD
+            }
+          }
+          set_country_flag = LON_AI_ACCORD
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_LON_AI_BEHAVIOR
+              option = REPUBLIC
+            }
+          }
+          set_country_flag = LON_AI_REPUBLIC
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_LON_AI_BEHAVIOR
+              option = CITY_HAVEN
+            }
+          }
+          set_country_flag = LON_AI_CITY
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_LON_AI_BEHAVIOR
+              option = HARDLINE
+            }
+          }
+          set_country_flag = LON_AI_HARDLINE
+        }
+        else_if = {
+          limit = {
+            NOT = {
+              has_game_rule = {
+                rule = BSM_LON_AI_BEHAVIOR
+                option = RANDOM
+              }
+            }
+            is_historical_focus_on = yes
+          }
+          set_country_flag = LON_AI_ACCORD
+        }
+        else = {
+          random_list = {
+            45 = { set_country_flag = LON_AI_ACCORD }
+            20 = { set_country_flag = LON_AI_REPUBLIC }
+            20 = { set_country_flag = LON_AI_CITY }
+            15 = { set_country_flag = LON_AI_HARDLINE }
+          }
+        }
+      }
+    }
+  }
+
+  if = {
+    limit = {
+      country_exists = CAN
+    }
+    CAN = {
+      if = {
+        limit = {
+          is_ai = yes
+          NOT = { has_country_flag = bsm_cw_ai_plan_assigned }
+        }
+        set_country_flag = bsm_cw_ai_plan_assigned
+        if = {
+          limit = {
+            OR = {
+              has_game_rule = {
+                rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                option = LOYAL_COMMONWEALTH
+              }
+              AND = {
+                NOT = {
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = AUTONOMOUS_REFORM
+                  }
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = RANDOM
+                  }
+                }
+                is_historical_focus_on = yes
+              }
+            }
+          }
+          set_country_flag = CAN_AI_LOYAL_DOMINION
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+              option = AUTONOMOUS_REFORM
+            }
+          }
+          set_country_flag = CAN_AI_NORTH_AMERICAN
+        }
+        else = {
+          random_list = {
+            65 = { set_country_flag = CAN_AI_LOYAL_DOMINION }
+            35 = { set_country_flag = CAN_AI_NORTH_AMERICAN }
+          }
+        }
+      }
+    }
+  }
+
+  if = {
+    limit = {
+      country_exists = ZAF
+    }
+    ZAF = {
+      if = {
+        limit = {
+          is_ai = yes
+          NOT = { has_country_flag = bsm_cw_ai_plan_assigned }
+        }
+        set_country_flag = bsm_cw_ai_plan_assigned
+        if = {
+          limit = {
+            OR = {
+              has_game_rule = {
+                rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                option = LOYAL_COMMONWEALTH
+              }
+              AND = {
+                NOT = {
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = AUTONOMOUS_REFORM
+                  }
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = RANDOM
+                  }
+                }
+                is_historical_focus_on = yes
+              }
+            }
+          }
+          set_country_flag = ZAF_AI_SMUTS
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+              option = AUTONOMOUS_REFORM
+            }
+          }
+          random_list = {
+            50 = { set_country_flag = ZAF_AI_MULTIRACIAL_CIVIC }
+            50 = { set_country_flag = ZAF_AI_CAPE_FORTRESS }
+          }
+        }
+        else = {
+          random_list = {
+            50 = { set_country_flag = ZAF_AI_SMUTS }
+            25 = { set_country_flag = ZAF_AI_MULTIRACIAL_CIVIC }
+            25 = { set_country_flag = ZAF_AI_CAPE_FORTRESS }
+          }
+        }
+      }
+    }
+  }
+
+  if = {
+    limit = {
+      country_exists = AST
+    }
+    AST = {
+      if = {
+        limit = {
+          is_ai = yes
+          NOT = { has_country_flag = bsm_cw_ai_plan_assigned }
+        }
+        set_country_flag = bsm_cw_ai_plan_assigned
+        if = {
+          limit = {
+            OR = {
+              has_game_rule = {
+                rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                option = LOYAL_COMMONWEALTH
+              }
+              AND = {
+                NOT = {
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = AUTONOMOUS_REFORM
+                  }
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = RANDOM
+                  }
+                }
+                is_historical_focus_on = yes
+              }
+            }
+          }
+          set_country_flag = AST_AI_MARITIME_FED
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+              option = AUTONOMOUS_REFORM
+            }
+          }
+          set_country_flag = AST_AI_MAINLAND_RECLAMATION
+        }
+        else = {
+          random_list = {
+            60 = { set_country_flag = AST_AI_MARITIME_FED }
+            40 = { set_country_flag = AST_AI_MAINLAND_RECLAMATION }
+          }
+        }
+      }
+    }
+  }
+
+  if = {
+    limit = {
+      country_exists = HRH
+    }
+    HRH = {
+      if = {
+        limit = {
+          is_ai = yes
+          NOT = { has_country_flag = bsm_cw_ai_plan_assigned }
+        }
+        set_country_flag = bsm_cw_ai_plan_assigned
+        if = {
+          limit = {
+            OR = {
+              has_game_rule = {
+                rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                option = LOYAL_COMMONWEALTH
+              }
+              AND = {
+                NOT = {
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = AUTONOMOUS_REFORM
+                  }
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = RANDOM
+                  }
+                }
+                is_historical_focus_on = yes
+              }
+            }
+          }
+          set_country_flag = HRH_AI_COMMONWEALTH
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+              option = AUTONOMOUS_REFORM
+            }
+          }
+          set_country_flag = HRH_AI_MICRONATION
+        }
+        else = {
+          random_list = {
+            60 = { set_country_flag = HRH_AI_COMMONWEALTH }
+            40 = { set_country_flag = HRH_AI_MICRONATION }
+          }
+        }
+      }
+    }
+  }
+
+  if = {
+    limit = {
+      country_exists = IND
+    }
+    IND = {
+      if = {
+        limit = {
+          is_ai = yes
+          NOT = { has_country_flag = bsm_cw_ai_plan_assigned }
+        }
+        set_country_flag = bsm_cw_ai_plan_assigned
+        if = {
+          limit = {
+            OR = {
+              has_game_rule = {
+                rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                option = LOYAL_COMMONWEALTH
+              }
+              AND = {
+                NOT = {
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = AUTONOMOUS_REFORM
+                  }
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = RANDOM
+                  }
+                }
+                is_historical_focus_on = yes
+              }
+            }
+          }
+          set_country_flag = IND_AI_COMMONWEALTH_REPUBLIC
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+              option = AUTONOMOUS_REFORM
+            }
+          }
+          set_country_flag = IND_AI_NON_ALIGNED_GIANT
+        }
+        else = {
+          random_list = {
+            60 = { set_country_flag = IND_AI_COMMONWEALTH_REPUBLIC }
+            40 = { set_country_flag = IND_AI_NON_ALIGNED_GIANT }
+          }
+        }
+      }
+    }
+  }
+
+  if = {
+    limit = {
+      country_exists = ERO
+    }
+    ERO = {
+      if = {
+        limit = {
+          is_ai = yes
+          NOT = { has_country_flag = bsm_cw_ai_plan_assigned }
+        }
+        set_country_flag = bsm_cw_ai_plan_assigned
+        if = {
+          limit = {
+            OR = {
+              has_game_rule = {
+                rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                option = LOYAL_COMMONWEALTH
+              }
+              AND = {
+                NOT = {
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = AUTONOMOUS_REFORM
+                  }
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = RANDOM
+                  }
+                }
+                is_historical_focus_on = yes
+              }
+            }
+          }
+          set_country_flag = ERO_AI_PARLIAMENTARY
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+              option = AUTONOMOUS_REFORM
+            }
+          }
+          random_list = {
+            50 = { set_country_flag = ERO_AI_MYTHOLOGICAL }
+            50 = { set_country_flag = ERO_AI_PACIFIC_NEUTRAL }
+          }
+        }
+        else = {
+          random_list = {
+            50 = { set_country_flag = ERO_AI_PARLIAMENTARY }
+            25 = { set_country_flag = ERO_AI_MYTHOLOGICAL }
+            25 = { set_country_flag = ERO_AI_PACIFIC_NEUTRAL }
+          }
+        }
+      }
+    }
+  }
+
+  if = {
+    limit = {
+      country_exists = MDV
+    }
+    MDV = {
+      if = {
+        limit = {
+          is_ai = yes
+          NOT = { has_country_flag = bsm_cw_ai_plan_assigned }
+        }
+        set_country_flag = bsm_cw_ai_plan_assigned
+        if = {
+          limit = {
+            OR = {
+              has_game_rule = {
+                rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                option = LOYAL_COMMONWEALTH
+              }
+              AND = {
+                NOT = {
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = AUTONOMOUS_REFORM
+                  }
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = RANDOM
+                  }
+                }
+                is_historical_focus_on = yes
+              }
+            }
+          }
+          set_country_flag = MDV_AI_SULTANATE
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+              option = AUTONOMOUS_REFORM
+            }
+          }
+          random_list = {
+            60 = { set_country_flag = MDV_AI_REPUBLIC }
+            40 = { set_country_flag = MDV_AI_CORAL_MYTH }
+          }
+        }
+        else = {
+          random_list = {
+            50 = { set_country_flag = MDV_AI_SULTANATE }
+            25 = { set_country_flag = MDV_AI_CORAL_MYTH }
+            25 = { set_country_flag = MDV_AI_REPUBLIC }
+          }
+        }
+      }
+    }
+  }
+
+  if = {
+    limit = {
+      country_exists = JEY
+    }
+    JEY = {
+      if = {
+        limit = {
+          is_ai = yes
+          NOT = { has_country_flag = bsm_cw_ai_plan_assigned }
+        }
+        set_country_flag = bsm_cw_ai_plan_assigned
+        if = {
+          limit = {
+            OR = {
+              has_game_rule = {
+                rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                option = LOYAL_COMMONWEALTH
+              }
+              AND = {
+                NOT = {
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = AUTONOMOUS_REFORM
+                  }
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = RANDOM
+                  }
+                }
+                is_historical_focus_on = yes
+              }
+            }
+          }
+          set_country_flag = JEY_AI_CROWN_BAILIWICK
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+              option = AUTONOMOUS_REFORM
+            }
+          }
+          random_list = {
+            55 = { set_country_flag = JEY_AI_BAILIFF_REFORM }
+            45 = { set_country_flag = JEY_AI_NORMAN_SENATE }
+          }
+        }
+        else = {
+          random_list = {
+            50 = { set_country_flag = JEY_AI_CROWN_BAILIWICK }
+            30 = { set_country_flag = JEY_AI_BAILIFF_REFORM }
+            20 = { set_country_flag = JEY_AI_NORMAN_SENATE }
+          }
+        }
+      }
+    }
+  }
+
+  if = {
+    limit = {
+      country_exists = GGY
+    }
+    GGY = {
+      if = {
+        limit = {
+          is_ai = yes
+          NOT = { has_country_flag = bsm_cw_ai_plan_assigned }
+        }
+        set_country_flag = bsm_cw_ai_plan_assigned
+        if = {
+          limit = {
+            OR = {
+              has_game_rule = {
+                rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                option = LOYAL_COMMONWEALTH
+              }
+              AND = {
+                NOT = {
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = AUTONOMOUS_REFORM
+                  }
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = RANDOM
+                  }
+                }
+                is_historical_focus_on = yes
+              }
+            }
+          }
+          set_country_flag = GGY_AI_CROWN_PROTECTORATE
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+              option = AUTONOMOUS_REFORM
+            }
+          }
+          random_list = {
+            55 = { set_country_flag = GGY_AI_CIVIC_CABINET }
+            45 = { set_country_flag = GGY_AI_SARK_UNION }
+          }
+        }
+        else = {
+          random_list = {
+            50 = { set_country_flag = GGY_AI_CROWN_PROTECTORATE }
+            30 = { set_country_flag = GGY_AI_CIVIC_CABINET }
+            20 = { set_country_flag = GGY_AI_SARK_UNION }
+          }
+        }
+      }
+    }
+  }
+
+  if = {
+    limit = {
+      country_exists = GIB
+    }
+    GIB = {
+      if = {
+        limit = {
+          is_ai = yes
+          NOT = { has_country_flag = bsm_cw_ai_plan_assigned }
+        }
+        set_country_flag = bsm_cw_ai_plan_assigned
+        if = {
+          limit = {
+            OR = {
+              has_game_rule = {
+                rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                option = LOYAL_COMMONWEALTH
+              }
+              AND = {
+                NOT = {
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = AUTONOMOUS_REFORM
+                  }
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = RANDOM
+                  }
+                }
+                is_historical_focus_on = yes
+              }
+            }
+          }
+          set_country_flag = GIB_AI_CROWN_FORTRESS
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+              option = AUTONOMOUS_REFORM
+            }
+          }
+          random_list = {
+            60 = { set_country_flag = GIB_AI_HASSAN_AACR }
+            40 = { set_country_flag = GIB_AI_FREE_SENATE }
+          }
+        }
+        else = {
+          random_list = {
+            50 = { set_country_flag = GIB_AI_CROWN_FORTRESS }
+            30 = { set_country_flag = GIB_AI_HASSAN_AACR }
+            20 = { set_country_flag = GIB_AI_FREE_SENATE }
+          }
+        }
+      }
+    }
+  }
+
+  if = {
+    limit = {
+      country_exists = IRE
+    }
+    IRE = {
+      if = {
+        limit = {
+          is_ai = yes
+          NOT = { has_country_flag = bsm_cw_ai_plan_assigned }
+        }
+        set_country_flag = bsm_cw_ai_plan_assigned
+        if = {
+          limit = {
+            OR = {
+              has_game_rule = {
+                rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                option = LOYAL_COMMONWEALTH
+              }
+              AND = {
+                NOT = {
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = AUTONOMOUS_REFORM
+                  }
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = RANDOM
+                  }
+                }
+                is_historical_focus_on = yes
+              }
+            }
+          }
+          set_country_flag = IRE_AI_1937_CONSTITUTION
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+              option = AUTONOMOUS_REFORM
+            }
+          }
+          random_list = {
+            60 = { set_country_flag = IRE_AI_1948_REPUBLIC }
+            40 = { set_country_flag = IRE_AI_NEUTRAL_COALITION }
+          }
+        }
+        else = {
+          random_list = {
+            45 = { set_country_flag = IRE_AI_1937_CONSTITUTION }
+            35 = { set_country_flag = IRE_AI_1948_REPUBLIC }
+            20 = { set_country_flag = IRE_AI_NEUTRAL_COALITION }
+          }
+        }
+      }
+    }
+  }
+
+  if = {
+    limit = {
+      country_exists = POS
+    }
+    POS = {
+      if = {
+        limit = {
+          is_ai = yes
+          NOT = { has_country_flag = bsm_cw_ai_plan_assigned }
+        }
+        set_country_flag = bsm_cw_ai_plan_assigned
+        if = {
+          limit = {
+            OR = {
+              has_game_rule = {
+                rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                option = LOYAL_COMMONWEALTH
+              }
+              AND = {
+                NOT = {
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = AUTONOMOUS_REFORM
+                  }
+                  has_game_rule = {
+                    rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+                    option = RANDOM
+                  }
+                }
+                is_historical_focus_on = yes
+              }
+            }
+          }
+          set_country_flag = POS_AI_ROYAL_BATES
+        }
+        else_if = {
+          limit = {
+            has_game_rule = {
+              rule = BSM_CW_DOMINIONS_AI_BEHAVIOR
+              option = AUTONOMOUS_REFORM
+            }
+          }
+          random_list = {
+            60 = { set_country_flag = POS_AI_CIVIC_REFORM }
+            40 = { set_country_flag = POS_AI_PARADISE_VISION }
+          }
+        }
+        else = {
+          random_list = {
+            50 = { set_country_flag = POS_AI_ROYAL_BATES }
+            30 = { set_country_flag = POS_AI_CIVIC_REFORM }
+            20 = { set_country_flag = POS_AI_PARADISE_VISION }
+          }
+        }
+      }
+    }
+  }
+}

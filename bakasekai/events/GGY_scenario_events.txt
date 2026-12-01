@@ -1,0 +1,353 @@
+add_namespace = ggy_bsm
+
+country_event = {
+  id = ggy_bsm.1
+  title = ggy_bsm.1.t
+  desc = ggy_bsm.1.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = ggy_bsm.1.a
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = ggy_bsm.2
+  title = ggy_bsm.2.t
+  desc = ggy_bsm.2.desc
+  picture = GFX_report_event_election_vote
+  is_triggered_only = yes
+
+  option = {
+    name = ggy_bsm.2.a
+    add_stability = 0.04
+    country_event = {
+      id = ggy_bsm.3
+      days = 20
+    }
+  }
+}
+
+country_event = {
+  id = ggy_bsm.3
+  title = ggy_bsm.3.t
+  desc = ggy_bsm.3.desc
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+
+  option = {
+    name = ggy_bsm.3.a
+    add_political_power = 40
+    add_stability = 0.03
+  }
+}
+
+country_event = {
+  id = ggy_bsm.4
+  title = ggy_bsm.4.t
+  desc = ggy_bsm.4.desc
+  picture = GFX_report_event_generic_naval_treaty
+  is_triggered_only = yes
+
+  option = {
+    name = ggy_bsm.4.a
+    navy_experience = 20
+  }
+}
+
+country_event = {
+  id = ggy_bsm.5
+  title = ggy_bsm.5.t
+  desc = ggy_bsm.5.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ggy_bsm.5.a
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = GGY_bailiwick_maritime_accord
+      }
+      GBR = {
+        add_opinion_modifier = {
+          target = GGY
+          modifier = GGY_bailiwick_maritime_accord
+        }
+      }
+    }
+  }
+}
+
+country_event = {
+  id = ggy_bsm.6
+  title = ggy_bsm.6.t
+  desc = ggy_bsm.6.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ggy_bsm.6.a
+    ai_chance = {
+      factor = 80
+    }
+    add_opinion_modifier = {
+      target = GGY
+      modifier = GGY_jersey_convoy_compact
+    }
+    GGY = {
+      add_opinion_modifier = {
+        target = JEY
+        modifier = GGY_jersey_convoy_compact
+      }
+    }
+  }
+
+  option = {
+    name = ggy_bsm.6.b
+    ai_chance = {
+      factor = 20
+    }
+    add_political_power = 15
+  }
+}
+
+country_event = {
+  id = ggy_bsm.7
+  title = ggy_bsm.7.t
+  desc = ggy_bsm.7.desc
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = ggy_bsm.7.a
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 1
+    }
+    country_event = {
+      id = ggy_bsm.8
+      days = 14
+    }
+  }
+}
+
+country_event = {
+  id = ggy_bsm.8
+  title = ggy_bsm.8.t
+  desc = ggy_bsm.8.desc
+  picture = GFX_report_event_generic_army
+  is_triggered_only = yes
+
+  option = {
+    name = ggy_bsm.8.a
+    add_war_support = 0.05
+    add_political_power = 30
+  }
+}
+
+country_event = {
+  id = ggy_bsm.9
+  title = ggy_bsm.9.t
+  desc = ggy_bsm.9.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = ggy_bsm.9.a
+    add_political_power = 35
+    add_stability = 0.03
+  }
+}
+
+country_event = {
+  id = ggy_bsm.10
+  title = ggy_bsm.10.t
+  desc = ggy_bsm.10.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ggy_bsm.10.a
+    ai_chance = { factor = 75 }
+    if = {
+      limit = {
+        country_exists = JEY
+        NOT = { has_war_with = JEY }
+      }
+      JEY = {
+        country_event = {
+          id = ggy_bsm.11
+          days = 2
+        }
+      }
+    }
+    else = {
+      add_ideas = GGY_cw_channel_dairy_cartel
+      add_political_power = 40
+    }
+  }
+
+  option = {
+    name = ggy_bsm.10.b
+    ai_chance = { factor = 25 }
+    add_ideas = GGY_cw_rebel_jersey_brand
+    add_political_power = 50
+    if = {
+      limit = {
+        country_exists = JEY
+      }
+      JEY = {
+        add_opinion_modifier = {
+          target = GGY
+          modifier = GGY_milk_trademark_rivalry
+        }
+      }
+    }
+  }
+}
+
+country_event = {
+  id = ggy_bsm.11
+  title = ggy_bsm.11.t
+  desc = ggy_bsm.11.desc
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+
+  option = {
+    name = ggy_bsm.11.a
+    ai_chance = { factor = 75 }
+    add_offsite_building = {
+      type = industrial_complex
+      level = 1
+    }
+    add_political_power = 35
+    add_opinion_modifier = {
+      target = GGY
+      modifier = GGY_channel_milk_cartel
+    }
+    GGY = {
+      add_opinion_modifier = {
+        target = JEY
+        modifier = GGY_channel_milk_cartel
+      }
+      add_ideas = GGY_cw_channel_dairy_cartel
+      add_offsite_building = {
+        type = industrial_complex
+        level = 1
+      }
+    }
+  }
+
+  option = {
+    name = ggy_bsm.11.b
+    ai_chance = { factor = 25 }
+    add_political_power = 20
+    GGY = {
+      country_event = {
+        id = ggy_bsm.13
+        days = 2
+      }
+    }
+  }
+}
+
+country_event = {
+  id = ggy_bsm.12
+  title = ggy_bsm.12.t
+  desc = ggy_bsm.12.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ggy_bsm.12.a
+    add_political_power = 60
+    add_stability = 0.04
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.03
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+}
+
+country_event = {
+  id = ggy_bsm.13
+  title = ggy_bsm.13.t
+  desc = ggy_bsm.13.desc
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = ggy_bsm.13.a
+    add_ideas = GGY_cw_rebel_jersey_brand
+    add_political_power = 30
+  }
+}
+
+country_event = {
+  id = ggy_bsm.14
+  title = ggy_bsm.14.t
+  desc = ggy_bsm.14.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ggy_bsm.14.a
+    ai_chance = { factor = 60 }
+    add_ideas = GGY_cw_greenhouse_ledger_shield
+    add_offsite_building = {
+      type = industrial_complex
+      level = 1
+    }
+    add_stability = 0.05
+  }
+
+  option = {
+    name = ggy_bsm.14.b
+    ai_chance = {
+      factor = 40
+      modifier = {
+        factor = 2.0
+        OR = {
+          has_global_flag = GBR_absurd_commonwealth_invited
+          GBR = { has_government = stupidism }
+        }
+      }
+    }
+    add_ideas = GGY_cw_absurd_customs_arbitrage
+    add_equipment_to_stockpile = {
+      type = convoy_1
+      amount = 25
+    }
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.03
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+    if = {
+      limit = {
+        country_exists = JEY
+        NOT = { has_war_with = JEY }
+      }
+      add_opinion_modifier = {
+        target = JEY
+        modifier = GGY_jersey_convoy_compact
+      }
+    }
+  }
+}

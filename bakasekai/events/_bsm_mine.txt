@@ -69,8 +69,30 @@ state_event = { #鉱山のストライキ
 	desc = mine.4.desc
 	picture = GFX_report_event_nuke
 	is_triggered_only = yes
-	option = {
+	option = { #譲歩して妥結
 		name = mine.4.a
+		OWNER = {
+			set_temp_variable = { add_value = -15 }
+			ucs_add_Unified_Currency = yes
+			add_stability = 0.02
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = { #強硬対応・一時閉鎖
+		name = mine.4.b
+		OWNER = {
+			add_stability = -0.04
+		}
+		set_state_flag = {
+			flag = bsm_mine_closed
+			days = 90
+			value = 1
+		}
+		ai_chance = {
+			factor = 40
+		}
 	}
 }
 state_event = { #国名による占領
@@ -102,7 +124,7 @@ state_event = { #国名による解放
 	option = {
 		name = mine.7.a
 		ROOT = {
-			set_temp_variable = { state_id = this }
+			set_temp_variable = { state_id = FROM }
 			set_temp_variable = { level = 1 }
 			add_gold_mine_level = yes
 		}

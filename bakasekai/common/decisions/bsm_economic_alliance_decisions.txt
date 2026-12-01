@@ -106,6 +106,7 @@ bsm_economic_alliance_decisions = {
 				exists = yes
 				NOT = { tag = XXX }
 				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_leader_of
 				NOT = { has_war_with = ROOT }
 			}
 		}
@@ -113,10 +114,11 @@ bsm_economic_alliance_decisions = {
 			FROM = {
 				exists = yes
 				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_leader_of
 				NOT = { has_war_with = ROOT }
 			}
 			NOT = {
-				is_in_array = { bsm_ea_joined_spheres = FROM.bsm_ea_sphere }
+				is_in_array = { bsm_ea_joined_spheres = FROM.bsm_ea_leader_of }
 			}
 		}
 		available = {
@@ -131,7 +133,7 @@ bsm_economic_alliance_decisions = {
 			NOT = {
 				AND = {
 					has_idea = recently_left_economic_alliance
-					check_variable = { bsm_ea_recently_left_token = FROM.bsm_ea_sphere }
+					check_variable = { bsm_ea_recently_left_token = FROM.bsm_ea_leader_of }
 				}
 			}
 			has_opinion = {
@@ -155,7 +157,7 @@ bsm_economic_alliance_decisions = {
 			# 搾取方針の盟主には加盟しにくい
 			modifier = {
 				factor = 0.3
-				FROM = { check_variable = { global.bsm_ea_policy_@var:bsm_ea_sphere = 1 } }
+				FROM = { check_variable = { global.bsm_ea_policy_@var:bsm_ea_leader_of = 1 } }
 			}
 			# 誘致された相手 (盟主FROM向けの加盟バイアス) は加盟しやすい
 			modifier = { factor = 1.5  check_variable = { bsm_ea_join_bias@FROM > 0 } }
@@ -169,6 +171,32 @@ bsm_economic_alliance_decisions = {
 	}
 
 	# ----------------------------------------------------------------------
+	# 加盟誘致・妨害ディシジョンの表示切替 (プレイヤー専用・既定OFF)
+	# ----------------------------------------------------------------------
+	bsm_ea_toggle_recruit_decisions = {
+		icon = generic_decision
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			has_variable = bsm_ea_is_leader
+			bsm_ea_autonomy_allows = yes
+		}
+		available = { always = yes }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = bsm_ea_show_recruit_decisions }
+				clr_country_flag = bsm_ea_show_recruit_decisions
+			}
+			else = {
+				set_country_flag = bsm_ea_show_recruit_decisions
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# ----------------------------------------------------------------------
 	# 加盟誘致 (盟主が対象国の加盟意欲を上げる) - 地域(大陸)別
 	# ROOT = 盟主, FROM = 対象国
 	# ----------------------------------------------------------------------
@@ -178,14 +206,17 @@ bsm_economic_alliance_decisions = {
 			# 盟主のみ実行可能。対象は首都が europe 大陸にある独立国
 			target_root_trigger = {
 				bsm_ea_autonomy_allows = yes
-				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_is_leader				OR = {
+					is_ai = yes
+					has_country_flag = bsm_ea_show_recruit_decisions
+				}
 			}
 			target_trigger = {
 				FROM = {
 					exists = yes
 					NOT = { tag = XXX }
 					capital_scope = { is_on_continent = europe }
-					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_sphere } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_leader_of } }
 				}
 			}
 			visible = {
@@ -228,14 +259,17 @@ bsm_economic_alliance_decisions = {
 			# 盟主のみ実行可能。対象は首都が north_america 大陸にある独立国
 			target_root_trigger = {
 				bsm_ea_autonomy_allows = yes
-				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_is_leader				OR = {
+					is_ai = yes
+					has_country_flag = bsm_ea_show_recruit_decisions
+				}
 			}
 			target_trigger = {
 				FROM = {
 					exists = yes
 					NOT = { tag = XXX }
 					capital_scope = { is_on_continent = north_america }
-					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_sphere } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_leader_of } }
 				}
 			}
 			visible = {
@@ -278,14 +312,17 @@ bsm_economic_alliance_decisions = {
 			# 盟主のみ実行可能。対象は首都が south_america 大陸にある独立国
 			target_root_trigger = {
 				bsm_ea_autonomy_allows = yes
-				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_is_leader				OR = {
+					is_ai = yes
+					has_country_flag = bsm_ea_show_recruit_decisions
+				}
 			}
 			target_trigger = {
 				FROM = {
 					exists = yes
 					NOT = { tag = XXX }
 					capital_scope = { is_on_continent = south_america }
-					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_sphere } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_leader_of } }
 				}
 			}
 			visible = {
@@ -328,14 +365,17 @@ bsm_economic_alliance_decisions = {
 			# 盟主のみ実行可能。対象は首都が africa 大陸にある独立国
 			target_root_trigger = {
 				bsm_ea_autonomy_allows = yes
-				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_is_leader				OR = {
+					is_ai = yes
+					has_country_flag = bsm_ea_show_recruit_decisions
+				}
 			}
 			target_trigger = {
 				FROM = {
 					exists = yes
 					NOT = { tag = XXX }
 					capital_scope = { is_on_continent = africa }
-					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_sphere } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_leader_of } }
 				}
 			}
 			visible = {
@@ -378,14 +418,17 @@ bsm_economic_alliance_decisions = {
 			# 盟主のみ実行可能。対象は首都が asia 大陸にある独立国
 			target_root_trigger = {
 				bsm_ea_autonomy_allows = yes
-				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_is_leader				OR = {
+					is_ai = yes
+					has_country_flag = bsm_ea_show_recruit_decisions
+				}
 			}
 			target_trigger = {
 				FROM = {
 					exists = yes
 					NOT = { tag = XXX }
 					capital_scope = { is_on_continent = asia }
-					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_sphere } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_leader_of } }
 				}
 			}
 			visible = {
@@ -428,14 +471,17 @@ bsm_economic_alliance_decisions = {
 			# 盟主のみ実行可能。対象は首都が australia 大陸にある独立国
 			target_root_trigger = {
 				bsm_ea_autonomy_allows = yes
-				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_is_leader				OR = {
+					is_ai = yes
+					has_country_flag = bsm_ea_show_recruit_decisions
+				}
 			}
 			target_trigger = {
 				FROM = {
 					exists = yes
 					NOT = { tag = XXX }
 					capital_scope = { is_on_continent = australia }
-					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_sphere } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_leader_of } }
 				}
 			}
 			visible = {
@@ -478,14 +524,17 @@ bsm_economic_alliance_decisions = {
 			# 盟主のみ実行可能。対象は首都が middle_east 大陸にある独立国
 			target_root_trigger = {
 				bsm_ea_autonomy_allows = yes
-				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_is_leader				OR = {
+					is_ai = yes
+					has_country_flag = bsm_ea_show_recruit_decisions
+				}
 			}
 			target_trigger = {
 				FROM = {
 					exists = yes
 					NOT = { tag = XXX }
 					capital_scope = { is_on_continent = middle_east }
-					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_sphere } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_leader_of } }
 				}
 			}
 			visible = {
@@ -533,7 +582,10 @@ bsm_economic_alliance_decisions = {
 			# 盟主のみ実行可能。対象は首都が europe 大陸にある独立国
 			target_root_trigger = {
 				bsm_ea_autonomy_allows = yes
-				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_is_leader				OR = {
+					is_ai = yes
+					has_country_flag = bsm_ea_show_recruit_decisions
+				}
 			}
 			target_trigger = {
 				FROM = {
@@ -541,7 +593,7 @@ bsm_economic_alliance_decisions = {
 					NOT = { tag = XXX }
 					capital_scope = { is_on_continent = europe }
 					# 既に自陣営所属の相手を妨害しても無意味なので除外
-					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_sphere } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_leader_of } }
 				}
 			}
 			visible = {
@@ -583,7 +635,10 @@ bsm_economic_alliance_decisions = {
 			# 盟主のみ実行可能。対象は首都が north_america 大陸にある独立国
 			target_root_trigger = {
 				bsm_ea_autonomy_allows = yes
-				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_is_leader				OR = {
+					is_ai = yes
+					has_country_flag = bsm_ea_show_recruit_decisions
+				}
 			}
 			target_trigger = {
 				FROM = {
@@ -591,7 +646,7 @@ bsm_economic_alliance_decisions = {
 					NOT = { tag = XXX }
 					capital_scope = { is_on_continent = north_america }
 					# 既に自陣営所属の相手を妨害しても無意味なので除外
-					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_sphere } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_leader_of } }
 				}
 			}
 			visible = {
@@ -633,7 +688,10 @@ bsm_economic_alliance_decisions = {
 			# 盟主のみ実行可能。対象は首都が south_america 大陸にある独立国
 			target_root_trigger = {
 				bsm_ea_autonomy_allows = yes
-				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_is_leader				OR = {
+					is_ai = yes
+					has_country_flag = bsm_ea_show_recruit_decisions
+				}
 			}
 			target_trigger = {
 				FROM = {
@@ -641,7 +699,7 @@ bsm_economic_alliance_decisions = {
 					NOT = { tag = XXX }
 					capital_scope = { is_on_continent = south_america }
 					# 既に自陣営所属の相手を妨害しても無意味なので除外
-					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_sphere } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_leader_of } }
 				}
 			}
 			visible = {
@@ -683,7 +741,10 @@ bsm_economic_alliance_decisions = {
 			# 盟主のみ実行可能。対象は首都が africa 大陸にある独立国
 			target_root_trigger = {
 				bsm_ea_autonomy_allows = yes
-				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_is_leader				OR = {
+					is_ai = yes
+					has_country_flag = bsm_ea_show_recruit_decisions
+				}
 			}
 			target_trigger = {
 				FROM = {
@@ -691,7 +752,7 @@ bsm_economic_alliance_decisions = {
 					NOT = { tag = XXX }
 					capital_scope = { is_on_continent = africa }
 					# 既に自陣営所属の相手を妨害しても無意味なので除外
-					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_sphere } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_leader_of } }
 				}
 			}
 			visible = {
@@ -733,7 +794,10 @@ bsm_economic_alliance_decisions = {
 			# 盟主のみ実行可能。対象は首都が asia 大陸にある独立国
 			target_root_trigger = {
 				bsm_ea_autonomy_allows = yes
-				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_is_leader				OR = {
+					is_ai = yes
+					has_country_flag = bsm_ea_show_recruit_decisions
+				}
 			}
 			target_trigger = {
 				FROM = {
@@ -741,7 +805,7 @@ bsm_economic_alliance_decisions = {
 					NOT = { tag = XXX }
 					capital_scope = { is_on_continent = asia }
 					# 既に自陣営所属の相手を妨害しても無意味なので除外
-					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_sphere } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_leader_of } }
 				}
 			}
 			visible = {
@@ -783,7 +847,10 @@ bsm_economic_alliance_decisions = {
 			# 盟主のみ実行可能。対象は首都が australia 大陸にある独立国
 			target_root_trigger = {
 				bsm_ea_autonomy_allows = yes
-				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_is_leader				OR = {
+					is_ai = yes
+					has_country_flag = bsm_ea_show_recruit_decisions
+				}
 			}
 			target_trigger = {
 				FROM = {
@@ -791,7 +858,7 @@ bsm_economic_alliance_decisions = {
 					NOT = { tag = XXX }
 					capital_scope = { is_on_continent = australia }
 					# 既に自陣営所属の相手を妨害しても無意味なので除外
-					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_sphere } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_leader_of } }
 				}
 			}
 			visible = {
@@ -833,7 +900,10 @@ bsm_economic_alliance_decisions = {
 			# 盟主のみ実行可能。対象は首都が middle_east 大陸にある独立国
 			target_root_trigger = {
 				bsm_ea_autonomy_allows = yes
-				has_variable = bsm_ea_is_leader
+				has_variable = bsm_ea_is_leader				OR = {
+					is_ai = yes
+					has_country_flag = bsm_ea_show_recruit_decisions
+				}
 			}
 			target_trigger = {
 				FROM = {
@@ -841,7 +911,7 @@ bsm_economic_alliance_decisions = {
 					NOT = { tag = XXX }
 					capital_scope = { is_on_continent = middle_east }
 					# 既に自陣営所属の相手を妨害しても無意味なので除外
-					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_sphere } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = ROOT.bsm_ea_leader_of } }
 				}
 			}
 			visible = {

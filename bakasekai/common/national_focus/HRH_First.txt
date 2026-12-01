@@ -10,6 +10,7 @@ focus_tree = {
 		}
 	}
 	default = no
+	continuous_focus_position = { x = 50 y = 1400 }
 	focus = {
 		id = HRH_focus_1
 		text = HRH_focus_1
@@ -369,4 +370,493 @@ focus_tree = {
                         country_event = { id = HRH_recapture_states.1 days = 1 }
                 }
         }
+
+  # ============================================================
+  # ハット・リバー公国 1936-1956 長期開発・外交ツリー (x=8..28, y=0..8)
+  # ============================================================
+
+  focus = {
+    id = HRH_cw_principality_constitution
+    icon = GFX_BSM_cw_hrh_charter
+    x = 8
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_political_power = 75
+      add_stability = 0.08
+      country_event = {
+        id = hrh_bsm.1
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_royal_commonwealth_envoy
+    icon = GFX_focus_generic_monarchy_1
+    x = 7
+    y = 1
+    cost = 5
+    prerequisite = { focus = HRH_cw_principality_constitution }
+    mutually_exclusive = { focus = HRH_cw_sovereign_micronation_charter }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_ideas = HRH_cw_crown_recognized_principality
+      if = {
+        limit = {
+          country_exists = GBR
+          NOT = { has_war_with = GBR }
+        }
+        add_opinion_modifier = {
+          target = GBR
+          modifier = HRH_cw_diplomatic_goodwill
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_sovereign_micronation_charter
+    icon = GFX_focus_generic_self_management
+    x = 9
+    y = 1
+    cost = 5
+    prerequisite = { focus = HRH_cw_principality_constitution }
+    mutually_exclusive = { focus = HRH_cw_royal_commonwealth_envoy }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_ideas = HRH_cw_independent_principality
+      country_event = {
+        id = hrh_bsm.2
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_casley_dynastic_continuity
+    icon = GFX_focus_generic_royal_wedding
+    x = 8
+    y = 2
+    cost = 10
+    prerequisite = {
+      focus = HRH_cw_royal_commonwealth_envoy
+      focus = HRH_cw_sovereign_micronation_charter
+    }
+    available = {
+      date > 1940.1.1
+    }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_stability = 0.08
+      country_event = {
+        id = hrh_bsm.3
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_postwar_secession_recognition
+    icon = GFX_BSM_cw_pact_ast_hrh
+    x = 8
+    y = 3
+    cost = 10
+    prerequisite = { focus = HRH_cw_casley_dynastic_continuity }
+    available = {
+      date > 1946.1.1
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_political_power = 75
+      country_event = {
+        id = hrh_bsm.4
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_1956_principality_jubilee
+    icon = GFX_goal_generic_peaceful_diplomacy
+    x = 8
+    y = 4
+    cost = 10
+    prerequisite = { focus = HRH_cw_postwar_secession_recognition }
+    available = {
+      date > 1954.6.1
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_ideas = HRH_cw_1956_silver_jubilee
+      country_event = {
+        id = hrh_bsm.8
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_micronation_absurdity_pact
+    icon = GFX_focus_generic_diplomatic_treaty
+    x = 6
+    y = 2
+    cost = 7
+    prerequisite = { focus = HRH_cw_principality_constitution }
+    available = {
+      OR = {
+        has_global_flag = GBR_absurd_commonwealth_invited
+        has_global_flag = GBR_crown_exiled_to_canada
+        GBR = {
+          OR = {
+            has_government = stupidism
+            has_government = communism_ideology
+            has_government = anarchism
+            has_government = fascism_ideology
+            has_government = rightneutrality
+            has_government = technicalism
+            has_country_flag = GBR_path_perfidious_albion
+            has_country_flag = GBR_path_union_of_britain
+            has_country_flag = GBR_path_peoples_britannia
+            has_country_flag = GBR_path_blackshirts
+            has_country_flag = GBR_path_kings_party
+            has_country_flag = GBR_path_turing_technocracy
+          }
+        }
+        date > 1938.6.1
+        NOT = { country_exists = GBR }
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = {
+      factor = 6
+      modifier = {
+        factor = 2.0
+        OR = {
+          has_global_flag = GBR_absurd_commonwealth_invited
+          has_global_flag = GBR_crown_exiled_to_canada
+          GBR = {
+            OR = {
+              has_government = stupidism
+              has_government = communism_ideology
+              has_government = anarchism
+            }
+          }
+        }
+      }
+    }
+    completion_reward = {
+      add_political_power = 75
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      country_event = {
+        id = hrh_bsm.9
+        hours = 6
+      }
+    }
+  }
+
+  # 経済ブランチ (x=17..20)
+  focus = {
+    id = HRH_cw_wheat_quota_rebellion
+    icon = GFX_BSM_cw_hrh_wheat_stamps
+    x = 18
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = HRH_cw_wheat_granary_boom
+      if = {
+        limit = {
+          owns_state = 1097
+          controls_state = 1097
+        }
+        1097 = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        random_owned_controlled_state = {
+          limit = {
+            free_building_slots = {
+              building = industrial_complex
+              size > 0
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_royal_mint_and_stamps
+    icon = GFX_goal_generic_gold
+    x = 17
+    y = 1
+    cost = 10
+    prerequisite = { focus = HRH_cw_wheat_quota_rebellion }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = HRH_cw_mint_and_philately
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.02
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_outback_iron_and_mineral
+    icon = GFX_goal_generic_mining_iron
+    x = 19
+    y = 1
+    cost = 10
+    prerequisite = { focus = HRH_cw_wheat_quota_rebellion }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      if = {
+        limit = { owns_state = 1097 }
+        1097 = {
+          add_resource = {
+            type = steel
+            amount = 6
+          }
+          add_resource = {
+            type = tungsten
+            amount = 4
+          }
+        }
+      }
+      add_tech_bonus = {
+        name = HRH_cw_excavation_bonus
+        bonus = 0.75
+        uses = 1
+        category = excavation_tech
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_nain_institute_of_science
+    icon = GFX_goal_generic_education
+    x = 18
+    y = 2
+    cost = 10
+    prerequisite = { focus = HRH_cw_royal_mint_and_stamps }
+    prerequisite = { focus = HRH_cw_outback_iron_and_mineral }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_research_slot = 1
+      add_tech_bonus = {
+        name = HRH_cw_elec_bonus
+        bonus = 0.75
+        uses = 1
+        category = electronics
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_offshore_registry_50s
+    icon = GFX_goal_generic_banking
+    x = 18
+    y = 3
+    cost = 10
+    prerequisite = { focus = HRH_cw_nain_institute_of_science }
+    available = {
+      date > 1948.1.1
+    }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_offsite_building = {
+        type = industrial_complex
+        level = 2
+      }
+      add_political_power = 60
+    }
+  }
+
+  # 軍事ブランチ (x=22..25)
+  focus = {
+    id = HRH_cw_outback_armored_cars
+    icon = GFX_goal_generic_armored_car_offensive
+    x = 23
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      army_experience = 25
+      add_tech_bonus = {
+        name = HRH_cw_artillery_bonus
+        bonus = 0.75
+        uses = 1
+        category = artillery
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_desert_artillery_fortress
+    icon = GFX_BSM_cw_hrh_outback_rangers
+    x = 23
+    y = 1
+    cost = 10
+    prerequisite = { focus = HRH_cw_outback_armored_cars }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = HRH_cw_principality_legion
+      add_doctrine_cost_reduction = {
+        name = HRH_cw_land_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = land_doctrine
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_royal_hutt_air_wing
+    icon = GFX_goal_generic_air_fighter2_new
+    x = 25
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      air_experience = 25
+      add_tech_bonus = {
+        name = HRH_cw_air_bonus
+        bonus = 0.75
+        uses = 1
+        category = air_equipment
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_indian_ocean_patrol_flotsam
+    icon = GFX_goal_coastal_navy
+    x = 24
+    y = 2
+    cost = 10
+    prerequisite = { focus = HRH_cw_desert_artillery_fortress }
+    prerequisite = { focus = HRH_cw_royal_hutt_air_wing }
+    search_filters = { FOCUS_FILTER_NAVY_XP }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      navy_experience = 20
+      add_tech_bonus = {
+        name = HRH_cw_naval_bonus
+        bonus = 0.75
+        uses = 1
+        category = dd_tech
+      }
+    }
+  }
+
+  # 外交・没落帝国連動 (x=27..29)
+  focus = {
+    id = HRH_cw_micronation_summit
+    icon = GFX_goal_generic_foreign_diplomacy
+    x = 13
+    y = 1
+    cost = 5
+    prerequisite = { focus = HRH_cw_principality_constitution }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      country_event = {
+        id = hrh_bsm.5
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_polar_observer_telegraph
+    icon = GFX_BSM_cw_hrh_anomaly
+    x = 13
+    y = 2
+    cost = 10
+    prerequisite = { focus = HRH_cw_micronation_summit }
+    available = {
+      OR = {
+        date > 1941.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 2
+      }
+      country_event = {
+        id = hrh_bsm.6
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = HRH_cw_awakened_age_neutrality_or_league
+    icon = GFX_goal_generic_neutrality_focus
+    x = 13
+    y = 3
+    cost = 10
+    prerequisite = { focus = HRH_cw_polar_observer_telegraph }
+    available = {
+      OR = {
+        date > 1948.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      country_event = {
+        id = hrh_bsm.7
+        hours = 6
+      }
+    }
+  }
 }

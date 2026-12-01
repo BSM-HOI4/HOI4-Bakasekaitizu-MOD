@@ -1,0 +1,244 @@
+add_namespace = hrh_bsm
+
+country_event = {
+  id = hrh_bsm.1
+  title = hrh_bsm.1.t
+  desc = hrh_bsm.1.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = hrh_bsm.1.a
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = hrh_bsm.2
+  title = hrh_bsm.2.t
+  desc = hrh_bsm.2.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = hrh_bsm.2.a
+    if = {
+      limit = {
+        country_exists = POS
+        NOT = { has_war_with = POS }
+      }
+      add_opinion_modifier = {
+        target = POS
+        modifier = HRH_cw_diplomatic_goodwill
+      }
+    }
+    add_political_power = 30
+  }
+}
+
+country_event = {
+  id = hrh_bsm.3
+  title = hrh_bsm.3.t
+  desc = hrh_bsm.3.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = hrh_bsm.3.a
+    ai_chance = { factor = 60 }
+    add_stability = 0.04
+  }
+
+  option = {
+    name = hrh_bsm.3.b
+    ai_chance = { factor = 40 }
+    promote_character = HRH_graeme_casley
+    add_political_power = 40
+  }
+}
+
+country_event = {
+  id = hrh_bsm.4
+  title = hrh_bsm.4.t
+  desc = hrh_bsm.4.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = hrh_bsm.4.a
+    if = {
+      limit = {
+        country_exists = AST
+        NOT = { has_war_with = AST }
+      }
+      add_opinion_modifier = {
+        target = AST
+        modifier = HRH_cw_diplomatic_goodwill
+      }
+    }
+    add_political_power = 40
+  }
+}
+
+country_event = {
+  id = hrh_bsm.5
+  title = hrh_bsm.5.t
+  desc = hrh_bsm.5.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = hrh_bsm.5.a
+    every_country = {
+      limit = {
+        OR = {
+          tag = POS
+          tag = JEY
+          tag = GGY
+          tag = MDV
+          tag = ERO
+        }
+        exists = yes
+        NOT = { has_war_with = HRH }
+      }
+      add_opinion_modifier = {
+        target = HRH
+        modifier = HRH_cw_diplomatic_goodwill
+      }
+    }
+  }
+}
+
+country_event = {
+  id = hrh_bsm.6
+  title = hrh_bsm.6.t
+  desc = hrh_bsm.6.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = hrh_bsm.6.a
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.03
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+}
+
+country_event = {
+  id = hrh_bsm.7
+  title = hrh_bsm.7.t
+  desc = hrh_bsm.7.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = hrh_bsm.7.a
+    ai_chance = { factor = 60 }
+    if = {
+      limit = {
+        NOT = { has_idea = bsm_fe_non_aligned_league_idea }
+      }
+      add_ideas = bsm_fe_non_aligned_league_idea
+    }
+  }
+
+  option = {
+    name = hrh_bsm.7.b
+    ai_chance = { factor = 40 }
+    add_ideas = bsm_fe_sovereign_deterrence
+  }
+}
+
+country_event = {
+  id = hrh_bsm.8
+  title = hrh_bsm.8.t
+  desc = hrh_bsm.8.desc
+  picture = GFX_news_event_006
+  is_triggered_only = yes
+
+  option = {
+    name = hrh_bsm.8.a
+    add_stability = 0.05
+  }
+}
+
+country_event = {
+  id = hrh_bsm.9
+  title = hrh_bsm.9.t
+  desc = hrh_bsm.9.desc
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+
+  option = {
+    name = hrh_bsm.9.a
+    ai_chance = {
+      factor = 55
+      modifier = {
+        factor = 2.0
+        OR = {
+          has_global_flag = GBR_absurd_commonwealth_invited
+          GBR = { has_government = stupidism }
+        }
+      }
+    }
+    add_ideas = HRH_cw_emergency_stamp_boom
+    add_popularity = {
+      ideology = stupidism
+      popularity = 0.10
+    }
+    add_offsite_building = {
+      type = industrial_complex
+      level = 1
+    }
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = HRH_cw_diplomatic_goodwill
+      }
+      GBR = {
+        add_opinion_modifier = {
+          target = HRH
+          modifier = HRH_cw_diplomatic_goodwill
+        }
+      }
+    }
+  }
+
+  option = {
+    name = hrh_bsm.9.b
+    ai_chance = { factor = 45 }
+    add_ideas = HRH_cw_secession_solidarity_charter
+    add_war_support = 0.06
+    add_stability = 0.05
+    if = {
+      limit = {
+        country_exists = POS
+        NOT = { has_war_with = POS }
+      }
+      add_opinion_modifier = {
+        target = POS
+        modifier = HRH_cw_diplomatic_goodwill
+      }
+    }
+    if = {
+      limit = {
+        country_exists = CAN
+        NOT = { has_war_with = CAN }
+      }
+      add_opinion_modifier = {
+        target = CAN
+        modifier = HRH_cw_diplomatic_goodwill
+      }
+    }
+  }
+}

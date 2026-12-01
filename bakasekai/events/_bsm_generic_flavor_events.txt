@@ -1,0 +1,332 @@
+add_namespace = bsm_generic_flavor
+
+# 通貨防衛・準備拡充策の選択
+country_event = {
+	id = bsm_generic_flavor.1
+	title = bsm_generic_flavor.1.t
+	desc = bsm_generic_flavor.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_generic_flavor.1.a
+		ai_chance = {
+			base = 50
+		}
+		add_stability = 0.03
+		set_temp_variable = { add_value = 25 }
+		ucs_add_Unified_Currency = yes
+		if = {
+			limit = {
+				has_variable = bsm_nc_id
+				check_variable = { bsm_nc_id > 0 }
+			}
+			subtract_from_variable = { bsm_nc_inflation = 3 }
+			clamp_variable = { var = bsm_nc_inflation min = -10 max = 100 }
+			custom_effect_tooltip = bsm_gf_event_1a_nc_tt
+		}
+	}
+
+	option = {
+		name = bsm_generic_flavor.1.b
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = 15
+		set_temp_variable = { add_value = 40 }
+		ucs_add_Unified_Currency = yes
+		add_to_variable = { bsm_stellaris_essence_energy = 20 }
+		custom_effect_tooltip = bsm_gf_essence_energy_20_tt
+	}
+}
+
+# 万国産業博覧会・国威パビリオンの成果
+country_event = {
+	id = bsm_generic_flavor.2
+	title = bsm_generic_flavor.2.t
+	desc = bsm_generic_flavor.2.d
+	picture = GFX_report_event_generic_factory
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_generic_flavor.2.a
+		ai_chance = {
+			base = 35
+		}
+		add_tech_bonus = {
+			name = bsm_gf_expo_industry_bonus
+			bonus = 0.5
+			uses = 1
+			category = industry
+		}
+		set_temp_variable = { add_value = 30 }
+		ucs_add_Unified_Currency = yes
+	}
+
+	option = {
+		name = bsm_generic_flavor.2.b
+		ai_chance = {
+			base = 35
+		}
+		add_political_power = 40
+		add_to_variable = { var = National_Unity_Power value = 35 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		custom_effect_tooltip = bsm_gf_n35_tt
+		set_temp_variable = { add_value = 30 }
+		ucs_add_Unified_Currency = yes
+	}
+
+	option = {
+		name = bsm_generic_flavor.2.c
+		ai_chance = {
+			base = 30
+		}
+		add_to_variable = { var = Cultural_Degree value = 0.03 }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+		add_to_variable = { var = bsm_stellaris_anomaly_stock_count value = 1 }
+		add_to_variable = { bsm_stellaris_essence_info = 30 }
+		custom_effect_tooltip = bsm_gf_event_2c_tt
+	}
+}
+
+# 滋賀会議協定とIGOC請求の遺産の清算
+country_event = {
+	id = bsm_generic_flavor.3
+	title = bsm_generic_flavor.3.t
+	desc = bsm_generic_flavor.3.d
+	picture = GFX_report_event_generic_conference
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_generic_flavor.3.a
+		ai_chance = {
+			base = 40
+		}
+		add_stability = 0.03
+		set_temp_variable = { add_value = 35 }
+		ucs_add_Unified_Currency = yes
+		add_to_variable = { var = National_Unity_Power value = 30 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		custom_effect_tooltip = bsm_gf_n30_tt
+	}
+
+	option = {
+		name = bsm_generic_flavor.3.b
+		ai_chance = {
+			base = 30
+		}
+		add_war_support = 0.04
+		add_political_power = 25
+		add_to_variable = { var = National_Unity_Power value = 60 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		custom_effect_tooltip = bsm_gf_n60_tt
+	}
+
+	option = {
+		name = bsm_generic_flavor.3.c
+		ai_chance = {
+			base = 30
+		}
+		add_to_variable = { var = Cultural_Degree value = 0.04 }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+		custom_effect_tooltip = bsm_gf_cd_04_tt
+		if = {
+			limit = {
+				NOT = { has_country_flag = bsm_special_research_unlocked }
+			}
+			bsm_special_research_establish_bureau_effect = yes
+		}
+		else = {
+			bsm_sr_refresh_all_cards = yes
+		}
+	}
+}
+
+# 教育復興・文化学術会議の答申
+country_event = {
+	id = bsm_generic_flavor.4
+	title = bsm_generic_flavor.4.t
+	desc = bsm_generic_flavor.4.d
+	picture = GFX_report_event_generic_research_lab
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_generic_flavor.4.a
+		ai_chance = {
+			base = 55
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = bsm_special_research_unlocked }
+			}
+			bsm_special_research_establish_bureau_effect = yes
+		}
+		else = {
+			add_to_variable = { var = bsm_stellaris_anomaly_stock_count value = 1 }
+			bsm_sr_refresh_all_cards = yes
+			custom_effect_tooltip = bsm_gf_anomaly_stock_1_tt
+		}
+		add_to_variable = { bsm_stellaris_essence_info = 25 }
+		custom_effect_tooltip = bsm_gf_essence_info_25_tt
+	}
+
+	option = {
+		name = bsm_generic_flavor.4.b
+		ai_chance = {
+			base = 45
+		}
+		add_to_variable = { var = Cultural_Degree value = 0.04 }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+		add_to_variable = { var = National_Unity_Power value = 30 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		custom_effect_tooltip = bsm_gf_cd_04_n30_tt
+	}
+}
+
+# 国境警備傭兵団との協約
+country_event = {
+	id = bsm_generic_flavor.5
+	title = bsm_generic_flavor.5.t
+	desc = bsm_generic_flavor.5.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_generic_flavor.5.a
+		ai_chance = {
+			base = 55
+		}
+		army_experience = 15
+		if = {
+			limit = {
+				NOT = { has_country_flag = Mercenary_System_Allowed }
+			}
+			mercenary_minor_relief_setup = yes
+		}
+		else = {
+			add_to_variable = { MS_max = 1 }
+			mercenary_sync_remaining = yes
+		}
+		custom_effect_tooltip = bsm_gf_merc1_tt
+	}
+
+	option = {
+		name = bsm_generic_flavor.5.b
+		ai_chance = {
+			base = 45
+		}
+		add_war_support = 0.02
+		set_temp_variable = { add_value = 25 }
+		ucs_add_Unified_Currency = yes
+		add_to_variable = { var = National_Unity_Power value = 25 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		custom_effect_tooltip = bsm_gf_n25_tt
+	}
+}
+
+# 地殻変動鉱脈の試掘報告
+country_event = {
+	id = bsm_generic_flavor.6
+	title = bsm_generic_flavor.6.t
+	desc = bsm_generic_flavor.6.d
+	picture = GFX_report_event_generic_train
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_generic_flavor.6.a
+		ai_chance = {
+			base = 50
+		}
+		capital_scope = {
+			ROOT = {
+				set_temp_variable = { state_id = PREV }
+				set_temp_variable = { level = 1 }
+				add_gold_mine_level = yes
+			}
+		}
+		set_temp_variable = { add_value = 25 }
+		ucs_add_Unified_Currency = yes
+	}
+
+	option = {
+		name = bsm_generic_flavor.6.b
+		ai_chance = {
+			base = 50
+		}
+		capital_scope = {
+			add_resource = {
+				type = steel
+				amount = 4
+			}
+		}
+		add_to_variable = { bsm_stellaris_essence_minerals = 40 }
+		custom_effect_tooltip = bsm_gf_essence_minerals_40_tt
+	}
+}
+
+# 伝統遺産と国家統合の式典
+country_event = {
+	id = bsm_generic_flavor.7
+	title = bsm_generic_flavor.7.t
+	desc = bsm_generic_flavor.7.d
+	picture = GFX_report_event_generic_parliament
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_generic_flavor.7.a
+		ai_chance = {
+			base = 35
+		}
+		add_to_variable = { var = Cultural_Degree value = 0.03 }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+		custom_effect_tooltip = bsm_gf_cd_03_tt
+		if = {
+			limit = {
+				NOT = { has_idea = bsm_stellaris_trait_available_cultural_heritage }
+			}
+			add_ideas = bsm_stellaris_trait_available_cultural_heritage
+		}
+	}
+
+	option = {
+		name = bsm_generic_flavor.7.b
+		ai_chance = {
+			base = 35
+		}
+		add_war_support = 0.02
+		add_to_variable = { var = National_Unity_Power value = 50 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		custom_effect_tooltip = bsm_gf_n50_tt
+		if = {
+			limit = {
+				NOT = { has_idea = bsm_stellaris_trait_available_war_honored }
+			}
+			add_ideas = bsm_stellaris_trait_available_war_honored
+		}
+	}
+
+	option = {
+		name = bsm_generic_flavor.7.c
+		ai_chance = {
+			base = 30
+		}
+		set_temp_variable = { add_value = 35 }
+		ucs_add_Unified_Currency = yes
+		add_to_variable = { var = National_Unity_Power value = 35 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		custom_effect_tooltip = bsm_gf_n35_tt
+		if = {
+			limit = {
+				NOT = { has_idea = bsm_stellaris_trait_available_diplomatic }
+			}
+			add_ideas = bsm_stellaris_trait_available_diplomatic
+		}
+	}
+}

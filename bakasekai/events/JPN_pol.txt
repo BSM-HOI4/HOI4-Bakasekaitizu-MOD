@@ -1,522 +1,2723 @@
 add_namespace = jpn_pol
 add_namespace = jpn_news
 add_namespace = comic_market
+
+# The election unlocks the opening focuses. The selected focus forms the cabinet.
 country_event = {
-	id = jpn_pol.1
-	title = JP_senkyo_1936.t
-	desc = JP_senkyo_1936.desc
-	is_triggered_only = yes
-	option = {
-		name = JP_senkyo_1936.1.n
-		ai_chance = {
-			factor = 50
-		}
-		add_popularity = {
-			ideology = longitudinalism
-			popularity = 0.75
-		}
-		set_politics = {
-			ruling_party = longitudinalism
-			elections_allowed = yes
-		}
-		set_country_flag = support_vertical_party
-		complete_national_focus = JPN_support_vertical_party
-	}
-	option = {
-		name = JP_senkyo_1936.2.n
-		ai_chance = {
-			factor = 100
-		}
-		add_popularity = {
-			ideology = mythologicalism
-			popularity = 0.25
-		}
-		complete_national_focus = JPN_vote_divine_party
-		set_country_flag = vote_divine_party
-	}
-	option = {
-		name = JP_senkyo_1936.3.n
-		ai_chance = {
-			factor = 250
-		}
-		add_political_power = 120
-		complete_national_focus = JPN_vote_civilian_party
-		set_country_flag = vote_civilian_party
-	}
-	option = {
-		name = JP_senkyo_1936.4.n
-		ai_chance = {
-			factor = 10
-		}
-		add_popularity = {
-			ideology = civilism
-			popularity = 0.75
-		}
-		# set_country_leader_ideology = civilism
-		set_politics = {
-			ruling_party = civilism
-			elections_allowed = yes
-		}
-		set_country_flag = support_imperial_way_party
-		complete_national_focus = JPN_vote_imperial_way_party
-	}
+  id = jpn_pol.1
+  title = JP_senkyo_1936.t
+  desc = jpn_pol.1.d
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    NOT = {
+      has_country_flag = JPN_1936_election_resolved
+    }
+  }
+  immediate = {
+    set_country_flag = JPN_1936_election_resolved
+    JPN_initialize_domestic_system = yes
+    JPN_assign_ai_plans = yes
+    country_event = {
+      id = jpn_pol.6
+    }
+  }
+  option = {
+    name = JP_senkyo_1936.1.n
+    ai_chance = {
+      factor = 1
+      modifier = {
+        factor = 0
+        NOT = {
+          OR = {
+            has_country_flag = JPN_AI_VERTICAL_EMPIRE
+            has_country_flag = JPN_AI_RIKEN_TECHNOCRACY
+          }
+        }
+      }
+    }
+    set_country_flag = support_vertical_party
+    mark_focus_tree_layout_dirty = yes
+  }
+  option = {
+    name = JP_senkyo_1936.2.n
+    ai_chance = {
+      factor = 1
+      modifier = {
+        factor = 0
+        NOT = {
+          has_country_flag = JPN_AI_SHINTO_AMATERASU
+        }
+      }
+    }
+    set_country_flag = vote_divine_party
+    mark_focus_tree_layout_dirty = yes
+  }
+  option = {
+    name = JP_senkyo_1936.3.n
+    ai_chance = {
+      factor = 1
+      modifier = {
+        factor = 0
+        NOT = {
+          OR = {
+            has_country_flag = JPN_AI_CIVIC_FUTURE
+            has_country_flag = JPN_AI_COMIKET_REPUBLIC
+          }
+        }
+      }
+    }
+    set_country_flag = vote_civilian_party
+    mark_focus_tree_layout_dirty = yes
+  }
+  option = {
+    name = JP_senkyo_1936.4.n
+    ai_chance = {
+      factor = 1
+      modifier = {
+        factor = 0
+        NOT = {
+          has_country_flag = JPN_AI_KODO_PRINCES
+        }
+      }
+    }
+    set_country_flag = support_imperial_way_party
+    mark_focus_tree_layout_dirty = yes
+  }
+  option = {
+    name = JP_senkyo_1936.5.n
+    ai_chance = {
+      factor = 1
+      modifier = {
+        factor = 0
+        NOT = {
+          has_country_flag = JPN_AI_SHOWA_SHOGUNATE
+        }
+      }
+    }
+    set_country_flag = rise_of_military
+    mark_focus_tree_layout_dirty = yes
+  }
+  option = {
+    name = jpn_pol.1.option.h
+    ai_chance = {
+      factor = 1
+      modifier = {
+        factor = 0
+        NOT = {
+          has_country_flag = JPN_AI_PEOPLES_REPUBLIC
+        }
+      }
+    }
+    set_country_flag = support_peoples_republic
+    mark_focus_tree_layout_dirty = yes
+  }
 }
 
 country_event = {
-	id = jpn_pol.2
-	title = JP_tate.t
-	desc = JP_tate.desc
-	is_triggered_only = yes
-	option = {
-		name = JP_tate.n
-		add_ideas = {
-			desperate_sacrifice
-		}
-	}
+  id = jpn_pol.2
+  title = JP_tate.t
+  desc = JP_tate.desc
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+  }
+  option = {
+    name = JP_tate.n
+    add_ideas = desperate_sacrifice
+    add_to_variable = {
+      JPN_power_bureaucracy = 5
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
 }
 
 country_event = {
-	id = jpn_pol.6
-	title = JP_senkyo_1936.t
-	desc = JP_senkyo_1936.desc
-	is_triggered_only = yes
-	option = {
-		name = JP_senkyo_1936.1.n
-		ai_chance = {
-			factor = 50
-		}
-		add_popularity = {
-			ideology = longitudinalism
-			popularity = 0.75
-		}
-		# set_country_leader_ideology = longitudinalism
-		set_politics = {
-			ruling_party = longitudinalism
-			elections_allowed = yes
-		}
-		complete_national_focus = JPN_support_vertical_party
-	}
-	option = {
-		name = JP_senkyo_1936.2.n
-		ai_chance = {
-			factor = 100
-		}
-		add_popularity = {
-			ideology = mythologicalism
-			popularity = 0.25
-		}
-		complete_national_focus = JPN_vote_divine_party
-	}
-	option = {
-		name = JP_senkyo_1936.3.n
-		ai_chance = {
-			factor = 250
-		}
-		add_political_power = 120
-		complete_national_focus = JPN_vote_civilian_party
-	}
+  id = jpn_pol.3
+  title = JP_ENG_j.t
+  desc = jpn_pol.3.d
+  is_triggered_only = yes
+  trigger = {
+    original_tag = JPN
+  }
+  option = {
+    name = jpn_pol.3.option.a
+    trigger = {
+      country_exists = GBR
+      NOT = {
+        has_war_with = GBR
+      }
+    }
+    ai_chance = {
+      factor = 70
+    }
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = {
+          has_war_with = GBR
+        }
+      }
+      GBR = {
+        country_event = {
+          id = jpn_pol.4
+          days = 1
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_pol.3.option.b
+    trigger = {
+      is_subject = no
+      is_in_faction = no
+      has_war = no
+    }
+    ai_chance = {
+      factor = 25
+    }
+    if = {
+      limit = {
+        is_subject = no
+        is_in_faction = no
+        has_war = no
+      }
+      create_faction = GEACPS_FACTION
+    }
+  }
+  option = {
+    name = jpn_pol.3.option.c
+    ai_chance = {
+      factor = 5
+    }
+  }
 }
 
 country_event = {
-	is_triggered_only = yes
-	id = jpn_pol.7
-	title = jpn_pol.7.t
-	desc = jpn_pol.7.desc
-	option = {
-		add_political_power = -500
-		hidden_effect = {
-			load_focus_tree = japan
-		}
-		complete_national_focus = BJPN_senkyo
-	}
+  id = jpn_pol.4
+  is_triggered_only = yes
+  hidden = yes
+  trigger = {
+    tag = GBR
+  }
+  option = {
+    name = jpn_pol.4.option.a
+    if = {
+      limit = {
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+      }
+      JPN = {
+        country_event = {
+          id = jpn_diplo.44
+        }
+      }
+    }
+  }
 }
 
 country_event = {
-	id = jpn_pol.3
-	title = JP_ENG_j.t
-	desc = JP_ENG_j.desc
-	is_triggered_only = yes
-	option = {
-		ai_chance = {
-			factor = 100
-		}
-		name = JP_ENG_j.1.n
-		GBR = {
-			country_event = {
-				id = jpn_pol.4
-				days = 1
-			}
-		}
-	}
-	option = {
-		ai_chance = {
-			factor = 1
-		}
-		name = JP_ENG_j.2.n
-		GBR = {
-			country_event = {
-				id = jpn_pol.4
-				days = 1
-			}
-		}
-	}
+  id = jpn_pol.5
+  title = JP_dem.t
+  desc = jpn_pol.5.d
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+  }
+  immediate = {
+    set_politics = {
+      ruling_party = constitutional_monarchy
+      elections_allowed = yes
+    }
+  }
+  option = {
+    name = JP_dem.n.1
+    promote_character = {
+      character = JPN_koizumi_j
+      ideology = constitutional_emperor
+    }
+    add_to_variable = {
+      JPN_power_zaibatsu = -5
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
+  option = {
+    name = JP_dem.n.2
+    promote_character = {
+      character = JPN_koizumi_s
+      ideology = constitutional_emperor
+    }
+    add_to_variable = {
+      JPN_power_public = 5
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
+  option = {
+    name = JP_dem.n.3
+    promote_character = {
+      character = JPN_Tanaka
+      ideology = constitutional_emperor
+    }
+    add_political_power = 30
+  }
+  option = {
+    name = JP_dem.n.4
+    promote_character = {
+      character = JPN_konoe
+      ideology = constitutional_emperor
+    }
+    add_to_variable = {
+      JPN_power_bureaucracy = 5
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
 }
 
 country_event = {
-	id = jpn_pol.4
-	title = JP_ENG_e.t
-	desc = JP_ENG_e.desc
-	is_triggered_only = yes
-	option = {
-		name = JP_ENG_e.n
-		every_country = {
-			limit = {
-				is_in_faction_with = JPN
-			}
-			every_country = {
-				limit = {
-					is_in_faction_with = GBR
-				}
-				give_guarantee = PREV
-			}
-		}
-		every_country = {
-			limit = {
-				is_in_faction_with = GBR
-			}
-			every_country = {
-				limit = {
-					is_in_faction_with = JPN
-				}
-				give_guarantee = PREV
-			}
-		}
-		hidden_effect = {
-			news_event = {
-				id = jpn_news.4
-			}
-		}
-	}
+  id = jpn_pol.6
+  is_triggered_only = yes
+  fire_only_once = yes
+  hidden = yes
+  trigger = {
+    original_tag = JPN
+  }
+  option = {
+    name = jpn_pol.6.option.a
+    set_country_flag = JPN_1936_debate_closed
+  }
 }
 
 country_event = {
-	id = jpn_pol.5
-	title = JP_dem.t
-	desc = JP_dem.desc
-	is_triggered_only = yes
-	option = {
-		name = JP_dem.n.1
-		promote_character = {
-			character = JPN_koizumi_j
-			ideology = constitutional_emperor
-		}
-	}
-	option = {
-		name = JP_dem.n.2
-		promote_character = {
-			character = JPN_koizumi_s
-			ideology = constitutional_emperor
-		}
-	}
-	option = {
-		name = JP_dem.n.3
-		promote_character = {
-			character = JPN_Tanaka
-			ideology = constitutional_emperor
-		}
-	}
-	option = {
-		name = JP_dem.n.4
-		promote_character = {
-			character = JPN_konoe
-			ideology = constitutional_emperor
-		}
-	}
+  id = jpn_pol.7
+  title = jpn_pol.7.t
+  desc = jpn_pol.7.d
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  immediate = {
+    set_country_flag = JPN_shiga_crisis_triggered
+    mark_focus_tree_layout_dirty = yes
+    add_political_power = -150
+    add_stability = -0.12
+    add_to_variable = {
+      bsm_nc_stability = -10
+    }
+    clamp_variable = {
+      var = bsm_nc_stability
+      min = 0
+      max = 100
+    }
+    news_event = {
+      id = jpn_news.7
+    }
+  }
+  option = {
+    name = jpn_pol.7.option.a
+    ai_chance = {
+      factor = 80
+    }
+    set_country_flag = JPN_shiga_federation_chosen
+    clr_country_flag = JPN_shiga_reboot_chosen
+  }
+  option = {
+    name = jpn_pol.7.option.b
+    ai_chance = {
+      factor = 20
+    }
+    set_country_flag = JPN_shiga_reboot_chosen
+    clr_country_flag = JPN_shiga_federation_chosen
+  }
 }
 
 country_event = {
-	id = comic_market.1
-	title = comic_market.t
-	desc = comic_market.desc
-	is_triggered_only = yes
-	option = {
-		name = comic_market.n.1
-		ai_chance = {
-			factor = 0
-		}
-		set_country_flag = comic_market_1
-		country_event = {
-			id = comic_market.2
-			days = 14
-		}
-	}
-	option = {
-		ai_chance = {
-			factor = 10
-		}
-		name = comic_market.n.2
-		set_country_flag = comic_market_2
-		country_event = {
-			id = comic_market.2
-			days = 14
-		}
-	}
-	option = {
-		ai_chance = {
-			factor = 30
-		}
-		name = comic_market.n.3
-		set_country_flag = comic_market_3
-		country_event = {
-			id = comic_market.2
-			days = 14
-		}
-	}
-	option = {
-		ai_chance = {
-			factor = 200
-		}
-		name = comic_market.n.4
-		set_country_flag = comic_market_4
-		country_event = {
-			id = comic_market.2
-			days = 14
-		}
-	}
+  id = jpn_pol.8
+  is_triggered_only = yes
+  fire_only_once = yes
+  hidden = yes
+  trigger = {
+    original_tag = JPN
+    JPN_can_raise_shiga_crisis = yes
+  }
+  option = {
+    name = jpn_pol.8.option.a
+    JPN_trigger_shiga_crisis = yes
+  }
 }
 
 country_event = {
-	id = comic_market.2
-	title = comic_market.2.t
-	desc = comic_market.2.desc
-	is_triggered_only = yes
-	option = {
-		name = comic_market.2.n.1
-		set_country_flag = comic_market_5
-		country_event = {
-			id = comic_market.3
-			days = 14
-		}
-	}
-	option = {
-		name = comic_market.2.n.2
-		set_country_flag = comic_market_6
-		country_event = {
-			id = comic_market.3
-			days = 14
-		}
-	}
-	option = {
-		name = comic_market.2.n.3
-		set_country_flag = comic_market_7
-		hidden_effect = {
-			if = {
-				limit = {
-					has_country_flag = comic_market_4
-				}
-				country_event = {
-					id = comic_market.4
-					days = 7
-				}
-			}
-		}
-		country_event = {
-			id = comic_market.3
-			days = 14
-		}
-	}
+  id = jpn_pol.9
+  title = jpn_pol.9.t
+  desc = jpn_pol.9.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_completed_focus = JPN_fate_of_japan
+    NOT = {
+      has_completed_focus = JPN_election_1936
+    }
+    NOT = {
+      has_country_flag = JPN_1936_debate_closed
+    }
+    date < 1937.1.1
+  }
+  immediate = {
+    if = {
+      limit = {
+        NOT = {
+          has_country_flag = JPN_domestic_system_initialized
+        }
+      }
+      JPN_initialize_domestic_system = yes
+    }
+  }
+  option = {
+    name = jpn_pol.9.option.a
+    add_to_variable = {
+      JPN_shiga_bubble_strain = -3
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
+  option = {
+    name = jpn_pol.9.option.b
+    add_to_variable = {
+      JPN_power_public = 5
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
 }
 
 country_event = {
-	id = comic_market.3
-	title = comic_market.3.t
-	desc = comic_market.3.desc
-	is_triggered_only = yes
-	option = {
-		name = comic_market.3.n.1
-		add_political_power = -20
-		hidden_effect = {
-			set_country_flag = cheep_cm
-			country_event = {
-				id = comic_market.5
-				days = 14
-			}
-		}
-	}
-	option = {
-		name = comic_market.3.n.2
-		add_political_power = -100
-		hidden_effect = {
-			set_country_flag = rich_cm
-			country_event = {
-				id = comic_market.5
-				days = 14
-			}
-		}
-	}
+  id = jpn_pol.10
+  title = jpn_pol.10.t
+  desc = jpn_pol.10.d
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+  }
+  option = {
+    name = jpn_pol.10.option.a
+    add_to_variable = {
+      JPN_power_zaibatsu = -3
+    }
+    JPN_recalculate_domestic_modifiers = yes
+    add_stability = 0.02
+  }
+  option = {
+    name = jpn_pol.10.option.b
+    add_to_variable = {
+      JPN_power_bureaucracy = -5
+    }
+    JPN_recalculate_domestic_modifiers = yes
+    add_political_power = 25
+  }
 }
 
 country_event = {
-	id = comic_market.4
-	title = comic_market.4.t
-	desc = comic_market.4.desc
-	is_triggered_only = yes
-	option = {
-		name = comic_market.4.n.1
-		clr_country_flag = comic_market_4
-	}
-	option = {
-		name = comic_market.4.n.2
-		add_political_power = -100
-	}
+  id = jpn_pol.11
+  title = jpn_pol.11.t
+  desc = jpn_pol.11.d
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+  }
+  option = {
+    name = jpn_pol.11.option.a
+    set_politics = {
+      ruling_party = constitutional_monarchy
+      elections_allowed = yes
+    }
+    promote_character = {
+      character = JPN_konoe
+      ideology = constitutional_emperor
+    }
+    ai_chance = {
+      factor = 65
+    }
+  }
+  option = {
+    name = jpn_pol.11.option.b
+    set_politics = {
+      ruling_party = democratic_ideology
+      elections_allowed = yes
+    }
+    add_country_leader_role = {
+      character = JPN_konoe
+      promote_leader = yes
+      country_leader = {
+        ideology = liberalism
+        expire = "1980.1.1"
+      }
+    }
+    add_popularity = {
+      ideology = democratic_ideology
+      popularity = 0.25
+    }
+    ai_chance = {
+      factor = 25
+    }
+  }
+  option = {
+    name = jpn_pol.11.option.c
+    set_politics = {
+      ruling_party = philanthropy
+      elections_allowed = yes
+    }
+    add_country_leader_role = {
+      character = JPN_konoe
+      promote_leader = yes
+      country_leader = {
+        ideology = neutrality_democracy
+        expire = "1980.1.1"
+      }
+    }
+    add_popularity = {
+      ideology = philanthropy
+      popularity = 0.25
+    }
+    ai_chance = {
+      factor = 10
+    }
+  }
+}
+
+# Once the next election is complete, only the current term is eligible.
+country_event = {
+  id = jpn_pol.12
+  title = jpn_pol.12.t
+  desc = jpn_pol.12.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_completed_focus = JPN_next_election
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+    date > 1939.12.31
+    date < 1944.1.1
+  }
+  option = {
+    name = jpn_pol.12.option.a
+    ai_chance = {
+      factor = 80
+    }
+    set_politics = {
+      ruling_party = constitutional_monarchy
+      elections_allowed = yes
+      last_election = "1940.1.1"
+      election_frequency = 48
+    }
+    promote_character = {
+      character = JAP_kijuro_shidehara
+      ideology = constitutional_emperor
+    }
+    add_to_variable = {
+      JPN_power_bureaucracy = -5
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
+  option = {
+    name = jpn_pol.12.option.b
+    ai_chance = {
+      factor = 20
+    }
+    set_politics = {
+      last_election = "1940.1.1"
+    }
+    add_political_power = 30
+    add_stability = 0.02
+  }
 }
 
 country_event = {
-	id = comic_market.5
-	title = comic_market.5.t
-	desc = comic_market.5.desc.2
-	is_triggered_only = yes
-	option = {
-		name = comic_market.5.n.1
-		if = {
-			limit = {
-				has_country_flag = cheep_cm
-			}
-			clr_country_flag = cheep_cm
-			add_ideas = comic_market_cheep
-		}
-		else_if = {
-			limit = {
-				has_country_flag = rich_cm
-			}
-			clr_country_flag = rich_cm
-			add_ideas = comic_market_rich
-		}
-		hidden_effect = {
-			if = {
-				limit = {
-					has_country_flag = comic_market_4
-				}
-				set_global_flag = global_comic_market
-				news_event = {
-					id = jpn_news.6
-					days = 1
-				}
-			}
-			if = {
-				limit = {
-					has_country_flag = comic_market_1
-				}
-				clr_country_flag = comic_market_1
-			}
-			if = {
-				limit = {
-					has_country_flag = comic_market_2
-				}
-				clr_country_flag = comic_market_2
-			}
-			if = {
-				limit = {
-					has_country_flag = comic_market_3
-				}
-				clr_country_flag = comic_market_3
-			}
-			if = {
-				limit = {
-					has_country_flag = comic_market_4
-				}
-				clr_country_flag = comic_market_4
-			}
-			if = {
-				limit = {
-					has_country_flag = comic_market_5
-				}
-				clr_country_flag = comic_market_5
-			}
-			if = {
-				limit = {
-					has_country_flag = comic_market_6
-				}
-				clr_country_flag = comic_market_6
-			}
-			if = {
-				limit = {
-					has_country_flag = comic_market_7
-				}
-				clr_country_flag = comic_market_7
-			}
-		}
-	}
+  id = jpn_pol.13
+  title = jpn_pol.13.t
+  desc = jpn_pol.13.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_completed_focus = JPN_next_election
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+    date > 1943.12.31
+    date < 1948.1.1
+  }
+  option = {
+    name = jpn_pol.13.option.a
+    ai_chance = {
+      factor = 80
+    }
+    set_politics = {
+      ruling_party = constitutional_monarchy
+      elections_allowed = yes
+      last_election = "1944.1.1"
+      election_frequency = 48
+    }
+    promote_character = {
+      character = JAP_Ichiro_Hatoyama
+      ideology = constitutional_emperor
+    }
+    add_political_power = 45
+  }
+  option = {
+    name = jpn_pol.13.option.b
+    ai_chance = {
+      factor = 20
+    }
+    set_politics = {
+      last_election = "1944.1.1"
+    }
+    add_political_power = 30
+    add_stability = 0.02
+  }
+}
+
+country_event = {
+  id = jpn_pol.14
+  title = jpn_pol.14.t
+  desc = jpn_pol.14.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_completed_focus = JPN_next_election
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+    date > 1947.12.31
+    date < 1952.1.1
+  }
+  option = {
+    name = jpn_pol.14.option.a
+    ai_chance = {
+      factor = 80
+    }
+    set_politics = {
+      ruling_party = democratic_ideology
+      elections_allowed = yes
+      last_election = "1948.1.1"
+      election_frequency = 48
+    }
+    promote_character = {
+      character = JAP_tetsu_katayama
+      ideology = socialism
+    }
+    add_to_variable = {
+      bsm_living_standard = 5
+    }
+    clamp_variable = {
+      var = bsm_living_standard
+      min = 0
+      max = 100
+    }
+  }
+  option = {
+    name = jpn_pol.14.option.b
+    ai_chance = {
+      factor = 20
+    }
+    set_politics = {
+      last_election = "1948.1.1"
+    }
+    add_political_power = 30
+    add_stability = 0.02
+  }
+}
+
+country_event = {
+  id = jpn_pol.15
+  title = jpn_pol.15.t
+  desc = jpn_pol.15.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_completed_focus = JPN_next_election
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+    date > 1951.12.31
+    date < 1956.1.1
+  }
+  option = {
+    name = jpn_pol.15.option.a
+    ai_chance = {
+      factor = 80
+    }
+    set_politics = {
+      ruling_party = philanthropy
+      elections_allowed = yes
+      last_election = "1952.1.1"
+      election_frequency = 48
+    }
+    promote_character = {
+      character = JPN_toyohiko_kagawa
+      ideology = neutrality_democracy
+    }
+    add_stability = 0.045
+  }
+  option = {
+    name = jpn_pol.15.option.b
+    ai_chance = {
+      factor = 20
+    }
+    set_politics = {
+      last_election = "1952.1.1"
+    }
+    add_political_power = 30
+    add_stability = 0.02
+  }
+}
+
+country_event = {
+  id = jpn_pol.16
+  title = jpn_pol.16.t
+  desc = jpn_pol.16.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_completed_focus = JPN_next_election
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+    date > 1955.12.31
+  }
+  option = {
+    name = jpn_pol.16.option.a
+    ai_chance = {
+      factor = 80
+    }
+    set_politics = {
+      ruling_party = democratic_ideology
+      elections_allowed = yes
+      last_election = "1956.1.1"
+      election_frequency = 48
+    }
+    promote_character = {
+      character = JAP_tetsu_katayama
+      ideology = socialism
+    }
+    add_political_power = 50
+  }
+  option = {
+    name = jpn_pol.16.option.b
+    ai_chance = {
+      factor = 20
+    }
+    set_politics = {
+      last_election = "1956.1.1"
+    }
+    add_political_power = 30
+    add_stability = 0.02
+  }
+}
+
+country_event = {
+  id = jpn_pol.17
+  title = jpn_pol.17.t
+  desc = jpn_pol.17.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_completed_focus = JPN_tokugawa_grand_restoration
+    has_country_flag = bsm_jpn_bakufu_flag
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.17.option.a
+    add_to_variable = {
+      JPN_power_bureaucracy = -5
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
+}
+
+country_event = {
+  id = jpn_pol.18
+  title = jpn_pol.18.t
+  desc = jpn_pol.18.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_completed_focus = JPN_syncretic_shinto_buddhism
+    has_government = mythologicalism
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.18.option.a
+    add_country_leader_role = {
+      character = JPN_Amaterasu
+      promote_leader = yes
+      country_leader = {
+        ideology = buddhism
+        expire = "1980.1.1"
+      }
+    }
+    add_stability = 0.025
+    if = {
+      limit = {
+        has_variable = bsm_ea_sphere
+        has_variable = bsm_ea_leader_of
+        check_variable = {
+          bsm_ea_leader_of = bsm_ea_sphere
+        }
+      }
+      set_variable = {
+        global.bsm_ea_policy_@var:bsm_ea_sphere = 0
+      }
+      set_country_flag = ea_ai_benevolent
+      clr_country_flag = ea_ai_exploit
+      set_temp_variable = {
+        bsm_ea_token = var:bsm_ea_sphere
+      }
+      bsm_ea_apply_policy = yes
+    }
+  }
+  option = {
+    name = jpn_pol.18.option.b
+    promote_character = {
+      character = JPN_Amaterasu
+      ideology = shinto
+    }
+    add_stability = 0.02
+    if = {
+      limit = {
+        has_variable = bsm_ea_sphere
+        has_variable = bsm_ea_leader_of
+        check_variable = {
+          bsm_ea_leader_of = bsm_ea_sphere
+        }
+      }
+      set_variable = {
+        global.bsm_ea_policy_@var:bsm_ea_sphere = 0
+      }
+      set_country_flag = ea_ai_benevolent
+      clr_country_flag = ea_ai_exploit
+      set_temp_variable = {
+        bsm_ea_token = var:bsm_ea_sphere
+      }
+      bsm_ea_apply_policy = yes
+    }
+  }
+}
+
+country_event = {
+  id = jpn_pol.19
+  title = jpn_pol.19.t
+  desc = jpn_pol.19.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_completed_focus = JPN_heavenly_palace_of_takamagahara
+    has_government = mythologicalism
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.19.option.a
+    add_to_variable = {
+      Cultural_Degree = 0.025
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+}
+
+country_event = {
+  id = jpn_pol.20
+  title = jpn_pol.20.t
+  desc = jpn_pol.20.d
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.20.option.a
+    ai_chance = {
+      factor = 35
+    }
+    set_politics = {
+      ruling_party = constitutional_monarchy
+      elections_allowed = no
+    }
+    promote_character = {
+      character = JPN_Chichibunomiya
+      ideology = constitutional_emperor
+    }
+    add_stability = 0.03
+  }
+  option = {
+    name = jpn_pol.20.option.b
+    ai_chance = {
+      factor = 30
+    }
+    set_politics = {
+      ruling_party = constitutional_monarchy
+      elections_allowed = no
+    }
+    promote_character = {
+      character = JPN_Takamatsunomiya
+      ideology = constitutional_emperor
+    }
+    add_stability = 0.03
+  }
+  option = {
+    name = jpn_pol.20.option.c
+    ai_chance = {
+      factor = 30
+    }
+    set_politics = {
+      ruling_party = constitutional_monarchy
+      elections_allowed = no
+    }
+    promote_character = {
+      character = JPN_mikasanomiya
+      ideology = constitutional_emperor
+    }
+    add_stability = 0.03
+  }
+  option = {
+    name = jpn_pol.20.option.d
+    ai_chance = {
+      factor = 5
+    }
+    set_politics = {
+      ruling_party = rightneutrality
+      elections_allowed = no
+    }
+    promote_character = {
+      character = JAP_sadao_araki
+      ideology = Empires
+    }
+    add_to_variable = {
+      JPN_power_military = 10
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
+}
+
+country_event = {
+  id = jpn_pol.21
+  title = jpn_pol.21.t
+  desc = jpn_pol.21.d
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.21.option.a
+    if = {
+      limit = {
+        check_variable = {
+          var = JPN_shiga_bubble_strain
+          value = 80
+          compare = greater_than_or_equals
+        }
+      }
+      country_event = {
+        id = jpn_pol.8
+      }
+    }
+    else = {
+      add_ideas = JPN_showa_restoration_idea
+      add_to_variable = {
+        JPN_shiga_bubble_strain = -8
+      }
+      JPN_recalculate_domestic_modifiers = yes
+      add_stability = 0.035
+    }
+  }
+}
+
+country_event = {
+  id = jpn_pol.22
+  title = jpn_pol.22.t
+  desc = jpn_pol.22.d
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    OR = {
+      date > 1944.12.31
+      has_war = yes
+    }
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.22.option.a
+    set_politics = {
+      ruling_party = constitutional_monarchy
+      elections_allowed = no
+    }
+    promote_character = {
+      character = JAP_naruhiko_higashikuni
+      ideology = constitutional_emperor
+    }
+    add_stability = 0.03
+  }
+  option = {
+    name = jpn_pol.22.option.b
+    add_to_variable = {
+      JPN_power_public = 7
+    }
+    JPN_recalculate_domestic_modifiers = yes
+    add_political_power = 50
+  }
+  option = {
+    name = jpn_pol.22.option.c
+    set_politics = {
+      ruling_party = constitutional_monarchy
+      elections_allowed = no
+    }
+    promote_character = {
+      character = JPN_akihito_regency_council
+      ideology = constitutional_emperor
+    }
+    add_to_variable = {
+      JPN_power_public = 5
+    }
+    add_to_variable = {
+      JPN_power_military = -4
+    }
+    JPN_recalculate_domestic_modifiers = yes
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = jpn_pol.23
+  title = jpn_pol.23.t
+  desc = jpn_pol.23.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_completed_focus = JPN_shogunate_pax_tokugawa
+    has_country_flag = bsm_jpn_bakufu_flag
+    date > 1947.12.31
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.23.option.a
+    promote_character = {
+      character = JAP_tokugawa_iemasa
+      ideology = shogunate
+    }
+    add_to_variable = {
+      JPN_shiga_bubble_strain = -10
+    }
+    JPN_recalculate_domestic_modifiers = yes
+    add_political_power = 45
+  }
+  option = {
+    name = jpn_pol.23.option.b
+    add_to_variable = {
+      JPN_power_bureaucracy = -7
+    }
+    JPN_recalculate_domestic_modifiers = yes
+    add_stability = 0.06
+  }
+  option = {
+    name = jpn_pol.23.option.c
+    promote_character = {
+      character = JPN_princess_kikuko
+      ideology = shogunate
+    }
+    add_to_variable = {
+      JPN_power_public = 6
+    }
+    add_to_variable = {
+      JPN_shiga_bubble_strain = -6
+    }
+    JPN_recalculate_domestic_modifiers = yes
+    add_stability = 0.05
+  }
+}
+
+country_event = {
+  id = jpn_pol.24
+  title = jpn_pol.24.t
+  desc = jpn_pol.24.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_government = mythologicalism
+    has_completed_focus = JPN_oracle_radio_network
+    date > 1944.12.31
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.24.option.a
+    add_ideas = NHK_com
+    add_to_variable = {
+      Cultural_Degree = 0.03
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+    add_stability = 0.025
+  }
+  option = {
+    name = jpn_pol.24.option.b
+    add_to_variable = {
+      Cultural_Degree = 0.025
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+    if = {
+      limit = {
+        has_variable = bsm_ea_sphere
+        has_variable = bsm_ea_leader_of
+        check_variable = {
+          bsm_ea_leader_of = bsm_ea_sphere
+        }
+      }
+      set_variable = {
+        global.bsm_ea_policy_@var:bsm_ea_sphere = 0
+      }
+      set_country_flag = ea_ai_benevolent
+      clr_country_flag = ea_ai_exploit
+      set_temp_variable = {
+        bsm_ea_token = var:bsm_ea_sphere
+      }
+      bsm_ea_apply_policy = yes
+    }
+  }
+}
+
+country_event = {
+  id = jpn_pol.25
+  title = jpn_pol.25.t
+  desc = jpn_pol.25.d
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+  }
+  option = {
+    name = jpn_pol.25.option.a
+    trigger = {
+      owns_state = 526
+      526 = {
+        is_controlled_by = ROOT
+      }
+      has_war = no
+      NOT = {
+        country_exists = ORI
+      }
+    }
+    ai_chance = {
+      factor = 25
+    }
+    if = {
+      limit = {
+        owns_state = 526
+        526 = {
+          is_controlled_by = ROOT
+        }
+        has_war = no
+        NOT = {
+          country_exists = ORI
+        }
+      }
+      526 = {
+        add_core_of = ORI
+        transfer_state_to = ORI
+        remove_core_of = JPN
+        set_state_name = RYUKYU_STATE_NAME
+      }
+    }
+  }
+  option = {
+    name = jpn_pol.25.option.b
+    trigger = {
+      owns_state = 526
+      526 = {
+        is_controlled_by = ROOT
+      }
+      has_war = no
+    }
+    ai_chance = {
+      factor = 70
+    }
+    if = {
+      limit = {
+        owns_state = 526
+        526 = {
+          is_controlled_by = ROOT
+        }
+        has_war = no
+      }
+      526 = {
+        add_building_construction = {
+          type = naval_base
+          level = 1
+          province = 11932
+          instant_build = yes
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_pol.25.option.c
+    ai_chance = {
+      factor = 5
+    }
+  }
+}
+
+country_event = {
+  id = jpn_pol.26
+  title = jpn_pol.26.t
+  desc = jpn_pol.26.d
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.26.option.a
+    add_to_variable = {
+      JPN_power_bureaucracy = 7
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
+  option = {
+    name = jpn_pol.26.option.b
+    add_political_power = 65
+  }
+}
+
+country_event = {
+  id = jpn_pol.27
+  title = jpn_pol.27.t
+  desc = jpn_pol.27.d
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.27.option.a
+    ai_chance = {
+      factor = 55
+    }
+    set_politics = {
+      ruling_party = technicalism
+      elections_allowed = no
+    }
+    promote_character = {
+      character = nobusuke_kishi
+      ideology = hightechnicalism
+    }
+    add_to_variable = {
+      JPN_power_bureaucracy = 8
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
+  option = {
+    name = jpn_pol.27.option.b
+    ai_chance = {
+      factor = 45
+    }
+    set_politics = {
+      ruling_party = technicalism
+      elections_allowed = no
+    }
+    promote_character = {
+      character = JAP_koyata_iwasaki
+      ideology = hightechnicalism
+    }
+    add_to_variable = {
+      JPN_shiga_bubble_strain = -5
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
+}
+
+country_event = {
+  id = jpn_pol.28
+  title = jpn_pol.28.t
+  desc = jpn_pol.28.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_completed_focus = JPN_itokawa_rocket_era
+    date > 1947.12.31
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.28.option.a
+    set_politics = {
+      ruling_party = futurism
+      elections_allowed = no
+    }
+    promote_character = {
+      character = JPN_takeo_miki
+      ideology = paradise
+    }
+    add_ideas = bsm_stellaris_ascension_park_1
+  }
+  option = {
+    name = jpn_pol.28.option.b
+    set_politics = {
+      ruling_party = technicalism
+      elections_allowed = no
+    }
+    promote_character = {
+      character = nobusuke_kishi
+      ideology = hightechnicalism
+    }
+    add_to_variable = {
+      JPN_power_bureaucracy = 6
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
+}
+
+country_event = {
+  id = jpn_pol.29
+  title = jpn_pol.29.t
+  desc = jpn_pol.29.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_government = civilism
+    has_completed_focus = JPN_citizen_cultural_council
+    date > 1947.12.31
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.29.option.a
+    set_politics = {
+      ruling_party = civilism
+      elections_allowed = yes
+    }
+    promote_character = {
+      character = JPN_ikuo_oyama
+      ideology = urban_civicism
+    }
+    add_to_variable = {
+      Cultural_Degree = 0.05
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+  option = {
+    name = jpn_pol.29.option.b
+    add_to_variable = {
+      JPN_power_public = 10
+    }
+    JPN_recalculate_domestic_modifiers = yes
+    add_to_variable = {
+      bsm_living_standard = 4
+    }
+    clamp_variable = {
+      var = bsm_living_standard
+      min = 0
+      max = 100
+    }
+    add_stability = 0.03
+  }
+}
+
+country_event = {
+  id = jpn_pol.30
+  title = jpn_pol.30.t
+  desc = jpn_pol.30.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_government = communism_ideology
+    has_completed_focus = JPN_beloved_party_congress
+    date > 1944.12.31
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.30.option.a
+    set_politics = {
+      ruling_party = communism_ideology
+      elections_allowed = no
+    }
+    promote_character = {
+      character = JAP_sanzo_nosaka
+      ideology = leninism
+    }
+    if = {
+      limit = {
+        has_variable = bsm_ea_sphere
+        has_variable = bsm_ea_leader_of
+        check_variable = {
+          bsm_ea_leader_of = bsm_ea_sphere
+        }
+      }
+      set_variable = {
+        global.bsm_ea_policy_@var:bsm_ea_sphere = 0
+      }
+      set_country_flag = ea_ai_benevolent
+      clr_country_flag = ea_ai_exploit
+      set_temp_variable = {
+        bsm_ea_token = var:bsm_ea_sphere
+      }
+      bsm_ea_apply_policy = yes
+    }
+    add_political_power = 50
+  }
+  option = {
+    name = jpn_pol.30.option.b
+    set_politics = {
+      ruling_party = communism_ideology
+      elections_allowed = no
+    }
+    promote_character = {
+      character = JAP_kenji_miyamoto
+      ideology = marxism
+    }
+    add_to_variable = {
+      JPN_power_public = 8
+    }
+    JPN_recalculate_domestic_modifiers = yes
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = jpn_pol.31
+  title = jpn_pol.31.t
+  desc = jpn_pol.31.d
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_country_flag = JPN_shiga_reboot_chosen
+    has_country_flag = JPN_shiga_crisis_triggered
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.31.option.a
+    ai_chance = {
+      factor = 90
+    }
+    if = {
+      limit = {
+        NOT = {
+          has_country_flag = JPN_shiga_crisis_resolved
+        }
+      }
+      set_politics = {
+        ruling_party = stupidism
+        elections_allowed = no
+      }
+      add_country_leader_role = {
+        character = JAP_provisional_gov
+        promote_leader = yes
+        country_leader = {
+          ideology = exclusionism
+          expire = "1980.1.1"
+        }
+      }
+      set_cosmetic_tag = JAP_cosmetic
+      if = {
+        limit = {
+          NOT = {
+            country_exists = JAP
+          }
+        }
+        JAP = {
+          set_country_flag = JPN_reserve_ledger_activated
+        }
+      }
+      set_country_flag = JPN_reserve_reboot_active
+      set_country_flag = JPN_shiga_crisis_resolved
+      clr_country_flag = JPN_shiga_federation_chosen
+      remove_ideas = JPN_shiga_ledger_crisis
+      set_variable = {
+        JPN_shiga_bubble_strain = 0
+      }
+      set_variable = {
+        JPN_power_zaibatsu = 0
+      }
+      set_variable = {
+        JPN_power_bureaucracy = 0
+      }
+      set_variable = {
+        JPN_power_military = 0
+      }
+      set_variable = {
+        JPN_power_public = 0
+      }
+      set_variable = {
+        JPN_service_balance = 0
+      }
+      JPN_recalculate_domestic_modifiers = yes
+      add_ideas = JPN_reboot_japan_idea
+      country_event = {
+        id = jpn_pol.35
+        days = 90
+      }
+      news_event = {
+        id = jpn_news.10
+      }
+    }
+  }
+}
+
+country_event = {
+  id = jpn_pol.32
+  title = jpn_pol.32.t
+  desc = jpn_pol.32.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_completed_focus = JPN_true_prefectural_federation
+    has_country_flag = JPN_shiga_federation_chosen
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.32.option.a
+    if = {
+      limit = {
+        NOT = {
+          has_country_flag = JPN_shiga_crisis_resolved
+        }
+      }
+      if = {
+        limit = {
+          NOT = {
+            has_government = direct_democracy
+          }
+        }
+        set_politics = {
+          ruling_party = direct_democracy
+          elections_allowed = yes
+        }
+        promote_character = {
+          character = JAP_tetsu_katayama
+          ideology = our_own_gov
+        }
+      }
+      set_country_flag = JPN_shiga_crisis_resolved
+      clr_country_flag = JPN_shiga_reboot_chosen
+      remove_ideas = JPN_shiga_ledger_crisis
+      news_event = {
+        id = jpn_news.8
+      }
+    }
+  }
+}
+
+country_event = {
+  id = jpn_pol.33
+  title = jpn_pol.33.t
+  desc = jpn_pol.33.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_completed_focus = JPN_civil_culture_republic
+    has_government = civilism
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.33.option.a
+    set_country_flag = JPN_comiket_republic_founded
+    add_to_variable = {
+      Cultural_Degree = 0.04
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+    if = {
+      limit = {
+        NOT = {
+          has_country_flag = JPN_government_comiket_unified
+        }
+      }
+      country_event = {
+        id = comic_market.1
+        days = 1
+      }
+    }
+    news_event = {
+      id = jpn_news.9
+    }
+  }
+}
+
+country_event = {
+  id = jpn_pol.34
+  title = jpn_pol.34.t
+  desc = jpn_pol.34.d
+  mean_time_to_happen = {
+    days = 1
+  }
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_completed_focus = JPN_peoples_revolution
+    has_government = communism_ideology
+    NOT = {
+      has_country_flag = JPN_shiga_crisis_resolved
+    }
+  }
+  option = {
+    name = jpn_pol.34.option.a
+    add_to_variable = {
+      JPN_power_zaibatsu = -10
+    }
+    JPN_recalculate_domestic_modifiers = yes
+    add_popularity = {
+      ideology = communism_ideology
+      popularity = 0.25
+    }
+  }
+}
+
+country_event = {
+  id = jpn_pol.35
+  title = jpn_pol.35.t
+  desc = jpn_pol.35.d
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    original_tag = JPN
+    has_country_flag = JPN_reserve_reboot_active
+  }
+  immediate = {
+    JAP = {
+      if = {
+        limit = {
+          has_country_flag = JPN_reserve_ledger_activated
+        }
+        clr_country_flag = JPN_reserve_ledger_activated
+      }
+    }
+  }
+  option = {
+    name = jpn_pol.35.option.a
+    clr_country_flag = JPN_reserve_reboot_active
+    add_political_power = 40
+  }
+  option = {
+    name = jpn_pol.35.option.b
+    clr_country_flag = JPN_reserve_reboot_active
+    drop_cosmetic_tag = yes
+    add_stability = 0.04
+  }
+}
+
+# Events from venue selection onward also carry forward the in-progress flag from older saves.
+country_event = {
+  id = comic_market.1
+  title = comic_market.t
+  desc = comic_market.1.d
+  is_triggered_only = yes
+  trigger = {
+    original_tag = JPN
+    NOT = {
+      has_country_flag = JPN_comiket_in_progress
+    }
+  }
+  immediate = {
+    set_country_flag = JPN_comiket_in_progress
+    clr_country_flag = comic_market_1
+    clr_country_flag = comic_market_2
+    clr_country_flag = comic_market_3
+    clr_country_flag = comic_market_4
+    clr_country_flag = comic_market_5
+    clr_country_flag = comic_market_6
+    clr_country_flag = comic_market_7
+    clr_country_flag = cheep_cm
+    clr_country_flag = rich_cm
+  }
+  option = {
+    name = comic_market.1.option.a
+    ai_chance = {
+      factor = 1
+    }
+    set_country_flag = comic_market_1
+    country_event = {
+      id = comic_market.2
+      days = 14
+    }
+  }
+  option = {
+    name = comic_market.n.2
+    ai_chance = {
+      factor = 10
+    }
+    set_country_flag = comic_market_2
+    country_event = {
+      id = comic_market.2
+      days = 14
+    }
+  }
+  option = {
+    name = comic_market.n.3
+    ai_chance = {
+      factor = 20
+    }
+    set_country_flag = comic_market_3
+    country_event = {
+      id = comic_market.2
+      days = 14
+    }
+  }
+  option = {
+    name = comic_market.n.4
+    ai_chance = {
+      factor = 80
+    }
+    set_country_flag = comic_market_4
+    country_event = {
+      id = comic_market.2
+      days = 14
+    }
+  }
+}
+
+country_event = {
+  id = comic_market.2
+  title = comic_market.2.t
+  desc = comic_market.2.d
+  is_triggered_only = yes
+  trigger = {
+    original_tag = JPN
+    OR = {
+      has_country_flag = JPN_comiket_in_progress
+      has_country_flag = comic_market_1
+      has_country_flag = comic_market_2
+      has_country_flag = comic_market_3
+      has_country_flag = comic_market_4
+      has_country_flag = comic_market_5
+      has_country_flag = comic_market_6
+      has_country_flag = comic_market_7
+      has_country_flag = cheep_cm
+      has_country_flag = rich_cm
+    }
+  }
+  option = {
+    name = comic_market.2.n.1
+    trigger = {
+      owns_state = 902
+      902 = {
+        is_controlled_by = ROOT
+      }
+    }
+    if = {
+      limit = {
+        owns_state = 902
+        902 = {
+          is_controlled_by = ROOT
+        }
+      }
+      clr_country_flag = comic_market_5
+      clr_country_flag = comic_market_6
+      clr_country_flag = comic_market_7
+      set_country_flag = comic_market_5
+      country_event = {
+        id = comic_market.3
+        days = 14
+      }
+    }
+    else = {
+      country_event = {
+        id = comic_market.2
+        days = 1
+      }
+    }
+  }
+  option = {
+    name = comic_market.2.n.2
+    trigger = {
+      owns_state = 531
+      531 = {
+        is_controlled_by = ROOT
+      }
+    }
+    if = {
+      limit = {
+        owns_state = 531
+        531 = {
+          is_controlled_by = ROOT
+        }
+      }
+      clr_country_flag = comic_market_5
+      clr_country_flag = comic_market_6
+      clr_country_flag = comic_market_7
+      set_country_flag = comic_market_6
+      country_event = {
+        id = comic_market.3
+        days = 14
+      }
+    }
+    else = {
+      country_event = {
+        id = comic_market.2
+        days = 1
+      }
+    }
+  }
+  option = {
+    name = comic_market.2.n.3
+    trigger = {
+      owns_state = 950
+      950 = {
+        is_controlled_by = ROOT
+      }
+    }
+    if = {
+      limit = {
+        owns_state = 950
+        950 = {
+          is_controlled_by = ROOT
+        }
+      }
+      clr_country_flag = comic_market_5
+      clr_country_flag = comic_market_6
+      clr_country_flag = comic_market_7
+      set_country_flag = comic_market_7
+      if = {
+        limit = {
+          has_country_flag = comic_market_4
+        }
+        set_country_flag = JPN_comiket_kyoto_hearing
+        country_event = {
+          id = comic_market.4
+          days = 7
+        }
+      }
+      else = {
+        country_event = {
+          id = comic_market.3
+          days = 14
+        }
+      }
+    }
+    else = {
+      country_event = {
+        id = comic_market.2
+        days = 1
+      }
+    }
+  }
+  option = {
+    name = comic_market.2.option.d
+    ai_chance = {
+      factor = 0.01
+    }
+    clr_country_flag = JPN_comiket_kyoto_hearing
+    clr_country_flag = JPN_comiket_in_progress
+    clr_country_flag = comic_market_1
+    clr_country_flag = comic_market_2
+    clr_country_flag = comic_market_3
+    clr_country_flag = comic_market_4
+    clr_country_flag = comic_market_5
+    clr_country_flag = comic_market_6
+    clr_country_flag = comic_market_7
+    clr_country_flag = cheep_cm
+    clr_country_flag = rich_cm
+  }
+}
+
+country_event = {
+  id = comic_market.3
+  title = comic_market.3.t
+  desc = comic_market.3.d
+  is_triggered_only = yes
+  trigger = {
+    original_tag = JPN
+    OR = {
+      has_country_flag = JPN_comiket_in_progress
+      has_country_flag = comic_market_1
+      has_country_flag = comic_market_2
+      has_country_flag = comic_market_3
+      has_country_flag = comic_market_4
+      has_country_flag = comic_market_5
+      has_country_flag = comic_market_6
+      has_country_flag = comic_market_7
+      has_country_flag = cheep_cm
+      has_country_flag = rich_cm
+    }
+  }
+  option = {
+    name = comic_market.3.n.1
+    add_political_power = -20
+    set_country_flag = cheep_cm
+    clr_country_flag = rich_cm
+    country_event = {
+      id = comic_market.5
+      days = 14
+    }
+  }
+  option = {
+    name = comic_market.3.n.2
+    trigger = {
+      has_political_power > 99
+    }
+    add_political_power = -100
+    set_country_flag = rich_cm
+    clr_country_flag = cheep_cm
+    country_event = {
+      id = comic_market.5
+      days = 14
+    }
+  }
+}
+
+country_event = {
+  id = comic_market.4
+  title = comic_market.4.t
+  desc = comic_market.4.d
+  is_triggered_only = yes
+  trigger = {
+    original_tag = JPN
+    OR = {
+      has_country_flag = JPN_comiket_in_progress
+      has_country_flag = comic_market_1
+      has_country_flag = comic_market_2
+      has_country_flag = comic_market_3
+      has_country_flag = comic_market_4
+      has_country_flag = comic_market_5
+      has_country_flag = comic_market_6
+      has_country_flag = comic_market_7
+      has_country_flag = cheep_cm
+      has_country_flag = rich_cm
+    }
+    has_country_flag = comic_market_7
+    has_country_flag = comic_market_4
+  }
+  option = {
+    name = comic_market.4.option.a
+    clr_country_flag = comic_market_4
+    set_country_flag = comic_market_3
+    if = {
+      limit = {
+        has_country_flag = JPN_comiket_kyoto_hearing
+      }
+      clr_country_flag = JPN_comiket_kyoto_hearing
+      country_event = {
+        id = comic_market.3
+        days = 7
+      }
+    }
+  }
+  option = {
+    name = comic_market.4.n.2
+    trigger = {
+      has_political_power > 99
+    }
+    add_political_power = -100
+    if = {
+      limit = {
+        has_country_flag = JPN_comiket_kyoto_hearing
+      }
+      clr_country_flag = JPN_comiket_kyoto_hearing
+      country_event = {
+        id = comic_market.3
+        days = 7
+      }
+    }
+  }
+}
+
+country_event = {
+  id = comic_market.5
+  title = comic_market.5.t
+  desc = {
+    trigger = {
+      has_country_flag = comic_market_5
+      owns_state = 902
+      902 = {
+        is_controlled_by = ROOT
+      }
+    }
+    text = comic_market.5.d.1
+  }
+  desc = {
+    trigger = {
+      has_country_flag = comic_market_6
+      owns_state = 531
+      531 = {
+        is_controlled_by = ROOT
+      }
+    }
+    text = comic_market.5.d.2
+  }
+  desc = {
+    trigger = {
+      has_country_flag = comic_market_7
+      owns_state = 950
+      950 = {
+        is_controlled_by = ROOT
+      }
+    }
+    text = comic_market.5.d.3
+  }
+  desc = {
+    trigger = {
+      NOT = {
+        OR = {
+          AND = {
+            has_country_flag = comic_market_5
+            owns_state = 902
+            902 = {
+              is_controlled_by = ROOT
+            }
+          }
+          AND = {
+            has_country_flag = comic_market_6
+            owns_state = 531
+            531 = {
+              is_controlled_by = ROOT
+            }
+          }
+          AND = {
+            has_country_flag = comic_market_7
+            owns_state = 950
+            950 = {
+              is_controlled_by = ROOT
+            }
+          }
+        }
+      }
+    }
+    text = comic_market.5.d.4
+  }
+  is_triggered_only = yes
+  trigger = {
+    original_tag = JPN
+    OR = {
+      has_country_flag = JPN_comiket_in_progress
+      has_country_flag = comic_market_1
+      has_country_flag = comic_market_2
+      has_country_flag = comic_market_3
+      has_country_flag = comic_market_4
+      has_country_flag = comic_market_5
+      has_country_flag = comic_market_6
+      has_country_flag = comic_market_7
+      has_country_flag = cheep_cm
+      has_country_flag = rich_cm
+    }
+  }
+  option = {
+    name = comic_market.5.n.1
+    trigger = {
+      OR = {
+        AND = {
+          has_country_flag = comic_market_5
+          owns_state = 902
+          902 = {
+            is_controlled_by = ROOT
+          }
+        }
+        AND = {
+          has_country_flag = comic_market_6
+          owns_state = 531
+          531 = {
+            is_controlled_by = ROOT
+          }
+        }
+        AND = {
+          has_country_flag = comic_market_7
+          owns_state = 950
+          950 = {
+            is_controlled_by = ROOT
+          }
+        }
+      }
+    }
+    if = {
+      limit = {
+        OR = {
+          AND = {
+            has_country_flag = comic_market_5
+            owns_state = 902
+            902 = {
+              is_controlled_by = ROOT
+            }
+          }
+          AND = {
+            has_country_flag = comic_market_6
+            owns_state = 531
+            531 = {
+              is_controlled_by = ROOT
+            }
+          }
+          AND = {
+            has_country_flag = comic_market_7
+            owns_state = 950
+            950 = {
+              is_controlled_by = ROOT
+            }
+          }
+        }
+      }
+      country_event = {
+        id = comic_market.6
+      }
+    }
+    else = {
+      if = {
+        limit = {
+          OR = {
+            AND = {
+              owns_state = 902
+              902 = {
+                is_controlled_by = ROOT
+              }
+            }
+            AND = {
+              owns_state = 531
+              531 = {
+                is_controlled_by = ROOT
+              }
+            }
+            AND = {
+              owns_state = 950
+              950 = {
+                is_controlled_by = ROOT
+              }
+            }
+          }
+        }
+        country_event = {
+          id = comic_market.2
+          days = 1
+        }
+      }
+    }
+  }
+  option = {
+    name = comic_market.5.option.b
+    trigger = {
+      NOT = {
+        OR = {
+          AND = {
+            has_country_flag = comic_market_5
+            owns_state = 902
+            902 = {
+              is_controlled_by = ROOT
+            }
+          }
+          AND = {
+            has_country_flag = comic_market_6
+            owns_state = 531
+            531 = {
+              is_controlled_by = ROOT
+            }
+          }
+          AND = {
+            has_country_flag = comic_market_7
+            owns_state = 950
+            950 = {
+              is_controlled_by = ROOT
+            }
+          }
+        }
+      }
+      OR = {
+        AND = {
+          owns_state = 902
+          902 = {
+            is_controlled_by = ROOT
+          }
+        }
+        AND = {
+          owns_state = 531
+          531 = {
+            is_controlled_by = ROOT
+          }
+        }
+        AND = {
+          owns_state = 950
+          950 = {
+            is_controlled_by = ROOT
+          }
+        }
+      }
+    }
+    if = {
+      limit = {
+        OR = {
+          AND = {
+            owns_state = 902
+            902 = {
+              is_controlled_by = ROOT
+            }
+          }
+          AND = {
+            owns_state = 531
+            531 = {
+              is_controlled_by = ROOT
+            }
+          }
+          AND = {
+            owns_state = 950
+            950 = {
+              is_controlled_by = ROOT
+            }
+          }
+        }
+      }
+      country_event = {
+        id = comic_market.2
+        days = 1
+      }
+    }
+  }
+  option = {
+    name = comic_market.5.option.c
+    ai_chance = {
+      factor = 0.01
+    }
+    clr_country_flag = JPN_comiket_kyoto_hearing
+    clr_country_flag = JPN_comiket_in_progress
+    clr_country_flag = comic_market_1
+    clr_country_flag = comic_market_2
+    clr_country_flag = comic_market_3
+    clr_country_flag = comic_market_4
+    clr_country_flag = comic_market_5
+    clr_country_flag = comic_market_6
+    clr_country_flag = comic_market_7
+    clr_country_flag = cheep_cm
+    clr_country_flag = rich_cm
+  }
+}
+
+country_event = {
+  id = comic_market.6
+  title = comic_market.6.t
+  desc = comic_market.6.d
+  is_triggered_only = yes
+  trigger = {
+    original_tag = JPN
+    OR = {
+      has_country_flag = JPN_comiket_in_progress
+      has_country_flag = comic_market_1
+      has_country_flag = comic_market_2
+      has_country_flag = comic_market_3
+      has_country_flag = comic_market_4
+      has_country_flag = comic_market_5
+      has_country_flag = comic_market_6
+      has_country_flag = comic_market_7
+      has_country_flag = cheep_cm
+      has_country_flag = rich_cm
+    }
+  }
+  option = {
+    name = comic_market.6.option.a
+    trigger = {
+      has_country_flag = comic_market_5
+      owns_state = 902
+      902 = {
+        is_controlled_by = ROOT
+      }
+    }
+    if = {
+      limit = {
+        has_country_flag = comic_market_5
+        owns_state = 902
+        902 = {
+          is_controlled_by = ROOT
+        }
+      }
+      set_variable = {
+        JPN_comiket_venue = 1
+      }
+      902 = {
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+      country_event = {
+        id = comic_market.7
+      }
+    }
+    else = {
+      if = {
+        limit = {
+          OR = {
+            AND = {
+              owns_state = 902
+              902 = {
+                is_controlled_by = ROOT
+              }
+            }
+            AND = {
+              owns_state = 531
+              531 = {
+                is_controlled_by = ROOT
+              }
+            }
+            AND = {
+              owns_state = 950
+              950 = {
+                is_controlled_by = ROOT
+              }
+            }
+          }
+        }
+        country_event = {
+          id = comic_market.2
+          days = 1
+        }
+      }
+    }
+  }
+  option = {
+    name = comic_market.6.option.b
+    trigger = {
+      has_country_flag = comic_market_6
+      owns_state = 531
+      531 = {
+        is_controlled_by = ROOT
+      }
+    }
+    if = {
+      limit = {
+        has_country_flag = comic_market_6
+        owns_state = 531
+        531 = {
+          is_controlled_by = ROOT
+        }
+      }
+      set_variable = {
+        JPN_comiket_venue = 2
+      }
+      531 = {
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+      country_event = {
+        id = comic_market.7
+      }
+    }
+    else = {
+      if = {
+        limit = {
+          OR = {
+            AND = {
+              owns_state = 902
+              902 = {
+                is_controlled_by = ROOT
+              }
+            }
+            AND = {
+              owns_state = 531
+              531 = {
+                is_controlled_by = ROOT
+              }
+            }
+            AND = {
+              owns_state = 950
+              950 = {
+                is_controlled_by = ROOT
+              }
+            }
+          }
+        }
+        country_event = {
+          id = comic_market.2
+          days = 1
+        }
+      }
+    }
+  }
+  option = {
+    name = comic_market.6.option.c
+    trigger = {
+      has_country_flag = comic_market_7
+      owns_state = 950
+      950 = {
+        is_controlled_by = ROOT
+      }
+    }
+    if = {
+      limit = {
+        has_country_flag = comic_market_7
+        owns_state = 950
+        950 = {
+          is_controlled_by = ROOT
+        }
+      }
+      set_variable = {
+        JPN_comiket_venue = 3
+      }
+      add_to_variable = {
+        Cultural_Degree = 0.02
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      country_event = {
+        id = comic_market.7
+      }
+    }
+    else = {
+      if = {
+        limit = {
+          OR = {
+            AND = {
+              owns_state = 902
+              902 = {
+                is_controlled_by = ROOT
+              }
+            }
+            AND = {
+              owns_state = 531
+              531 = {
+                is_controlled_by = ROOT
+              }
+            }
+            AND = {
+              owns_state = 950
+              950 = {
+                is_controlled_by = ROOT
+              }
+            }
+          }
+        }
+        country_event = {
+          id = comic_market.2
+          days = 1
+        }
+      }
+    }
+  }
+  option = {
+    name = comic_market.6.option.d
+    ai_chance = {
+      factor = 0.01
+    }
+    clr_country_flag = JPN_comiket_kyoto_hearing
+    clr_country_flag = JPN_comiket_in_progress
+    clr_country_flag = comic_market_1
+    clr_country_flag = comic_market_2
+    clr_country_flag = comic_market_3
+    clr_country_flag = comic_market_4
+    clr_country_flag = comic_market_5
+    clr_country_flag = comic_market_6
+    clr_country_flag = comic_market_7
+    clr_country_flag = cheep_cm
+    clr_country_flag = rich_cm
+  }
+}
+
+country_event = {
+  id = comic_market.7
+  is_triggered_only = yes
+  hidden = yes
+  trigger = {
+    original_tag = JPN
+    OR = {
+      has_country_flag = JPN_comiket_in_progress
+      has_country_flag = comic_market_1
+      has_country_flag = comic_market_2
+      has_country_flag = comic_market_3
+      has_country_flag = comic_market_4
+      has_country_flag = comic_market_5
+      has_country_flag = comic_market_6
+      has_country_flag = comic_market_7
+      has_country_flag = cheep_cm
+      has_country_flag = rich_cm
+    }
+    has_variable = JPN_comiket_venue
+  }
+  option = {
+    name = comic_market.7.option.a
+    if = {
+      limit = {
+        has_country_flag = cheep_cm
+      }
+      remove_ideas = comic_market_rich
+      add_ideas = comic_market_cheep
+    }
+    else_if = {
+      limit = {
+        has_country_flag = rich_cm
+      }
+      remove_ideas = comic_market_cheep
+      add_ideas = comic_market_rich
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_comiket_republic_founded
+      }
+      add_ideas = JPN_comiket_capital
+    }
+    set_country_flag = JPN_government_comiket_unified
+    add_to_variable = {
+      Cultural_Degree = 0.02
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+    add_to_variable = {
+      bsm_living_standard = 2
+    }
+    clamp_variable = {
+      var = bsm_living_standard
+      min = 0
+      max = 100
+    }
+    if = {
+      limit = {
+        has_country_flag = comic_market_4
+        NOT = {
+          has_global_flag = global_comic_market
+        }
+      }
+      set_global_flag = global_comic_market
+      news_event = {
+        id = jpn_news.6
+      }
+    }
+    clr_country_flag = comic_market_1
+    clr_country_flag = comic_market_2
+    clr_country_flag = comic_market_3
+    clr_country_flag = comic_market_4
+    clr_country_flag = comic_market_5
+    clr_country_flag = comic_market_6
+    clr_country_flag = comic_market_7
+    clr_country_flag = cheep_cm
+    clr_country_flag = rich_cm
+    clr_country_flag = JPN_comiket_kyoto_hearing
+    clr_country_flag = JPN_comiket_in_progress
+  }
 }
 
 news_event = {
-	id = jpn_news.1
-	title = jpn_news.title
-	desc = jpn_news.desc
-	picture = GFX_news_event_tate
-	is_triggered_only = yes
-	major = yes
-	option = {
-		name = jpn_news.name
-	}
+  id = jpn_news.1
+  title = jpn_news.title
+  desc = jpn_news.desc
+  picture = GFX_news_event_tate
+  is_triggered_only = yes
+  major = yes
+  option = {
+    name = jpn_news.name
+  }
 }
 
 news_event = {
-	id = jpn_news.2
-	title = jpn_news.title.2
-	desc = jpn_news.desc.2
-	picture = GFX_news_event_shinto
-	is_triggered_only = yes
-	major = yes
-	option = {
-		name = jpn_news.name.2
-	}
+  id = jpn_news.2
+  title = jpn_news.title.2
+  desc = jpn_news.2.d
+  picture = GFX_news_event_shinto
+  is_triggered_only = yes
+  major = yes
+  option = {
+    name = jpn_news.name.2
+  }
 }
 
 news_event = {
-	id = jpn_news.3
-	title = jpn_news.title.3
-	desc = jpn_news.desc.3
-	picture = GFX_news_event_noomal
-	is_triggered_only = yes
-	major = yes
-	option = {
-		name = jpn_news.name.3
-	}
+  id = jpn_news.3
+  title = jpn_news.title.3
+  desc = jpn_news.3.d
+  picture = GFX_news_event_noomal
+  is_triggered_only = yes
+  major = yes
+  option = {
+    name = jpn_news.name.3
+  }
 }
 
 news_event = {
-	id = jpn_news.4
-	title = jpn_news.title.4
-	desc = jpn_news.desc.4
-	picture = GFX_news_event_noomal
-	is_triggered_only = yes
-	major = yes
-	option = {
-		name = jpn_news.name.4
-	}
+  id = jpn_news.4
+  title = jpn_news.title.4
+  desc = jpn_news.desc.4
+  picture = GFX_news_event_noomal
+  is_triggered_only = yes
+  major = yes
+  option = {
+    name = jpn_news.name.4
+  }
 }
 
 news_event = {
-	id = jpn_news.5
-	title = jpn_news.title.5
-	desc = jpn_news.desc.5
-	picture = GFX_news_event_noomal
-	is_triggered_only = yes
-	major = yes
-	option = {
-		name = jpn_news.name.5
-	}
+  id = jpn_news.5
+  title = jpn_news.title.5
+  desc = jpn_news.5.d
+  picture = GFX_news_event_noomal
+  is_triggered_only = yes
+  major = yes
+  option = {
+    name = jpn_news.name.5
+  }
 }
 
 news_event = {
-	id = jpn_news.6
-	title = jpn_news.title.6
-	desc = jpn_news.desc.6
-	picture = GFX_comic
-	is_triggered_only = yes
-	major = yes
-	option = {
-		name = jpn_news.name.6
-	}
+  id = jpn_news.6
+  title = jpn_news.title.6
+  desc = jpn_news.desc.6
+  picture = GFX_comic
+  is_triggered_only = yes
+  major = yes
+  option = {
+    name = jpn_news.name.6
+  }
+}
+
+news_event = {
+  id = jpn_news.7
+  title = jpn_news.7.t
+  desc = jpn_news.7.d
+  picture = GFX_news_event_nomal
+  is_triggered_only = yes
+  major = yes
+  option = {
+    name = jpn_news.7.option.a
+  }
+}
+
+news_event = {
+  id = jpn_news.8
+  title = jpn_news.8.t
+  desc = jpn_news.8.d
+  picture = GFX_news_event_nomal
+  is_triggered_only = yes
+  major = yes
+  option = {
+    name = jpn_news.8.option.a
+  }
+}
+
+news_event = {
+  id = jpn_news.9
+  title = jpn_news.9.t
+  desc = jpn_news.9.d
+  picture = GFX_comic
+  is_triggered_only = yes
+  major = yes
+  option = {
+    name = jpn_news.9.option.a
+  }
+}
+
+news_event = {
+  id = jpn_news.10
+  title = jpn_news.10.t
+  desc = jpn_news.10.d
+  picture = GFX_news_event_nomal
+  is_triggered_only = yes
+  major = yes
+  option = {
+    name = jpn_news.10.option.a
+  }
 }

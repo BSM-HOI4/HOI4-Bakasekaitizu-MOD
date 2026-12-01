@@ -1,0 +1,87 @@
+# GBR イギリスシナリオ scripted triggers
+
+GBR_has_backup_capital_candidate = {
+  OR = {
+    AND = {
+      owns_state = 128
+      controls_state = 128
+    }
+    AND = {
+      owns_state = 130
+      controls_state = 130
+    }
+    AND = {
+      owns_state = 132
+      controls_state = 132
+    }
+    AND = {
+      owns_state = 121
+      controls_state = 121
+    }
+  }
+}
+
+GBR_can_execute_london_exchange = {
+  has_war = no
+  owns_state = 126
+  controls_state = 126
+  GBR_has_backup_capital_candidate = yes
+  country_exists = LON
+  country_exists = IRE
+  LON = {
+    has_war = no
+    owns_state = 113
+    controls_state = 113
+  }
+  IRE = {
+    has_war = no
+  }
+}
+
+GBR_is_commonwealth_negotiation_target = {
+  OR = {
+    tag = CAN
+    tag = IND
+    tag = ZAF
+    tag = AST
+    tag = HRH
+    tag = ERO
+    tag = MDV
+    tag = JEY
+    tag = GGY
+    tag = GIB
+    tag = LON
+    tag = POS
+    tag = IRE
+  }
+}
+
+GBR_has_federation_quorum = {
+  OR = {
+    check_variable = {
+      var = GBR_federation_signatories
+      value = 2
+      compare = greater_than_or_equals
+    }
+    AND = {
+      check_variable = {
+        var = GBR_federation_signatories
+        value = 1
+        compare = greater_than_or_equals
+      }
+      NOT = {
+        any_country = {
+          GBR_is_commonwealth_negotiation_target = yes
+          NOT = { has_country_flag = GBR_federation_signatory_flag }
+          NOT = { has_country_flag = GBR_federation_refused_flag }
+        }
+      }
+    }
+    NOT = {
+      any_country = {
+        GBR_is_commonwealth_negotiation_target = yes
+        exists = yes
+      }
+    }
+  }
+}

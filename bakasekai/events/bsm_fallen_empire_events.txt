@@ -1,141 +1,611 @@
 add_namespace = bsm_fallen_empire
-# Periodic event for Fallen Empires to send gifts
+
+# Legacy entry kept triggered-only to eliminate duplicate 180-day MTTH spam.
 country_event = {
-	id = bsm_fallen_empire.1
-	title = bsm_fallen_empire.1.t
-	desc = bsm_fallen_empire.1.d
-	picture = GFX_report_event_generic_diplomacy
-	trigger = {
-		is_fallen_empire = yes
-	}
-	mean_time_to_happen = {
-		days = 180
-	}
-	option = {
-		name = bsm_fallen_empire.1.a
-		random_country = {
-			limit = {
-				NOT = {
-					is_fallen_empire = yes
-				}
-			}
-			country_event = {
-				id = bsm_fallen_empire.2
-			}
-		}
-	}
+  id = bsm_fallen_empire.1
+  title = bsm_fallen_empire.1.t
+  desc = bsm_fallen_empire.1.d
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  trigger = {
+    is_fallen_empire = yes
+    NOT = {
+      has_country_flag = management_system
+    }
+  }
+
+  option = {
+    name = bsm_fallen_empire.1.a
+    random_country = {
+      limit = {
+        _bsm_fe_can_receive_gift = yes
+      }
+      country_event = {
+        id = bsm_fallen_empire.2
+      }
+    }
+  }
 }
 
-# Neighbor receives gift offer
+# Neighbor / younger nation receives gift offer
 country_event = {
-	id = bsm_fallen_empire.2
-	title = bsm_fallen_empire.2.t
-	desc = bsm_fallen_empire.2.d
-	picture = GFX_report_event_generic_diplomacy
-	is_triggered_only = yes
-	# Accept Gift
-	option = {
-		name = bsm_fallen_empire.2.a
-		ai_chance = {
-			factor = 90
-		}
-		random_list = {
-			30 = {
-				FROM = {
-					bsm_fallen_empire_send_gift_resources = yes
-				}
-			}
-			30 = {
-				FROM = {
-					bsm_fallen_empire_send_gift_equipment = yes
-				}
-			}
-			30 = {
-				FROM = {
-					bsm_fallen_empire_send_gift_tech = yes
-				}
-			}
-			10 = {
-				FROM = {
-					bsm_fallen_empire_send_gift_data_cache = yes
-				}
-			}
-		}
-	}
-	# Refuse Gift
-	option = {
-		name = bsm_fallen_empire.2.b
-		ai_chance = {
-			factor = 10
-		}
-		FROM = {
-			country_event = {
-				id = bsm_fallen_empire.3
-			}
-		}
-	}
+  id = bsm_fallen_empire.2
+  title = bsm_fallen_empire.2.t
+  desc = bsm_fallen_empire.2.d
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_fallen_empire.2.a
+    ai_chance = {
+      factor = 90
+    }
+    random_list = {
+      25 = {
+        bsm_fallen_empire_send_gift_resources = yes
+      }
+      25 = {
+        bsm_fallen_empire_send_gift_equipment = yes
+      }
+      25 = {
+        bsm_fallen_empire_send_gift_tech = yes
+      }
+      25 = {
+        bsm_fallen_empire_send_gift_data_cache = yes
+      }
+    }
+  }
+
+  option = {
+    name = bsm_fallen_empire.2.b
+    ai_chance = {
+      factor = 10
+    }
+    FROM = {
+      country_event = {
+        id = bsm_fallen_empire.3
+      }
+    }
+  }
 }
 
 # Fallen Empire reaction to refusal
 country_event = {
-	id = bsm_fallen_empire.3
-	title = bsm_fallen_empire.3.t
-	desc = bsm_fallen_empire.3.d
-	picture = GFX_report_event_generic_diplomacy
-	is_triggered_only = yes
-	option = {
-		name = bsm_fallen_empire.3.a
-		add_opinion_modifier = {
-			target = FROM
-			modifier = bsm_fallen_empire_gift_refused
-		}
-	}
+  id = bsm_fallen_empire.3
+  title = bsm_fallen_empire.3.t
+  desc = bsm_fallen_empire.3.d
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_fallen_empire.3.a
+    add_opinion_modifier = {
+      target = FROM
+      modifier = bsm_fallen_empire_gift_refused
+    }
+  }
 }
 
 # Notification: Received Resources
 country_event = {
-	id = bsm_fallen_empire.10
-	title = bsm_fallen_empire.10.t
-	desc = bsm_fallen_empire.10.d
-	picture = GFX_report_event_generic_factory
-	is_triggered_only = yes
-	option = {
-		name = OK
-	}
+  id = bsm_fallen_empire.10
+  title = bsm_fallen_empire.10.t
+  desc = bsm_fallen_empire.10.d
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = OK
+  }
 }
 
 # Notification: Received Equipment
 country_event = {
-	id = bsm_fallen_empire.11
-	title = bsm_fallen_empire.11.t
-	desc = bsm_fallen_empire.11.d
-	picture = GFX_report_event_generic_read_write
-	is_triggered_only = yes
-	option = {
-		name = OK
-	}
+  id = bsm_fallen_empire.11
+  title = bsm_fallen_empire.11.t
+  desc = bsm_fallen_empire.11.d
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = OK
+  }
 }
 
 # Notification: Received Tech Bonus
 country_event = {
-	id = bsm_fallen_empire.12
-	title = bsm_fallen_empire.12.t
-	desc = bsm_fallen_empire.12.d
-	picture = GFX_report_event_generic_research
-	is_triggered_only = yes
-	option = {
-		name = OK
-	}
+  id = bsm_fallen_empire.12
+  title = bsm_fallen_empire.12.t
+  desc = bsm_fallen_empire.12.d
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = OK
+  }
 }
 
 # Notification: Received Data Cache
 country_event = {
-	id = bsm_fallen_empire.13
-	title = bsm_fallen_empire.13.t
-	desc = bsm_fallen_empire.13.d
-	picture = GFX_report_event_generic_research
-	is_triggered_only = yes
-	option = {
-		name = OK
-	}
+  id = bsm_fallen_empire.13
+  title = bsm_fallen_empire.13.t
+  desc = bsm_fallen_empire.13.d
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = OK
+  }
+}
+
+# 20. SPL 学術査察要請 (1941-1952)
+country_event = {
+  id = bsm_fallen_empire.20
+  title = bsm_fallen_empire.20.t
+  desc = bsm_fallen_empire.20.d
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = bsm_fallen_empire.20.a
+    ai_chance = {
+      factor = 70
+    }
+    add_political_power = -25
+    add_timed_idea = {
+      idea = bsm_fe_scholarly_patronage
+      days = 730
+    }
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 1
+    }
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.03
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+    if = {
+      limit = {
+        country_exists = SPL
+      }
+      add_opinion_modifier = {
+        target = SPL
+        modifier = bsm_fe_directive_complied
+      }
+      SPL = {
+        add_opinion_modifier = {
+          target = ROOT
+          modifier = bsm_fe_directive_complied
+        }
+      }
+    }
+  }
+
+  option = {
+    name = bsm_fallen_empire.20.b
+    ai_chance = {
+      factor = 30
+    }
+    add_political_power = 35
+    add_to_variable = {
+      var = global.bsm_fe_awakening_pressure
+      value = 1
+    }
+    if = {
+      limit = {
+        country_exists = SPL
+      }
+      SPL = {
+        add_opinion_modifier = {
+          target = ROOT
+          modifier = bsm_fe_directive_defied
+        }
+      }
+    }
+  }
+}
+
+# 21. NPL 極域静穏通告 (1941-1952)
+country_event = {
+  id = bsm_fallen_empire.21
+  title = bsm_fallen_empire.21.t
+  desc = bsm_fallen_empire.21.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = bsm_fallen_empire.21.a
+    ai_chance = {
+      factor = 65
+    }
+    add_stability = 0.03
+    add_political_power = -20
+    if = {
+      limit = {
+        country_exists = NPL
+      }
+      add_opinion_modifier = {
+        target = NPL
+        modifier = bsm_fe_directive_complied
+      }
+      NPL = {
+        add_opinion_modifier = {
+          target = ROOT
+          modifier = bsm_fe_directive_complied
+        }
+      }
+    }
+  }
+
+  option = {
+    name = bsm_fallen_empire.21.b
+    ai_chance = {
+      factor = 35
+    }
+    add_war_support = 0.04
+    add_political_power = 25
+    add_to_variable = {
+      var = global.bsm_fe_awakening_pressure
+      value = 1
+    }
+    if = {
+      limit = {
+        country_exists = NPL
+      }
+      NPL = {
+        add_opinion_modifier = {
+          target = ROOT
+          modifier = bsm_fe_directive_defied
+        }
+      }
+    }
+  }
+}
+
+# 22. MON ガンダリア威圧通告 (1941-1952)
+country_event = {
+  id = bsm_fallen_empire.22
+  title = bsm_fallen_empire.22.t
+  desc = bsm_fallen_empire.22.d
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = bsm_fallen_empire.22.a
+    ai_chance = {
+      factor = 40
+    }
+    add_timed_idea = {
+      idea = bsm_fe_humiliated_tribute
+      days = 365
+    }
+    if = {
+      limit = {
+        country_exists = MON
+      }
+      MON = {
+        add_opinion_modifier = {
+          target = ROOT
+          modifier = bsm_fe_directive_complied
+        }
+      }
+    }
+  }
+
+  option = {
+    name = bsm_fallen_empire.22.b
+    ai_chance = {
+      factor = 60
+    }
+    add_political_power = 50
+    add_war_support = 0.05
+    add_to_variable = {
+      var = global.bsm_fe_awakening_pressure
+      value = 2
+    }
+    if = {
+      limit = {
+        country_exists = MON
+      }
+      MON = {
+        add_opinion_modifier = {
+          target = ROOT
+          modifier = bsm_fe_directive_defied
+        }
+      }
+    }
+  }
+}
+
+# 30. News: ガンダリア古帝国の覚醒
+news_event = {
+  id = bsm_fallen_empire.30
+  title = bsm_fallen_empire.30.t
+  desc = bsm_fallen_empire.30.d
+  picture = GFX_news_event_001
+  major = yes
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_fallen_empire.30.a
+  }
+}
+
+# 31. News: 南極観測機構、介入プロトコル起動
+news_event = {
+  id = bsm_fallen_empire.31
+  title = bsm_fallen_empire.31.t
+  desc = bsm_fallen_empire.31.d
+  picture = GFX_news_event_002
+  major = yes
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_fallen_empire.31.a
+  }
+}
+
+# 32. News: 北極の絶対障壁、沈黙を破る
+news_event = {
+  id = bsm_fallen_empire.32
+  title = bsm_fallen_empire.32.t
+  desc = bsm_fallen_empire.32.d
+  picture = GFX_news_event_005
+  major = yes
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_fallen_empire.32.a
+  }
+}
+
+# 34. ガンダーラ古帝国覚醒への各国対応
+country_event = {
+  id = bsm_fallen_empire.34
+  title = bsm_fallen_empire.34.t
+  desc = bsm_fallen_empire.34.d
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+  timeout_days = 21
+
+  option = {
+    name = bsm_fallen_empire.34.a
+    ai_chance = {
+      factor = 55
+    }
+    set_country_flag = bsm_fe_resisted_gandara
+    add_ideas = bsm_fe_sovereign_deterrence
+    add_war_support = 0.08
+    if = {
+      limit = {
+        country_exists = MON
+      }
+      MON = {
+        add_opinion_modifier = {
+          target = ROOT
+          modifier = bsm_fe_awakened_defiance
+        }
+      }
+    }
+  }
+
+  option = {
+    name = bsm_fallen_empire.34.b
+    ai_chance = {
+      factor = 20
+    }
+    add_timed_idea = {
+      idea = bsm_fe_tributary_pact_idea
+      days = 1095
+    }
+    add_stability = 0.04
+    if = {
+      limit = {
+        country_exists = MON
+      }
+      MON = {
+        add_opinion_modifier = {
+          target = ROOT
+          modifier = bsm_fe_awakened_accord
+        }
+      }
+      add_opinion_modifier = {
+        target = MON
+        modifier = bsm_fe_awakened_accord
+      }
+    }
+  }
+
+  option = {
+    name = bsm_fallen_empire.34.c
+    ai_chance = {
+      factor = 25
+    }
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 2
+    }
+    add_tech_bonus = {
+      name = bsm_fe_reverse_eng_bonus
+      bonus = 0.5
+      uses = 1
+      category = electronics
+    }
+  }
+}
+
+# 35. 覚醒時代への国家的立場 (通常覚醒時)
+country_event = {
+  id = bsm_fallen_empire.35
+  title = bsm_fallen_empire.35.t
+  desc = bsm_fallen_empire.35.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 21
+
+  option = {
+    name = bsm_fallen_empire.35.a
+    ai_chance = {
+      factor = 40
+    }
+    add_timed_idea = {
+      idea = bsm_fe_scholarly_patronage
+      days = 1095
+    }
+    if = {
+      limit = {
+        country_exists = SPL
+      }
+      add_opinion_modifier = {
+        target = SPL
+        modifier = bsm_fe_awakened_accord
+      }
+    }
+  }
+
+  option = {
+    name = bsm_fallen_empire.35.b
+    ai_chance = {
+      factor = 35
+    }
+    if = {
+      limit = {
+        NOT = {
+          has_idea = bsm_fe_sovereign_deterrence
+        }
+      }
+      add_ideas = bsm_fe_sovereign_deterrence
+    }
+    add_political_power = 40
+  }
+
+  option = {
+    name = bsm_fallen_empire.35.c
+    ai_chance = {
+      factor = 25
+    }
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 3
+    }
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.04
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+}
+
+# 36. 極地天上の戦い：陣営か非同盟諸国連盟か
+country_event = {
+  id = bsm_fallen_empire.36
+  title = bsm_fallen_empire.36.t
+  desc = bsm_fallen_empire.36.d
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+  timeout_days = 21
+
+  option = {
+    name = bsm_fallen_empire.36.a
+    ai_chance = {
+      factor = 45
+    }
+    set_country_flag = bsm_fe_non_aligned_member
+    if = {
+      limit = {
+        NOT = {
+          has_idea = bsm_fe_non_aligned_league_idea
+        }
+      }
+      add_ideas = bsm_fe_non_aligned_league_idea
+    }
+    if = {
+      limit = {
+        NOT = {
+          has_global_flag = bsm_fe_non_aligned_league_formed
+        }
+      }
+      set_global_flag = bsm_fe_non_aligned_league_formed
+      every_country = {
+        limit = {
+          is_ai = no
+          NOT = {
+            has_country_flag = management_system
+          }
+        }
+        country_event = {
+          id = baka_super.12
+          days = 1
+        }
+      }
+    }
+  }
+
+  option = {
+    name = bsm_fallen_empire.36.b
+    ai_chance = {
+      factor = 25
+    }
+    set_country_flag = bsm_fe_aligned_with_npl
+    add_timed_idea = {
+      idea = bsm_fe_tributary_pact_idea
+      days = 1095
+    }
+    add_stability = 0.05
+    if = {
+      limit = {
+        country_exists = NPL
+      }
+      add_opinion_modifier = {
+        target = NPL
+        modifier = bsm_fe_awakened_accord
+      }
+      NPL = {
+        add_opinion_modifier = {
+          target = ROOT
+          modifier = bsm_fe_awakened_accord
+        }
+      }
+    }
+  }
+
+  option = {
+    name = bsm_fallen_empire.36.c
+    ai_chance = {
+      factor = 30
+    }
+    set_country_flag = bsm_fe_aligned_with_spl
+    add_timed_idea = {
+      idea = bsm_fe_scholarly_patronage
+      days = 1095
+    }
+    if = {
+      limit = {
+        country_exists = SPL
+      }
+      add_opinion_modifier = {
+        target = SPL
+        modifier = bsm_fe_awakened_accord
+      }
+      SPL = {
+        add_opinion_modifier = {
+          target = ROOT
+          modifier = bsm_fe_awakened_accord
+        }
+      }
+    }
+  }
 }

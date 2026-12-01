@@ -393,78 +393,132 @@ on_actions = {
     }
     on_monthly = {
         effect = {
-            add_to_variable = { global.passed_month = 1 }  #経過月数
+            set_temp_variable = { t_bsm_monthly_diff = global.num_days }
+            subtract_from_temp_variable = { t_bsm_monthly_diff = global.bsm_sys_last_monthly_day }
             if = {
-                #12月
                 limit = {
-                    check_variable = {
-                        global.month = 12
+                    OR = {
+                        NOT = { has_variable = global.bsm_sys_last_monthly_day }
+                        check_variable = { t_bsm_monthly_diff > 25 }
                     }
                 }
-                set_variable = {
-                    global.month = 0
-                } #1月にリセット
-            }
-            add_to_variable = { global.month = 1 }
+                set_variable = { global.bsm_sys_last_monthly_day = global.num_days }
 
-            ucs_on_monthly = yes #通貨 月毎処理
-
-            # パフォーマンス: 月次の per-country 処理を最小本数の every_country パスに統合する。
-            #   every_country は非存在の動的/形成可能タグも走査するため、各パスに limit = { exists = yes }
-            #   を付けて空タグを除外する(約347タグ → 存在国のみ)。
-            #   パス分割の理由はパス間の依存(順序)のみ:
-            #     (2) per-country 月次更新 → (3) 全メンバー更新後に通貨同盟を集計 → world平均 → (4) ランク判定
-            #   ※旧(1) leader_apply_strongest パスは固有通貨化(2026-06-20)で退役・削除
-
-            # (2) メイン per-country パス: 順序非依存の月次処理を1回の全国走査に集約
-            every_country = {
-                limit = { exists = yes }
-                bsm_nc_monthly_update = yes
-                bsm_econ_update_gdp = yes  # GDP(System A)
-                bsm_prestige_compute = yes # 威信(System C) パワー合算(GDPの後)
-                # Stellaris Elements monthly
-                bsm_stellaris_monthly_essence = yes
-                bsm_stellaris_update_tradition_count = yes
-                bsm_stellaris_update_tradition_cost = yes
-                bsm_stellaris_update_trait_slots = yes
-                bsm_stellaris_calculate_anomaly_bonus = yes
-                bsm_AS_monthly_upkeep = yes # アノマリー探検隊 維持費徴収
-                # 傭兵の維持費処理(フラグ国のみ)
+                add_to_variable = { global.passed_month = 1 }  #経過月数
                 if = {
-                    limit = { has_country_flag = Mercenary_System_Allowed }
-                    mercenary_monthly_maintenance = yes
+                    #12月
+                    limit = {
+                        check_variable = {
+                            global.month = 12
+                        }
+                    }
+                    set_variable = {
+                        global.month = 0
+                    } #1月にリセット
                 }
-                # 汎用modifierの月次イベント処理
-                bsm_generic_modifiers_monthly_events = yes
-            }
-            # (3) 通貨同盟の集計は全メンバーの月次更新後に実行する必要があるため別パス
-            every_country = {
-                limit = { exists = yes }
-                bsm_nc_currency_union_monthly = yes
-            }
+                add_to_variable = { global.month = 1 }
+                calc_gold_demand = yes #金需要の計算（月1回・グローバル）
 
-            # (4) 威信(System C) 月次: 世界平均 → 全国ランク判定 + rank連動modifier更新
-            bsm_prestige_update_world = yes
-            every_country = {
-                limit = { exists = yes }
-                bsm_prestige_assign_rank = yes
-            }
+                # パフォーマンス: 月次の per-country 処理を最小本数の every_country パスに統合する。
+                #   every_country は非存在の動的/形成可能タグも走査するため、各パスに limit = { exists = yes }
+                #   を付けて空タグを除外する(約347タグ → 存在国のみ)。
+                #   パス分割の理由はパス間の依存(順序)のみ:
+                #     (2) per-country 月次更新 → (3) 全メンバー更新後に通貨同盟を集計 → world平均 → (4) ランク判定
+                #   ※旧(1) leader_apply_strongest パスは固有通貨化(2026-06-20)で退役・削除
 
-            mine_on_monthly = yes #鉱山 月毎処理
+                # (2) メイン per-country パス: 順序非依存の月次処理を1回の全国走査に集約
+                every_country = {
+                    limit = { exists = yes }
+                    bsm_nc_monthly_update = yes
+                    bsm_econ_update_gdp = yes  # GDP(System A)
+                    set_temp_variable = { t_bsm_reuse_gdp_state_sum = 1 }
+                    ucs_on_monthly = yes #通貨 月毎処理（GDPの州集計を再利用）
+                    bsm_prestige_compute = yes # 威信(System C) パワー合算(GDPの後)
+                    # Stellaris Elements monthly
+                    bsm_stellaris_monthly_essence = yes
+                    bsm_stellaris_update_tradition_count = yes
+                    bsm_stellaris_update_tradition_cost = yes
+                    bsm_stellaris_update_trait_slots = yes
+                    bsm_stellaris_calculate_anomaly_bonus = yes
+                    if = {
+                        limit = {
+                            is_ai = yes
+                            NOT = { has_country_flag = management_system }
+                            OR = {
+                                check_variable = { global.month = 4 }
+                                check_variable = { global.month = 8 }
+                                check_variable = { global.month = 12 }
+                            }
+                        }
+                        bsm_stellaris_ai_quarterly_step = yes
+                    }
+                    bsm_AS_monthly_upkeep = yes # アノマリー探検隊 維持費徴収
+                    # 傭兵の維持費処理(フラグ国のみ)
+                    if = {
+                        limit = { has_country_flag = Mercenary_System_Allowed }
+                        mercenary_monthly_maintenance = yes
+                    }
+                    # 汎用modifierの月次イベント処理
+                    bsm_generic_modifiers_monthly_events = yes
+                    mine_on_monthly = yes #鉱山 月毎処理
+                }
+                # (3) 通貨同盟の集計は全メンバーの月次更新後に実行する必要があるため別パス
+                every_country = {
+                    limit = { exists = yes }
+                    bsm_nc_currency_union_monthly = yes
+                }
+
+                # (4) 威信(System C) 月次: 世界平均 → 全国ランク判定 + rank連動modifier更新
+                bsm_prestige_update_world = yes
+                every_country = {
+                    limit = { exists = yes }
+                    bsm_prestige_assign_rank = yes
+                }
+
+                # (5) 任意有効化・収穫システム（global.month 更新後に 4・8・12 月のみ実行、既定 OFF 時は無負荷）
+                if = {
+                    limit = {
+                        has_game_rule = {
+                            rule = bsm_harvest_system_rule
+                            option = BSM_HARVEST_ENABLED
+                        }
+                        OR = {
+                            check_variable = { global.month = 4 }
+                            check_variable = { global.month = 8 }
+                            check_variable = { global.month = 12 }
+                        }
+                    }
+                    set_temp_variable = { t_bsm_harvest_cycle_diff = global.num_days }
+                    subtract_from_temp_variable = { t_bsm_harvest_cycle_diff = global.bsm_harvest_last_cycle_day }
+                    if = {
+                        limit = {
+                            OR = {
+                                NOT = { has_variable = global.bsm_harvest_last_cycle_day }
+                                check_variable = { t_bsm_harvest_cycle_diff > 100 }
+                            }
+                        }
+                        set_variable = { global.bsm_harvest_last_cycle_day = global.num_days }
+                        bsm_harvest_periodic_batch = yes
+                    }
+                }
+            }
         }
     }
     on_daily = {
         effect = {
-			#獲得補正の計算
-            combined_unified_currency = yes
-            every_country = {
+            #獲得補正の計算（on_dailyは各国ごとに発火するためROOTへ直接適用）
+            if = {
+                limit = { exists = yes }
+                combined_unified_currency = yes
                 bsm_generic_modifiers_update = yes
             }
         }
     }
     on_weekly = {
         effect = {
-            every_country = {
+            #on_weeklyは各国ごとに発火するためROOTへ直接適用
+            if = {
+                limit = { exists = yes }
                 #文明度の上昇（宗教・宗主国補正込み）
                 bsm_calc_cultural_degree_weekly = yes
                 #国家統合力（文明度基礎 + 戦時/宗教/宗主国補正込みdaily gain）
@@ -476,24 +530,21 @@ on_actions = {
                 bsm_stellaris_update_tradition_cost = yes
                 # アノマリー研究速度計算
                 bsm_stellaris_anomaly_research_speed_calc = yes
-                # アノマリー研究進行
-                AN_research_weekly = yes
+                # 旧アノマリー研究進行（開始済みの場合のみ）
+                if = {
+                    limit = { has_variable = AN_researching_list }
+                    AN_research_weekly = yes
+                }
                 # アノマリー探検隊 週次処理（探検進行＋新研究進行）
                 bsm_AS_weekly_tick = yes
-            }
-            if = {
-                limit = {
-                    country_exists = DIS
-                }
-                DIS = {
-                    if = {
-                        limit = {
-                            NOT = { has_country_flag = DIS_super_event_north_america_fired }
-                            dis_controls_north_america = yes
-                        }
-                        set_country_flag = DIS_super_event_north_america_fired
-                        news_event = { id = baka_super_news.8 }
+                if = {
+                    limit = {
+                        tag = DIS
+                        NOT = { has_country_flag = DIS_super_event_north_america_fired }
+                        dis_controls_north_america = yes
                     }
+                    set_country_flag = DIS_super_event_north_america_fired
+                    news_event = { id = baka_super_news.8 }
                 }
             }
         }

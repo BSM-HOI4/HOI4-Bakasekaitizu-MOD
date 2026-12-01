@@ -1,0 +1,41 @@
+on_actions = {
+  on_startup = {
+    effect = {
+      if = {
+        limit = {
+          country_exists = JPN
+        }
+        JPN = {
+          JPN_initialize_domestic_system = yes
+          JPN_assign_ai_plans = yes
+        }
+      }
+    }
+  }
+
+  on_monthly = {
+    effect = {
+      if = {
+        limit = {
+          original_tag = JPN
+        }
+        if = {
+          limit = {
+            NOT = {
+              has_country_flag = JPN_domestic_system_initialized
+            }
+          }
+          JPN_initialize_domestic_system = yes
+          JPN_assign_ai_plans = yes
+        }
+        if = {
+          limit = {
+            JPN_can_raise_shiga_crisis = yes
+          }
+          JPN_trigger_shiga_crisis = yes
+        }
+        JPN_update_domestic_monthly = yes
+      }
+    }
+  }
+}

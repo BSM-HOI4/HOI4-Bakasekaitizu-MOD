@@ -1,0 +1,348 @@
+add_namespace = zaf_bsm
+
+country_event = {
+  id = zaf_bsm.1
+  title = zaf_bsm.1.t
+  desc = zaf_bsm.1.desc
+  picture = GFX_report_event_election_vote
+  is_triggered_only = yes
+
+  option = {
+    name = zaf_bsm.1.a
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = zaf_bsm.2
+  title = zaf_bsm.2.t
+  desc = zaf_bsm.2.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = zaf_bsm.2.a
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = zaf_bsm.3
+  title = zaf_bsm.3.t
+  desc = zaf_bsm.3.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = zaf_bsm.3.a
+    add_political_power = 30
+  }
+}
+
+country_event = {
+  id = zaf_bsm.4
+  title = zaf_bsm.4.t
+  desc = zaf_bsm.4.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = zaf_bsm.4.a
+    ai_chance = { factor = 70 }
+    add_stability = 0.04
+  }
+
+  option = {
+    name = zaf_bsm.4.b
+    ai_chance = { factor = 30 }
+    add_political_power = 50
+  }
+}
+
+country_event = {
+  id = zaf_bsm.5
+  title = zaf_bsm.5.t
+  desc = zaf_bsm.5.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = zaf_bsm.5.a
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = zaf_bsm.6
+  title = zaf_bsm.6.t
+  desc = zaf_bsm.6.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = zaf_bsm.6.a
+    every_country = {
+      limit = {
+        OR = {
+          tag = GBR
+          tag = IND
+          tag = MDV
+          tag = AST
+        }
+        exists = yes
+        NOT = { has_war_with = ZAF }
+      }
+      add_opinion_modifier = {
+        target = ZAF
+        modifier = ZAF_cw_cape_commonwealth_ties
+      }
+    }
+  }
+}
+
+country_event = {
+  id = zaf_bsm.7
+  title = zaf_bsm.7.t
+  desc = zaf_bsm.7.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = zaf_bsm.7.a
+    if = {
+      limit = {
+        country_exists = LON
+        NOT = { has_war_with = LON }
+      }
+      LON = {
+        add_opinion_modifier = {
+          target = ZAF
+          modifier = ZAF_cw_cape_commonwealth_ties
+        }
+      }
+    }
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = zaf_bsm.8
+  title = zaf_bsm.8.t
+  desc = zaf_bsm.8.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = zaf_bsm.8.a
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.03
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+}
+
+country_event = {
+  id = zaf_bsm.9
+  title = zaf_bsm.9.t
+  desc = zaf_bsm.9.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = zaf_bsm.9.a
+    ai_chance = { factor = 60 }
+    if = {
+      limit = {
+        NOT = { has_idea = bsm_fe_sovereign_deterrence }
+      }
+      add_ideas = bsm_fe_sovereign_deterrence
+    }
+  }
+
+  option = {
+    name = zaf_bsm.9.b
+    ai_chance = { factor = 40 }
+    if = {
+      limit = { country_exists = SPL }
+      add_opinion_modifier = {
+        target = SPL
+        modifier = ZAF_cw_southern_diplomacy
+      }
+    }
+    add_political_power = 30
+  }
+}
+
+country_event = {
+  id = zaf_bsm.10
+  title = zaf_bsm.10.t
+  desc = zaf_bsm.10.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = zaf_bsm.10.a
+    ai_chance = { factor = 60 }
+    if = {
+      limit = {
+        NOT = { has_idea = bsm_fe_non_aligned_league_idea }
+      }
+      add_ideas = bsm_fe_non_aligned_league_idea
+    }
+  }
+
+  option = {
+    name = zaf_bsm.10.b
+    ai_chance = { factor = 40 }
+    add_war_support = 0.05
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = zaf_bsm.11
+  title = zaf_bsm.11.t
+  desc = zaf_bsm.11.desc
+  picture = GFX_news_event_002
+  is_triggered_only = yes
+
+  option = {
+    name = zaf_bsm.11.a
+    add_political_power = 50
+  }
+}
+
+country_event = {
+  id = zaf_bsm.12
+  title = zaf_bsm.12.t
+  desc = zaf_bsm.12.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = zaf_bsm.12.a
+    ai_chance = {
+      factor = 30
+      modifier = {
+        factor = 3
+        OR = {
+          has_global_flag = GBR_absurd_commonwealth_invited
+          GBR = { has_government = stupidism }
+        }
+      }
+    }
+    set_politics = {
+      ruling_party = stupidism
+      elections_allowed = yes
+    }
+    add_popularity = {
+      ideology = stupidism
+      popularity = 0.25
+    }
+    promote_character = ZAF_cape_ostrich_council
+    add_ideas = ZAF_cw_ostrich_corgi_axis_idea
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = ZAF_cw_cape_commonwealth_ties
+      }
+    }
+  }
+
+  option = {
+    name = zaf_bsm.12.b
+    ai_chance = { factor = 70 }
+    add_ideas = ZAF_cw_ostrich_corgi_axis_idea
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = zaf_bsm.13
+  title = zaf_bsm.13.t
+  desc = zaf_bsm.13.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = zaf_bsm.13.a
+    ai_chance = {
+      factor = 25
+      modifier = {
+        factor = 3
+        GBR = {
+          OR = {
+            has_government = communism_ideology
+            has_government = anarchism
+          }
+        }
+      }
+    }
+    set_politics = {
+      ruling_party = communism_ideology
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = communism_ideology
+      popularity = 0.25
+    }
+    promote_character = SAF_moses_kotane
+    add_ideas = ZAF_cw_rand_miners_syndicate_idea
+  }
+
+  option = {
+    name = zaf_bsm.13.b
+    ai_chance = {
+      factor = 40
+      modifier = {
+        factor = 2
+        GBR = {
+          OR = {
+            has_government = technicalism
+            has_government = intellectualism
+          }
+        }
+      }
+    }
+    add_ideas = ZAF_cw_sasol_cyber_liquefaction_idea
+    add_tech_bonus = {
+      name = ZAF_cw_cyber_sasol_bonus
+      bonus = 0.75
+      uses = 1
+      category = synth_resources
+    }
+    add_tech_bonus = {
+      name = ZAF_cw_cyber_comp_bonus
+      bonus = 0.5
+      uses = 1
+      category = computing_tech
+    }
+  }
+
+  option = {
+    name = zaf_bsm.13.c
+    ai_chance = {
+      factor = 35
+      modifier = {
+        factor = 2
+        GBR = {
+          OR = {
+            has_government = fascism_ideology
+            has_government = rightneutrality
+          }
+        }
+      }
+    }
+    add_ideas = ZAF_cw_cape_anti_blackshirt_front_idea
+    add_war_support = 0.06
+  }
+}

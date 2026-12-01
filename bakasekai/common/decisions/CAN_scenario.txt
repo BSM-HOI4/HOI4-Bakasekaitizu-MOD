@@ -1,0 +1,140 @@
+CAN_cw_dominion_category = {
+
+  CAN_cw_dec_bcatp_exchange = {
+    icon = generic_air_support
+    allowed = { original_tag = CAN }
+    visible = {
+      original_tag = CAN
+      has_completed_focus = CAN_cw_air_training_plan
+    }
+    available = {
+      OR = {
+        date > 1937.1.1
+        has_war = yes
+      }
+    }
+    cost = 25
+    days_re_enable = 365
+    complete_effect = {
+      air_experience = 20
+      add_political_power = 15
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  CAN_cw_dec_yukon_mineral_survey = {
+    icon = generic_industry
+    allowed = { original_tag = CAN }
+    visible = {
+      original_tag = CAN
+      has_completed_focus = CAN_cw_yukon_and_shield_mining
+    }
+    available = {
+      owns_state = 471
+      controls_state = 471
+    }
+    cost = 35
+    days_re_enable = 540
+    complete_effect = {
+      471 = {
+        add_resource = {
+          type = tungsten
+          amount = 3
+        }
+        add_resource = {
+          type = steel
+          amount = 4
+        }
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  CAN_cw_dec_chalk_river_isotopes = {
+    icon = generic_research
+    allowed = { original_tag = CAN }
+    visible = {
+      original_tag = CAN
+      has_completed_focus = CAN_cw_chalk_river_nuclear
+    }
+    available = {
+      date > 1943.1.1
+    }
+    cost = 40
+    days_re_enable = 540
+    complete_effect = {
+      add_tech_bonus = {
+        name = CAN_cw_dec_nuclear_boost
+        bonus = 0.5
+        uses = 1
+        category = nuclear
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.02
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  CAN_cw_dec_arctic_radar_sweep = {
+    icon = generic_political_actions
+    allowed = { original_tag = CAN }
+    visible = {
+      original_tag = CAN
+      has_completed_focus = CAN_cw_north_pole_frontier_watch
+    }
+    available = {
+      country_exists = NPL
+    }
+    cost = 30
+    days_re_enable = 365
+    complete_effect = {
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 1
+      }
+      add_tech_bonus = {
+        name = CAN_cw_dec_radar_sweep
+        bonus = 0.5
+        uses = 1
+        category = radar_tech
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  CAN_cw_dec_commonwealth_supply_convoy = {
+    icon = generic_construction
+    allowed = { original_tag = CAN }
+    visible = {
+      original_tag = CAN
+      has_completed_focus = CAN_cw_london_ottawa_pact
+      country_exists = GBR
+    }
+    available = {
+      NOT = { has_war_with = GBR }
+    }
+    cost = 25
+    days_re_enable = 365
+    complete_effect = {
+      GBR = {
+        add_equipment_to_stockpile = {
+          type = infantry_equipment_1
+          amount = 500
+          producer = CAN
+        }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = CAN_cw_commonwealth_solidarity
+      }
+    }
+    ai_will_do = { factor = 2 }
+  }
+}

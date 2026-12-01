@@ -1,0 +1,269 @@
+add_namespace = pos_bsm
+
+country_event = {
+  id = pos_bsm.1
+  title = pos_bsm.1.t
+  desc = pos_bsm.1.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = pos_bsm.1.a
+    add_political_power = 30
+  }
+}
+
+country_event = {
+  id = pos_bsm.2
+  title = pos_bsm.2.t
+  desc = pos_bsm.2.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = pos_bsm.2.a
+    add_stability = 0.04
+    add_equipment_to_stockpile = {
+      type = convoy_1
+      amount = 15
+    }
+  }
+}
+
+country_event = {
+  id = pos_bsm.3
+  title = pos_bsm.3.t
+  desc = pos_bsm.3.desc
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = pos_bsm.3.a
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 1
+    }
+    add_political_power = 35
+  }
+}
+
+country_event = {
+  id = pos_bsm.4
+  title = pos_bsm.4.t
+  desc = pos_bsm.4.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = pos_bsm.4.a
+    ai_chance = { factor = 80 }
+    add_political_power = 40
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.02
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+
+  option = {
+    name = pos_bsm.4.b
+    ai_chance = { factor = 20 }
+    add_stability = 0.03
+    add_command_power = 20
+  }
+}
+
+country_event = {
+  id = pos_bsm.5
+  title = pos_bsm.5.t
+  desc = pos_bsm.5.desc
+  picture = GFX_report_event_generic_army
+  is_triggered_only = yes
+
+  option = {
+    name = pos_bsm.5.a
+    ai_chance = { factor = 75 }
+    add_war_support = 0.05
+    army_experience = 20
+    country_event = {
+      id = pos_bsm.6
+      days = 10
+    }
+  }
+
+  option = {
+    name = pos_bsm.5.b
+    ai_chance = { factor = 25 }
+    add_political_power = 50
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = pos_bsm.6
+  title = pos_bsm.6.t
+  desc = pos_bsm.6.desc
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+
+  option = {
+    name = pos_bsm.6.a
+    add_stability = 0.05
+    add_political_power = 60
+  }
+}
+
+country_event = {
+  id = pos_bsm.7
+  title = pos_bsm.7.t
+  desc = pos_bsm.7.desc
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = pos_bsm.7.a
+    add_offsite_building = {
+      type = industrial_complex
+      level = 1
+    }
+    add_political_power = 40
+  }
+}
+
+country_event = {
+  id = pos_bsm.8
+  title = pos_bsm.8.t
+  desc = pos_bsm.8.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = pos_bsm.8.a
+    add_stability = 0.05
+    add_political_power = 75
+  }
+}
+
+country_event = {
+  id = pos_bsm.9
+  title = pos_bsm.9.t
+  desc = pos_bsm.9.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = pos_bsm.9.a
+    ai_chance = { factor = 65 }
+    add_ideas = POS_cw_inflated_nobility_market
+    add_political_power = 50
+    add_to_variable = {
+      var = POS_sovereignty
+      value = 15
+    }
+  }
+
+  option = {
+    name = pos_bsm.9.b
+    ai_chance = { factor = 35 }
+    add_ideas = POS_cw_exiled_peerage_asylum
+    add_manpower = 1500
+    add_stability = 0.05
+    if = {
+      limit = {
+        country_exists = CAN
+        NOT = { has_war_with = CAN }
+      }
+      add_opinion_modifier = {
+        target = CAN
+        modifier = POS_cw_micronation_solidarity
+      }
+    }
+  }
+}
+
+country_event = {
+  id = pos_bsm.10
+  title = pos_bsm.10.t
+  desc = pos_bsm.10.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = pos_bsm.10.a
+    ai_chance = {
+      factor = 50
+      modifier = {
+        factor = 2.5
+        OR = {
+          has_global_flag = GBR_museum_hoarding_active
+          GBR = { has_government = technicalism }
+          has_country_flag = POS_AI_PARADISE_VISION
+        }
+      }
+    }
+    add_ideas = POS_cw_turing_havenco_data_pact
+    add_popularity = {
+      ideology = technicalism
+      popularity = 0.12
+    }
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = POS_cw_estuary_recognition
+      }
+      GBR = {
+        add_opinion_modifier = {
+          target = POS
+          modifier = POS_cw_estuary_recognition
+        }
+      }
+    }
+  }
+
+  option = {
+    name = pos_bsm.10.b
+    ai_chance = {
+      factor = 35
+      modifier = {
+        factor = 2.5
+        OR = {
+          has_global_flag = GBR_absurd_commonwealth_invited
+          GBR = { has_government = stupidism }
+        }
+      }
+    }
+    add_ideas = POS_cw_roughs_tower_absurd_summit
+    add_popularity = {
+      ideology = stupidism
+      popularity = 0.10
+    }
+    add_political_power = 75
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.03
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+
+  option = {
+    name = pos_bsm.10.c
+    ai_chance = { factor = 15 }
+    add_offsite_building = {
+      type = industrial_complex
+      level = 1
+    }
+    add_stability = 0.05
+  }
+}

@@ -1,0 +1,73 @@
+JEY_channel_partnership = {
+  allowed = {
+    original_tag = JEY
+  }
+  enable = {
+    country_exists = GBR
+    NOT = { has_war_with = GBR }
+  }
+  abort = {
+    has_war_with = GBR
+  }
+  ai_strategy = {
+    type = befriend
+    id = "GBR"
+    value = 40
+  }
+  ai_strategy = {
+    type = befriend
+    id = "GGY"
+    value = 50
+  }
+  ai_strategy = {
+    type = befriend
+    id = "LON"
+    value = 30
+  }
+}
+
+JEY_defend_st_helier = {
+  allowed = {
+    original_tag = JEY
+  }
+  enable = {
+    OR = {
+      has_global_flag = bsm_fe_crisis_active
+      has_global_flag = bsm_fe_first_awakened
+      has_war = yes
+      date > 1945.1.1
+    }
+  }
+  abort = {
+    is_subject = yes
+    has_war = no
+    NOT = { has_global_flag = bsm_fe_crisis_active }
+    NOT = { has_global_flag = bsm_fe_first_awakened }
+  }
+  ai_strategy = {
+    type = garrison
+    value = 40
+  }
+  ai_strategy = {
+    type = protect
+    id = "GBR"
+    value = 30
+  }
+}
+
+JEY_bailiwick_force_posture = {
+  allowed = { original_tag = JEY }
+  enable = {
+    original_tag = JEY
+  }
+  abort = { always = no }
+
+  ai_strategy = { type = role_ratio id = armor value = -100 }
+  ai_strategy = { type = role_ratio id = garrison value = 55 }
+  ai_strategy = { type = role_ratio id = infantry value = 45 }
+  ai_strategy = { type = unit_ratio id = screen_ship value = 40 }
+  ai_strategy = { type = unit_ratio id = fighter value = 40 }
+  ai_strategy = { type = unit_ratio id = convoy value = 20 }
+  ai_strategy = { type = area_priority id = english_channel_canal value = 120 }
+  ai_strategy = { type = area_priority id = UK value = 90 }
+}

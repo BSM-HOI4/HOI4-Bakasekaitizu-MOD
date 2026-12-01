@@ -1,0 +1,765 @@
+focus_tree = {
+  id = JEY_commonwealth_focus
+  country = {
+    factor = 0
+    modifier = {
+      add = 20
+      tag = JEY
+    }
+  }
+  default = no
+  continuous_focus_position = { x = 50 y = 1200 }
+
+  # ============================================================
+  # 政治路線 (x=2..10, y=0..3)
+  # ============================================================
+
+  focus = {
+    id = JEY_cw_states_assembly
+    icon = GFX_BSM_cw_jey_charter
+    x = 5
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_political_power = 75
+      add_stability = 0.05
+      country_event = {
+        id = jey_bsm.1
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_crown_bailiwick_statute
+    icon = GFX_focus_generic_monarchy_1
+    x = 2
+    y = 1
+    cost = 5
+    prerequisite = { focus = JEY_cw_states_assembly }
+    mutually_exclusive = { focus = JEY_cw_bailiff_coutanche_reform }
+    mutually_exclusive = { focus = JEY_cw_norman_custom_senate }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_ideas = JEY_cw_crown_bailiwick_spirit
+      add_popularity = {
+        ideology = constitutional_monarchy
+        popularity = 0.15
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_bailiff_coutanche_reform
+    icon = GFX_goal_generic_democracy
+    x = 4
+    y = 1
+    cost = 5
+    prerequisite = { focus = JEY_cw_states_assembly }
+    mutually_exclusive = { focus = JEY_cw_crown_bailiwick_statute }
+    mutually_exclusive = { focus = JEY_cw_norman_custom_senate }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      set_politics = {
+        ruling_party = democratic_ideology
+        elections_allowed = yes
+      }
+      add_popularity = {
+        ideology = democratic_ideology
+        popularity = 0.25
+      }
+      promote_character = {
+        character = JEY_alexander_coutanche
+        ideology = liberalism
+      }
+      add_ideas = JEY_cw_channel_civic_charter
+    }
+  }
+
+  focus = {
+    id = JEY_cw_norman_custom_senate
+    icon = GFX_goal_constitution
+    x = 6
+    y = 1
+    cost = 5
+    prerequisite = { focus = JEY_cw_states_assembly }
+    mutually_exclusive = { focus = JEY_cw_crown_bailiwick_statute }
+    mutually_exclusive = { focus = JEY_cw_bailiff_coutanche_reform }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      set_politics = {
+        ruling_party = neutrality_ideology
+        elections_allowed = no
+      }
+      add_popularity = {
+        ideology = neutrality_ideology
+        popularity = 0.25
+      }
+      promote_character = {
+        character = JEY_alexander_coutanche
+        ideology = oligarchism
+      }
+      add_ideas = JEY_cw_norman_custom_charter
+    }
+  }
+
+  focus = {
+    id = JEY_cw_norman_heritage_schools
+    icon = GFX_goal_generic_education
+    x = 3
+    y = 2
+    cost = 8
+    prerequisite = {
+      focus = JEY_cw_crown_bailiwick_statute
+      focus = JEY_cw_bailiff_coutanche_reform
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = JEY_cw_edu_electronics
+        bonus = 0.75
+        uses = 1
+        category = electronics
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_states_fiscal_autonomy
+    icon = GFX_goal_generic_economics_reform
+    x = 5
+    y = 2
+    cost = 8
+    prerequisite = {
+      focus = JEY_cw_bailiff_coutanche_reform
+      focus = JEY_cw_norman_custom_senate
+    }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_political_power = 90
+      add_stability = 0.05
+    }
+  }
+
+  focus = {
+    id = JEY_cw_1948_constitutions_horizon
+    icon = GFX_focus_research2
+    x = 4
+    y = 3
+    cost = 10
+    prerequisite = {
+      focus = JEY_cw_norman_heritage_schools
+      focus = JEY_cw_states_fiscal_autonomy
+    }
+    available = {
+      OR = {
+        date > 1945.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_research_slot = 1
+      add_ideas = JEY_cw_1956_bailiwick_stability
+      country_event = {
+        id = jey_bsm.2
+        hours = 12
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_tax_haven_audit_defiance
+    icon = GFX_goal_generic_gold
+    x = 6
+    y = 3
+    cost = 7
+    prerequisite = {
+      focus = JEY_cw_norman_heritage_schools
+      focus = JEY_cw_states_fiscal_autonomy
+    }
+    available = {
+      OR = {
+        has_global_flag = GBR_crown_exiled_to_canada
+        has_global_flag = GBR_absurd_commonwealth_invited
+        has_global_flag = GBR_museum_hoarding_active
+        GBR = {
+          OR = {
+            has_government = communism_ideology
+            has_government = anarchism
+            has_government = fascism_ideology
+            has_government = rightneutrality
+            has_government = technicalism
+            has_government = stupidism
+            has_country_flag = GBR_path_union_of_britain
+            has_country_flag = GBR_path_peoples_britannia
+            has_country_flag = GBR_path_blackshirts
+            has_country_flag = GBR_path_kings_party
+            has_country_flag = GBR_path_turing_technocracy
+            has_country_flag = GBR_path_perfidious_albion
+          }
+        }
+        date > 1938.6.1
+        NOT = { country_exists = GBR }
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+    ai_will_do = {
+      factor = 7
+      modifier = {
+        factor = 2.0
+        OR = {
+          has_global_flag = GBR_crown_exiled_to_canada
+          has_global_flag = GBR_absurd_commonwealth_invited
+          GBR = {
+            OR = {
+              has_government = communism_ideology
+              has_government = anarchism
+              has_government = technicalism
+              has_government = stupidism
+            }
+          }
+        }
+      }
+    }
+    completion_reward = {
+      add_political_power = 70
+      add_offsite_building = {
+        type = industrial_complex
+        level = 1
+      }
+      country_event = {
+        id = jey_bsm.9
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 経済路線 (x=13..17, y=0..3)
+  # ============================================================
+
+  focus = {
+    id = JEY_cw_jersey_royal_cattle_exports
+    icon = GFX_goal_generic_agriculture
+    x = 18
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = JEY_cw_island_export_surplus
+      if = {
+        limit = {
+          owns_state = 1100
+          controls_state = 1100
+        }
+        1100 = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        random_owned_controlled_state = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_st_helier_deep_berth
+    icon = GFX_focus_generic_shipbuilding
+    x = 17
+    y = 1
+    cost = 8
+    prerequisite = { focus = JEY_cw_jersey_royal_cattle_exports }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_equipment_to_stockpile = {
+        type = convoy_1
+        amount = 25
+      }
+      if = {
+        limit = {
+          owns_state = 1100
+          controls_state = 1100
+        }
+        1100 = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = dockyard
+            level = 1
+            instant_build = yes
+          }
+          add_building_construction = {
+            type = naval_base
+            level = 2
+            province = 15287
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        random_owned_controlled_state = {
+          limit = { is_coastal = yes }
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = dockyard
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_shiga_offshore_trust
+    icon = GFX_BSM_cw_jey_offshore_trust
+    x = 19
+    y = 1
+    cost = 8
+    prerequisite = { focus = JEY_cw_jersey_royal_cattle_exports }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_political_power = 50
+      add_offsite_building = {
+        type = industrial_complex
+        level = 1
+      }
+      add_tech_bonus = {
+        name = JEY_cw_trust_ind
+        bonus = 0.75
+        uses = 1
+        category = industry
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_st_aubin_power_station
+    icon = GFX_goal_power_plant
+    x = 18
+    y = 2
+    cost = 8
+    prerequisite = { focus = JEY_cw_st_helier_deep_berth }
+    prerequisite = { focus = JEY_cw_shiga_offshore_trust }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = JEY_cw_comp_tech
+        bonus = 0.75
+        uses = 1
+        category = computing_tech
+      }
+      if = {
+        limit = {
+          owns_state = 1100
+          controls_state = 1100
+        }
+        1100 = {
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_channel_entrepot_exchange
+    icon = GFX_goal_stock_exchange
+    x = 18
+    y = 3
+    cost = 10
+    prerequisite = { focus = JEY_cw_st_aubin_power_station }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_research_slot = 1
+      if = {
+        limit = {
+          owns_state = 1100
+          controls_state = 1100
+        }
+        1100 = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+          add_building_construction = {
+            type = dockyard
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        random_owned_controlled_state = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  # ============================================================
+  # 軍事路線 (x=20..26, y=0..3)
+  # ============================================================
+
+  focus = {
+    id = JEY_cw_royal_jersey_militia
+    icon = GFX_goal_generic_army_elite
+    x = 25
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      army_experience = 15
+      navy_experience = 15
+      air_experience = 15
+      add_manpower = 15000
+      if = {
+        limit = {
+          owns_state = 1100
+          controls_state = 1100
+        }
+        1100 = {
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = arms_factory
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_granite_cliff_bunkers
+    icon = GFX_BSM_cw_jey_granite_bastion
+    x = 23
+    y = 1
+    cost = 8
+    prerequisite = { focus = JEY_cw_royal_jersey_militia }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      army_experience = 25
+      add_doctrine_cost_reduction = {
+        name = JEY_cw_land_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = land_doctrine
+      }
+      add_tech_bonus = {
+        name = JEY_cw_inf_tech
+        bonus = 0.75
+        uses = 1
+        category = infantry_weapons
+      }
+      if = {
+        limit = {
+          owns_state = 1100
+          controls_state = 1100
+        }
+        1100 = {
+          add_building_construction = {
+            type = coastal_bunker
+            level = 2
+            province = 15287
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_st_helier_patrol_flotilla
+    icon = GFX_goal_coastal_navy
+    x = 25
+    y = 1
+    cost = 8
+    prerequisite = { focus = JEY_cw_royal_jersey_militia }
+    search_filters = { FOCUS_FILTER_NAVY_XP }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      navy_experience = 30
+      add_doctrine_cost_reduction = {
+        name = JEY_cw_naval_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = naval_doctrine
+      }
+      add_tech_bonus = {
+        name = JEY_cw_dd_tech
+        bonus = 0.75
+        uses = 1
+        category = dd_tech
+      }
+      country_event = {
+        id = jey_bsm.4
+        hours = 12
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_st_peter_aerodrome
+    icon = GFX_goal_generic_air_fighter2_new
+    x = 27
+    y = 1
+    cost = 8
+    prerequisite = { focus = JEY_cw_royal_jersey_militia }
+    search_filters = { FOCUS_FILTER_AIR_XP }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      air_experience = 25
+      add_doctrine_cost_reduction = {
+        name = JEY_cw_air_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = air_doctrine
+      }
+      add_tech_bonus = {
+        name = JEY_cw_fighter_tech
+        bonus = 0.75
+        uses = 1
+        category = light_fighter
+      }
+      if = {
+        limit = {
+          owns_state = 1100
+          controls_state = 1100
+        }
+        1100 = {
+          add_building_construction = {
+            type = air_base
+            level = 2
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_channel_radar_watch
+    icon = GFX_goal_fortify_city_AA
+    x = 25
+    y = 2
+    cost = 8
+    prerequisite = { focus = JEY_cw_st_helier_patrol_flotilla }
+    prerequisite = {
+      focus = JEY_cw_granite_cliff_bunkers
+      focus = JEY_cw_st_peter_aerodrome
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = JEY_cw_radar_tech_bonus
+        bonus = 0.75
+        uses = 1
+        category = radar_tech
+      }
+      if = {
+        limit = {
+          owns_state = 1100
+          controls_state = 1100
+        }
+        1100 = {
+          add_building_construction = {
+            type = radar_station
+            level = 1
+            instant_build = yes
+          }
+          add_building_construction = {
+            type = anti_air_building
+            level = 2
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_channel_guardian_command
+    icon = GFX_goal_generic_city_chain_forts
+    x = 25
+    y = 3
+    cost = 8
+    prerequisite = { focus = JEY_cw_channel_radar_watch }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      navy_experience = 20
+      army_experience = 20
+      add_ideas = JEY_cw_channel_fortress_doctrine
+    }
+  }
+
+  # ============================================================
+  # 外交・没落帝国監視路線 (x=29..33, y=0..2)
+  # ============================================================
+
+  focus = {
+    id = JEY_cw_twin_bailiwick_council
+    icon = GFX_goal_tfv_strengthen_commonwealth_ties
+    x = 12
+    y = 1
+    cost = 5
+    prerequisite = { focus = JEY_cw_states_assembly }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_political_power = 50
+      country_event = {
+        id = jey_bsm.5
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_guernsey_customs_union
+    icon = GFX_BSM_cw_pact_jey_ggy
+    x = 11
+    y = 2
+    cost = 8
+    prerequisite = { focus = JEY_cw_twin_bailiwick_council }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_political_power = 40
+      if = {
+        limit = {
+          country_exists = GGY
+          NOT = { has_war_with = GGY }
+        }
+        GGY = {
+          country_event = {
+            id = jey_bsm.6
+            hours = 12
+          }
+        }
+      }
+      else = {
+        add_equipment_to_stockpile = {
+          type = convoy_1
+          amount = 15
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_london_city_clearing_link
+    icon = GFX_goal_generic_banking
+    x = 13
+    y = 2
+    cost = 8
+    prerequisite = { focus = JEY_cw_twin_bailiwick_council }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_political_power = 50
+      if = {
+        limit = {
+          country_exists = LON
+          NOT = { has_war_with = LON }
+        }
+        add_opinion_modifier = {
+          target = LON
+          modifier = JEY_london_clearing_compact
+        }
+        LON = {
+          add_opinion_modifier = {
+            target = JEY
+            modifier = JEY_london_clearing_compact
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = GBR
+          NOT = { has_war_with = GBR }
+        }
+        add_opinion_modifier = {
+          target = GBR
+          modifier = JEY_london_clearing_compact
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = JEY_cw_channel_rift_watch
+    icon = GFX_BSM_cw_jey_anomaly
+    x = 12
+    y = 3
+    cost = 8
+    prerequisite = {
+      focus = JEY_cw_guernsey_customs_union
+      focus = JEY_cw_london_city_clearing_link
+    }
+    available = {
+      OR = {
+        has_global_flag = bsm_fe_crisis_active
+        date > 1945.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = JEY_cw_channel_rift_sentinel
+      country_event = {
+        id = jey_bsm.7
+        hours = 12
+      }
+    }
+  }
+}

@@ -45,25 +45,34 @@ ucs_add_Unified_Currency_month = {
 			}
 		}
 
-		set_temp_variable = { temp_state_sum = 0 }
-		for_each_scope_loop = {
-			array = owned_controlled_states
-			# SUM{ 人口(m) × (インフラ×1.25 + 飛行場×1.1 + 港湾×0.8) }
-			set_temp_variable = {
-				var = temp_state
-				value = {
-					value = state_population_k
-					divide = 1000
-					multiply = {
-						value = infrastructure_level
-						multiply = 1.25
-						add = { value = building_level@air_base  multiply = 1.1 }
-						add = { value = building_level@naval_base  multiply = 0.8 }
-						max = 1.0
+		if = {
+			limit = {
+				check_variable = { t_bsm_reuse_gdp_state_sum = 1 }
+				has_variable = bsm_gdp_state_sum
+			}
+			set_temp_variable = { temp_state_sum = bsm_gdp_state_sum }
+		}
+		else = {
+			set_temp_variable = { temp_state_sum = 0 }
+			for_each_scope_loop = {
+				array = owned_controlled_states
+				# SUM{ 人口(m) × (インフラ×1.25 + 飛行場×1.1 + 港湾×0.8) }
+				set_temp_variable = {
+					var = temp_state
+					value = {
+						value = state_population_k
+						divide = 1000
+						multiply = {
+							value = infrastructure_level
+							multiply = 1.25
+							add = { value = building_level@air_base  multiply = 1.1 }
+							add = { value = building_level@naval_base  multiply = 0.8 }
+							max = 1.0
+						}
 					}
 				}
+				add_to_temp_variable = { PREV.temp_state_sum = temp_state }
 			}
-			add_to_temp_variable = { PREV.temp_state_sum = temp_state }
 		}
 		set_temp_variable = {
 			var = temp_add_amount
@@ -71,7 +80,7 @@ ucs_add_Unified_Currency_month = {
 				value = temp_add_amount
 				multiply = temp_state_sum
 				subtract = {
-					value = num_owned_controlled_states^num
+					value = owned_controlled_states^num
 					multiply = deployed_army_manpower_k
 					divide = 1000
 				}
@@ -109,11 +118,11 @@ ucs_add_Unified_Currency_month = {
 
 		# 経済同盟ボーナス（1陣営+10%、上限+30%）
 		if = {
-			limit = { check_variable = { economic_alliance_count > 0 } }
+			limit = { check_variable = { bsm_ea_joined_spheres^num > 0 } }
 			set_temp_variable = {
 				var = temp_alliance_bonus
 				value = {
-					value = economic_alliance_count
+					value = bsm_ea_joined_spheres^num
 					multiply = 0.10
 					clamp = { min = 0 max = 0.30 }
 				}
@@ -184,7 +193,7 @@ ucs_add_Unified_Currency_month = {
 		add_to_variable = { Unified_Currency = temp_add_amount } #追加
 		clamp_variable = { var = Unified_Currency max = 100000 min = -100000 }
 		# log = "[?THIS.GetName]:通貨追加([?multiply_value|0]ヶ月分):[?temp_add_amount]"
-		log = "・[?THIS.GetName],[?temp_add_amount],[?temp_state_sum],[?num_of_factories],[?num_owned_controlled_states^num]"
+		# log = "・[?THIS.GetName],[?temp_add_amount],[?temp_state_sum],[?num_of_factories],[?num_owned_controlled_states^num]"
 
 	}
 	else = { log = "wow... No temp variable !!" }
@@ -196,7 +205,7 @@ ucs_add_Unified_Currency = {
 		limit = { has_variable = add_value }
 		custom_effect_tooltip = tt_ucs_add_Unified_Currency
 		add_to_variable = { Unified_Currency = add_value } #追加
-		clamp_variable = { var = Unified_Currency max = 10000 min = -10000 }
+		clamp_variable = { var = Unified_Currency max = 100000 min = -100000 }
 	}
 	else = { log = "wow... No temp variable !!" }
 }
@@ -375,7 +384,7 @@ ucs_accumulate_alliance_power = {
 			array = global.bsm_ea_member_list_@var:t_token
 			value = v_mem
 			var:v_mem = {
-				add_to_variable = { PREV.temp_power = num_of_factories }
+				add_to_temp_variable = { PREV.temp_power = num_of_factories }
 			}
 		}
 	}

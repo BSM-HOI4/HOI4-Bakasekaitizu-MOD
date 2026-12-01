@@ -19,6 +19,9 @@ bsm_ea_init_goal_system = {
 		add_to_array = { global.bsm_ea_goal_master_list = token:bsm_ea_goal_04_market }
 		add_to_array = { global.bsm_ea_goal_master_list = token:bsm_ea_goal_05_union }
 		add_to_array = { global.bsm_ea_goal_master_list = token:bsm_ea_goal_06_tech_sharing }
+		add_to_array = { global.bsm_ea_goal_master_list = token:bsm_ea_goal_07_resource_security }
+		add_to_array = { global.bsm_ea_goal_master_list = token:bsm_ea_goal_08_strategic_stockpile }
+		add_to_array = { global.bsm_ea_goal_master_list = token:bsm_ea_goal_09_energy_settlement }
 	}
 }
 
@@ -348,13 +351,20 @@ bsm_ea_set_goal_or_vote = {
 	if = {
 		limit = {
 			has_variable = bsm_ea_selected_token
-			check_variable = { bsm_ea_is_selected_leader = 1 }
 			check_variable = { global.bsm_ea_member_list_@var:bsm_ea_selected_token^num > 0 }
+			OR = {
+				check_variable = { bsm_ea_is_selected_leader = 1 }
+				AND = {
+					check_variable = { bsm_ea_selected_governance_mode = 2 }
+					is_in_array = { bsm_ea_joined_spheres = var:bsm_ea_selected_token }
+				}
+			}
 		}
 		set_temp_variable = { t_leader = global.bsm_ea_member_list_@var:bsm_ea_selected_token^0 }
 		# 保存して子スコープに渡す
 		set_temp_variable = { t_sel_token = var:bsm_ea_selected_token }
 		set_temp_variable = { t_goal_token = var:bsm_ea_goal_token }
+		set_temp_variable = { t_started_vote = 0 }
 
 		var:t_leader = {
 			if = {
@@ -365,7 +375,10 @@ bsm_ea_set_goal_or_vote = {
 					}
 				}
 				if = {
-					limit = { check_variable = { bsm_ea_governance_mode = 1 } }
+					limit = {
+						check_variable = { bsm_ea_governance_mode = 1 }
+						PREV = { check_variable = { bsm_ea_is_selected_leader = 1 } }
+					}
 					# 盟主独裁 → 即時追加
 					set_temp_variable = { bsm_ea_token = PREV.t_sel_token }
 					set_temp_variable = { bsm_ea_goal_token = PREV.t_goal_token }
@@ -373,12 +386,18 @@ bsm_ea_set_goal_or_vote = {
 				}
 				else_if = {
 					limit = { check_variable = { bsm_ea_governance_mode = 2 } }
-					# 民主制 → 投票開始
+					# 民主制 → 投票開始（盟主・平加盟国ともに発議可能）
 					set_temp_variable = { bsm_ea_token = PREV.t_sel_token }
 					set_temp_variable = { bsm_ea_goal_token = PREV.t_goal_token }
 					bsm_ea_start_goal_vote = yes
+					set_temp_variable = { PREV.t_started_vote = 1 }
 				}
 			}
+		}
+
+		if = {
+			limit = { check_variable = { t_started_vote = 1 } }
+			bsm_ea_vote_yes = yes
 		}
 	}
 }
@@ -415,16 +434,31 @@ bsm_ea_start_goal_vote = {
 			set_variable = { bsm_ea_vote_abstain = PREV.t_member_count }
 		}
 
-		# AI投票（盟主以外）
+		# AI投票（盟主＋加盟国）
 		set_temp_variable = { t_leader_ref = global.bsm_ea_member_list_@var:bsm_ea_token^0 }
 		var:t_leader_ref = { save_event_target_as = bsm_ea_vote_leader }
 		for_each_loop = {
 			array = global.bsm_ea_member_list_@var:bsm_ea_token
 			value = v_member
 			index = v_idx
-			# index 0 は盟主なのでスキップ
 			if = {
-				limit = { check_variable = { v_idx > 0 } }
+				limit = { check_variable = { v_idx = 0 } }
+				var:v_member = {
+					if = {
+						limit = {
+							is_ai = yes
+							OR = {
+								NOT = { has_variable = bsm_ea_integration_score }
+								check_variable = { bsm_ea_integration_score > 40 }
+							}
+						}
+						set_variable = { bsm_ea_vote_choice = 1 }
+						add_to_variable = { bsm_ea_vote_yes = 1 }
+						subtract_from_variable = { bsm_ea_vote_abstain = 1 }
+					}
+				}
+			}
+			else = {
 				var:v_member = {
 					if = {
 						limit = { is_ai = yes }
@@ -631,6 +665,20 @@ bsm_ea_refresh_selection_data = {
 	set_variable = { bsm_ea_gui_vote_yes = 0 }
 	set_variable = { bsm_ea_gui_vote_no = 0 }
 	set_variable = { bsm_ea_gui_vote_abstain = 0 }
+	set_variable = { bsm_ea_gui_vote_goal_token = 0 }
+
+	# 指標表示用初期化
+	set_variable = { bsm_ea_gui_integration_score = 50 }
+	set_variable = { bsm_ea_gui_reserve_uc = 0 }
+	set_variable = { bsm_ea_gui_crisis_pressure = 0 }
+	set_variable = { bsm_ea_gui_resource_score = 0 }
+	set_variable = { bsm_ea_gui_member_count = 0 }
+	set_variable = { bsm_ea_gui_high_trust_count = 0 }
+	set_variable = { bsm_ea_gui_leader_influence = 0 }
+	set_variable = { bsm_ea_gui_can_claim_leader = 0 }
+
+	# プレイヤー自身の信頼度を最新化
+	bsm_ea_calculate_trust = yes
 
 	# 全体方針 / 外交担当 の表示用初期化
 	set_variable = { bsm_ea_selected_policy = 0 }
@@ -641,6 +689,8 @@ bsm_ea_refresh_selection_data = {
 			has_variable = bsm_ea_selected_token
 			check_variable = { global.bsm_ea_member_list_@var:bsm_ea_selected_token^num > 0 }
 		}
+
+		set_variable = { bsm_ea_gui_member_count = global.bsm_ea_member_list_@var:bsm_ea_selected_token^num }
 
 		# 全体方針 (0=互恵, 1=搾取)
 		if = {
@@ -660,6 +710,30 @@ bsm_ea_refresh_selection_data = {
 			save_global_event_target_as = bsm_ea_leader_country
 			set_variable = { PREV.bsm_ea_selected_maturity = bsm_ea_maturity }
 			set_variable = { PREV.bsm_ea_selected_governance_mode = bsm_ea_governance_mode }
+			if = {
+				limit = { has_variable = bsm_ea_influence }
+				set_variable = { PREV.bsm_ea_gui_leader_influence = bsm_ea_influence }
+			}
+			if = {
+				limit = { has_variable = bsm_ea_integration_score }
+				set_variable = { PREV.bsm_ea_gui_integration_score = bsm_ea_integration_score }
+			}
+			if = {
+				limit = { has_variable = bsm_ea_reserve_uc }
+				set_variable = { PREV.bsm_ea_gui_reserve_uc = bsm_ea_reserve_uc }
+			}
+			if = {
+				limit = { has_variable = bsm_ea_crisis_pressure }
+				set_variable = { PREV.bsm_ea_gui_crisis_pressure = bsm_ea_crisis_pressure }
+			}
+			if = {
+				limit = { has_variable = bsm_ea_resource_security_score }
+				set_variable = { PREV.bsm_ea_gui_resource_score = bsm_ea_resource_security_score }
+			}
+			if = {
+				limit = { has_variable = bsm_ea_high_trust_count }
+				set_variable = { PREV.bsm_ea_gui_high_trust_count = bsm_ea_high_trust_count }
+			}
 			if = {
 				limit = { tag = ROOT }
 				set_variable = { PREV.bsm_ea_is_selected_leader = 1 }
@@ -684,6 +758,24 @@ bsm_ea_refresh_selection_data = {
 				set_variable = { PREV.bsm_ea_gui_vote_yes = bsm_ea_vote_yes }
 				set_variable = { PREV.bsm_ea_gui_vote_no = bsm_ea_vote_no }
 				set_variable = { PREV.bsm_ea_gui_vote_abstain = bsm_ea_vote_abstain }
+				set_variable = { PREV.bsm_ea_gui_vote_goal_token = bsm_ea_vote_goal_token }
+			}
+		}
+
+		# 盟主交代要求の可否判定（非盟主 かつ 自国影響力 > 盟主影響力 × 1.25）
+		if = {
+			limit = {
+				NOT = { has_variable = bsm_ea_is_leader }
+				check_variable = { bsm_ea_is_selected_leader = 0 }
+				is_in_array = { bsm_ea_joined_spheres = var:bsm_ea_selected_token }
+				has_variable = bsm_ea_influence
+				check_variable = { bsm_ea_influence > 10 }
+			}
+			set_temp_variable = { t_claim_req = bsm_ea_gui_leader_influence }
+			multiply_temp_variable = { t_claim_req = 1.25 }
+			if = {
+				limit = { check_variable = { bsm_ea_influence > t_claim_req } }
+				set_variable = { bsm_ea_gui_can_claim_leader = 1 }
 			}
 		}
 
@@ -761,6 +853,8 @@ bsm_ea_init_member_cooldowns = {
 	set_variable = { bsm_ea_cd_debt_relief = 0 }
 	set_variable = { bsm_ea_cd_infra = 0 }
 	set_variable = { bsm_ea_cd_tech = 0 }
+	set_variable = { bsm_ea_cd_reserve = 0 }
+	set_variable = { bsm_ea_cd_tariff = 0 }
 }
 
 # ------------------------------------------
@@ -796,5 +890,15 @@ bsm_ea_update_cooldowns = {
 		limit = { check_variable = { bsm_ea_cd_tech > 0 } }
 		subtract_from_variable = { bsm_ea_cd_tech = 30 }
 		if = { limit = { check_variable = { bsm_ea_cd_tech < 0 } } set_variable = { bsm_ea_cd_tech = 0 } }
+	}
+	if = {
+		limit = { check_variable = { bsm_ea_cd_reserve > 0 } }
+		subtract_from_variable = { bsm_ea_cd_reserve = 30 }
+		if = { limit = { check_variable = { bsm_ea_cd_reserve < 0 } } set_variable = { bsm_ea_cd_reserve = 0 } }
+	}
+	if = {
+		limit = { check_variable = { bsm_ea_cd_tariff > 0 } }
+		subtract_from_variable = { bsm_ea_cd_tariff = 30 }
+		if = { limit = { check_variable = { bsm_ea_cd_tariff < 0 } } set_variable = { bsm_ea_cd_tariff = 0 } }
 	}
 }

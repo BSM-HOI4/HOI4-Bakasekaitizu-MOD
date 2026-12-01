@@ -1,0 +1,90 @@
+IND_watch_gandara = {
+  allowed = { original_tag = IND }
+  enable = {
+    country_exists = MON
+    has_completed_focus = IND_cw_himalayan_gandara_watch
+  }
+  abort = {
+    NOT = { country_exists = MON }
+  }
+  ai_strategy = {
+    type = antagonize
+    id = MON
+    value = 45
+  }
+}
+
+IND_subcontinent_force_doctrine = {
+  allowed = { original_tag = IND }
+  enable = {
+    original_tag = IND
+  }
+  abort = { always = no }
+
+  ai_strategy = { type = role_ratio id = infantry value = 80 }
+  ai_strategy = { type = role_ratio id = garrison value = 12 }
+  ai_strategy = { type = role_ratio id = armor value = 8 }
+  ai_strategy = { type = unit_ratio id = screen_ship value = 35 }
+  ai_strategy = { type = unit_ratio id = fighter value = 45 }
+  ai_strategy = { type = unit_ratio id = cas value = 20 }
+  ai_strategy = { type = unit_ratio id = convoy value = 20 }
+  ai_strategy = { type = area_priority id = asia value = 110 }
+  ai_strategy = { type = area_priority id = burma value = 90 }
+}
+
+IND_manekshaw_armor_upgrade = {
+  allowed = { original_tag = IND }
+  enable = {
+    original_tag = IND
+    has_completed_focus = IND_cw_manekshaw_army_reform
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = role_ratio id = armor value = 10 }
+}
+
+IND_mountain_corps_posture = {
+  allowed = { original_tag = IND }
+  enable = {
+    original_tag = IND
+    has_tech = tech_mountaineers
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = role_ratio id = mountaineers value = 18 }
+}
+
+IND_commonwealth_asian_ties = {
+  allowed = { original_tag = IND }
+  enable = {
+    original_tag = IND
+    country_exists = GBR
+    NOT = { has_war_with = GBR }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = befriend id = "GBR" value = 55 }
+  ai_strategy = { type = befriend id = "MDV" value = 50 }
+  ai_strategy = { type = protect id = "MDV" value = 40 }
+  ai_strategy = { type = befriend id = "ZAF" value = 40 }
+  ai_strategy = { type = befriend id = "AST" value = 40 }
+}
+
+IND_mon_gandara_containment = {
+  allowed = { original_tag = IND }
+  enable = {
+    original_tag = IND
+    MON = { exists = yes }
+    OR = {
+      has_global_flag = bsm_fe_mon_awakened
+      has_completed_focus = IND_cw_counter_xenophobe_awakening
+    }
+    NOT = { is_in_faction_with = MON }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = contain id = "MON" value = 130 }
+  ai_strategy = { type = prepare_for_war id = "MON" value = 95 }
+  ai_strategy = { type = antagonize id = "MON" value = 90 }
+  ai_strategy = { type = support id = "GBR" value = 50 }
+}

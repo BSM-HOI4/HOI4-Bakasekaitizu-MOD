@@ -1,0 +1,246 @@
+# UTP ユートピア (南太平洋「地上最良の共和国」) ディシジョン
+
+UTP_happiness_ministry_category = {
+
+  # 1. 幸福統計の化粧品補正（表面上の幸福上昇・現場乖離増大）
+  UTP_massage_happiness_statistics = {
+    icon = GFX_decision_generic_political_discourse
+    visible = {
+      original_tag = UTP
+      NOT = { has_country_flag = UTP_unhappy_right_won }
+    }
+    available = {
+      has_completed_focus = UTP_constitutional_happiness_audit
+    }
+    cost = 35
+    days_remove = 30
+    days_re_enable = 60
+    fire_only_once = no
+    complete_effect = {
+      UTP_happiness_add_10 = yes
+      UTP_reality_gap_add_10 = yes
+      add_stability = 0.02
+    }
+    ai_will_do = {
+      factor = 2
+      modifier = {
+        factor = 0
+        check_variable = {
+          var = UTP_reality_gap
+          value = 65
+          compare = greater_than_or_equals
+        }
+      }
+    }
+  }
+
+  # 2. ラグーン幸福祭への実物補助（本物の暮らし改善・乖離低下）
+  UTP_subsidize_lagoon_festivals = {
+    icon = GFX_decision_generic_national_unity
+    visible = {
+      original_tag = UTP
+    }
+    available = {
+      has_completed_focus = UTP_constitutional_happiness_audit
+      has_political_power > 49
+    }
+    cost = 50
+    days_remove = 45
+    days_re_enable = 90
+    fire_only_once = no
+    modifier = {
+      consumer_goods_factor = 0.05
+    }
+    complete_effect = {
+      UTP_happiness_add_5 = yes
+      UTP_reality_gap_sub_10 = yes
+    }
+    ai_will_do = {
+      factor = 3
+      modifier = {
+        factor = 5
+        UTP_reality_gap_critical = yes
+      }
+    }
+  }
+
+  # 3. クロム配当金の島嶼分配
+  UTP_chromium_dividend_payout = {
+    icon = GFX_decision_generic_decision
+    visible = {
+      original_tag = UTP
+      controls_state = 635
+    }
+    available = {
+      has_completed_focus = UTP_chromium_mining_reform
+    }
+    cost = 60
+    days_remove = 60
+    days_re_enable = 120
+    fire_only_once = no
+    modifier = {
+      production_speed_buildings_factor = 0.08
+    }
+    complete_effect = {
+      UTP_reality_gap_sub_5 = yes
+      add_political_power = 20
+    }
+    ai_will_do = { factor = 2 }
+  }
+
+  # 4. 「未認証の不機嫌者」一斉摘発
+  UTP_purge_sadness_deviants = {
+    icon = GFX_decision_generic_political_discourse
+    visible = {
+      original_tag = UTP
+      NOT = { has_country_flag = UTP_unhappy_right_won }
+    }
+    available = {
+      has_completed_focus = UTP_constitutional_happiness_audit
+      UTP_has_selected_model = yes
+    }
+    cost = 40
+    days_remove = 30
+    days_re_enable = 75
+    fire_only_once = no
+    complete_effect = {
+      UTP_happiness_add_5 = yes
+      UTP_reality_gap_add_15 = yes
+      add_stability = -0.03
+      add_political_power = 45
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_stability < 0.45
+      }
+    }
+  }
+
+  # 5. 現実オンブズマンの窓口開設
+  UTP_open_reality_ombudsman = {
+    icon = GFX_decision_generic_national_unity
+    visible = {
+      original_tag = UTP
+      NOT = { UTP_crisis_resolved = yes }
+    }
+    available = {
+      check_variable = {
+        var = UTP_reality_gap
+        value = 40
+        compare = greater_than_or_equals
+      }
+    }
+    cost = 45
+    days_remove = 45
+    days_re_enable = 90
+    fire_only_once = no
+    complete_effect = {
+      UTP_happiness_sub_5 = yes
+      UTP_reality_gap_sub_15 = yes
+      add_popularity = {
+        ideology = democratic_ideology
+        popularity = 0.05
+      }
+    }
+    ai_will_do = { factor = 2 }
+  }
+
+  # 6. ブルースクリーン緊急会議の招集（乖離限界での秘密ルート起動）
+  UTP_trigger_bsod_emergency = {
+    icon = GFX_decision_generic_decision
+    visible = {
+      original_tag = UTP
+      NOT = { UTP_crisis_resolved = yes }
+      NOT = { has_country_flag = UTP_bsod_event_fired }
+    }
+    available = {
+      check_variable = {
+        var = UTP_reality_gap
+        value = 70
+        compare = greater_than_or_equals
+      }
+    }
+    cost = 25
+    fire_only_once = yes
+    complete_effect = {
+      set_country_flag = UTP_bsod_event_fired
+      UTP_activate_bsod_crisis = yes
+      country_event = {
+        id = utp_scenario.9
+        hours = 6
+      }
+    }
+    ai_will_do = { factor = 10 }
+  }
+}
+
+UTP_pacific_order_category = {
+
+  # 7. 日本向けクロム供給契約の運用
+  UTP_chromium_trade_with_jpn = {
+    icon = GFX_decision_generic_decision
+    visible = {
+      original_tag = UTP
+      JPN = { exists = yes }
+      NOT = { has_war_with = JPN }
+    }
+    available = {
+      controls_state = 635
+      has_completed_focus = UTP_japanese_chromium_accord
+    }
+    cost = 50
+    days_remove = 90
+    days_re_enable = 180
+    fire_only_once = no
+    modifier = {
+      consumer_goods_factor = -0.05
+      industrial_capacity_factory = 0.05
+    }
+    complete_effect = {
+      JPN = {
+        add_opinion_modifier = {
+          target = UTP
+          modifier = UTP_chromium_trade_partner
+        }
+      }
+    }
+    ai_will_do = { factor = 2 }
+  }
+
+  # 8. エロマンガ島＝ユートピア「幸福と解放」観光回廊
+  UTP_promote_erotopia_tourism = {
+    icon = GFX_decision_generic_national_unity
+    visible = {
+      original_tag = UTP
+      ERO = { exists = yes }
+      NOT = { has_war_with = ERO }
+      NOT = { has_country_flag = UTP_model_eu4 }
+    }
+    available = {
+      has_completed_focus = UTP_pacific_horizon_survey
+    }
+    cost = 40
+    days_remove = 60
+    days_re_enable = 150
+    fire_only_once = no
+    complete_effect = {
+      UTP_reality_gap_sub_5 = yes
+      add_political_power = 30
+      ERO = {
+        add_opinion_modifier = {
+          target = UTP
+          modifier = UTP_pacific_paradise_accord
+        }
+      }
+      UTP = {
+        add_opinion_modifier = {
+          target = ERO
+          modifier = UTP_pacific_paradise_accord
+        }
+      }
+    }
+    ai_will_do = { factor = 2 }
+  }
+}

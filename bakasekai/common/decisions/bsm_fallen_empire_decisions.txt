@@ -1,0 +1,236 @@
+bsm_fallen_empire_relations_category = {
+
+  bsm_fe_dec_dispatch_envoys = {
+    icon = generic_political_actions
+    allowed = {
+      always = yes
+    }
+    visible = {
+      is_ancient_civilization = no
+      NOT = {
+        has_country_flag = management_system
+      }
+      OR = {
+        country_exists = NPL
+        country_exists = MON
+        country_exists = SPL
+      }
+    }
+    available = {
+      has_war = no
+    }
+    cost = 25
+    days_re_enable = 365
+    complete_effect = {
+      add_political_power = 15
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.02
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      if = {
+        limit = {
+          country_exists = SPL
+        }
+        add_opinion_modifier = {
+          target = SPL
+          modifier = bsm_fe_diplomatic_mission
+        }
+      }
+      if = {
+        limit = {
+          country_exists = NPL
+        }
+        add_opinion_modifier = {
+          target = NPL
+          modifier = bsm_fe_diplomatic_mission
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 2
+    }
+  }
+
+  bsm_fe_dec_study_ancient_signals = {
+    icon = generic_research
+    allowed = {
+      always = yes
+    }
+    visible = {
+      is_ancient_civilization = no
+      NOT = {
+        has_country_flag = management_system
+      }
+      date > 1941.1.1
+    }
+    available = {
+      num_of_factories > 5
+    }
+    cost = 35
+    days_re_enable = 540
+    complete_effect = {
+      add_tech_bonus = {
+        name = bsm_fe_signal_analysis
+        bonus = 0.5
+        uses = 1
+        category = electronics
+      }
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 1
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.02
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+    ai_will_do = {
+      factor = 3
+    }
+  }
+
+  bsm_fe_dec_prepare_ancient_contingency = {
+    icon = generic_army_support
+    allowed = {
+      always = yes
+    }
+    visible = {
+      is_ancient_civilization = no
+      NOT = {
+        has_country_flag = management_system
+      }
+      has_global_flag = bsm_fe_first_awakened
+      NOT = {
+        has_idea = bsm_fe_sovereign_deterrence
+      }
+    }
+    available = {
+      OR = {
+        is_major = yes
+        num_of_factories > 15
+        has_war = no
+      }
+    }
+    cost = 40
+    fire_only_once = yes
+    complete_effect = {
+      add_ideas = bsm_fe_sovereign_deterrence
+      add_war_support = 0.05
+    }
+    ai_will_do = {
+      factor = 4
+    }
+  }
+
+  bsm_fe_dec_propose_guardian_accord = {
+    icon = generic_political_actions
+    allowed = {
+      always = yes
+    }
+    visible = {
+      is_ancient_civilization = no
+      NOT = {
+        has_country_flag = management_system
+      }
+      OR = {
+        has_global_flag = bsm_fe_spl_awakened
+        has_global_flag = bsm_fe_npl_awakened
+      }
+      NOT = {
+        has_idea = bsm_fe_scholarly_patronage
+      }
+    }
+    available = {
+      has_war = no
+      NOT = {
+        has_country_flag = bsm_fe_non_aligned_member
+      }
+    }
+    cost = 45
+    days_re_enable = 730
+    complete_effect = {
+      add_timed_idea = {
+        idea = bsm_fe_scholarly_patronage
+        days = 730
+      }
+      if = {
+        limit = {
+          SPL = {
+            exists = yes
+          }
+        }
+        add_opinion_modifier = {
+          target = SPL
+          modifier = bsm_fe_awakened_accord
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 2
+    }
+  }
+
+  bsm_fe_dec_rally_non_aligned_league = {
+    icon = generic_political_actions
+    allowed = {
+      always = yes
+    }
+    visible = {
+      is_ancient_civilization = no
+      NOT = {
+        has_country_flag = management_system
+      }
+      has_global_flag = bsm_fe_first_awakened
+      NOT = {
+        has_idea = bsm_fe_non_aligned_league_idea
+      }
+    }
+    available = {
+      OR = {
+        is_major = yes
+        is_faction_leader = yes
+        has_global_flag = bsm_fe_war_in_heaven_active
+      }
+    }
+    cost = 50
+    fire_only_once = yes
+    complete_effect = {
+      set_country_flag = bsm_fe_non_aligned_member
+      add_ideas = bsm_fe_non_aligned_league_idea
+      add_political_power = 50
+      if = {
+        limit = {
+          NOT = {
+            has_global_flag = bsm_fe_non_aligned_league_formed
+          }
+        }
+        set_global_flag = bsm_fe_non_aligned_league_formed
+        every_country = {
+          limit = {
+            is_ai = no
+            NOT = {
+              has_country_flag = management_system
+            }
+          }
+          country_event = {
+            id = baka_super.12
+            hours = 6
+          }
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 4
+    }
+  }
+}

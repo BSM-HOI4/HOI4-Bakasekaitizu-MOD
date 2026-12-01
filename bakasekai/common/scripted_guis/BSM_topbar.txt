@@ -2,6 +2,7 @@ scripted_gui = {
 	bsm_topbar = {
 		window_name = "bsm_topbar"
 		context_type = player_context
+		ai_enabled = { always = no }
 
 		# --- UC / 国家通貨レート 切替表示の可視制御 ---
 		# bsm_topbar_show_nc 未設定 = UC表示（既定）, 設定 = 国家通貨レート表示
@@ -42,6 +43,9 @@ scripted_gui = {
 				}
 				else = {
 					set_variable = { bsm_stellaris_open = 1 }
+					set_variable = { bsm_stellaris_active_tab = 1 }
+					bsm_stellaris_update_tradition_cost = yes
+					bsm_stellaris_update_trait_slots = yes
 				}
 			}
 
@@ -56,6 +60,22 @@ scripted_gui = {
 					set_variable = { bsm_AS_window_open = 1 }
 					# 既定タブ＝未解析(1)
 					set_variable = { bsm_AS_active_tab = 1 }
+				}
+			}
+
+			# --- 威信ランクバッジ: 経済同盟タブ4（ランキング）を開く ---
+			bsm_prestige_badge_button_click = {
+				if = {
+					limit = {
+						check_variable = { bsm_ea_window_open = 1 }
+						check_variable = { bsm_ea_active_tab = 4 }
+					}
+					set_variable = { bsm_ea_window_open = 0 }
+				}
+				else = {
+					bsm_update_ea_gui_data = yes
+					set_variable = { bsm_ea_active_tab = 4 }
+					set_variable = { bsm_ea_window_open = 1 }
 				}
 			}
 		}

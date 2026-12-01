@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order Comparison: kido_bw_demo</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #c0c0c0; color: #111; margin: 16px; }
+  .topbar { background: #000080; color: #fff; padding: 10px 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .controls { background: #dcdcdc; border: 1px solid #808080; padding: 8px 12px; margin: 10px 0 16px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .card { background: #e8e8e8; border: 2px solid #808080; padding: 14px; margin-bottom: 18px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #999; padding-bottom: 6px; }
+  .card-head h2 { margin: 0; font-size: 16px; }
+  .meta { font-size: 13px; color: #333; margin: 8px 0; }
+  .preview-row { display: flex; gap: 20px; align-items: flex-end; margin: 10px 0; }
+  figure { margin: 0; background: #fff; padding: 6px; border: 1px solid #808080; text-align: center; }
+  figcaption { font-size: 11px; margin-top: 4px; color: #444; }
+  .portrait-img { width: 156px; height: 210px; image-rendering: pixelated; }
+  .small-img { width: 65px; height: 67px; background: repeating-conic-gradient(#d4d4d4 0% 25%, #b4b4b4 0% 50%) 50% / 12px 12px; }
+  .strip-img { max-width: 100%; height: auto; border: 1px solid #808080; margin-top: 8px; }
+  .badge { padding: 3px 10px; font-weight: 700; color: #fff; font-size: 12px; }
+  .st-PASS { background: #16794c; color: #fff; font-weight: 700; }
+  .st-WARN { background: #9a6700; color: #fff; font-weight: 700; }
+  .st-FAIL { background: #b42318; color: #fff; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; background: #fff; }
+  th, td { border: 1px solid #bbb; padding: 4px 8px; text-align: left; }
+  pre { background: #1b1b1b; color: #e5e5e5; padding: 8px; overflow-x: auto; font-size: 12px; }
+  details { margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="topbar"><span>Order Comparison: kido_bw_demo</span><span>OFFLINE PORTRAIT HARNESS GALLERY</span></div>
+<div class="controls">
+  <label>Zoom:
+    <select id="zoomSel">
+      <option value="1" selected>1x (156x210)</option>
+      <option value="2">2x (312x420)</option>
+      <option value="4">4x (624x840)</option>
+    </select>
+  </label>
+  <label>Rendering:
+    <select id="renderSel">
+      <option value="pixelated" selected>Nearest (Pixelated)</option>
+      <option value="auto">Smooth (Browser)</option>
+    </select>
+  </label>
+  <label>Variant:
+    <select id="variantSel">
+      <option value="bsm" selected>BSM (104x140 256c FS)</option>
+      <option value="clean">Clean (156x210)</option>
+    </select>
+  </label>
+</div>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>cutout_first — Koichi Kido</h2>
+                <span class="badge st-PASS">PASS</span>
+              </div>
+              <div class="meta">
+                Order: <code>cutout_first</code> |
+                Backend: <code>local</code> |
+                Style: <code>hoi4_vanilla</code> |
+                Background: <code>hoi4_classic</code>
+              </div>
+              <div class="preview-row">
+                <figure><img class="portrait-img" data-clean="cutout_first/exports/JPN_Koichi_Kido_clean.png" data-bsm="cutout_first/exports/JPN_Koichi_Kido_bsm.png" src="cutout_first/exports/JPN_Koichi_Kido_bsm.png" alt="portrait"><figcaption>Large 156x210</figcaption></figure>
+                <figure><img class="small-img" src="cutout_first/exports/JPN_Koichi_Kido_small.png" alt="small"><figcaption>Small 65x67</figcaption></figure>
+              </div>
+              <div class="strip-wrap">
+                <img class="strip-img" src="cutout_first/review/stage_strip.png" alt="stage strip">
+              </div>
+              <details>
+                <summary>QA Checks (12)</summary>
+                <table><thead><tr><th>Check</th><th>Status</th><th>Detail</th></tr></thead><tbody><tr><td>dimensions_large</td><td class='st-PASS'>PASS</td><td>Large clean/bsm portraits are exact 156x210</td></tr><tr><td>dimensions_small</td><td class='st-PASS'>PASS</td><td>Small advisor portrait is 65x67</td></tr><tr><td>format_roundtrip</td><td class='st-PASS'>PASS</td><td>Verified 6 exported files</td></tr><tr><td>alpha_large</td><td class='st-PASS'>PASS</td><td>Large portrait background/alpha is fully opaque</td></tr><tr><td>alpha_small</td><td class='st-PASS'>PASS</td><td>Small advisor transparent corners intact (opaque 60.0%)</td></tr><tr><td>foreground_coverage</td><td class='st-PASS'>PASS</td><td>Foreground occupies 52.5% of portrait frame</td></tr><tr><td>headroom</td><td class='st-PASS'>PASS</td><td>Top headroom ratio is 0.090</td></tr><tr><td>bottom_anchor</td><td class='st-PASS'>PASS</td><td>Bottom gap at 4x master is 0px</td></tr><tr><td>colorization_chroma</td><td class='st-PASS'>PASS</td><td>Grayscale input colorized to foreground mean chroma 21.3</td></tr><tr><td>edge_halo</td><td class='st-PASS'>PASS</td><td>Cutout rim-to-core luminance delta is 53.8</td></tr><tr><td>background_match</td><td class='st-PASS'>PASS</td><td>Upper corner diff vs hoi4_classic reference is 5.4</td></tr><tr><td>bsm_retro_profile</td><td class='st-PASS'>PASS</td><td>BSM retro profile verified (223 RGB colors, exact=True)</td></tr></tbody></table>
+              </details>
+              <details>
+                <summary>HOI4 Script Snippets (.gfx / character)</summary>
+                <pre>spriteTypes = {
+  spriteType = {
+    name = &quot;GFX_JPN_Koichi_Kido&quot;
+    texturefile = &quot;gfx/leaders/JPN/JPN_Koichi_Kido.png&quot;
+  }
+  spriteType = {
+    name = &quot;GFX_idea_JPN_Koichi_Kido&quot;
+    texturefile = &quot;gfx/interface/ideas/JPN_Koichi_Kido_advisor.png&quot;
+  }
+}</pre>
+                <pre>portraits = {
+  civilian = {
+    large = GFX_JPN_Koichi_Kido
+  }
+  army = {
+    small = GFX_idea_JPN_Koichi_Kido
+  }
+}</pre>
+              </details>
+            </section>
+            
+            <section class="card">
+              <div class="card-head">
+                <h2>colorize_first — Koichi Kido</h2>
+                <span class="badge st-PASS">PASS</span>
+              </div>
+              <div class="meta">
+                Order: <code>colorize_first</code> |
+                Backend: <code>local</code> |
+                Style: <code>hoi4_vanilla</code> |
+                Background: <code>hoi4_classic</code>
+              </div>
+              <div class="preview-row">
+                <figure><img class="portrait-img" data-clean="colorize_first/exports/JPN_Koichi_Kido_clean.png" data-bsm="colorize_first/exports/JPN_Koichi_Kido_bsm.png" src="colorize_first/exports/JPN_Koichi_Kido_bsm.png" alt="portrait"><figcaption>Large 156x210</figcaption></figure>
+                <figure><img class="small-img" src="colorize_first/exports/JPN_Koichi_Kido_small.png" alt="small"><figcaption>Small 65x67</figcaption></figure>
+              </div>
+              <div class="strip-wrap">
+                <img class="strip-img" src="colorize_first/review/stage_strip.png" alt="stage strip">
+              </div>
+              <details>
+                <summary>QA Checks (12)</summary>
+                <table><thead><tr><th>Check</th><th>Status</th><th>Detail</th></tr></thead><tbody><tr><td>dimensions_large</td><td class='st-PASS'>PASS</td><td>Large clean/bsm portraits are exact 156x210</td></tr><tr><td>dimensions_small</td><td class='st-PASS'>PASS</td><td>Small advisor portrait is 65x67</td></tr><tr><td>format_roundtrip</td><td class='st-PASS'>PASS</td><td>Verified 6 exported files</td></tr><tr><td>alpha_large</td><td class='st-PASS'>PASS</td><td>Large portrait background/alpha is fully opaque</td></tr><tr><td>alpha_small</td><td class='st-PASS'>PASS</td><td>Small advisor transparent corners intact (opaque 60.0%)</td></tr><tr><td>foreground_coverage</td><td class='st-PASS'>PASS</td><td>Foreground occupies 51.6% of portrait frame</td></tr><tr><td>headroom</td><td class='st-PASS'>PASS</td><td>Top headroom ratio is 0.090</td></tr><tr><td>bottom_anchor</td><td class='st-PASS'>PASS</td><td>Bottom gap at 4x master is 0px</td></tr><tr><td>colorization_chroma</td><td class='st-PASS'>PASS</td><td>Grayscale input colorized to foreground mean chroma 18.0</td></tr><tr><td>edge_halo</td><td class='st-PASS'>PASS</td><td>Cutout rim-to-core luminance delta is 43.4</td></tr><tr><td>background_match</td><td class='st-PASS'>PASS</td><td>Upper corner diff vs hoi4_classic reference is 5.4</td></tr><tr><td>bsm_retro_profile</td><td class='st-PASS'>PASS</td><td>BSM retro profile verified (223 RGB colors, exact=True)</td></tr></tbody></table>
+              </details>
+              <details>
+                <summary>HOI4 Script Snippets (.gfx / character)</summary>
+                <pre>spriteTypes = {
+  spriteType = {
+    name = &quot;GFX_JPN_Koichi_Kido&quot;
+    texturefile = &quot;gfx/leaders/JPN/JPN_Koichi_Kido.png&quot;
+  }
+  spriteType = {
+    name = &quot;GFX_idea_JPN_Koichi_Kido&quot;
+    texturefile = &quot;gfx/interface/ideas/JPN_Koichi_Kido_advisor.png&quot;
+  }
+}</pre>
+                <pre>portraits = {
+  civilian = {
+    large = GFX_JPN_Koichi_Kido
+  }
+  army = {
+    small = GFX_idea_JPN_Koichi_Kido
+  }
+}</pre>
+              </details>
+            </section>
+            
+<script>
+const zoomSel = document.getElementById('zoomSel');
+const renderSel = document.getElementById('renderSel');
+const variantSel = document.getElementById('variantSel');
+function updateView() {
+  const z = Number(zoomSel.value);
+  const r = renderSel.value;
+  const v = variantSel.value;
+  document.querySelectorAll('.portrait-img').forEach(img => {
+    img.style.width = (156 * z) + 'px';
+    img.style.height = (210 * z) + 'px';
+    img.style.imageRendering = r;
+    img.src = v === 'bsm' ? img.dataset.bsm : img.dataset.clean;
+  });
+  document.querySelectorAll('.small-img').forEach(img => {
+    img.style.width = (65 * z) + 'px';
+    img.style.height = (67 * z) + 'px';
+    img.style.imageRendering = r;
+  });
+}
+zoomSel.addEventListener('change', updateView);
+renderSel.addEventListener('change', updateView);
+variantSel.addEventListener('change', updateView);
+</script>
+</body>
+</html>

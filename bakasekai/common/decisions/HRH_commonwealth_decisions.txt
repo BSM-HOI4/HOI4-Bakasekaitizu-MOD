@@ -1,0 +1,73 @@
+HRH_cw_principality_category = {
+
+  HRH_cw_dec_issue_commemorative_coins = {
+    icon = generic_industry
+    allowed = { original_tag = HRH }
+    visible = {
+      original_tag = HRH
+      has_completed_focus = HRH_cw_royal_mint_and_stamps
+    }
+    available = {
+      has_war = no
+    }
+    cost = 25
+    days_re_enable = 365
+    complete_effect = {
+      add_political_power = 50
+      add_stability = 0.02
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  HRH_cw_dec_outback_patrol_drills = {
+    icon = generic_army_support
+    allowed = { original_tag = HRH }
+    visible = {
+      original_tag = HRH
+      has_completed_focus = HRH_cw_desert_artillery_fortress
+    }
+    available = {
+      always = yes
+    }
+    cost = 25
+    days_re_enable = 365
+    complete_effect = {
+      army_experience = 20
+      add_war_support = 0.02
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  HRH_cw_dec_postal_telemetry = {
+    icon = generic_research
+    allowed = { original_tag = HRH }
+    visible = {
+      original_tag = HRH
+      has_completed_focus = HRH_cw_polar_observer_telegraph
+    }
+    available = {
+      OR = {
+        date > 1941.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    cost = 30
+    days_re_enable = 540
+    complete_effect = {
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 1
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.02
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+    ai_will_do = { factor = 2 }
+  }
+}

@@ -23,7 +23,13 @@ country_event = {
 		}
 		# Add FROM to our alliance
 		FROM = {
-			set_temp_variable = { bsm_ea_token = ROOT.bsm_ea_sphere }
+			if = {
+				limit = { ROOT = { has_variable = bsm_ea_leader_of } }
+				set_temp_variable = { bsm_ea_token = ROOT.bsm_ea_leader_of }
+			}
+			else = {
+				set_temp_variable = { bsm_ea_token = ROOT.bsm_ea_sphere }
+			}
 			bsm_ea_join_sphere = yes
 			country_event = { id = bsm_ea_diplomatic.11 }
 		}
@@ -129,7 +135,13 @@ country_event = {
 			}
 		}
 		# Join FROM's alliance
-		set_temp_variable = { bsm_ea_token = FROM.bsm_ea_sphere }
+		if = {
+			limit = { FROM = { has_variable = bsm_ea_leader_of } }
+			set_temp_variable = { bsm_ea_token = FROM.bsm_ea_leader_of }
+		}
+		else = {
+			set_temp_variable = { bsm_ea_token = FROM.bsm_ea_sphere }
+		}
 		bsm_ea_join_sphere = yes
 		FROM = {
 			country_event = { id = bsm_ea_diplomatic.41 }
@@ -209,7 +221,13 @@ country_event = {
 			country_event = { id = bsm_ea_diplomatic.51 }
 		}
 		# ROOT joins FROM's new alliance
-		set_temp_variable = { bsm_ea_token = FROM.bsm_ea_sphere }
+		if = {
+			limit = { FROM = { has_variable = bsm_ea_leader_of } }
+			set_temp_variable = { bsm_ea_token = FROM.bsm_ea_leader_of }
+		}
+		else = {
+			set_temp_variable = { bsm_ea_token = FROM.bsm_ea_sphere }
+		}
 		bsm_ea_join_sphere = yes
 		FROM = {
 			bsm_update_ea_gui_data = yes
@@ -257,5 +275,173 @@ country_event = {
 
 	option = {
 		name = bsm_ea_diplomatic.52.a
+	}
+}
+
+# ----------------------------------------------------------------------
+# 6. Long-Term Loan Maturity Repayment (180 days after Loan)
+# ----------------------------------------------------------------------
+country_event = {
+	id = bsm_ea_diplomatic.6
+	title = bsm_ea_diplomatic.6.t
+	desc = bsm_ea_diplomatic.6.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_ea_diplomatic.6.a
+		add_to_variable = { Unified_Currency = 130 }
+		bsm_update_ea_gui_data = yes
+	}
+}
+
+# ----------------------------------------------------------------------
+# 7. Short-Term Loan Maturity Repayment (90 days after Loan)
+# ----------------------------------------------------------------------
+country_event = {
+	id = bsm_ea_diplomatic.7
+	title = bsm_ea_diplomatic.7.t
+	desc = bsm_ea_diplomatic.7.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_ea_diplomatic.7.a
+		add_to_variable = { Unified_Currency = 240 }
+		bsm_update_ea_gui_data = yes
+	}
+}
+
+# ----------------------------------------------------------------------
+# 8. Member Poaching Proposal (received by rival sphere member)
+# ----------------------------------------------------------------------
+country_event = {
+	id = bsm_ea_diplomatic.8
+	title = bsm_ea_diplomatic.8.t
+	desc = bsm_ea_diplomatic.8.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	# Accept poaching - leave old sphere and join FROM's sphere
+	option = {
+		name = bsm_ea_diplomatic.8.a
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 45
+				check_variable = { global.bsm_ea_policy_@var:bsm_ea_sphere = 1 }
+			}
+			modifier = {
+				add = 30
+				has_opinion = { target = FROM value > 50 }
+			}
+		}
+		FROM = {
+			save_event_target_as = bsm_ea_poacher
+		}
+		set_temp_variable = { t_old_tok = var:bsm_ea_sphere }
+		if = {
+			limit = {
+				check_variable = { global.bsm_ea_member_list_@var:t_old_tok^num > 0 }
+			}
+			set_temp_variable = { t_old_ldr = global.bsm_ea_member_list_@var:t_old_tok^0 }
+			var:t_old_ldr = {
+				if = {
+					limit = {
+						exists = yes
+						NOT = { tag = event_target:bsm_ea_poacher }
+					}
+					add_opinion_modifier = {
+						target = event_target:bsm_ea_poacher
+						modifier = bsm_ea_poach_attempt
+					}
+				}
+			}
+		}
+		set_temp_variable = { bsm_ea_token = var:t_old_tok }
+		bsm_ea_leave_sphere = yes
+		bsm_ea_cleanup_my_roles = yes
+		if = {
+			limit = { FROM = { has_variable = bsm_ea_leader_of } }
+			set_temp_variable = { bsm_ea_token = FROM.bsm_ea_leader_of }
+		}
+		else = {
+			set_temp_variable = { bsm_ea_token = FROM.bsm_ea_sphere }
+		}
+		bsm_ea_join_sphere = yes
+		add_to_variable = { Unified_Currency = 75 }
+		set_country_flag = is_economic_alliance_member
+		add_opinion_modifier = {
+			target = FROM
+			modifier = bsm_economic_alliance_relation_boost
+		}
+		FROM = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = bsm_economic_alliance_relation_boost
+			}
+			country_event = { id = bsm_ea_diplomatic.81 }
+			bsm_update_ea_gui_data = yes
+		}
+		bsm_update_ea_gui_data = yes
+	}
+
+	# Decline poaching
+	option = {
+		name = bsm_ea_diplomatic.8.b
+		ai_chance = {
+			base = 40
+		}
+		FROM = {
+			country_event = { id = bsm_ea_diplomatic.82 }
+		}
+	}
+}
+
+# 8.1 Member Poaching Accepted (notification to poacher)
+country_event = {
+	id = bsm_ea_diplomatic.81
+	title = bsm_ea_diplomatic.81.t
+	desc = bsm_ea_diplomatic.81.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_ea_diplomatic.81.a
+	}
+}
+
+# 8.2 Member Poaching Rejected (notification to poacher)
+country_event = {
+	id = bsm_ea_diplomatic.82
+	title = bsm_ea_diplomatic.82.t
+	desc = bsm_ea_diplomatic.82.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_ea_diplomatic.82.a
+	}
+}
+
+# ----------------------------------------------------------------------
+# 9. Tariff Retaliation Notification (received by rival sphere leader)
+# ----------------------------------------------------------------------
+country_event = {
+	id = bsm_ea_diplomatic.9
+	title = bsm_ea_diplomatic.9.t
+	desc = bsm_ea_diplomatic.9.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_ea_diplomatic.9.a
+		bsm_update_ea_gui_data = yes
 	}
 }

@@ -9,28 +9,49 @@ mine_first_setting = {
 }
 #現在のスコープの領有する鉱山のレベルの合計を算出します。
 calc_mine_total = {
-	owner = {
-		hidden_effect = {
-			#金鉱山
-			set_variable = { MD_mine_size = 0 }
-			#領有済
-			every_owned_state = {
-				limit = {
+	hidden_effect = {
+		#金鉱山＋宝石鉱山(1.5倍)
+		set_variable = { MD_mine_size = 0 }
+		#領有済
+		every_owned_state = {
+			limit = {
+				OR = {
 					check_variable = { THIS.gold_mine > 0 }
-					NOT = { has_state_flag = bsm_mine_closed }
+					check_variable = { THIS.jewel_mine > 0 }
 				}
+				NOT = { has_state_flag = bsm_mine_closed }
+			}
+			if = {
+				limit = { check_variable = { THIS.gold_mine > 0 } }
 				add_to_variable = { PREV.MD_mine_size = THIS.gold_mine }
 			}
-			#占領済み
-			every_controlled_state = {
-				limit = {
+			if = {
+				limit = { check_variable = { THIS.jewel_mine > 0 } }
+				set_temp_variable = { t_jewel_val = THIS.jewel_mine }
+				multiply_temp_variable = { t_jewel_val = 1.5 }
+				add_to_variable = { PREV.MD_mine_size = t_jewel_val }
+			}
+		}
+		#占領済み
+		every_controlled_state = {
+			limit = {
+				OR = {
 					check_variable = { THIS.gold_mine > 0 }
-					is_in_array = { PREV.occupied_mine_state = THIS }
-					NOT = { has_state_flag = bsm_mine_closed }
+					check_variable = { THIS.jewel_mine > 0 }
 				}
+				is_in_array = { PREV.occupied_mine_state = THIS }
+				NOT = { has_state_flag = bsm_mine_closed }
+			}
+			if = {
+				limit = { check_variable = { THIS.gold_mine > 0 } }
 				add_to_variable = { PREV.MD_mine_size = THIS.gold_mine }
 			}
-			# log = "[?ROOT.GetName]/[?ROOT.MD_mine_size]"
+			if = {
+				limit = { check_variable = { THIS.jewel_mine > 0 } }
+				set_temp_variable = { t_jewel_val = THIS.jewel_mine }
+				multiply_temp_variable = { t_jewel_val = 1.5 }
+				add_to_variable = { PREV.MD_mine_size = t_jewel_val }
+			}
 		}
 	}
 }
@@ -92,7 +113,10 @@ calc_gold_demand = {#金需要の計算 (globalで実行)
 
 }
 mine_on_monthly = {
-	calc_gold_demand = yes #金需要の計算（グローバル）
+	if = {
+		limit = { NOT = { has_variable = global.MD_demand } }
+		calc_gold_demand = yes #金需要の計算（未初期化時のみフォールバック）
+	}
 	calc_mine_total = yes
 
 	set_temp_variable = { temp = modifier@MD_gain_factor }
@@ -113,17 +137,23 @@ mine_on_monthly = {
 	# add_to_array = { array = bsm_mine_log_value_1 value = MD_gain index = 0}
 	# add_to_array = { array = bsm_mine_log_value_2 value = global.date index = 0}
 	# add_to_array = { array = bsm_mine_log_value_3 value = 0 index = 0} #使わない
-	#ランダムイベント
+	#ランダムイベント（稼働中の金鉱山・宝石鉱山ステートが対象）
 	random_owned_state = {
-		limit = { check_variable = { THIS.gold_mine > 0 } }
+		limit = {
+			NOT = { has_state_flag = bsm_mine_closed }
+			OR = {
+				check_variable = { THIS.gold_mine > 0 }
+				check_variable = { THIS.jewel_mine > 0 }
+			}
+		}
 		random_list = {
-			15 = { } #何も起きない
-			10 = { state_event = { id = mine.1  } log = "!" } #大規模な落盤事故
-			10 = { state_event = { id = mine.2  } log = "+" } #中規模な落盤事故
-			10 = { state_event = { id = mine.3  } log = ">" } #小規模な落盤事故
-			10 = { state_event = { id = mine.4  } log = "?" } #ストライキ
-			10 = { state_event = { id = mine.7  } log = "*" } #鉱脈の発見
-			10 = { state_event = { id = mine.8  } log = "#" } #鉱山での事故
+			82 = { } #何も起きない
+			1 = { state_event = { id = mine.1 } } #大規模な落盤事故
+			2 = { state_event = { id = mine.2 } } #中規模な落盤事故
+			4 = { state_event = { id = mine.3 } } #小規模な落盤事故
+			4 = { state_event = { id = mine.4 } } #ストライキ
+			4 = { state_event = { id = mine.7 } } #鉱脈の発見
+			3 = { state_event = { id = mine.8 } } #鉱山での事故
 		}
 	}
 }

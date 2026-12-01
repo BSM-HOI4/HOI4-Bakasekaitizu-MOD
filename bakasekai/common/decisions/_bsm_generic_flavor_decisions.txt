@@ -1,0 +1,360 @@
+bsm_generic_flavor_category = {
+
+	bsm_gf_currency_stabilization_ops = {
+		icon = generic_economy
+		allowed = {
+			always = yes
+		}
+		visible = {
+			always = yes
+		}
+		available = {
+			always = yes
+		}
+		cost = 40
+		days_remove = 120
+		days_re_enable = 180
+		modifier = {
+			NC_exchange_factor = 0.10
+			Unified_Currency_gain_factor = 0.15
+			bsm_gdp_factor = 0.05
+		}
+		complete_effect = {
+			country_event = { id = bsm_generic_flavor.1 }
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					has_variable = bsm_nc_id
+					check_variable = { bsm_nc_id > 0 }
+				}
+				subtract_from_variable = { bsm_nc_inflation = 4 }
+				clamp_variable = { var = bsm_nc_inflation min = -10 max = 100 }
+				add_to_variable = { bsm_nc_stability = 10 }
+				clamp_variable = { var = bsm_nc_stability min = 0 max = 100 }
+				custom_effect_tooltip = bsm_gf_currency_ops_nc_tt
+			}
+			set_temp_variable = { add_value = 35 }
+			ucs_add_Unified_Currency = yes
+			if = {
+				limit = {
+					has_country_flag = bsm_gf_trade_focus_bonus
+				}
+				set_temp_variable = { add_value = 25 }
+				ucs_add_Unified_Currency = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				check_variable = { Unified_Currency < 100 }
+			}
+			modifier = {
+				factor = 3
+				has_variable = bsm_nc_stability
+				check_variable = { bsm_nc_stability < 60 }
+			}
+		}
+	}
+
+	bsm_gf_international_exposition = {
+		icon = generic_industry
+		allowed = {
+			always = yes
+		}
+		visible = {
+			always = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = bsm_gf_requires_50_uc_tt
+				check_variable = { var = Unified_Currency value = 50 compare = greater_than_or_equals }
+			}
+		}
+		cost = 50
+		days_remove = 150
+		days_re_enable = 365
+		modifier = {
+			bsm_prestige_flat = 15
+			ea_influence_factor = 0.20
+			consumer_goods_factor = -0.03
+		}
+		complete_effect = {
+			set_temp_variable = { add_value = -50 }
+			ucs_add_Unified_Currency = yes
+		}
+		remove_effect = {
+			add_to_variable = { var = Cultural_Degree value = 0.02 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			add_to_variable = { var = National_Unity_Power value = 40 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			custom_effect_tooltip = bsm_gf_cd_02_n40_tt
+			country_event = { id = bsm_generic_flavor.2 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				OR = {
+					has_war = yes
+					check_variable = { Unified_Currency < 150 }
+				}
+			}
+		}
+	}
+
+	bsm_gf_shiga_legacy_audit = {
+		icon = generic_political_actions
+		allowed = {
+			always = yes
+		}
+		visible = {
+			NOT = { has_country_flag = bsm_gf_shiga_audit_done }
+		}
+		available = {
+			always = yes
+		}
+		cost = 35
+		days_remove = 90
+		fire_only_once = yes
+		modifier = {
+			bsm_prestige_flat = 10
+			daily_National_Unity_Power_gain = 1.5
+			stability_weekly = 0.002
+		}
+		remove_effect = {
+			set_country_flag = bsm_gf_shiga_audit_done
+			add_to_variable = { var = National_Unity_Power value = 60 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			custom_effect_tooltip = bsm_gf_n60_tt
+			country_event = { id = bsm_generic_flavor.3 }
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	bsm_gf_academic_cultural_patronage = {
+		icon = generic_research
+		allowed = {
+			always = yes
+		}
+		visible = {
+			always = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = bsm_gf_requires_30_uc_tt
+				check_variable = { var = Unified_Currency value = 30 compare = greater_than_or_equals }
+			}
+		}
+		cost = 40
+		days_remove = 120
+		days_re_enable = 240
+		modifier = {
+			weekly_Cultural_Degree = 0.005
+			research_speed_factor = 0.05
+			AS_AN_analyze_speed_factor = 0.15
+		}
+		complete_effect = {
+			set_temp_variable = { add_value = -30 }
+			ucs_add_Unified_Currency = yes
+		}
+		remove_effect = {
+			add_to_variable = { var = Cultural_Degree value = 0.03 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			custom_effect_tooltip = bsm_gf_cd_03_tt
+			if = {
+				limit = {
+					has_country_flag = bsm_gf_academic_focus_bonus
+				}
+				add_to_variable = { var = Cultural_Degree value = 0.02 }
+				clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+				custom_effect_tooltip = bsm_gf_cd_02_tt
+			}
+			if = {
+				limit = {
+					has_country_flag = bsm_special_research_unlocked
+				}
+				bsm_sr_refresh_all_cards = yes
+			}
+			country_event = { id = bsm_generic_flavor.4 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				check_variable = { Cultural_Degree < 0.5 }
+				check_variable = { Unified_Currency > 80 }
+			}
+			modifier = {
+				factor = 0
+				check_variable = { Unified_Currency < 60 }
+			}
+		}
+	}
+
+	bsm_gf_mercenary_border_charter = {
+		icon = generic_army_support
+		allowed = {
+			always = yes
+		}
+		visible = {
+			always = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = bsm_gf_requires_20_uc_tt
+				check_variable = { var = Unified_Currency value = 20 compare = greater_than_or_equals }
+			}
+		}
+		cost = 35
+		days_remove = 90
+		days_re_enable = 365
+		modifier = {
+			bsm_domestic_riot_chance = -0.10
+			daily_National_Unity_Power_gain = 1.0
+			army_core_defence_factor = 0.05
+		}
+		complete_effect = {
+			set_temp_variable = { add_value = -20 }
+			ucs_add_Unified_Currency = yes
+			if = {
+				limit = {
+					NOT = { has_country_flag = Mercenary_System_Allowed }
+				}
+				mercenary_minor_relief_setup = yes
+			}
+			else = {
+				add_to_variable = { MS_max = 1 }
+				mercenary_sync_remaining = yes
+			}
+			custom_effect_tooltip = bsm_gf_merc_charter_tt
+		}
+		remove_effect = {
+			add_to_variable = { var = National_Unity_Power value = 35 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			custom_effect_tooltip = bsm_gf_n35_tt
+			if = {
+				limit = {
+					NOT = { has_country_flag = bsm_gf_mercenary_event_seen }
+				}
+				set_country_flag = bsm_gf_mercenary_event_seen
+				country_event = { id = bsm_generic_flavor.5 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				OR = {
+					has_war = yes
+					threat > 0.35
+				}
+			}
+			modifier = {
+				factor = 0
+				check_variable = { Unified_Currency < 50 }
+			}
+		}
+	}
+
+	bsm_gf_mining_guild_expedition = {
+		icon = generic_prospect_for_resources
+		allowed = {
+			always = yes
+		}
+		visible = {
+			always = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = bsm_gf_requires_40_uc_tt
+				check_variable = { var = Unified_Currency value = 40 compare = greater_than_or_equals }
+			}
+		}
+		cost = 40
+		days_remove = 120
+		days_re_enable = 300
+		modifier = {
+			MD_gain_factor = 0.20
+			bsm_monthly_worker_death_chance = -0.05
+			production_speed_infrastructure_factor = 0.10
+		}
+		complete_effect = {
+			set_temp_variable = { add_value = -40 }
+			ucs_add_Unified_Currency = yes
+		}
+		remove_effect = {
+			capital_scope = {
+				ROOT = {
+					set_temp_variable = { state_id = PREV }
+					set_temp_variable = { level = 1 }
+					add_gold_mine_level = yes
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = bsm_gf_mine_focus_bonus
+				}
+				set_temp_variable = { add_value = 30 }
+				ucs_add_Unified_Currency = yes
+			}
+			country_event = { id = bsm_generic_flavor.6 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				check_variable = { Unified_Currency > 100 }
+			}
+			modifier = {
+				factor = 0
+				check_variable = { Unified_Currency < 80 }
+			}
+		}
+	}
+
+	bsm_gf_civic_tradition_symposium = {
+		icon = generic_political_actions
+		allowed = {
+			always = yes
+		}
+		visible = {
+			always = yes
+		}
+		available = {
+			OR = {
+				has_country_flag = bsm_gf_tradition_focus_bonus
+				custom_trigger_tooltip = {
+					tooltip = bsm_gf_requires_50_nup_tt
+					check_variable = { var = National_Unity_Power value = 50 compare = greater_than_or_equals }
+				}
+			}
+		}
+		cost = 35
+		days_remove = 90
+		days_re_enable = 365
+		modifier = {
+			National_Unity_Power_gain_factor = 0.15
+			bsm_prestige_flat = 10
+			political_power_factor = 0.05
+		}
+		remove_effect = {
+			add_to_variable = { var = National_Unity_Power value = 50 }
+			clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+			add_to_variable = { var = Cultural_Degree value = 0.02 }
+			clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+			custom_effect_tooltip = bsm_gf_cd_02_n50_tt
+			country_event = { id = bsm_generic_flavor.7 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				political_power > 120
+			}
+		}
+	}
+}

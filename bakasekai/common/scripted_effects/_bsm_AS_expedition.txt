@@ -13,15 +13,17 @@
 #   bsm_AS_exp_ids        : 現役探検隊IDの配列（primary, dynamic_list駆動）
 #   bsm_AS_exp_next_id    : 次に発行するID
 #   bsm_AS_exp_max        : 稼働可能上限 N
-#   bsm_AS_exp_upkeep     : 月額維持費合計(UC) ※増減を逐次反映
+#   bsm_AS_exp_upkeep     : 月額維持費合計(UC) ※毎回全隊から再計算
+#   bsm_AS_support_bonus  : 解析支援中隊による研究速度ボーナス合計
 #   bsm_AS_exp_size_@ID   : 規模 1=小/2=中/3=大
-#   bsm_AS_exp_level_@ID  : 練度
+#   bsm_AS_exp_level_@ID  : 練度(1-10)
 #   bsm_AS_exp_status_@ID : 0=待機/1=探検中/2=解析支援中
 #   bsm_AS_exp_target_@ID : 対象(0=なし)
 #   bsm_AS_exp_icon_@ID   : アイコンID
 #   bsm_AS_exp_prog_@ID   : 進捗 0-100
 #
-#   維持費: 小=5 / 中=20 / 大=50 UC/月
+#   維持費(稼働/支援): 小=5 / 中=20 / 大=50 UC/月
+#   維持費(待機)     : 小=2 / 中=10 / 大=25 UC/月
 #   bsm_AS_cur : ループ内で動的変数名サフィックスに使う作業変数
 # ==========================================
 
@@ -45,6 +47,7 @@ bsm_AS_init = {
 	set_variable = { bsm_AS_exp_next_id = 1 }
 	set_variable = { bsm_AS_exp_max = 3 }
 	set_variable = { bsm_AS_exp_upkeep = 0 }
+	set_variable = { bsm_AS_support_bonus = 0 }
 	set_variable = { bsm_AS_discover_cursor = 0 }
 
 	set_variable = { bsm_AS_window_open = 0 }
@@ -61,28 +64,56 @@ bsm_AS_init = {
 		set_variable = { bsm_stellaris_anomaly_research_bonus = 0 }
 	}
 
+	bsm_AS_update_exp_max = yes
 	bsm_AS_rebuild_team_display = yes
+}
+
+# ------------------------------------------
+# 探検隊上限（基礎3 + 探索伝統Lv5で+1 + Lv7またはアセンション1/5で+1、最大5）
+# ------------------------------------------
+bsm_AS_update_exp_max = {
+	set_variable = { bsm_AS_exp_max = 3 }
+	if = {
+		limit = {
+			has_variable = bsm_stellaris_tradition_exploration
+			check_variable = { var = bsm_stellaris_tradition_exploration value = 5 compare = greater_than_or_equals }
+		}
+		add_to_variable = { bsm_AS_exp_max = 1 }
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					has_variable = bsm_stellaris_tradition_exploration
+					check_variable = { var = bsm_stellaris_tradition_exploration value = 7 compare = greater_than_or_equals }
+				}
+				has_idea = bsm_stellaris_ascension_park_1
+				has_idea = bsm_stellaris_ascension_park_5
+			}
+		}
+		add_to_variable = { bsm_AS_exp_max = 1 }
+	}
+	clamp_variable = { var = bsm_AS_exp_max min = 3 max = 5 }
 }
 
 # ------------------------------------------
 # 探検隊を編成（規模は bsm_AS_form_size, アイコンは bsm_AS_form_icon）
 # ------------------------------------------
 bsm_AS_form_team = {
-	# 規模別: 即時コスト(UC=Unified_Currency) と 月額維持費(UC)
-	#   小=即時 UC100/人的2000・維持5   中=300/5000・20   大=600/10000・50
+	bsm_AS_update_exp_max = yes
+
+	# 規模別: 即時コスト(UC=Unified_Currency)
+	#   小=即時 UC100/人的2000   中=300/5000   大=600/10000
 	if = {
 		limit = { check_variable = { bsm_AS_form_size = 1 } }
 		set_temp_variable = { t_cost_uc = 100 }
-		set_temp_variable = { t_upkeep = 5 }
 	}
 	else_if = {
 		limit = { check_variable = { bsm_AS_form_size = 2 } }
 		set_temp_variable = { t_cost_uc = 300 }
-		set_temp_variable = { t_upkeep = 20 }
 	}
 	else = {
 		set_temp_variable = { t_cost_uc = 600 }
-		set_temp_variable = { t_upkeep = 50 }
 	}
 
 	if = {
@@ -109,7 +140,6 @@ bsm_AS_form_team = {
 		set_variable = { bsm_AS_exp_icon_@var:bsm_AS_cur = bsm_AS_form_icon }
 
 		add_to_variable = { bsm_AS_exp_next_id = 1 }
-		add_to_variable = { bsm_AS_exp_upkeep = t_upkeep }
 
 		clear_variable = bsm_AS_cur
 		bsm_AS_rebuild_team_display = yes
@@ -131,22 +161,73 @@ bsm_AS_rebuild_team_display = {
 	clear_array = bsm_AS_team_status_arr
 	clear_array = bsm_AS_team_prog_arr
 	clear_array = bsm_AS_team_icon_arr
+	set_variable = { bsm_AS_exp_upkeep = 0 }
+	set_variable = { bsm_AS_support_bonus = 0 }
 	if = {
 		limit = { check_variable = { bsm_AS_exp_ids^num > 0 } }
 		set_temp_variable = { t_i = 0 }
 		while_loop_effect = {
 			limit = { check_variable = { t_i < bsm_AS_exp_ids^num } }
 			set_variable = { bsm_AS_cur = bsm_AS_exp_ids^t_i }
+			set_temp_variable = { t_size = bsm_AS_exp_size_@var:bsm_AS_cur }
+			set_temp_variable = { t_status = bsm_AS_exp_status_@var:bsm_AS_cur }
 			add_to_array = { bsm_AS_team_id_arr = bsm_AS_cur }
-			add_to_array = { bsm_AS_team_size_arr = bsm_AS_exp_size_@var:bsm_AS_cur }
+			add_to_array = { bsm_AS_team_size_arr = t_size }
 			add_to_array = { bsm_AS_team_lv_arr = bsm_AS_exp_level_@var:bsm_AS_cur }
-			add_to_array = { bsm_AS_team_status_arr = bsm_AS_exp_status_@var:bsm_AS_cur }
+			add_to_array = { bsm_AS_team_status_arr = t_status }
 			add_to_array = { bsm_AS_team_prog_arr = bsm_AS_exp_prog_@var:bsm_AS_cur }
 			add_to_array = { bsm_AS_team_icon_arr = bsm_AS_exp_icon_@var:bsm_AS_cur }
+
+			# 維持費再計算（待機時は半額相当: 小2 / 中10 / 大25、稼働・支援時: 小5 / 中20 / 大50）
+			if = {
+				limit = { check_variable = { t_status = 0 } }
+				if = {
+					limit = { check_variable = { t_size = 1 } }
+					add_to_variable = { bsm_AS_exp_upkeep = 2 }
+				}
+				else_if = {
+					limit = { check_variable = { t_size = 2 } }
+					add_to_variable = { bsm_AS_exp_upkeep = 10 }
+				}
+				else = {
+					add_to_variable = { bsm_AS_exp_upkeep = 25 }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { t_size = 1 } }
+					add_to_variable = { bsm_AS_exp_upkeep = 5 }
+				}
+				else_if = {
+					limit = { check_variable = { t_size = 2 } }
+					add_to_variable = { bsm_AS_exp_upkeep = 20 }
+				}
+				else = {
+					add_to_variable = { bsm_AS_exp_upkeep = 50 }
+				}
+			}
+
+			# 解析支援ボーナス加算（小+10% / 中+20% / 大+35%）
+			if = {
+				limit = { check_variable = { t_status = 2 } }
+				if = {
+					limit = { check_variable = { t_size = 1 } }
+					add_to_variable = { bsm_AS_support_bonus = 0.10 }
+				}
+				else_if = {
+					limit = { check_variable = { t_size = 2 } }
+					add_to_variable = { bsm_AS_support_bonus = 0.20 }
+				}
+				else = {
+					add_to_variable = { bsm_AS_support_bonus = 0.35 }
+				}
+			}
+
 			add_to_temp_variable = { t_i = 1 }
 		}
 		clear_variable = bsm_AS_cur
 	}
+	clamp_variable = { var = bsm_AS_support_bonus min = 0 max = 1.0 }
 	# 稼働中数（GUI表示用）
 	set_variable = { bsm_AS_exp_count = bsm_AS_exp_ids^num }
 }
@@ -157,26 +238,6 @@ bsm_AS_rebuild_team_display = {
 bsm_AS_disband_team = {
 	if = {
 		limit = { is_in_array = { bsm_AS_exp_ids = bsm_AS_cur } }
-
-		# 維持費を減算
-		set_temp_variable = { t_size = bsm_AS_exp_size_@var:bsm_AS_cur }
-		if = {
-			limit = { check_variable = { t_size = 1 } }
-			subtract_from_variable = { bsm_AS_exp_upkeep = 5 }
-		}
-		else_if = {
-			limit = { check_variable = { t_size = 2 } }
-			subtract_from_variable = { bsm_AS_exp_upkeep = 20 }
-		}
-		else_if = {
-			limit = { check_variable = { t_size = 3 } }
-			subtract_from_variable = { bsm_AS_exp_upkeep = 50 }
-		}
-		if = {
-			limit = { check_variable = { bsm_AS_exp_upkeep < 0 } }
-			set_variable = { bsm_AS_exp_upkeep = 0 }
-		}
-
 		remove_from_array = { bsm_AS_exp_ids = bsm_AS_cur }
 		clear_variable = bsm_AS_exp_size_@var:bsm_AS_cur
 		clear_variable = bsm_AS_exp_level_@var:bsm_AS_cur
@@ -204,11 +265,33 @@ bsm_AS_dispatch_team = {
 }
 
 # ------------------------------------------
+# 探検隊を解析支援へ回す（bsm_AS_cur に対象ID）
+# ------------------------------------------
+bsm_AS_support_team = {
+	if = {
+		limit = {
+			is_in_array = { bsm_AS_exp_ids = bsm_AS_cur }
+			check_variable = { bsm_AS_exp_status_@var:bsm_AS_cur = 0 }
+			check_variable = { bsm_AS_researching^num > 0 }
+		}
+		set_variable = { bsm_AS_exp_status_@var:bsm_AS_cur = 2 }
+		set_variable = { bsm_AS_exp_prog_@var:bsm_AS_cur = 0 }
+		bsm_AS_rebuild_team_display = yes
+	}
+}
+
+# ------------------------------------------
 # 探検隊を呼び戻す（待機へ）（bsm_AS_cur に対象ID）
 # ------------------------------------------
 bsm_AS_recall_team = {
 	if = {
-		limit = { is_in_array = { bsm_AS_exp_ids = bsm_AS_cur } }
+		limit = {
+			is_in_array = { bsm_AS_exp_ids = bsm_AS_cur }
+			OR = {
+				check_variable = { bsm_AS_exp_status_@var:bsm_AS_cur = 1 }
+				check_variable = { bsm_AS_exp_status_@var:bsm_AS_cur = 2 }
+			}
+		}
 		set_variable = { bsm_AS_exp_status_@var:bsm_AS_cur = 0 }
 		set_variable = { bsm_AS_exp_prog_@var:bsm_AS_cur = 0 }
 		bsm_AS_rebuild_team_display = yes
@@ -217,6 +300,7 @@ bsm_AS_recall_team = {
 
 # ------------------------------------------
 # 月次: 維持費の徴収（on_monthly）
+#  UC不足時は稼働・支援隊を待機へ自動帰還し停止フラグを設定
 # ------------------------------------------
 bsm_AS_monthly_upkeep = {
 	if = {
@@ -225,14 +309,51 @@ bsm_AS_monthly_upkeep = {
 			check_variable = { bsm_AS_exp_upkeep > 0 }
 			has_variable = Unified_Currency
 		}
-		subtract_from_variable = { Unified_Currency = bsm_AS_exp_upkeep }
+		if = {
+			limit = { check_variable = { Unified_Currency < bsm_AS_exp_upkeep } }
+			if = {
+				limit = { check_variable = { bsm_AS_exp_ids^num > 0 } }
+				set_temp_variable = { t_i = 0 }
+				while_loop_effect = {
+					limit = { check_variable = { t_i < bsm_AS_exp_ids^num } }
+					set_variable = { bsm_AS_cur = bsm_AS_exp_ids^t_i }
+					if = {
+						limit = {
+							OR = {
+								check_variable = { bsm_AS_exp_status_@var:bsm_AS_cur = 1 }
+								check_variable = { bsm_AS_exp_status_@var:bsm_AS_cur = 2 }
+							}
+						}
+						set_variable = { bsm_AS_exp_status_@var:bsm_AS_cur = 0 }
+						set_variable = { bsm_AS_exp_prog_@var:bsm_AS_cur = 0 }
+					}
+					add_to_temp_variable = { t_i = 1 }
+				}
+				clear_variable = bsm_AS_cur
+			}
+			set_country_flag = bsm_AS_upkeep_halted
+			bsm_AS_rebuild_team_display = yes
+			if = {
+				limit = { check_variable = { var = Unified_Currency value = bsm_AS_exp_upkeep compare = greater_than_or_equals } }
+				subtract_from_variable = { Unified_Currency = bsm_AS_exp_upkeep }
+			}
+		}
+		else = {
+			subtract_from_variable = { Unified_Currency = bsm_AS_exp_upkeep }
+			clr_country_flag = bsm_AS_upkeep_halted
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = bsm_AS_upkeep_halted }
+		clr_country_flag = bsm_AS_upkeep_halted
 	}
 }
 
 # ------------------------------------------
-# 週次: 探検進行 + 研究進行（on_weekly）
+# 週次: 上限更新 + 探検・支援進行 + 研究進行（on_weekly）
 # ------------------------------------------
 bsm_AS_weekly_tick = {
+	bsm_AS_update_exp_max = yes
 	bsm_AS_expedition_tick = yes
 	bsm_AS_research_weekly = yes
 }
@@ -246,17 +367,72 @@ bsm_AS_expedition_tick = {
 			set_variable = { bsm_AS_cur = bsm_AS_exp_ids^t_i }
 			if = {
 				limit = { check_variable = { bsm_AS_exp_status_@var:bsm_AS_cur = 1 } }
-				# 進行速度: 基礎12 + 練度*2
-				set_temp_variable = { t_speed = bsm_AS_exp_level_@var:bsm_AS_cur }
-				multiply_temp_variable = { t_speed = 2 }
-				add_to_temp_variable = { t_speed = 12 }
+				# 規模×練度×探索伝統に応じた進行速度
+				set_temp_variable = { t_size = bsm_AS_exp_size_@var:bsm_AS_cur }
+				set_temp_variable = { t_lv = bsm_AS_exp_level_@var:bsm_AS_cur }
+				if = {
+					limit = { check_variable = { t_size = 1 } }
+					set_temp_variable = { t_speed = t_lv }
+					multiply_temp_variable = { t_speed = 2 }
+					add_to_temp_variable = { t_speed = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { t_size = 2 } }
+					set_temp_variable = { t_speed = t_lv }
+					multiply_temp_variable = { t_speed = 3 }
+					add_to_temp_variable = { t_speed = 18 }
+				}
+				else = {
+					set_temp_variable = { t_speed = t_lv }
+					multiply_temp_variable = { t_speed = 4 }
+					add_to_temp_variable = { t_speed = 26 }
+				}
+				if = {
+					limit = { has_variable = bsm_stellaris_tradition_exploration }
+					add_to_temp_variable = { t_speed = bsm_stellaris_tradition_exploration }
+				}
 				add_to_variable = { bsm_AS_exp_prog_@var:bsm_AS_cur = t_speed }
 				if = {
 					limit = { check_variable = { var = bsm_AS_exp_prog_@var:bsm_AS_cur value = 100 compare = greater_than_or_equals } }
 					set_variable = { bsm_AS_exp_status_@var:bsm_AS_cur = 0 }
 					set_variable = { bsm_AS_exp_prog_@var:bsm_AS_cur = 0 }
-					add_to_variable = { bsm_AS_exp_level_@var:bsm_AS_cur = 1 }
+					if = {
+						limit = { check_variable = { bsm_AS_exp_level_@var:bsm_AS_cur < 10 } }
+						add_to_variable = { bsm_AS_exp_level_@var:bsm_AS_cur = 1 }
+					}
+					# 大規模隊の追加回収ボーナス（25%でNUP+15）
+					if = {
+						limit = {
+							check_variable = { t_size = 3 }
+							has_variable = National_Unity_Power
+						}
+						random = {
+							chance = 25
+							add_to_variable = { National_Unity_Power = 15 }
+							clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+						}
+					}
+					set_temp_variable = { t_discover_size = t_size }
 					bsm_AS_discover_anomaly = yes
+				}
+			}
+			else_if = {
+				limit = { check_variable = { bsm_AS_exp_status_@var:bsm_AS_cur = 2 } }
+				if = {
+					limit = { check_variable = { bsm_AS_researching^num = 0 } }
+					set_variable = { bsm_AS_exp_status_@var:bsm_AS_cur = 0 }
+					set_variable = { bsm_AS_exp_prog_@var:bsm_AS_cur = 0 }
+				}
+				else = {
+					add_to_variable = { bsm_AS_exp_prog_@var:bsm_AS_cur = 10 }
+					if = {
+						limit = { check_variable = { var = bsm_AS_exp_prog_@var:bsm_AS_cur value = 100 compare = greater_than_or_equals } }
+						set_variable = { bsm_AS_exp_prog_@var:bsm_AS_cur = 0 }
+						if = {
+							limit = { check_variable = { bsm_AS_exp_level_@var:bsm_AS_cur < 10 } }
+							add_to_variable = { bsm_AS_exp_level_@var:bsm_AS_cur = 1 }
+						}
+					}
 				}
 			}
 			add_to_temp_variable = { t_i = 1 }
@@ -268,21 +444,31 @@ bsm_AS_expedition_tick = {
 
 # ------------------------------------------
 # アノマリー発見（未解析へ追加＋発見ポップアップ）
-#  発見対象は cursor を進めながら未所持のものを探す
+#  ランダム開始位置 + 32刻み巡回で規模相性の難易度帯から探索（枯渇時は全難易度へフォールバック）
 # ------------------------------------------
 bsm_AS_discover_anomaly = {
-	set_temp_variable = { t_n = bsm_AS_discover_cursor }
+	set_temp_variable = { t_rand_max = global.AS_AN_total }
+	add_to_temp_variable = { t_rand_max = 1 }
+	set_temp_variable_to_random = {
+		var = t_n
+		min = 1
+		max = var:t_rand_max
+		integer = yes
+	}
+	clamp_temp_variable = { var = t_n min = 1 max = global.AS_AN_total }
 	set_temp_variable = { t_try = 0 }
 	set_temp_variable = { t_done = 0 }
+
+	# 第1パス: 隊規模に応じた難易度適合アノマリーを優先探索
 	while_loop_effect = {
 		limit = {
 			check_variable = { t_done = 0 }
 			check_variable = { t_try < global.AS_AN_total }
 		}
-		add_to_temp_variable = { t_n = 1 }
+		add_to_temp_variable = { t_n = 32 }
 		if = {
 			limit = { check_variable = { t_n > global.AS_AN_total } }
-			set_temp_variable = { t_n = 1 }
+			subtract_from_temp_variable = { t_n = global.AS_AN_total }
 		}
 		if = {
 			limit = {
@@ -290,13 +476,73 @@ bsm_AS_discover_anomaly = {
 				NOT = { is_in_array = { bsm_AS_researching = t_n } }
 				NOT = { is_in_array = { bsm_AS_completed = t_n } }
 			}
-			add_to_array = { bsm_AS_unanalyzed = t_n }
-			set_variable = { bsm_AS_discover_cursor = t_n }
-			set_variable = { bsm_AS_event_anomaly = t_n }
-			set_variable = { bsm_AS_event_open = 1 }
-			set_temp_variable = { t_done = 1 }
+			set_temp_variable = { t_diff = global.AS_AN_diff_by_id^t_n }
+			set_temp_variable = { t_fit = 0 }
+			if = {
+				limit = { check_variable = { t_discover_size = 1 } }
+				if = {
+					limit = { check_variable = { var = t_diff value = 60 compare = greater_than_or_equals } }
+					set_temp_variable = { t_fit = 1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { t_discover_size = 2 } }
+				if = {
+					limit = { check_variable = { var = t_diff value = 60 compare = less_than_or_equals } }
+					set_temp_variable = { t_fit = 1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { t_discover_size = 3 } }
+				if = {
+					limit = { check_variable = { var = t_diff value = 40 compare = less_than_or_equals } }
+					set_temp_variable = { t_fit = 1 }
+				}
+			}
+			else = {
+				set_temp_variable = { t_fit = 1 }
+			}
+
+			if = {
+				limit = { check_variable = { t_fit = 1 } }
+				add_to_array = { bsm_AS_unanalyzed = t_n }
+				set_variable = { bsm_AS_discover_cursor = t_n }
+				set_variable = { bsm_AS_event_anomaly = t_n }
+				set_variable = { bsm_AS_event_open = 1 }
+				set_temp_variable = { t_done = 1 }
+			}
 		}
 		add_to_temp_variable = { t_try = 1 }
+	}
+
+	# 第2パス（フォールバック）: 該当難易度帯が枯渇していれば全未所持アノマリーから探索
+	if = {
+		limit = { check_variable = { t_done = 0 } }
+		set_temp_variable = { t_try = 0 }
+		while_loop_effect = {
+			limit = {
+				check_variable = { t_done = 0 }
+				check_variable = { t_try < global.AS_AN_total }
+			}
+			add_to_temp_variable = { t_n = 1 }
+			if = {
+				limit = { check_variable = { t_n > global.AS_AN_total } }
+				set_temp_variable = { t_n = 1 }
+			}
+			if = {
+				limit = {
+					NOT = { is_in_array = { bsm_AS_unanalyzed = t_n } }
+					NOT = { is_in_array = { bsm_AS_researching = t_n } }
+					NOT = { is_in_array = { bsm_AS_completed = t_n } }
+				}
+				add_to_array = { bsm_AS_unanalyzed = t_n }
+				set_variable = { bsm_AS_discover_cursor = t_n }
+				set_variable = { bsm_AS_event_anomaly = t_n }
+				set_variable = { bsm_AS_event_open = 1 }
+				set_temp_variable = { t_done = 1 }
+			}
+			add_to_temp_variable = { t_try = 1 }
+		}
 	}
 }
 
@@ -393,9 +639,18 @@ bsm_AS_research_weekly = {
 			set_temp_variable = { t_step = 100 }
 			divide_temp_variable = { t_step = t_days }
 			multiply_temp_variable = { t_step = 7 }
-			# 研究速度ボーナス(1 + bonus)
-			set_temp_variable = { t_bonus = bsm_stellaris_anomaly_research_bonus }
-			add_to_temp_variable = { t_bonus = 1 }
+			# 研究速度ボーナス(1 + Stellarisボーナス + 解析支援ボーナス + 国家補正、0.25〜3.0)
+			set_temp_variable = { t_bonus = 1 }
+			if = {
+				limit = { has_variable = bsm_stellaris_anomaly_research_bonus }
+				add_to_temp_variable = { t_bonus = bsm_stellaris_anomaly_research_bonus }
+			}
+			if = {
+				limit = { has_variable = bsm_AS_support_bonus }
+				add_to_temp_variable = { t_bonus = bsm_AS_support_bonus }
+			}
+			add_to_temp_variable = { t_bonus = modifier@AS_AN_analyze_speed_factor }
+			clamp_temp_variable = { var = t_bonus min = 0.25 max = 3.0 }
 			multiply_temp_variable = { t_step = t_bonus }
 
 			add_to_variable = { bsm_AS_prog_by_n^bsm_AS_cur_anomaly = t_step }
@@ -403,6 +658,7 @@ bsm_AS_research_weekly = {
 			if = {
 				limit = { check_variable = { var = bsm_AS_prog_by_n^bsm_AS_cur_anomaly value = 100 compare = greater_than_or_equals } }
 				bsm_AS_grant_reward = yes   # 生成ファイル: Nに応じてアイデア付与
+				bsm_stellaris_anomaly_tradition_bonus = yes
 				remove_from_array = { bsm_AS_researching = bsm_AS_cur_anomaly }
 				add_to_array = { bsm_AS_completed = bsm_AS_cur_anomaly }
 				set_variable = { bsm_AS_prog_by_n^bsm_AS_cur_anomaly = 0 }

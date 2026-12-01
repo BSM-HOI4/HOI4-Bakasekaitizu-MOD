@@ -4,7 +4,7 @@ country_event = {
   id = LON.30
   title = LON.30.t
   desc = LON.30.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -21,6 +21,17 @@ country_event = {
     name = LON.30.a
     ai_chance = {
       factor = 75
+      modifier = {
+        factor = 1.5
+        OR = {
+          has_country_flag = LON_AI_ACCORD
+          has_country_flag = LON_AI_REPUBLIC
+        }
+      }
+      modifier = {
+        factor = 0.4
+        has_country_flag = LON_AI_HARDLINE
+      }
     }
     add_political_power = -25
     set_country_flag = LON_ts_representation
@@ -33,6 +44,10 @@ country_event = {
     name = LON.30.b
     ai_chance = {
       factor = 25
+      modifier = {
+        factor = 4.0
+        has_country_flag = LON_AI_HARDLINE
+      }
     }
     add_political_power = 25
     add_stability = -0.05
@@ -47,7 +62,7 @@ country_event = {
   id = LON.31
   title = LON.31.t
   desc = LON.31.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   trigger = {
     tag = LON
@@ -73,7 +88,7 @@ country_event = {
   id = LON.32
   title = LON.32.t
   desc = LON.32.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -149,7 +164,7 @@ country_event = {
   id = LON.33
   title = LON.33.t
   desc = LON.33.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -193,12 +208,43 @@ country_event = {
       }
     }
   }
+  option = {
+    name = LON.33.c
+    ai_chance = {
+      factor = 40
+    }
+    trigger = {
+      has_country_flag = GBR_bridge_joint_offer
+      country_exists = LON
+      NOT = {
+        has_war_with = LON
+      }
+      LON = {
+        has_country_flag = LON_ts_bridge_pending
+      }
+    }
+    add_political_power = -50
+    add_timed_idea = {
+      idea = GBR_bridge_funding_burden
+      days = 180
+    }
+    LON = {
+      add_ideas = LON_ts_representative_charter
+      set_country_flag = LON_ts_representation
+      LON_ts_repair_bridge = yes
+      clr_country_flag = LON_ts_bridge_pending
+      country_event = {
+        id = LON.35
+        days = 1
+      }
+    }
+  }
 }
 country_event = {
   id = LON.34
   title = LON.34.t
   desc = LON.34.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -228,7 +274,7 @@ country_event = {
   id = LON.35
   title = LON.35.t
   desc = LON.35.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -245,7 +291,7 @@ country_event = {
   id = LON.36
   title = LON.36.t
   desc = LON.36.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -272,6 +318,18 @@ country_event = {
     name = LON.36.a
     ai_chance = {
       factor = 50
+      modifier = {
+        factor = 10.0
+        has_country_flag = LON_AI_ACCORD
+      }
+      modifier = {
+        factor = 0.05
+        OR = {
+          has_country_flag = LON_AI_REPUBLIC
+          has_country_flag = LON_AI_CITY
+          has_country_flag = LON_AI_HARDLINE
+        }
+      }
     }
     if = {
       limit = {
@@ -309,6 +367,18 @@ country_event = {
     name = LON.36.b
     ai_chance = {
       factor = 25
+      modifier = {
+        factor = 20.0
+        has_country_flag = LON_AI_REPUBLIC
+      }
+      modifier = {
+        factor = 0.05
+        OR = {
+          has_country_flag = LON_AI_ACCORD
+          has_country_flag = LON_AI_CITY
+          has_country_flag = LON_AI_HARDLINE
+        }
+      }
     }
     if = {
       limit = {
@@ -346,6 +416,18 @@ country_event = {
     name = LON.36.c
     ai_chance = {
       factor = 20
+      modifier = {
+        factor = 25.0
+        has_country_flag = LON_AI_CITY
+      }
+      modifier = {
+        factor = 0.05
+        OR = {
+          has_country_flag = LON_AI_ACCORD
+          has_country_flag = LON_AI_REPUBLIC
+          has_country_flag = LON_AI_HARDLINE
+        }
+      }
     }
     if = {
       limit = {
@@ -383,6 +465,18 @@ country_event = {
     name = LON.36.d
     ai_chance = {
       factor = 5
+      modifier = {
+        factor = 100.0
+        has_country_flag = LON_AI_HARDLINE
+      }
+      modifier = {
+        factor = 0.05
+        OR = {
+          has_country_flag = LON_AI_ACCORD
+          has_country_flag = LON_AI_REPUBLIC
+          has_country_flag = LON_AI_CITY
+        }
+      }
     }
     if = {
       limit = {
@@ -414,7 +508,7 @@ country_event = {
   id = LON.37
   title = LON.37.t
   desc = LON.37.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -479,7 +573,7 @@ country_event = {
   id = LON.38
   title = LON.38.t
   desc = LON.38.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -529,7 +623,7 @@ country_event = {
   id = LON.39
   title = LON.39.t
   desc = LON.39.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -580,7 +674,7 @@ country_event = {
   id = LON.40
   title = LON.40.t
   desc = LON.40.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -626,7 +720,7 @@ country_event = {
   id = LON.41
   title = LON.41.t
   desc = LON.41.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -676,7 +770,7 @@ country_event = {
   id = LON.42
   title = LON.42.t
   desc = LON.42.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -704,7 +798,7 @@ country_event = {
   id = LON.43
   title = LON.43.t
   desc = LON.43.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -746,7 +840,7 @@ country_event = {
   id = LON.44
   title = LON.44.t
   desc = LON.44.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -828,7 +922,7 @@ country_event = {
   id = LON.45
   title = LON.45.t
   desc = LON.45.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -875,7 +969,7 @@ country_event = {
   id = LON.46
   title = LON.46.t
   desc = LON.46.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -912,7 +1006,7 @@ country_event = {
   id = LON.47
   title = LON.47.t
   desc = LON.47.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -960,7 +1054,7 @@ country_event = {
   id = LON.48
   title = LON.48.t
   desc = LON.48.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -1025,7 +1119,7 @@ country_event = {
   id = LON.49
   title = LON.49.t
   desc = LON.49.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -1078,7 +1172,7 @@ country_event = {
   id = LON.50
   title = LON.50.t
   desc = LON.50.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -1108,7 +1202,7 @@ country_event = {
   id = LON.51
   title = LON.51.t
   desc = LON.51.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -1138,7 +1232,7 @@ country_event = {
   id = LON.52
   title = LON.52.t
   desc = LON.52.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -1168,7 +1262,7 @@ country_event = {
   id = LON.53
   title = LON.53.t
   desc = LON.53.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -1238,7 +1332,7 @@ country_event = {
   id = LON.54
   title = LON.54.t
   desc = LON.54.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -1286,7 +1380,7 @@ country_event = {
   id = LON.55
   title = LON.55.t
   desc = LON.55.desc
-  picture = GFX_event_empty
+  picture = GFX_report_event_generic_sign_treaty1
   is_triggered_only = yes
   timeout_days = 14
   trigger = {
@@ -1382,5 +1476,611 @@ country_event = {
     LON = {
       clr_country_flag = LON_ts_north_transfer_consent
     }
+  }
+}
+
+# ============================================================================
+# Phase II-IV (1939-1956) 長期シナリオ・1947年以降市政イベント (LON.56 - LON.66)
+# ============================================================================
+
+country_event = {
+  id = LON.56
+  title = LON.56.t
+  desc = LON.56.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  fire_only_once = yes
+  trigger = {
+    tag = LON
+    date > 1947.1.15
+  }
+  mean_time_to_happen = {
+    days = 5
+  }
+  option = {
+    name = LON.56.a
+    ai_chance = { factor = 100 }
+    add_political_power = 25
+    add_stability = 0.03
+  }
+}
+
+country_event = {
+  id = LON.57
+  title = LON.57.t
+  desc = LON.57.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+  option = {
+    name = LON.57.a
+    add_stability = 0.03
+  }
+}
+
+country_event = {
+  id = LON.58
+  title = LON.58.t
+  desc = LON.58.desc
+  picture = GFX_report_event_election_vote
+  is_triggered_only = yes
+  option = {
+    name = LON.58.a
+    add_political_power = 30
+  }
+}
+
+country_event = {
+  id = LON.59
+  title = LON.59.t
+  desc = LON.59.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  option = {
+    name = LON.59.a
+    ai_chance = { factor = 60 }
+    if = {
+      limit = { has_war = yes }
+      add_war_support = 0.05
+    }
+    else = {
+      add_stability = 0.05
+    }
+  }
+  option = {
+    name = LON.59.b
+    ai_chance = { factor = 40 }
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.03
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+}
+
+country_event = {
+  id = LON.60
+  title = LON.60.t
+  desc = LON.60.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  option = {
+    name = LON.60.a
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = LON.61
+  title = LON.61.t
+  desc = LON.61.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+  option = {
+    name = LON.61.a
+    add_political_power = 30
+  }
+}
+
+country_event = {
+  id = LON.62
+  title = LON.62.t
+  desc = LON.62.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+  option = {
+    name = LON.62.a
+    add_political_power = 20
+  }
+}
+
+country_event = {
+  id = LON.63
+  title = LON.63.t
+  desc = LON.63.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  option = {
+    name = LON.63.a
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = LON_stronger_commonwealth_ties
+      }
+    }
+  }
+}
+
+country_event = {
+  id = LON.64
+  title = LON.64.t
+  desc = LON.64.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+  option = {
+    name = LON.64.a
+    ai_chance = { factor = 55 }
+    add_political_power = 40
+    if = {
+      limit = {
+        NOT = { has_idea = bsm_fe_non_aligned_league_idea }
+      }
+      add_ideas = bsm_fe_non_aligned_league_idea
+    }
+  }
+  option = {
+    name = LON.64.b
+    ai_chance = { factor = 45 }
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = LON.65
+  title = LON.65.t
+  desc = LON.65.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+  option = {
+    name = LON.65.a
+    add_political_power = 40
+  }
+}
+
+country_event = {
+  id = LON.66
+  title = LON.66.t
+  desc = LON.66.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  option = {
+    name = LON.66.a
+    add_stability = 0.05
+    add_political_power = 50
+  }
+}
+
+# ============================================================================
+# 対GBR政変・亡命資本・二重ロンドン清算イベント (LON.80 - LON.82)
+# ============================================================================
+
+country_event = {
+  id = LON.80
+  title = LON.80.t
+  desc = LON.80.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+  trigger = {
+    tag = LON
+  }
+  option = {
+    name = LON.80.a
+    ai_chance = {
+      factor = 45
+      modifier = {
+        factor = 2.0
+        OR = {
+          has_country_flag = LON_AI_ACCORD
+          has_country_flag = LON_AI_REPUBLIC
+        }
+      }
+    }
+    add_ideas = LON_ts_exile_capital_custody
+    add_political_power = 50
+    add_stability = 0.03
+  }
+  option = {
+    name = LON.80.b
+    ai_chance = {
+      factor = 30
+      modifier = {
+        factor = 3.0
+        has_country_flag = LON_AI_CITY
+      }
+      modifier = {
+        factor = 2.5
+        GBR = {
+          OR = {
+            has_government = stupidism
+            has_government = communism_ideology
+            has_government = anarchism
+          }
+        }
+      }
+    }
+    set_country_flag = LON_ts_haven_route
+    set_politics = {
+      ruling_party = stupidism
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = stupidism
+      popularity = 0.35
+    }
+    add_country_leader_role = {
+      character = LON_denys_lowson
+      promote_leader = yes
+      country_leader = {
+        expire = "1965.1.1"
+        ideology = neoliberalism
+      }
+    }
+    set_party_name = {
+      ideology = stupidism
+      long_name = LON_ts_tax_haven_party_long
+      name = LON_ts_tax_haven_party
+    }
+    add_ideas = LON_ts_offshore_tax_haven_city
+    add_political_power = 50
+  }
+  option = {
+    name = LON.80.c
+    ai_chance = {
+      factor = 25
+      modifier = {
+        factor = 2.5
+        has_country_flag = LON_AI_CITY
+      }
+      modifier = {
+        factor = 3.0
+        GBR = {
+          OR = {
+            has_government = technicalism
+            has_government = intellectualism
+          }
+        }
+      }
+    }
+    set_country_flag = LON_ts_fintech_route
+    set_politics = {
+      ruling_party = technicalism
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = technicalism
+      popularity = 0.35
+    }
+    add_country_leader_role = {
+      character = LON_bracewell_smith
+      promote_leader = yes
+      country_leader = {
+        expire = "1965.1.1"
+        ideology = hightechnicalism
+      }
+    }
+    set_party_name = {
+      ideology = technicalism
+      long_name = LON_ts_fintech_guild_party_long
+      name = LON_ts_fintech_guild_party
+    }
+    add_ideas = LON_ts_telegraph_fintech_ledger
+    add_tech_bonus = {
+      name = LON_ts_fintech_bonus
+      bonus = 0.5
+      uses = 1
+      category = electronics
+    }
+  }
+}
+
+country_event = {
+  id = LON.81
+  title = LON.81.t
+  desc = LON.81.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+  timeout_days = 14
+  trigger = {
+    tag = LON
+  }
+  option = {
+    name = LON.81.a
+    ai_chance = {
+      factor = 80
+    }
+    trigger = {
+      OR = {
+        has_global_flag = GBR_crown_exiled_to_canada
+        GBR = {
+          OR = {
+            has_government = anarchism
+            has_government = communism_ideology
+            has_country_flag = GBR_path_union_of_britain
+            has_country_flag = GBR_path_peoples_britannia
+          }
+        }
+      }
+    }
+    add_ideas = LON_ts_syndicalist_guild_corridor
+    add_political_power = 50
+    random_owned_controlled_state = {
+      limit = {
+        free_building_slots = {
+          building = industrial_complex
+          size > 0
+          include_locked = yes
+        }
+      }
+      add_extra_state_shared_building_slots = 1
+      add_building_construction = {
+        type = industrial_complex
+        level = 1
+        instant_build = yes
+      }
+    }
+    if = {
+      limit = {
+        country_exists = GBR
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = LON_commonwealth_cooperation
+      }
+    }
+    if = {
+      limit = {
+        has_global_flag = GBR_crown_exiled_to_canada
+        country_exists = CAN
+      }
+      add_opinion_modifier = {
+        target = CAN
+        modifier = LON_stronger_commonwealth_ties
+      }
+    }
+  }
+  option = {
+    name = LON.81.b
+    ai_chance = {
+      factor = 80
+    }
+    trigger = {
+      GBR = {
+        OR = {
+          has_government = technicalism
+          has_government = intellectualism
+          has_country_flag = GBR_path_turing_technocracy
+        }
+      }
+    }
+    add_ideas = LON_ts_bletchley_telegraph_clearing
+    add_popularity = {
+      ideology = technicalism
+      popularity = 0.15
+    }
+    add_tech_bonus = {
+      name = LON_ts_bletchley_bonus
+      bonus = 0.75
+      uses = 1
+      category = computing_tech
+    }
+    add_political_power = 50
+    if = {
+      limit = {
+        country_exists = GBR
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = LON_commonwealth_cooperation
+      }
+    }
+  }
+  option = {
+    name = LON.81.c
+    ai_chance = {
+      factor = 80
+    }
+    trigger = {
+      OR = {
+        has_global_flag = GBR_absurd_commonwealth_invited
+        GBR = {
+          OR = {
+            has_government = stupidism
+            has_country_flag = GBR_path_perfidious_albion
+          }
+        }
+      }
+    }
+    add_ideas = LON_ts_twice_the_paperwork_pact
+    add_popularity = {
+      ideology = stupidism
+      popularity = 0.15
+    }
+    add_political_power = 75
+    add_stability = 0.04
+    if = {
+      limit = {
+        country_exists = GBR
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = LON_commonwealth_cooperation
+      }
+    }
+  }
+  option = {
+    name = LON.81.d
+    ai_chance = {
+      factor = 80
+    }
+    trigger = {
+      GBR = {
+        OR = {
+          has_government = fascism_ideology
+          has_country_flag = GBR_path_blackshirts
+        }
+      }
+    }
+    add_ideas = LON_ts_anti_blackshirt_fortress_guildhall
+    add_war_support = 0.08
+    army_experience = 20
+    navy_experience = 15
+    if = {
+      limit = {
+        country_exists = GBR
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = LON_dominion_rejected
+      }
+    }
+  }
+  option = {
+    name = LON.81.e
+    ai_chance = {
+      factor = 80
+    }
+    trigger = {
+      GBR = {
+        OR = {
+          has_government = rightneutrality
+          has_government = mythologicalism
+          has_country_flag = GBR_path_kings_party
+        }
+      }
+    }
+    add_ideas = LON_ts_royal_charter_brokerage
+    add_political_power = 75
+    add_stability = 0.04
+    if = {
+      limit = {
+        country_exists = GBR
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = LON_investment_leverage
+      }
+    }
+  }
+  option = {
+    name = LON.81.f
+    ai_chance = {
+      factor = 20
+    }
+    add_ideas = LON_ts_commonwealth_clearing_protocol
+    add_political_power = 60
+    add_stability = 0.05
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = LON_stronger_commonwealth_ties
+      }
+    }
+  }
+}
+
+country_event = {
+  id = LON.82
+  title = LON.82.t
+  desc = LON.82.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+  timeout_days = 14
+  trigger = {
+    tag = LON
+  }
+  option = {
+    name = LON.82.a
+    ai_chance = {
+      factor = 35
+      modifier = {
+        factor = 2.5
+        has_global_flag = GBR_museum_hoarding_active
+      }
+      modifier = {
+        factor = 2.0
+        has_country_flag = LON_ts_fintech_route
+      }
+    }
+    add_ideas = LON_ts_imperial_clearing_audit
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 2
+    }
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.03
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+    add_political_power = 40
+  }
+  option = {
+    name = LON.82.b
+    ai_chance = {
+      factor = 35
+      modifier = {
+        factor = 2.5
+        has_global_flag = GBR_crown_exiled_to_canada
+      }
+      modifier = {
+        factor = 1.5
+        OR = {
+          has_country_flag = LON_AI_ACCORD
+          has_country_flag = LON_AI_REPUBLIC
+        }
+      }
+    }
+    add_ideas = LON_ts_double_london_exchange_bill
+    add_political_power = 75
+    if = {
+      limit = {
+        has_global_flag = GBR_crown_exiled_to_canada
+        country_exists = CAN
+      }
+      add_opinion_modifier = {
+        target = CAN
+        modifier = LON_commonwealth_cooperation
+      }
+    }
+  }
+  option = {
+    name = LON.82.c
+    ai_chance = {
+      factor = 30
+      modifier = {
+        factor = 2.5
+        OR = {
+          has_country_flag = LON_AI_CITY
+          has_country_flag = LON_ts_haven_route
+        }
+      }
+    }
+    add_ideas = LON_ts_fog_proof_interest_ledger
+    add_political_power = 50
+    add_stability = 0.04
   }
 }

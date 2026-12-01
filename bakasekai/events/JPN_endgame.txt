@@ -1,0 +1,1134 @@
+add_namespace = jpn_endgame
+add_namespace = jsh_companion
+
+# Focus entry points 1–8. The crisis responses (9–12) also run in peacetime.
+country_event = {
+  id = jpn_endgame.1
+  title = jpn_endgame.1.t
+  desc = jpn_endgame.1.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  fire_only_once = yes
+
+  trigger = {
+    tag = JPN
+    JPN_fe_conference_available = yes
+  }
+
+  option = {
+    name = jpn_endgame.1.a
+    set_country_flag = JPN_imperial_conference_convened
+    add_political_power = 50
+    add_stability = 0.03
+  }
+}
+
+country_event = {
+  id = jpn_endgame.2
+  title = jpn_endgame.2.t
+  desc = jpn_endgame.2.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  fire_only_once = yes
+
+  trigger = {
+    tag = JPN
+  }
+
+  option = {
+    name = jpn_endgame.2.a
+    set_country_flag = JPN_arctic_defence_ready
+    add_war_support = 0.04
+    if = {
+      limit = {
+        650 = {
+          is_owned_by = ROOT
+          is_fully_controlled_by = ROOT
+        }
+      }
+      650 = {
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    if = {
+      limit = {
+        country_exists = POL
+        NOT = {
+          has_war_with = POL
+        }
+      }
+      add_opinion_modifier = {
+        target = POL
+        modifier = bsm_fe_diplomatic_mission
+      }
+    }
+    if = {
+      limit = {
+        country_exists = NOR
+        NOT = {
+          has_war_with = NOR
+        }
+      }
+      add_opinion_modifier = {
+        target = NOR
+        modifier = bsm_fe_diplomatic_mission
+      }
+    }
+    if = {
+      limit = {
+        country_exists = CAN
+        NOT = {
+          has_war_with = CAN
+        }
+      }
+      add_opinion_modifier = {
+        target = CAN
+        modifier = bsm_fe_diplomatic_mission
+      }
+    }
+  }
+}
+
+country_event = {
+  id = jpn_endgame.3
+  title = jpn_endgame.3.t
+  desc = jpn_endgame.3.d
+  picture = GFX_report_event_generic_rally
+  is_triggered_only = yes
+  fire_only_once = yes
+
+  trigger = {
+    tag = JPN
+  }
+
+  option = {
+    name = jpn_endgame.3.a
+    set_country_flag = JPN_gandara_containment_ready
+    add_ideas = bsm_fe_sovereign_deterrence
+    if = {
+      limit = {
+        country_exists = MON
+        has_global_flag = bsm_fe_mon_awakened
+      }
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 2
+      }
+      set_country_flag = bsm_fe_resisted_gandara
+    }
+  }
+}
+
+country_event = {
+  id = jpn_endgame.4
+  title = jpn_endgame.4.t
+  desc = jpn_endgame.4.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  fire_only_once = yes
+
+  trigger = {
+    tag = JPN
+  }
+
+  option = {
+    name = jpn_endgame.4.a
+    if = {
+      limit = {
+        country_exists = SPL
+        NOR = {
+          has_war_with = SPL
+          has_country_flag = JPN_antarctic_colony_charter
+        }
+        SPL = {
+          is_subject = no
+          has_capitulated = no
+          NOT = {
+            has_country_flag = JPN_polar_accord_pending
+          }
+        }
+        920 = {
+          is_owned_by = SPL
+          is_fully_controlled_by = SPL
+        }
+      }
+      SPL = {
+        set_country_flag = {
+          flag = JPN_polar_accord_pending
+          days = 14
+        }
+        country_event = {
+          id = jpn_endgame.14
+        }
+      }
+    }
+    else = {
+      add_political_power = 25
+    }
+  }
+
+  option = {
+    name = jpn_endgame.4.b
+    trigger = {
+      OR = {
+        SPL = {
+          is_subject_of = ROOT
+        }
+        AND = {
+          NOT = {
+            country_exists = SPL
+          }
+          920 = {
+            is_owned_by = ROOT
+            is_fully_controlled_by = ROOT
+            is_core_of = SPL
+          }
+        }
+      }
+    }
+    if = {
+      limit = {
+        NOT = {
+          country_exists = SPL
+        }
+        920 = {
+          is_owned_by = ROOT
+          is_fully_controlled_by = ROOT
+          is_core_of = SPL
+        }
+        has_war = no
+      }
+      set_autonomy = {
+        target = SPL
+        autonomy_state = bsm_jpn_prefecture
+      }
+    }
+    if = {
+      limit = {
+        SPL = {
+          is_subject_of = ROOT
+          has_capitulated = no
+        }
+        NOT = {
+          has_war_with = SPL
+        }
+      }
+      SPL = {
+        set_cosmetic_tag = JPN_SPL
+      }
+      set_country_flag = JPN_antarctic_colony_charter
+    }
+  }
+}
+
+country_event = {
+  id = jpn_endgame.5
+  title = jpn_endgame.5.t
+  desc = jpn_endgame.5.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  fire_only_once = yes
+
+  trigger = {
+    tag = JPN
+    NOR = {
+      has_country_flag = JPN_awakened_tech_accord_signed
+      has_country_flag = bsm_fe_aligned_with_npl
+      has_country_flag = bsm_fe_aligned_with_spl
+    }
+  }
+
+  option = {
+    name = jpn_endgame.5.a
+    if = {
+      limit = {
+        NOR = {
+          has_country_flag = JPN_awakened_tech_accord_signed
+          has_country_flag = bsm_fe_aligned_with_npl
+          has_country_flag = bsm_fe_aligned_with_spl
+        }
+      }
+      set_country_flag = JPN_non_aligned_pacific_league
+      set_country_flag = bsm_fe_non_aligned_member
+      add_ideas = bsm_fe_non_aligned_league_idea
+      add_stability = 0.04
+      if = {
+        limit = {
+          NOT = {
+            has_global_flag = bsm_fe_non_aligned_league_formed
+          }
+        }
+        set_global_flag = bsm_fe_non_aligned_league_formed
+        every_country = {
+          limit = {
+            is_ai = no
+            NOT = {
+              has_country_flag = management_system
+            }
+          }
+          country_event = {
+            id = baka_super.12
+            days = 1
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = JSH
+          NOT = {
+            has_war_with = JSH
+          }
+        }
+        JSH = {
+          set_country_flag = {
+            flag = JPN_pacific_league_invitation_pending
+            days = 14
+          }
+          country_event = {
+            id = jpn_endgame.13
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = CAN
+          NOT = {
+            has_war_with = CAN
+          }
+        }
+        CAN = {
+          set_country_flag = {
+            flag = JPN_pacific_league_invitation_pending
+            days = 14
+          }
+          country_event = {
+            id = jpn_endgame.13
+          }
+        }
+      }
+    }
+  }
+}
+
+country_event = {
+  id = jpn_endgame.6
+  title = jpn_endgame.6.t
+  desc = jpn_endgame.6.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  fire_only_once = yes
+
+  trigger = {
+    tag = JPN
+    NOT = {
+      has_country_flag = JPN_non_aligned_pacific_league
+    }
+  }
+
+  option = {
+    name = jpn_endgame.6.e
+    ai_chance = {
+      factor = 10
+    }
+    add_tech_bonus = {
+      name = jpn_endgame.6.t
+      bonus = 0.5
+      uses = 1
+      category = electronics
+    }
+  }
+
+  option = {
+    name = jpn_endgame.6.a
+    ai_chance = {
+      factor = 45
+    }
+    trigger = {
+      has_global_flag = bsm_fe_npl_awakened
+      country_exists = NPL
+    }
+    if = {
+      limit = {
+        country_exists = NPL
+        NOR = {
+          has_war_with = NPL
+          has_country_flag = JPN_non_aligned_pacific_league
+          has_country_flag = JPN_awakened_tech_accord_signed
+        }
+        NPL = {
+          JPN_fe_is_awakened_guardian = yes
+        }
+      }
+      NPL = {
+        set_country_flag = {
+          flag = JPN_polar_accord_pending
+          days = 14
+        }
+        set_country_flag = {
+          flag = JPN_awakened_tech_accord_offer
+          days = 14
+        }
+        country_event = {
+          id = jpn_endgame.14
+        }
+      }
+    }
+  }
+
+  option = {
+    name = jpn_endgame.6.b
+    ai_chance = {
+      factor = 25
+    }
+    trigger = {
+      has_global_flag = bsm_fe_mon_awakened
+      country_exists = MON
+    }
+    if = {
+      limit = {
+        country_exists = MON
+        NOR = {
+          has_war_with = MON
+          has_country_flag = JPN_non_aligned_pacific_league
+          has_country_flag = JPN_awakened_tech_accord_signed
+        }
+        MON = {
+          JPN_fe_is_awakened_guardian = yes
+        }
+      }
+      MON = {
+        set_country_flag = {
+          flag = JPN_polar_accord_pending
+          days = 14
+        }
+        set_country_flag = {
+          flag = JPN_awakened_tech_accord_offer
+          days = 14
+        }
+        country_event = {
+          id = jpn_endgame.14
+        }
+      }
+    }
+  }
+
+  option = {
+    name = jpn_endgame.6.c
+    ai_chance = {
+      factor = 45
+    }
+    trigger = {
+      has_global_flag = bsm_fe_spl_awakened
+      country_exists = SPL
+    }
+    if = {
+      limit = {
+        country_exists = SPL
+        NOR = {
+          has_war_with = SPL
+          has_country_flag = JPN_non_aligned_pacific_league
+          has_country_flag = JPN_awakened_tech_accord_signed
+        }
+        SPL = {
+          JPN_fe_is_awakened_guardian = yes
+        }
+      }
+      SPL = {
+        set_country_flag = {
+          flag = JPN_polar_accord_pending
+          days = 14
+        }
+        set_country_flag = {
+          flag = JPN_awakened_tech_accord_offer
+          days = 14
+        }
+        country_event = {
+          id = jpn_endgame.14
+        }
+      }
+    }
+  }
+}
+
+country_event = {
+  id = jpn_endgame.7
+  title = jpn_endgame.7.t
+  desc = jpn_endgame.7.d
+  picture = GFX_report_event_generic_rally
+  is_triggered_only = yes
+  fire_only_once = yes
+
+  trigger = {
+    tag = JPN
+    OR = {
+      date > 1951.1.1
+      has_global_flag = bsm_fe_crisis_active
+    }
+  }
+
+  option = {
+    name = jpn_endgame.7.a
+    set_country_flag = JPN_tokyo_expo_prepared
+    if = {
+      limit = {
+        902 = {
+          is_owned_by = ROOT
+          is_fully_controlled_by = ROOT
+        }
+      }
+      902 = {
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = jpn_endgame.8
+  title = jpn_endgame.8.t
+  desc = jpn_endgame.8.d
+  picture = GFX_report_event_generic_rally
+  is_triggered_only = yes
+  fire_only_once = yes
+
+  trigger = {
+    tag = JPN
+    OR = {
+      date > 1953.1.1
+      has_global_flag = bsm_fe_war_in_heaven_active
+    }
+  }
+
+  option = {
+    name = jpn_endgame.8.a
+    if = {
+      limit = {
+        has_country_flag = JPN_non_aligned_pacific_league
+      }
+      set_country_flag = JPN_1956_non_aligned_ending
+      add_stability = 0.05
+    }
+    else_if = {
+      limit = {
+        has_country_flag = JPN_awakened_tech_accord_signed
+      }
+      set_country_flag = JPN_1956_accord_ending
+      add_tech_bonus = {
+        name = jpn_endgame.8.t
+        category = electronics
+        bonus = 1.0
+        uses = 1
+      }
+    }
+    else = {
+      set_country_flag = JPN_1956_reconstruction_ending
+      add_political_power = 75
+    }
+  }
+}
+
+country_event = {
+  id = jpn_endgame.9
+  title = jpn_endgame.9.t
+  desc = jpn_endgame.9.d
+  picture = GFX_report_event_generic_sign_treaty1
+  fire_only_once = yes
+
+  trigger = {
+    tag = JPN
+    has_global_flag = bsm_fe_npl_awakened
+    country_exists = NPL
+  }
+
+  mean_time_to_happen = {
+    days = 1
+  }
+
+  option = {
+    name = jpn_endgame.9.a
+    set_country_flag = JPN_npl_awakening_response
+    add_war_support = 0.02
+  }
+}
+
+country_event = {
+  id = jpn_endgame.10
+  title = jpn_endgame.10.t
+  desc = jpn_endgame.10.d
+  picture = GFX_report_event_generic_sign_treaty1
+  fire_only_once = yes
+
+  trigger = {
+    tag = JPN
+    has_global_flag = bsm_fe_mon_awakened
+    country_exists = MON
+  }
+
+  mean_time_to_happen = {
+    days = 1
+  }
+
+  option = {
+    name = jpn_endgame.10.a
+    set_country_flag = JPN_mon_awakening_response
+    add_war_support = 0.03
+  }
+}
+
+country_event = {
+  id = jpn_endgame.11
+  title = jpn_endgame.11.t
+  desc = jpn_endgame.11.d
+  picture = GFX_report_event_generic_sign_treaty1
+  fire_only_once = yes
+
+  trigger = {
+    tag = JPN
+    has_global_flag = bsm_fe_spl_awakened
+    country_exists = SPL
+  }
+
+  mean_time_to_happen = {
+    days = 1
+  }
+
+  option = {
+    name = jpn_endgame.11.a
+    set_country_flag = JPN_spl_awakening_response
+    add_stability = 0.02
+  }
+}
+
+country_event = {
+  id = jpn_endgame.12
+  title = jpn_endgame.12.t
+  desc = jpn_endgame.12.d
+  picture = GFX_report_event_generic_rally
+  fire_only_once = yes
+
+  trigger = {
+    tag = JPN
+    OR = {
+      has_global_flag = bsm_fe_crisis_active
+      has_global_flag = bsm_fe_war_in_heaven_active
+    }
+  }
+
+  mean_time_to_happen = {
+    days = 1
+  }
+
+  option = {
+    name = jpn_endgame.12.a
+    set_country_flag = JPN_polar_crisis_response
+    if = {
+      limit = {
+        has_country_flag = JPN_non_aligned_pacific_league
+      }
+      add_stability = 0.03
+    }
+    else = {
+      add_political_power = 35
+    }
+  }
+}
+
+# Joining the non-aligned league is voluntary and does not change factions.
+country_event = {
+  id = jpn_endgame.13
+  title = jpn_endgame.13.t
+  desc = jpn_endgame.13.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    has_country_flag = JPN_pacific_league_invitation_pending
+    FROM = {
+      tag = JPN
+      has_country_flag = JPN_non_aligned_pacific_league
+    }
+  }
+
+  option = {
+    name = jpn_endgame.13.b
+    ai_chance = {
+      factor = 25
+    }
+    clr_country_flag = JPN_pacific_league_invitation_pending
+  }
+
+  option = {
+    name = jpn_endgame.13.a
+    ai_chance = {
+      factor = 75
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_pacific_league_invitation_pending
+        country_exists = JPN
+        has_capitulated = no
+        NOR = {
+          has_war_with = JPN
+          has_country_flag = bsm_fe_aligned_with_npl
+          has_country_flag = bsm_fe_aligned_with_spl
+          has_country_flag = bsm_fe_non_aligned_member
+        }
+        JPN = {
+          has_capitulated = no
+          has_country_flag = JPN_non_aligned_pacific_league
+        }
+      }
+      set_country_flag = bsm_fe_non_aligned_member
+      add_ideas = bsm_fe_non_aligned_league_idea
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_fe_diplomatic_mission
+      }
+    }
+    clr_country_flag = JPN_pacific_league_invitation_pending
+  }
+}
+
+# Shared reply for the Shirase research mission and the awakened technology accord.
+country_event = {
+  id = jpn_endgame.14
+  title = jpn_endgame.14.t
+  desc = jpn_endgame.14.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    FROM = {
+      tag = JPN
+    }
+    has_country_flag = JPN_polar_accord_pending
+  }
+
+  option = {
+    name = jpn_endgame.14.b
+    ai_chance = {
+      factor = 30
+    }
+    clr_country_flag = JPN_polar_accord_pending
+    clr_country_flag = JPN_awakened_tech_accord_offer
+  }
+
+  option = {
+    name = jpn_endgame.14.a
+    ai_chance = {
+      factor = 70
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_polar_accord_pending
+        is_subject = no
+        has_capitulated = no
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        JPN = {
+          has_capitulated = no
+        }
+      }
+      if = {
+        limit = {
+          has_country_flag = JPN_awakened_tech_accord_offer
+          is_awakened_empire = yes
+          JPN = {
+            NOR = {
+              has_country_flag = JPN_non_aligned_pacific_league
+              has_country_flag = JPN_awakened_tech_accord_signed
+            }
+          }
+        }
+        JPN = {
+          set_country_flag = JPN_awakened_tech_accord_signed
+          add_timed_idea = {
+            idea = bsm_fe_scholarly_patronage
+            days = 1095
+          }
+          add_opinion_modifier = {
+            target = ROOT
+            modifier = bsm_fe_awakened_accord
+          }
+        }
+        add_opinion_modifier = {
+          target = JPN
+          modifier = bsm_fe_awakened_accord
+        }
+        set_country_flag = {
+          flag = JPN_awakened_tech_accord_partner
+          days = 1095
+        }
+      }
+      else_if = {
+        limit = {
+          tag = SPL
+          NOT = {
+            has_country_flag = JPN_awakened_tech_accord_offer
+          }
+          920 = {
+            is_owned_by = ROOT
+            is_fully_controlled_by = ROOT
+          }
+        }
+        JPN = {
+          set_country_flag = JPN_antarctic_research_accord
+          add_timed_idea = {
+            idea = bsm_fe_scholarly_patronage
+            days = 730
+          }
+          add_opinion_modifier = {
+            target = ROOT
+            modifier = bsm_fe_awakened_accord
+          }
+        }
+        add_opinion_modifier = {
+          target = JPN
+          modifier = bsm_fe_awakened_accord
+        }
+      }
+    }
+    clr_country_flag = JPN_polar_accord_pending
+    clr_country_flag = JPN_awakened_tech_accord_offer
+  }
+}
+
+news_event = {
+  id = jpn_endgame.15
+  title = jpn_endgame.15.t
+  desc = jpn_endgame.15.d
+  picture = GFX_news_event_generic_rally
+  major = yes
+  fire_only_once = yes
+
+  trigger = {
+    date > 1956.1.1
+    JPN = {
+      has_capitulated = no
+      has_country_flag = JPN_tokyo_expo_prepared
+      owns_state = 902
+      controls_state = 902
+    }
+  }
+
+  mean_time_to_happen = {
+    days = 1
+  }
+
+  immediate = {
+    JPN = {
+      if = {
+        limit = {
+          NOT = {
+            has_country_flag = JPN_1956_tokyo_expo_olympics
+          }
+        }
+        set_country_flag = JPN_1956_tokyo_expo_olympics
+        add_stability = 0.05
+      }
+    }
+  }
+
+  option = {
+    name = jpn_endgame.15.a
+  }
+}
+
+country_event = {
+  id = jsh_companion.1
+  title = jsh_companion.1.t
+  desc = jsh_companion.1.d
+  picture = GFX_report_event_generic_rally
+  is_triggered_only = yes
+
+  trigger = {
+    tag = JSH
+    NOT = {
+      has_country_flag = JSH_municipal_assembly_convened
+    }
+  }
+
+  option = {
+    name = jsh_companion.1.a
+    set_country_flag = JSH_municipal_assembly_convened
+    add_political_power = 50
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = jsh_companion.2
+  title = jsh_companion.2.t
+  desc = jsh_companion.2.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  trigger = {
+    tag = JSH
+    is_subject_of = JPN
+    NOR = {
+      has_country_flag = JSH_tokyo_petition_pending
+      has_country_flag = JSH_tokyo_petition_resolved
+    }
+  }
+
+  option = {
+    name = jsh_companion.2.a
+    if = {
+      limit = {
+        is_subject_of = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+      }
+      set_country_flag = {
+        flag = JSH_tokyo_petition_pending
+        days = 14
+      }
+      JPN = {
+        country_event = {
+          id = jsh_companion.3
+        }
+      }
+    }
+  }
+}
+
+country_event = {
+  id = jsh_companion.3
+  title = jsh_companion.3.t
+  desc = jsh_companion.3.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = JPN
+    FROM = {
+      tag = JSH
+      is_subject_of = ROOT
+      has_country_flag = JSH_tokyo_petition_pending
+    }
+  }
+
+  option = {
+    name = jsh_companion.3.b
+    ai_chance = {
+      factor = 25
+    }
+    JSH = {
+      clr_country_flag = JSH_tokyo_petition_pending
+    }
+  }
+
+  option = {
+    name = jsh_companion.3.a
+    ai_chance = {
+      factor = 75
+    }
+    if = {
+      limit = {
+        NOT = {
+          has_war_with = JSH
+        }
+        JSH = {
+          is_subject_of = ROOT
+          has_country_flag = JSH_tokyo_petition_pending
+        }
+      }
+      JSH = {
+        set_country_flag = JSH_tokyo_petition_resolved
+        set_country_flag = JSH_prefectural_home_rule
+        add_political_power = 40
+        add_stability = 0.05
+      }
+      if = {
+        limit = {
+          has_country_flag = bsm_jpn_bakufu_flag
+        }
+        if = {
+          limit = {
+            JSH = {
+              NOT = {
+                has_autonomy_state = bsm_jpn_tozama
+              }
+            }
+          }
+          set_autonomy = {
+            target = JSH
+            autonomy_state = bsm_jpn_tozama
+          }
+        }
+      }
+      else = {
+        if = {
+          limit = {
+            JSH = {
+              NOT = {
+                has_autonomy_state = bsm_jpn_prefecture
+              }
+            }
+          }
+          set_autonomy = {
+            target = JSH
+            autonomy_state = bsm_jpn_prefecture
+          }
+        }
+      }
+    }
+    JSH = {
+      clr_country_flag = JSH_tokyo_petition_pending
+    }
+  }
+}
+
+country_event = {
+  id = jsh_companion.4
+  title = jsh_companion.4.t
+  desc = jsh_companion.4.d
+  picture = GFX_report_event_generic_rally
+  is_triggered_only = yes
+  fire_only_once = yes
+
+  trigger = {
+    tag = JSH
+  }
+
+  option = {
+    name = jsh_companion.4.a
+    set_country_flag = JSH_southern_defence_command
+    navy_experience = 25
+    if = {
+      limit = {
+        856 = {
+          is_owned_by = ROOT
+          is_fully_controlled_by = ROOT
+        }
+      }
+      856 = {
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+    if = {
+      limit = {
+        is_subject_of = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+      }
+      JPN = {
+        navy_experience = 15
+      }
+    }
+  }
+}
+
+country_event = {
+  id = jsh_companion.5
+  title = jsh_companion.5.t
+  desc = jsh_companion.5.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  trigger = {
+    tag = JSH
+  }
+
+  option = {
+    name = jsh_companion.5.a
+    if = {
+      limit = {
+        country_exists = FRP
+        997 = {
+          is_owned_by = FRP
+          is_fully_controlled_by = FRP
+        }
+        NOR = {
+          has_war_with = FRP
+          has_war_with = JPN
+        }
+        is_subject_of = JPN
+      }
+      JPN = {
+        if = {
+          limit = {
+            NOT = {
+              has_war_with = FRP
+            }
+            FRP = {
+              NOR = {
+                has_country_flag = JPN_diplo_sent_frp
+                has_country_flag = JPN_diplo_pending_frp
+              }
+            }
+          }
+          FRP = {
+            set_country_flag = JPN_diplo_sent_frp
+            set_country_flag = {
+              flag = JPN_diplo_pending_frp
+              days = 14
+            }
+            country_event = {
+              id = jpn_diplo.7
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+country_event = {
+  id = jsh_companion.6
+  title = jsh_companion.6.t
+  desc = jsh_companion.6.d
+  picture = GFX_report_event_generic_rally
+  is_triggered_only = yes
+  fire_only_once = yes
+
+  trigger = {
+    tag = JSH
+  }
+
+  option = {
+    name = jsh_companion.6.a
+    set_country_flag = JSH_shikoku_century_completed
+    add_stability = 0.08
+    add_to_variable = {
+      var = bsm_living_standard
+      value = 0.04
+    }
+    set_temp_variable = {
+      add_value = 100
+    }
+    ucs_add_Unified_Currency = yes
+    if = {
+      limit = {
+        is_subject_of = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+      }
+      JPN = {
+        add_political_power = 40
+      }
+    }
+  }
+}

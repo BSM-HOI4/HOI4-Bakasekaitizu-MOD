@@ -1,0 +1,596 @@
+# Country scope: Japan. Preserve values already supplied by history or a save.
+JPN_initialize_domestic_system = {
+  if = {
+    limit = {
+      NOT = {
+        has_variable = JPN_shiga_bubble_strain
+      }
+    }
+    set_variable = {
+      JPN_shiga_bubble_strain = 45
+    }
+  }
+  if = {
+    limit = {
+      NOT = {
+        has_variable = JPN_power_zaibatsu
+      }
+    }
+    set_variable = {
+      JPN_power_zaibatsu = 60
+    }
+  }
+  if = {
+    limit = {
+      NOT = {
+        has_variable = JPN_power_bureaucracy
+      }
+    }
+    set_variable = {
+      JPN_power_bureaucracy = 55
+    }
+  }
+  if = {
+    limit = {
+      NOT = {
+        has_variable = JPN_power_military
+      }
+    }
+    set_variable = {
+      JPN_power_military = 55
+    }
+  }
+  if = {
+    limit = {
+      NOT = {
+        has_variable = JPN_power_public
+      }
+    }
+    set_variable = {
+      JPN_power_public = 40
+    }
+  }
+  if = {
+    limit = {
+      NOT = {
+        has_variable = JPN_service_balance
+      }
+    }
+    set_variable = {
+      JPN_service_balance = 0
+    }
+  }
+  if = {
+    limit = {
+      NOT = {
+        has_variable = JPN_diet_window_open
+      }
+    }
+    set_variable = {
+      JPN_diet_window_open = 0
+    }
+  }
+  if = {
+    limit = {
+      NOT = {
+        has_variable = JPN_diet_tab
+      }
+    }
+    set_variable = {
+      JPN_diet_tab = 1
+    }
+  }
+  JPN_recalculate_domestic_modifiers = yes
+  if = {
+    limit = {
+      NOT = {
+        has_dynamic_modifier = {
+          modifier = JPN_shiga_bubble_modifier
+        }
+      }
+    }
+    add_dynamic_modifier = {
+      modifier = JPN_shiga_bubble_modifier
+      scope = THIS
+    }
+  }
+  if = {
+    limit = {
+      NOT = {
+        has_dynamic_modifier = {
+          modifier = JPN_domestic_balance_modifier
+        }
+      }
+    }
+    add_dynamic_modifier = {
+      modifier = JPN_domestic_balance_modifier
+      scope = THIS
+    }
+  }
+  if = {
+    limit = {
+      NOT = {
+        has_dynamic_modifier = {
+          modifier = JPN_service_rivalry_modifier
+        }
+      }
+    }
+    add_dynamic_modifier = {
+      modifier = JPN_service_rivalry_modifier
+      scope = THIS
+    }
+  }
+  set_country_flag = JPN_domestic_system_initialized
+}
+
+# Keep the raw political scales independent of the fractional modifier values.
+JPN_recalculate_domestic_modifiers = {
+  clamp_variable = {
+    var = JPN_shiga_bubble_strain
+    min = 0
+    max = 100
+  }
+  clamp_variable = {
+    var = JPN_power_zaibatsu
+    min = 0
+    max = 100
+  }
+  clamp_variable = {
+    var = JPN_power_bureaucracy
+    min = 0
+    max = 100
+  }
+  clamp_variable = {
+    var = JPN_power_military
+    min = 0
+    max = 100
+  }
+  clamp_variable = {
+    var = JPN_power_public
+    min = 0
+    max = 100
+  }
+  clamp_variable = {
+    var = JPN_service_balance
+    min = -100
+    max = 100
+  }
+  set_variable = {
+    JPN_dm_consumer_goods = JPN_shiga_bubble_strain
+  }
+  subtract_from_variable = {
+    JPN_dm_consumer_goods = 40
+  }
+  clamp_variable = {
+    var = JPN_dm_consumer_goods
+    min = 0
+    max = 60
+  }
+  multiply_variable = {
+    JPN_dm_consumer_goods = 0.002
+  }
+  if = {
+    limit = {
+      check_variable = {
+        var = JPN_shiga_bubble_strain
+        value = 20
+        compare = less_than_or_equals
+      }
+    }
+    set_variable = {
+      JPN_dm_consumer_goods = -0.03
+    }
+  }
+  set_variable = {
+    JPN_dm_pp_gain = JPN_power_public
+  }
+  subtract_from_variable = {
+    JPN_dm_pp_gain = 40
+  }
+  multiply_variable = {
+    JPN_dm_pp_gain = 0.002
+  }
+  set_variable = {
+    JPN_dm_factory_output = JPN_power_zaibatsu
+  }
+  subtract_from_variable = {
+    JPN_dm_factory_output = 60
+  }
+  multiply_variable = {
+    JPN_dm_factory_output = 0.002
+  }
+  set_variable = {
+    JPN_dm_research_speed = JPN_power_bureaucracy
+  }
+  subtract_from_variable = {
+    JPN_dm_research_speed = 55
+  }
+  multiply_variable = {
+    JPN_dm_research_speed = 0.001
+  }
+  set_variable = {
+    JPN_dm_war_support = JPN_power_military
+  }
+  subtract_from_variable = {
+    JPN_dm_war_support = 55
+  }
+  multiply_variable = {
+    JPN_dm_war_support = 0.001
+  }
+
+  # The inner band rewards coordination. Outside it, budget emphasis shifts organization between services.
+  set_temp_variable = {
+    JPN_army_budget_advantage = JPN_service_balance
+  }
+  subtract_from_temp_variable = {
+    JPN_army_budget_advantage = 20
+  }
+  clamp_temp_variable = {
+    var = JPN_army_budget_advantage
+    min = 0
+    max = 80
+  }
+  set_temp_variable = {
+    JPN_navy_budget_advantage = JPN_service_balance
+  }
+  multiply_temp_variable = {
+    JPN_navy_budget_advantage = -1
+  }
+  subtract_from_temp_variable = {
+    JPN_navy_budget_advantage = 20
+  }
+  clamp_temp_variable = {
+    var = JPN_navy_budget_advantage
+    min = 0
+    max = 80
+  }
+  set_variable = {
+    JPN_dm_army_org = JPN_army_budget_advantage
+  }
+  subtract_from_variable = {
+    JPN_dm_army_org = JPN_navy_budget_advantage
+  }
+  multiply_variable = {
+    JPN_dm_army_org = 0.001
+  }
+  add_to_variable = {
+    JPN_dm_army_org = 0.025
+  }
+  set_variable = {
+    JPN_dm_navy_org = JPN_navy_budget_advantage
+  }
+  subtract_from_variable = {
+    JPN_dm_navy_org = JPN_army_budget_advantage
+  }
+  multiply_variable = {
+    JPN_dm_navy_org = 0.001
+  }
+  add_to_variable = {
+    JPN_dm_navy_org = 0.025
+  }
+  force_update_dynamic_modifier = yes
+}
+
+JPN_update_domestic_monthly = {
+  if = {
+    limit = {
+      OR = {
+        has_completed_focus = JPN_complete_the_plan
+        has_country_flag = JPN_shiga_crisis_resolved
+      }
+    }
+    add_to_variable = {
+      JPN_shiga_bubble_strain = -1
+    }
+  }
+  else_if = {
+    limit = {
+      has_completed_focus = JPN_launch_three_year_plan
+    }
+    add_to_variable = {
+      JPN_shiga_bubble_strain = 1
+    }
+  }
+  JPN_recalculate_domestic_modifiers = yes
+  if = {
+    limit = {
+      has_variable = bsm_nc_inflation
+      check_variable = {
+        JPN_shiga_bubble_strain > 40
+      }
+    }
+    set_temp_variable = {
+      JPN_shiga_inflation_delta = JPN_shiga_bubble_strain
+    }
+    subtract_from_temp_variable = {
+      JPN_shiga_inflation_delta = 40
+    }
+    multiply_temp_variable = {
+      JPN_shiga_inflation_delta = 0.05
+    }
+    add_to_variable = {
+      bsm_nc_inflation = JPN_shiga_inflation_delta
+    }
+    clamp_variable = {
+      var = bsm_nc_inflation
+      min = -10
+      max = 100
+    }
+  }
+}
+
+# Unlock the hidden branch. JPN_collapse owns the jpn_pol.7 dispatch.
+JPN_trigger_shiga_crisis = {
+  if = {
+    limit = {
+      JPN_can_raise_shiga_crisis = yes
+    }
+    set_country_flag = JPN_shiga_crisis_triggered
+    mark_focus_tree_layout_dirty = yes
+    add_ideas = JPN_shiga_ledger_crisis
+  }
+}
+
+# Shared by the Diet decisions and their GUI buttons.
+JPN_diet_adjust_zaibatsu = {
+  if = {
+    limit = {
+      NOT = {
+        has_country_flag = JPN_diet_zaibatsu_cooldown
+      }
+    }
+    add_to_variable = {
+      JPN_power_zaibatsu = -8
+    }
+    add_to_variable = {
+      JPN_shiga_bubble_strain = -5
+    }
+    set_country_flag = {
+      flag = JPN_diet_zaibatsu_cooldown
+      days = 30
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
+}
+
+JPN_diet_adjust_bureaucracy = {
+  if = {
+    limit = {
+      NOT = {
+        has_country_flag = JPN_diet_bureaucracy_cooldown
+      }
+    }
+    add_to_variable = {
+      JPN_power_bureaucracy = -8
+    }
+    add_to_variable = {
+      JPN_shiga_bubble_strain = -7
+    }
+    set_country_flag = {
+      flag = JPN_diet_bureaucracy_cooldown
+      days = 30
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
+}
+
+JPN_diet_adjust_military = {
+  if = {
+    limit = {
+      NOT = {
+        has_country_flag = JPN_diet_military_cooldown
+      }
+    }
+    add_to_variable = {
+      JPN_power_military = 6
+    }
+    add_to_variable = {
+      JPN_shiga_bubble_strain = 3
+    }
+    set_country_flag = {
+      flag = JPN_diet_military_cooldown
+      days = 30
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
+}
+
+JPN_diet_adjust_public = {
+  if = {
+    limit = {
+      NOT = {
+        has_country_flag = JPN_diet_public_cooldown
+      }
+    }
+    add_to_variable = {
+      JPN_power_public = 8
+    }
+    add_to_variable = {
+      JPN_power_bureaucracy = -4
+    }
+    add_to_variable = {
+      JPN_shiga_bubble_strain = -3
+    }
+    set_country_flag = {
+      flag = JPN_diet_public_cooldown
+      days = 30
+    }
+    JPN_recalculate_domestic_modifiers = yes
+  }
+}
+
+JPN_adopt_modern_subject_system = {
+  clr_country_flag = bsm_jpn_bakufu_flag
+  set_country_flag = bsm_jpn_modern_flag
+  if = {
+    limit = {
+      original_tag = JPN
+    }
+    every_subject_country = {
+      limit = {
+        is_subject_of = PREV
+        JPN_subject_uses_modern_system = no
+        NOT = {
+          has_autonomy_state = bsm_jpn_prefecture
+        }
+      }
+      PREV = {
+        set_autonomy = {
+          target = PREV
+          autonomy_state = bsm_jpn_prefecture
+        }
+      }
+    }
+  }
+}
+
+JPN_adopt_bakufu_subject_system = {
+  clr_country_flag = bsm_jpn_modern_flag
+  set_country_flag = bsm_jpn_bakufu_flag
+  if = {
+    limit = {
+      original_tag = JPN
+    }
+    every_subject_country = {
+      limit = {
+        is_subject_of = PREV
+        JPN_subject_uses_bakufu_system = no
+        NOT = {
+          has_autonomy_state = bsm_jpn_han
+        }
+      }
+      PREV = {
+        set_autonomy = {
+          target = PREV
+          autonomy_state = bsm_jpn_han
+        }
+      }
+    }
+  }
+}
+
+# Other tracks enable their strategy plans with the matching JPN_AI_* country flag.
+JPN_assign_ai_plans = {
+  if = {
+    limit = {
+      original_tag = JPN
+      is_ai = yes
+      NOT = {
+        has_country_flag = JPN_ai_plan_assigned
+      }
+    }
+    if = {
+      limit = {
+        has_game_rule = {
+          rule = BSM_JPN_AI_BEHAVIOR
+          option = CIVIC_FUTURE
+        }
+      }
+      set_country_flag = JPN_AI_CIVIC_FUTURE
+    }
+    else_if = {
+      limit = {
+        has_game_rule = {
+          rule = BSM_JPN_AI_BEHAVIOR
+          option = KODO_PRINCES
+        }
+      }
+      set_country_flag = JPN_AI_KODO_PRINCES
+    }
+    else_if = {
+      limit = {
+        has_game_rule = {
+          rule = BSM_JPN_AI_BEHAVIOR
+          option = SHOWA_SHOGUNATE
+        }
+      }
+      set_country_flag = JPN_AI_SHOWA_SHOGUNATE
+    }
+    else_if = {
+      limit = {
+        has_game_rule = {
+          rule = BSM_JPN_AI_BEHAVIOR
+          option = SHINTO_AMATERASU
+        }
+      }
+      set_country_flag = JPN_AI_SHINTO_AMATERASU
+    }
+    else_if = {
+      limit = {
+        has_game_rule = {
+          rule = BSM_JPN_AI_BEHAVIOR
+          option = VERTICAL_EMPIRE
+        }
+      }
+      set_country_flag = JPN_AI_VERTICAL_EMPIRE
+    }
+    else_if = {
+      limit = {
+        has_game_rule = {
+          rule = BSM_JPN_AI_BEHAVIOR
+          option = RIKEN_TECHNOCRACY
+        }
+      }
+      set_country_flag = JPN_AI_RIKEN_TECHNOCRACY
+    }
+    else_if = {
+      limit = {
+        has_game_rule = {
+          rule = BSM_JPN_AI_BEHAVIOR
+          option = COMIKET_REPUBLIC
+        }
+      }
+      set_country_flag = JPN_AI_COMIKET_REPUBLIC
+    }
+    else_if = {
+      limit = {
+        has_game_rule = {
+          rule = BSM_JPN_AI_BEHAVIOR
+          option = PEOPLES_REPUBLIC
+        }
+      }
+      set_country_flag = JPN_AI_PEOPLES_REPUBLIC
+    }
+    else_if = {
+      limit = {
+        is_historical_focus_on = yes
+        NOT = {
+          has_game_rule = {
+            rule = BSM_JPN_AI_BEHAVIOR
+            option = RANDOM
+          }
+        }
+      }
+      set_country_flag = JPN_AI_CIVIC_FUTURE
+    }
+    else = {
+      random_list = {
+        1 = {
+          set_country_flag = JPN_AI_CIVIC_FUTURE
+        }
+        1 = {
+          set_country_flag = JPN_AI_KODO_PRINCES
+        }
+        1 = {
+          set_country_flag = JPN_AI_SHOWA_SHOGUNATE
+        }
+        1 = {
+          set_country_flag = JPN_AI_SHINTO_AMATERASU
+        }
+        1 = {
+          set_country_flag = JPN_AI_VERTICAL_EMPIRE
+        }
+        1 = {
+          set_country_flag = JPN_AI_RIKEN_TECHNOCRACY
+        }
+        1 = {
+          set_country_flag = JPN_AI_COMIKET_REPUBLIC
+        }
+        1 = {
+          set_country_flag = JPN_AI_PEOPLES_REPUBLIC
+        }
+      }
+    }
+    set_country_flag = JPN_ai_plan_assigned
+  }
+}

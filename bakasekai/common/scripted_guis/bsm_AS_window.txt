@@ -6,6 +6,7 @@ scripted_gui = {
 	bsm_AS_window = {
 		window_name = "bsm_AS_window"
 		context_type = player_context
+		ai_enabled = { always = no }
 
 		visible = {
 			check_variable = { bsm_AS_window_open = 1 }
@@ -23,6 +24,13 @@ scripted_gui = {
 			bsm_AS_tab_btn_completed_click = { set_variable = { bsm_AS_active_tab = 3 } }
 			bsm_AS_tab_btn_expedition_click = { set_variable = { bsm_AS_active_tab = 4 } }
 		}
+
+		triggers = {
+			bsm_AS_tab_btn_unanalyzed_click_enabled = { NOT = { check_variable = { bsm_AS_active_tab = 1 } } }
+			bsm_AS_tab_btn_researching_click_enabled = { NOT = { check_variable = { bsm_AS_active_tab = 2 } } }
+			bsm_AS_tab_btn_completed_click_enabled = { NOT = { check_variable = { bsm_AS_active_tab = 3 } } }
+			bsm_AS_tab_btn_expedition_click_enabled = { NOT = { check_variable = { bsm_AS_active_tab = 4 } } }
+		}
 	}
 }
 
@@ -35,6 +43,7 @@ scripted_gui = {
 		window_name = "bsm_AS_form_dialog"
 		context_type = player_context
 		parent_window_name = bsm_AS_window
+		ai_enabled = { always = no }
 
 		visible = {
 			check_variable = { bsm_AS_window_open = 1 }
@@ -58,16 +67,19 @@ scripted_gui = {
 		}
 
 		triggers = {
-			bsm_AS_form_small_btn_enabled = {
+			bsm_AS_form_small_btn_click_enabled = {
 				check_variable = { bsm_AS_exp_ids^num < bsm_AS_exp_max }
+				has_variable = Unified_Currency
 				check_variable = { var = Unified_Currency value = 100 compare = greater_than_or_equals }
 			}
-			bsm_AS_form_medium_btn_enabled = {
+			bsm_AS_form_medium_btn_click_enabled = {
 				check_variable = { bsm_AS_exp_ids^num < bsm_AS_exp_max }
+				has_variable = Unified_Currency
 				check_variable = { var = Unified_Currency value = 300 compare = greater_than_or_equals }
 			}
-			bsm_AS_form_large_btn_enabled = {
+			bsm_AS_form_large_btn_click_enabled = {
 				check_variable = { bsm_AS_exp_ids^num < bsm_AS_exp_max }
+				has_variable = Unified_Currency
 				check_variable = { var = Unified_Currency value = 600 compare = greater_than_or_equals }
 			}
 		}
@@ -84,6 +96,7 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "bsm_AS_panel_unanalyzed"
 		parent_window_name = bsm_AS_window
+		ai_enabled = { always = no }
 		visible = {
 			check_variable = { bsm_AS_window_open = 1 }
 			check_variable = { bsm_AS_active_tab = 1 }
@@ -97,7 +110,13 @@ scripted_gui = {
 		}
 		triggers = {
 			bsm_AS_e_research_btn_visible = { is_in_array = { bsm_AS_unanalyzed = as_val } }
-			bsm_AS_e_research_lbl_visible = { is_in_array = { bsm_AS_unanalyzed = as_val } }
+			bsm_AS_e_research_btn_click_enabled = {
+				has_variable = National_Unity_Power
+				check_variable = { var = National_Unity_Power value = 100 compare = greater_than_or_equals }
+			}
+			bsm_AS_e_progress_visible = { always = no }
+			bsm_AS_e_cancel_btn_visible = { always = no }
+			bsm_AS_e_done_visible = { always = no }
 		}
 		dynamic_lists = {
 			bsm_AS_grid_unanalyzed = {
@@ -113,6 +132,7 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "bsm_AS_panel_researching"
 		parent_window_name = bsm_AS_window
+		ai_enabled = { always = no }
 		visible = {
 			check_variable = { bsm_AS_window_open = 1 }
 			check_variable = { bsm_AS_active_tab = 2 }
@@ -125,8 +145,10 @@ scripted_gui = {
 			}
 		}
 		triggers = {
+			bsm_AS_e_research_btn_visible = { always = no }
 			bsm_AS_e_progress_visible = { is_in_array = { bsm_AS_researching = as_val } }
 			bsm_AS_e_cancel_btn_visible = { is_in_array = { bsm_AS_researching = as_val } }
+			bsm_AS_e_done_visible = { always = no }
 		}
 		dynamic_lists = {
 			bsm_AS_grid_researching = {
@@ -142,11 +164,15 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "bsm_AS_panel_completed"
 		parent_window_name = bsm_AS_window
+		ai_enabled = { always = no }
 		visible = {
 			check_variable = { bsm_AS_window_open = 1 }
 			check_variable = { bsm_AS_active_tab = 3 }
 		}
 		triggers = {
+			bsm_AS_e_research_btn_visible = { always = no }
+			bsm_AS_e_progress_visible = { always = no }
+			bsm_AS_e_cancel_btn_visible = { always = no }
 			bsm_AS_e_done_visible = { is_in_array = { bsm_AS_completed = as_val } }
 		}
 		dynamic_lists = {
@@ -163,6 +189,7 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "bsm_AS_panel_expedition"
 		parent_window_name = bsm_AS_window
+		ai_enabled = { always = no }
 		visible = {
 			check_variable = { bsm_AS_window_open = 1 }
 			check_variable = { bsm_AS_active_tab = 4 }
@@ -172,6 +199,10 @@ scripted_gui = {
 			bsm_AS_t_dispatch_btn_click = {
 				set_variable = { bsm_AS_cur = as_team_id }
 				bsm_AS_dispatch_team = yes
+			}
+			bsm_AS_t_support_btn_click = {
+				set_variable = { bsm_AS_cur = as_team_id }
+				bsm_AS_support_team = yes
 			}
 			bsm_AS_t_recall_btn_click = {
 				set_variable = { bsm_AS_cur = as_team_id }
@@ -183,9 +214,15 @@ scripted_gui = {
 			}
 		}
 		triggers = {
+			bsm_AS_t_support_btn_visible = { check_variable = { bsm_AS_team_status_arr^as_team_idx = 0 } }
+			bsm_AS_t_support_btn_click_enabled = { check_variable = { bsm_AS_researching^num > 0 } }
 			bsm_AS_t_dispatch_btn_visible = { check_variable = { bsm_AS_team_status_arr^as_team_idx = 0 } }
-			bsm_AS_t_dispatch_lbl_visible = { check_variable = { bsm_AS_team_status_arr^as_team_idx = 0 } }
-			bsm_AS_t_recall_btn_visible = { check_variable = { bsm_AS_team_status_arr^as_team_idx = 1 } }
+			bsm_AS_t_recall_btn_visible = {
+				OR = {
+					check_variable = { bsm_AS_team_status_arr^as_team_idx = 1 }
+					check_variable = { bsm_AS_team_status_arr^as_team_idx = 2 }
+				}
+			}
 		}
 		dynamic_lists = {
 			bsm_AS_grid_team = {

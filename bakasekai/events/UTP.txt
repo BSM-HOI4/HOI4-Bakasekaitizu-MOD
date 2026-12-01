@@ -1,0 +1,444 @@
+add_namespace = utp_scenario
+
+# utp_scenario.1: 開幕「義務的幸福法の年次監査」
+country_event = {
+  id = utp_scenario.1
+  title = utp_scenario.1.t
+  desc = utp_scenario.1.d
+  picture = GFX_report_event_election_vote
+
+  is_triggered_only = yes
+
+  option = {
+    name = utp_scenario.1.a
+    UTP_happiness_add_5 = yes
+    UTP_reality_gap_add_5 = yes
+    add_political_power = 25
+    ai_chance = { factor = 40 }
+  }
+
+  option = {
+    name = utp_scenario.1.b
+    UTP_reality_gap_sub_10 = yes
+    add_stability = -0.02
+    add_popularity = {
+      ideology = democratic_ideology
+      popularity = 0.05
+    }
+    ai_chance = { factor = 35 }
+  }
+
+  option = {
+    name = utp_scenario.1.c
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.02
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+    add_political_power = 15
+    ai_chance = { factor = 25 }
+  }
+}
+
+# utp_scenario.2: 四つのパラドックス設計思想
+country_event = {
+  id = utp_scenario.2
+  title = utp_scenario.2.t
+  desc = utp_scenario.2.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = utp_scenario.2.a
+    add_popularity = {
+      ideology = technicalism
+      popularity = 0.05
+    }
+    add_popularity = {
+      ideology = constitutional_monarchy
+      popularity = 0.05
+    }
+    add_popularity = {
+      ideology = civilism
+      popularity = 0.05
+    }
+    add_political_power = 30
+    ai_chance = { factor = 100 }
+  }
+}
+
+# utp_scenario.3: Stellaris型 - 電脳共感シンクの試験運用
+country_event = {
+  id = utp_scenario.3
+  title = utp_scenario.3.t
+  desc = utp_scenario.3.d
+  picture = GFX_report_event_election_vote
+
+  is_triggered_only = yes
+
+  option = {
+    name = utp_scenario.3.a
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.04
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+    UTP_reality_gap_add_5 = yes
+    ai_chance = { factor = 60 }
+  }
+
+  option = {
+    name = utp_scenario.3.b
+    UTP_happiness_add_5 = yes
+    UTP_reality_gap_sub_5 = yes
+    add_stability = 0.03
+    ai_chance = { factor = 40 }
+  }
+}
+
+# utp_scenario.4: CK型 - 島嶼男爵会議と分割相続の儀礼
+country_event = {
+  id = utp_scenario.4
+  title = utp_scenario.4.t
+  desc = utp_scenario.4.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = utp_scenario.4.a
+    add_stability = 0.05
+    UTP_reality_gap_sub_5 = yes
+    add_political_power = 40
+    ai_chance = { factor = 65 }
+  }
+
+  option = {
+    name = utp_scenario.4.b
+    add_war_support = 0.05
+    army_experience = 15
+    UTP_happiness_add_5 = yes
+    ai_chance = { factor = 35 }
+  }
+}
+
+# utp_scenario.5: Victoria型 - POP幸福度台帳の初回集計
+country_event = {
+  id = utp_scenario.5
+  title = utp_scenario.5.t
+  desc = utp_scenario.5.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = utp_scenario.5.a
+    add_political_power = 50
+    UTP_reality_gap_sub_5 = yes
+    ai_chance = { factor = 60 }
+  }
+
+  option = {
+    name = utp_scenario.5.b
+    UTP_happiness_add_10 = yes
+    UTP_reality_gap_add_10 = yes
+    add_stability = 0.02
+    ai_chance = { factor = 40 }
+  }
+}
+
+# utp_scenario.6: JPNが受け取る「対日クロム・楽園協定案」
+country_event = {
+  id = utp_scenario.6
+  title = utp_scenario.6.t
+  desc = utp_scenario.6.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = utp_scenario.6.a
+    add_opinion_modifier = {
+      target = UTP
+      modifier = UTP_chromium_trade_partner
+    }
+    UTP = {
+      country_event = {
+        id = utp_scenario.7
+        days = 3
+      }
+    }
+    ai_chance = { factor = 65 }
+  }
+
+  option = {
+    name = utp_scenario.6.b
+    add_opinion_modifier = {
+      target = UTP
+      modifier = UTP_island_sphere_rivalry
+    }
+    UTP = {
+      country_event = {
+        id = utp_scenario.8
+        days = 3
+      }
+    }
+    ai_chance = { factor = 35 }
+  }
+}
+
+# utp_scenario.7: 日本がクロム協定を受諾
+country_event = {
+  id = utp_scenario.7
+  title = utp_scenario.7.t
+  desc = utp_scenario.7.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = utp_scenario.7.a
+    set_country_flag = UTP_jpn_accord_signed
+    add_opinion_modifier = {
+      target = JPN
+      modifier = UTP_chromium_trade_partner
+    }
+    add_political_power = 40
+    UTP_happiness_add_5 = yes
+    ai_chance = { factor = 100 }
+  }
+}
+
+# utp_scenario.8: 日本が協定を拒絶
+country_event = {
+  id = utp_scenario.8
+  title = utp_scenario.8.t
+  desc = utp_scenario.8.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = utp_scenario.8.a
+    clr_country_flag = UTP_jpn_accord_signed
+    add_war_support = 0.10
+    navy_experience = 20
+    ai_chance = { factor = 100 }
+  }
+}
+
+# utp_scenario.9: 秘密危機「幸福度OS：ブルースクリーン危機」
+country_event = {
+  id = utp_scenario.9
+  title = utp_scenario.9.t
+  desc = utp_scenario.9.d
+  picture = GFX_report_event_election_vote
+
+  is_triggered_only = yes
+
+  option = {
+    name = utp_scenario.9.a
+    UTP_activate_bsod_crisis = yes
+    add_stability = -0.05
+    add_popularity = {
+      ideology = democratic_ideology
+      popularity = 0.10
+    }
+    ai_chance = { factor = 60 }
+  }
+
+  option = {
+    name = utp_scenario.9.b
+    UTP_activate_bsod_crisis = yes
+    add_political_power = 25
+    add_popularity = {
+      ideology = stupidism
+      popularity = 0.15
+    }
+    ai_chance = { factor = 40 }
+  }
+}
+
+# utp_scenario.10: 「不幸せになる権利」宣言（民主化 / 協同組合選択）
+country_event = {
+  id = utp_scenario.10
+  title = utp_scenario.10.t
+  desc = utp_scenario.10.d
+  picture = GFX_report_event_election_vote
+
+  is_triggered_only = yes
+
+  option = {
+    name = utp_scenario.10.a
+    UTP_grant_right_to_be_unhappy = yes
+    set_politics = {
+      ruling_party = democratic_ideology
+      elections_allowed = yes
+    }
+    add_popularity = {
+      ideology = democratic_ideology
+      popularity = 0.30
+    }
+    ai_chance = { factor = 75 }
+  }
+
+  option = {
+    name = utp_scenario.10.b
+    UTP_grant_right_to_be_unhappy = yes
+    set_politics = {
+      ruling_party = anarchism
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = anarchism
+      popularity = 0.35
+    }
+    ai_chance = { factor = 25 }
+  }
+}
+
+# utp_scenario.11: 「幸福OS Ver.98」強制再起動（愚民主義化）
+country_event = {
+  id = utp_scenario.11
+  title = utp_scenario.11.t
+  desc = utp_scenario.11.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = utp_scenario.11.a
+    UTP_force_os_reboot = yes
+    set_politics = {
+      ruling_party = stupidism
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = stupidism
+      popularity = 0.45
+    }
+    ai_chance = { factor = 100 }
+  }
+}
+
+# utp_scenario.12: EROが受け取る「南太平洋・自由と幸福使節団」
+country_event = {
+  id = utp_scenario.12
+  title = utp_scenario.12.t
+  desc = utp_scenario.12.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = utp_scenario.12.a
+    add_opinion_modifier = {
+      target = UTP
+      modifier = UTP_pacific_paradise_accord
+    }
+    add_political_power = 25
+    UTP = {
+      set_country_flag = UTP_ero_pact_accepted
+      country_event = {
+        id = utp_scenario.13
+        days = 3
+      }
+    }
+    ai_chance = { factor = 75 }
+  }
+
+  option = {
+    name = utp_scenario.12.b
+    add_opinion_modifier = {
+      target = UTP
+      modifier = UTP_island_sphere_rivalry
+    }
+    UTP = {
+      clr_country_flag = UTP_ero_pact_accepted
+      country_event = {
+        id = utp_scenario.13
+        days = 3
+      }
+    }
+    ai_chance = { factor = 25 }
+  }
+}
+
+# utp_scenario.13: エロマンガ島からの返答
+country_event = {
+  id = utp_scenario.13
+  title = utp_scenario.13.t
+  desc = utp_scenario.13.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = utp_scenario.13.a
+    if = {
+      limit = { has_country_flag = UTP_ero_pact_accepted }
+      add_opinion_modifier = {
+        target = ERO
+        modifier = UTP_pacific_paradise_accord
+      }
+      add_political_power = 35
+      UTP_reality_gap_sub_5 = yes
+    }
+    else = {
+      add_opinion_modifier = {
+        target = ERO
+        modifier = UTP_island_sphere_rivalry
+      }
+      add_war_support = 0.05
+    }
+    ai_chance = { factor = 100 }
+  }
+}
+
+# utp_scenario.14: 南太平洋・オセアニア秩序の審判
+country_event = {
+  id = utp_scenario.14
+  title = utp_scenario.14.t
+  desc = utp_scenario.14.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = utp_scenario.14.a
+    add_political_power = 60
+    add_war_support = 0.05
+    if = {
+      limit = {
+        ERO = { exists = yes }
+        NOT = { is_in_faction_with = ERO }
+        NOT = { has_war_with = ERO }
+      }
+      create_wargoal = {
+        type = puppet_wargoal_focus
+        target = ERO
+      }
+    }
+    ai_chance = { factor = 60 }
+  }
+
+  option = {
+    name = utp_scenario.14.b
+    add_stability = 0.05
+    UTP_happiness_add_5 = yes
+    every_owned_state = {
+      limit = { is_controlled_by = UTP }
+      add_extra_state_shared_building_slots = 1
+    }
+    ai_chance = { factor = 40 }
+  }
+}

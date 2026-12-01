@@ -1,9 +1,14 @@
 # =====================================================================
 # BSM 法律: 金融法(bsm_finance_law) / 労働法(bsm_labor_law)
-# 「法と政府」欄(idea_categories government)に追加した新スロット。
-# 各法は bsm_gdp_factor(modifier_definitions/_bsm_econ_modifiers.txt)を介して
-# 実質GDP(bsm_econ_update_gdp)に直接効く。各国は default 段階で開始する。
-# 暫定バランス: 数値は仮置き。
+# 「法と政府」欄(idea_categories government)に追加したスロット。
+# 各法は以下と相互連動する:
+#   - GDP: bsm_gdp_factor (_bsm_econ_gdp.txt)
+#   - UC : Unified_Currency_gain_factor (_bsm_Unified_Currency.txt)
+#   - 威信: bsm_prestige_factor (_bsm_econ_prestige.txt)
+#   - NCS: _bsm_national_currency.txt (為替強度/通貨安定度/危機耐性)
+#   - 汎用スケーリング: bsm_domestic_strike_chance / bsm_domestic_riot_chance /
+#     bsm_monthly_worker_death_chance / bsm_population_growth_factor_per_living_standard
+# 各国は default 段階 (bsm_mixed_finance / bsm_standard_labor) で開始する。
 # =====================================================================
 
 ideas = {
@@ -11,21 +16,84 @@ ideas = {
 		law = yes
 		use_list_view = yes
 
-		# 統制金融: 国家主導。安定・PPは増えるが成長(GDP)は鈍る。
+		# 計画統制金融: 戦時/統制体制向け。軍需生産とPP・為替防衛に強いが、成長・UC・威信が落ち暴動リスク増。
+		bsm_command_finance = {
+			picture = generic_central_management
+			cost = 200
+			removal_cost = -1
+			available = {
+				OR = {
+					has_war = yes
+					has_idea = war_economy
+					has_idea = tot_economic_mobilisation
+					has_government = communism_ideology
+					has_government = fascism_ideology
+					has_government = ruinism
+				}
+			}
+			modifier = {
+				bsm_gdp_factor = -0.10
+				Unified_Currency_gain_factor = -0.08
+				bsm_prestige_factor = -0.05
+				industrial_capacity_factory = 0.08
+				production_speed_arms_factory_factor = 0.10
+				political_power_factor = 0.15
+				consumer_goods_factor = 0.08
+				bsm_domestic_riot_chance = 0.02
+			}
+			on_add = {
+				custom_effect_tooltip = bsm_econ_law_ncs_command_tt
+			}
+			cancel_if_invalid = no
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					has_war = yes
+					OR = {
+						has_idea = war_economy
+						has_idea = tot_economic_mobilisation
+					}
+					factor = 3
+				}
+				modifier = {
+					OR = {
+						has_government = communism_ideology
+						has_government = fascism_ideology
+					}
+					factor = 2
+				}
+				modifier = {
+					has_stability < 0.35
+					factor = 0
+				}
+			}
+		}
+
+		# 統制金融: 国家主導。安定・PP・通貨安定が増えるが成長(GDP)とUCは緩やかに鈍る。
 		bsm_state_finance = {
+			picture = generic_pp_unity_bonus
 			cost = 150
 			removal_cost = -1
 			available = {
 				OR = {
 					has_war = yes
 					has_war_support > 0.15
+					has_government = communism_ideology
+					has_government = fascism_ideology
+					has_government = rightneutrality
 				}
 			}
 			modifier = {
 				bsm_gdp_factor = -0.05
+				Unified_Currency_gain_factor = -0.04
+				bsm_prestige_factor = 0.02
 				political_power_factor = 0.10
-				consumer_goods_factor = 0.05
+				consumer_goods_factor = 0.04
 				stability_factor = 0.05
+				bsm_domestic_riot_chance = -0.01
+			}
+			on_add = {
+				custom_effect_tooltip = bsm_econ_law_ncs_state_tt
 			}
 			cancel_if_invalid = no
 			ai_will_do = {
@@ -34,21 +102,30 @@ ideas = {
 					has_war = yes
 					factor = 3
 				}
+				modifier = {
+					has_stability < 0.50
+					factor = 2
+				}
 			}
 		}
 
 		# 混合金融: 標準。各国の初期値。
 		bsm_mixed_finance = {
+			picture = generic_local_self_management
 			cost = 150
 			removal_cost = -1
 			default = yes
 			modifier = {
 			}
 			cancel_if_invalid = no
+			ai_will_do = {
+				factor = 1
+			}
 		}
 
-		# 自由金融: 市場主導。GDP成長を押し上げるが安定が下がる。
+		# 自由金融: 市場主導。GDP・UC・威信を押し上げるが安定が下がりストライキと資本流出リスクを抱える。
 		bsm_free_finance = {
+			picture = generic_economic_increase
 			cost = 150
 			removal_cost = -1
 			available = {
@@ -56,16 +133,73 @@ ideas = {
 			}
 			modifier = {
 				bsm_gdp_factor = 0.10
-				production_speed_industrial_complex_factor = 0.05
+				Unified_Currency_gain_factor = 0.08
+				bsm_prestige_factor = 0.05
+				production_speed_industrial_complex_factor = 0.06
 				consumer_goods_factor = -0.05
 				stability_factor = -0.05
+				bsm_domestic_strike_chance = 0.01
+			}
+			on_add = {
+				custom_effect_tooltip = bsm_econ_law_ncs_free_tt
 			}
 			cancel_if_invalid = no
 			ai_will_do = {
 				factor = 1
 				modifier = {
 					has_stability > 0.60
+					has_war = no
 					factor = 2
+				}
+				modifier = {
+					has_stability < 0.45
+					factor = 0
+				}
+			}
+		}
+
+		# 国際金融センター: 高度開放金融。平時かつ高安定ならGDP/UC/威信/EA影響力が最大化。戦時・不安定時は資本逃避で通貨急落。
+		bsm_financial_hub = {
+			picture = generic_foreign_capital
+			cost = 200
+			removal_cost = -1
+			available = {
+				has_stability > 0.55
+				check_variable = { Unified_Currency > 100 }
+				NOT = { has_idea = closed_economy }
+				NOT = { has_government = communism_ideology }
+				NOT = { has_government = ruinism }
+			}
+			modifier = {
+				bsm_gdp_factor = 0.16
+				Unified_Currency_gain_factor = 0.15
+				bsm_prestige_factor = 0.10
+				ea_influence_factor = 0.08
+				production_speed_industrial_complex_factor = 0.10
+				consumer_goods_factor = -0.08
+				stability_factor = -0.10
+				political_power_factor = -0.05
+				bsm_domestic_strike_chance = 0.02
+				bsm_domestic_riot_chance = 0.01
+			}
+			on_add = {
+				custom_effect_tooltip = bsm_econ_law_ncs_hub_tt
+			}
+			cancel_if_invalid = no
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					has_stability > 0.70
+					has_war = no
+					num_of_civilian_factories > 15
+					factor = 3
+				}
+				modifier = {
+					OR = {
+						has_war = yes
+						has_stability < 0.60
+					}
+					factor = 0
 				}
 			}
 		}
@@ -75,8 +209,59 @@ ideas = {
 		law = yes
 		use_list_view = yes
 
-		# 強制労働: 産出を絞り出す。短期GDPと戦争支持は上がるが安定が大きく下がる。
+		# 懲罰的総動員労働: 極限の産出・資源・徴兵絞り出し。深刻な安定低下・威信損耗・労災/ストライキ/暴動を招く。
+		bsm_penal_labor = {
+			picture = generic_oppression
+			cost = 200
+			removal_cost = -1
+			available = {
+				OR = {
+					has_war = yes
+					has_government = fascism_ideology
+					has_government = communism_ideology
+					has_government = ruinism
+				}
+			}
+			modifier = {
+				bsm_gdp_factor = 0.04
+				Unified_Currency_gain_factor = -0.05
+				bsm_prestige_factor = -0.10
+				industrial_capacity_factory = 0.10
+				local_resources_factor = 0.10
+				conscription_factor = 0.05
+				war_support_factor = 0.05
+				stability_factor = -0.15
+				bsm_population_growth_factor_per_living_standard = -0.004
+				bsm_domestic_strike_chance = 0.03
+				bsm_domestic_riot_chance = 0.03
+				bsm_monthly_worker_death_chance = 0.04
+			}
+			on_add = {
+				custom_effect_tooltip = bsm_econ_law_ncs_penal_tt
+			}
+			cancel_if_invalid = no
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					has_war = yes
+					surrender_progress > 0.15
+					factor = 3
+				}
+				modifier = {
+					OR = {
+						has_stability < 0.40
+						has_idea = strikes_1
+						has_idea = strikes_2
+						has_idea = strikes_3
+					}
+					factor = 0
+				}
+			}
+		}
+
+		# 強制労働: 産出を絞り出す。短期GDPと工場出力・戦争支持は上がるが、安定・威信が下がり労災と争議が増える。
 		bsm_forced_labor = {
+			picture = generic_exploit_mines
 			cost = 150
 			removal_cost = -1
 			available = {
@@ -87,32 +272,56 @@ ideas = {
 			}
 			modifier = {
 				bsm_gdp_factor = 0.05
-				industrial_capacity_factory = 0.05
+				Unified_Currency_gain_factor = -0.02
+				bsm_prestige_factor = -0.05
+				industrial_capacity_factory = 0.06
 				war_support_factor = 0.05
 				stability_factor = -0.10
+				bsm_population_growth_factor_per_living_standard = -0.002
+				bsm_domestic_strike_chance = 0.02
+				bsm_domestic_riot_chance = 0.01
+				bsm_monthly_worker_death_chance = 0.02
+			}
+			on_add = {
+				custom_effect_tooltip = bsm_econ_law_ncs_forced_tt
 			}
 			cancel_if_invalid = no
 			ai_will_do = {
 				factor = 1
 				modifier = {
 					has_war = yes
+					has_stability > 0.50
 					factor = 2
+				}
+				modifier = {
+					OR = {
+						has_stability < 0.45
+						has_idea = strikes_1
+						has_idea = strikes_2
+						has_idea = strikes_3
+					}
+					factor = 0
 				}
 			}
 		}
 
 		# 標準労働: 各国の初期値。
 		bsm_standard_labor = {
+			picture = generic_production_bonus
 			cost = 150
 			removal_cost = -1
 			default = yes
 			modifier = {
 			}
 			cancel_if_invalid = no
+			ai_will_do = {
+				factor = 1
+			}
 		}
 
-		# 労働者保護: 生産性とGDP・安定が上がるが、消費財コストとPPがかかる。
+		# 労働者保護: 生産性とGDP・UC・威信・安定が上がり争議/労災が抑えられるが、消費財コストとPPがかかる。
 		bsm_worker_protection = {
+			picture = generic_constitutional_guarantees
 			cost = 150
 			removal_cost = -1
 			available = {
@@ -120,13 +329,81 @@ ideas = {
 			}
 			modifier = {
 				bsm_gdp_factor = 0.08
+				Unified_Currency_gain_factor = 0.05
+				bsm_prestige_factor = 0.04
 				stability_factor = 0.08
 				consumer_goods_factor = 0.05
 				political_power_factor = -0.05
+				bsm_population_growth_factor_per_living_standard = 0.002
+				bsm_domestic_strike_chance = -0.02
+				bsm_domestic_riot_chance = -0.01
+				bsm_monthly_worker_death_chance = -0.02
+			}
+			on_add = {
+				custom_effect_tooltip = bsm_econ_law_ncs_protection_tt
 			}
 			cancel_if_invalid = no
 			ai_will_do = {
 				factor = 1
+				modifier = {
+					has_stability > 0.60
+					has_war = no
+					factor = 2
+				}
+				modifier = {
+					OR = {
+						has_idea = bsm_free_finance
+						has_idea = bsm_financial_hub
+					}
+					factor = 2
+				}
+			}
+		}
+
+		# 高福祉・労使協調体制: 最上位の労働福祉。長期GDP・UC・威信・研究・人口成長が伸び争議を強く抑えるが、消費財とPP負担が重い。
+		bsm_welfare_labor = {
+			picture = generic_goods_red_bonus
+			cost = 200
+			removal_cost = -1
+			available = {
+				has_stability > 0.65
+				NOT = { has_idea = tot_economic_mobilisation }
+				NOT = { has_government = ruinism }
+			}
+			modifier = {
+				bsm_gdp_factor = 0.14
+				Unified_Currency_gain_factor = 0.08
+				bsm_prestige_factor = 0.08
+				research_speed_factor = 0.05
+				stability_factor = 0.12
+				consumer_goods_factor = 0.10
+				political_power_factor = -0.10
+				war_support_factor = -0.05
+				bsm_population_growth_factor_per_living_standard = 0.004
+				bsm_domestic_strike_chance = -0.03
+				bsm_domestic_riot_chance = -0.02
+				bsm_monthly_worker_death_chance = -0.03
+			}
+			on_add = {
+				custom_effect_tooltip = bsm_econ_law_ncs_welfare_tt
+			}
+			cancel_if_invalid = no
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					has_stability > 0.75
+					has_war = no
+					OR = {
+						has_government = democratic_ideology
+						has_government = philanthropy
+						has_government = civilism
+					}
+					factor = 2
+				}
+				modifier = {
+					has_war = yes
+					factor = 0
+				}
 			}
 		}
 	}

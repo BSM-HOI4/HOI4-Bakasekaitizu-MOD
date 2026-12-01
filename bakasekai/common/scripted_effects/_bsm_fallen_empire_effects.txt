@@ -1,45 +1,281 @@
 bsm_fallen_empire_setup = {
-  add_offsite_building = { type = arms_factory level = 50 }
-  add_offsite_building = { type = industrial_complex level = 50 }
-  add_offsite_building = { type = dockyard level = 20 }
-  hidden_effect = {
-    bsm_fallen_empire_unlock_tech = yes
+  if = {
+    limit = {
+      NOT = {
+        has_country_flag = bsm_fe_setup_done
+      }
+    }
+    set_country_flag = bsm_fe_setup_done
+    if = {
+      limit = {
+        NOT = {
+          has_country_flag = management_system
+        }
+      }
+      add_offsite_building = {
+        type = arms_factory
+        level = 50
+      }
+      add_offsite_building = {
+        type = industrial_complex
+        level = 50
+      }
+      add_offsite_building = {
+        type = dockyard
+        level = 20
+      }
+    }
+    hidden_effect = {
+      bsm_fallen_empire_unlock_tech = yes
+    }
   }
 }
 
 bsm_fallen_empire_unlock_tech = {
-	# Tech unlock removed as per user request (replaced with research speed bonus)
+  # Research bonuses replace legacy blanket tech unlocks.
+  add_political_power = 25
 }
 
 bsm_fallen_empire_send_gift_resources = {
-    add_opinion_modifier = { target = PREV modifier = bsm_fallen_empire_gift_received }
-    add_offsite_building = { type = industrial_complex level = 2 }
-    country_event = { id = bsm_fallen_empire.10 days = 1 } # Notification event
+  add_opinion_modifier = {
+    target = FROM
+    modifier = bsm_fallen_empire_gift_received
+  }
+  add_timed_idea = {
+    idea = bsm_fe_industrial_grant
+    days = 730
+  }
+  if = {
+    limit = {
+      NOT = {
+        has_country_flag = bsm_fe_first_industrial_grant_received
+      }
+    }
+    set_country_flag = bsm_fe_first_industrial_grant_received
+    add_offsite_building = {
+      type = industrial_complex
+      level = 1
+    }
+  }
+  country_event = {
+    id = bsm_fallen_empire.10
+    days = 1
+  }
 }
 
 bsm_fallen_empire_send_gift_equipment = {
-    add_opinion_modifier = { target = PREV modifier = bsm_fallen_empire_gift_received }
-    # FIX(errorlog): support_equipment / motorized_equipment はアーキタイプで
-    # stockpile 追加不可。実在する最小バリアントを指定する。
-    add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 }
-    add_equipment_to_stockpile = { type = support_equipment_1 amount = 200 }
-    add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 200 }
-    country_event = { id = bsm_fallen_empire.11 days = 1 } # Notification event
+  add_opinion_modifier = {
+    target = FROM
+    modifier = bsm_fallen_empire_gift_received
+  }
+  # FIX(errorlog): support_equipment / motorized_equipment require concrete variants.
+  add_equipment_to_stockpile = {
+    type = infantry_equipment_1
+    amount = 1000
+  }
+  add_equipment_to_stockpile = {
+    type = support_equipment_1
+    amount = 200
+  }
+  add_equipment_to_stockpile = {
+    type = motorized_equipment_1
+    amount = 200
+  }
+  country_event = {
+    id = bsm_fallen_empire.11
+    days = 1
+  }
 }
 
 bsm_fallen_empire_send_gift_tech = {
-    add_opinion_modifier = { target = PREV modifier = bsm_fallen_empire_gift_received }
-    add_research_slot = 1
-    add_tech_bonus = {
-        bonus = 1.0
-        uses = 3
-        category = all
-    }
-    country_event = { id = bsm_fallen_empire.12 days = 1 } # Notification event
+  add_opinion_modifier = {
+    target = FROM
+    modifier = bsm_fallen_empire_gift_received
+  }
+  add_tech_bonus = {
+    name = bsm_fe_gift_electronics_bonus
+    bonus = 0.5
+    uses = 1
+    category = electronics
+  }
+  add_tech_bonus = {
+    name = bsm_fe_gift_industry_bonus
+    bonus = 0.5
+    uses = 1
+    category = industry
+  }
+  add_to_variable = {
+    var = Cultural_Degree
+    value = 0.02
+  }
+  clamp_variable = {
+    var = Cultural_Degree
+    min = -1
+    max = 1
+  }
+  country_event = {
+    id = bsm_fallen_empire.12
+    days = 1
+  }
 }
 
 bsm_fallen_empire_send_gift_data_cache = {
-    add_opinion_modifier = { target = PREV modifier = bsm_fallen_empire_gift_received }
-    add_ideas = bsm_ancestor_databanks
-    country_event = { id = bsm_fallen_empire.13 days = 1 } # Notification event
+  add_opinion_modifier = {
+    target = FROM
+    modifier = bsm_fallen_empire_gift_received
+  }
+  add_timed_idea = {
+    idea = bsm_ancestor_databanks
+    days = 1095
+  }
+  add_to_variable = {
+    var = COUNTRY_resource_minor_artifacts
+    value = 2
+  }
+  add_to_variable = {
+    var = Cultural_Degree
+    value = 0.03
+  }
+  clamp_variable = {
+    var = Cultural_Degree
+    min = -1
+    max = 1
+  }
+  country_event = {
+    id = bsm_fallen_empire.13
+    days = 1
+  }
+}
+
+bsm_fe_awaken_xenophobe = {
+  if = {
+    limit = {
+      exists = yes
+      has_idea = fallen_empire_xenophobe
+      NOT = {
+        has_country_flag = management_system
+      }
+    }
+    remove_ideas = fallen_empire_xenophobe
+    add_ideas = awakened_empire_xenophobe
+    add_offsite_building = {
+      type = arms_factory
+      level = 15
+    }
+    add_offsite_building = {
+      type = industrial_complex
+      level = 10
+    }
+    add_political_power = 200
+    add_war_support = 0.20
+    set_global_flag = bsm_fe_first_awakened
+    set_global_flag = bsm_fe_mon_awakened
+    set_global_flag = bsm_fe_crisis_active
+  }
+}
+
+bsm_fe_awaken_watchers = {
+  if = {
+    limit = {
+      exists = yes
+      has_idea = fallen_empire_watchers
+      NOT = {
+        has_country_flag = management_system
+      }
+    }
+    remove_ideas = fallen_empire_watchers
+    add_ideas = awakened_empire_watchers
+    add_offsite_building = {
+      type = arms_factory
+      level = 12
+    }
+    add_offsite_building = {
+      type = industrial_complex
+      level = 12
+    }
+    add_offsite_building = {
+      type = dockyard
+      level = 8
+    }
+    add_political_power = 200
+    set_global_flag = bsm_fe_guardian_awakened
+    set_global_flag = bsm_fe_spl_awakened
+  }
+}
+
+bsm_fe_awaken_isolationist = {
+  if = {
+    limit = {
+      exists = yes
+      has_idea = fallen_empire_isolationist
+      NOT = {
+        has_country_flag = management_system
+      }
+    }
+    remove_ideas = fallen_empire_isolationist
+    add_ideas = awakened_empire_isolationist
+    add_offsite_building = {
+      type = arms_factory
+      level = 12
+    }
+    add_offsite_building = {
+      type = industrial_complex
+      level = 12
+    }
+    add_offsite_building = {
+      type = dockyard
+      level = 10
+    }
+    add_political_power = 200
+    set_global_flag = bsm_fe_first_awakened
+    set_global_flag = bsm_fe_npl_awakened
+    set_global_flag = bsm_fe_crisis_active
+  }
+}
+
+bsm_fe_trigger_war_in_heaven = {
+  if = {
+    limit = {
+      NOT = {
+        has_global_flag = bsm_fe_war_in_heaven_active
+      }
+    }
+    set_global_flag = bsm_fe_war_in_heaven_active
+    set_global_flag = bsm_fe_crisis_active
+    every_country = {
+      limit = {
+        is_ai = no
+        NOT = {
+          has_country_flag = management_system
+        }
+      }
+      country_event = {
+        id = baka_super.11
+        hours = 1
+      }
+    }
+    every_country = {
+      limit = {
+        exists = yes
+        is_ancient_civilization = no
+        NOT = {
+          has_country_flag = management_system
+        }
+        OR = {
+          is_ai = no
+          is_major = yes
+          is_faction_leader = yes
+          tag = GBR
+          tag = LON
+          tag = CAN
+          tag = IND
+          tag = UTP
+        }
+      }
+      country_event = {
+        id = bsm_fallen_empire.36
+        days = 3
+      }
+    }
+  }
 }

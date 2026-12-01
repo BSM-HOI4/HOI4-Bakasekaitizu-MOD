@@ -1,0 +1,209 @@
+add_namespace = jey_bsm
+
+country_event = {
+  id = jey_bsm.1
+  title = jey_bsm.1.t
+  desc = jey_bsm.1.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = jey_bsm.1.a
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = jey_bsm.2
+  title = jey_bsm.2.t
+  desc = jey_bsm.2.desc
+  picture = GFX_report_event_election_vote
+  is_triggered_only = yes
+
+  option = {
+    name = jey_bsm.2.a
+    add_stability = 0.04
+    country_event = {
+      id = jey_bsm.3
+      days = 20
+    }
+  }
+}
+
+country_event = {
+  id = jey_bsm.3
+  title = jey_bsm.3.t
+  desc = jey_bsm.3.desc
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+
+  option = {
+    name = jey_bsm.3.a
+    add_political_power = 40
+    add_stability = 0.03
+  }
+}
+
+country_event = {
+  id = jey_bsm.4
+  title = jey_bsm.4.t
+  desc = jey_bsm.4.desc
+  picture = GFX_report_event_generic_naval_treaty
+  is_triggered_only = yes
+
+  option = {
+    name = jey_bsm.4.a
+    navy_experience = 20
+  }
+}
+
+country_event = {
+  id = jey_bsm.5
+  title = jey_bsm.5.t
+  desc = jey_bsm.5.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = jey_bsm.5.a
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = JEY_channel_bailiwick_accord
+      }
+      GBR = {
+        add_opinion_modifier = {
+          target = JEY
+          modifier = JEY_channel_bailiwick_accord
+        }
+      }
+    }
+  }
+}
+
+country_event = {
+  id = jey_bsm.6
+  title = jey_bsm.6.t
+  desc = jey_bsm.6.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = jey_bsm.6.a
+    ai_chance = {
+      factor = 80
+    }
+    add_opinion_modifier = {
+      target = JEY
+      modifier = JEY_guernsey_customs_bond
+    }
+    JEY = {
+      add_opinion_modifier = {
+        target = GGY
+        modifier = JEY_guernsey_customs_bond
+      }
+    }
+  }
+
+  option = {
+    name = jey_bsm.6.b
+    ai_chance = {
+      factor = 20
+    }
+    add_political_power = 15
+  }
+}
+
+country_event = {
+  id = jey_bsm.7
+  title = jey_bsm.7.t
+  desc = jey_bsm.7.desc
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = jey_bsm.7.a
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 1
+    }
+    country_event = {
+      id = jey_bsm.8
+      days = 14
+    }
+  }
+}
+
+country_event = {
+  id = jey_bsm.8
+  title = jey_bsm.8.t
+  desc = jey_bsm.8.desc
+  picture = GFX_report_event_generic_army
+  is_triggered_only = yes
+
+  option = {
+    name = jey_bsm.8.a
+    add_war_support = 0.05
+    add_political_power = 30
+  }
+}
+
+country_event = {
+  id = jey_bsm.9
+  title = jey_bsm.9.t
+  desc = jey_bsm.9.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = jey_bsm.9.a
+    ai_chance = { factor = 60 }
+    add_ideas = JEY_cw_norman_tax_haven_fortress
+    add_offsite_building = {
+      type = industrial_complex
+      level = 1
+    }
+    add_political_power = 40
+    if = {
+      limit = {
+        country_exists = LON
+        NOT = { has_war_with = LON }
+      }
+      add_opinion_modifier = {
+        target = LON
+        modifier = JEY_london_clearing_compact
+      }
+    }
+  }
+
+  option = {
+    name = jey_bsm.9.b
+    ai_chance = {
+      factor = 40
+      modifier = {
+        factor = 2.0
+        GBR = {
+          OR = {
+            has_government = technicalism
+            has_government = stupidism
+          }
+        }
+      }
+    }
+    add_ideas = JEY_cw_offshore_cipher_vault
+    add_tech_bonus = {
+      name = JEY_cw_comp_tech
+      bonus = 0.75
+      uses = 1
+      category = computing_tech
+    }
+    add_popularity = {
+      ideology = technicalism
+      popularity = 0.08
+    }
+  }
+}

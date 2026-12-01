@@ -1,0 +1,510 @@
+shared_focus = {
+  id = IND_cw_bsm_root
+  icon = GFX_goal_tfv_strengthen_commonwealth_ties
+  x = 66
+  y = 0
+  cost = 5
+  offset = {
+    x = -20
+    y = 0
+    trigger = {
+      OR = {
+        has_dlc = "Together for Victory"
+        has_dlc = "Graveyard of Empires"
+      }
+    }
+  }
+  offset = {
+    x = -50
+    y = 0
+    trigger = {
+      NOT = { has_dlc = "Together for Victory" }
+      NOT = { has_dlc = "Graveyard of Empires" }
+    }
+  }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 8 }
+  completion_reward = {
+    add_political_power = 60
+    country_event = {
+      id = ind_cw.1
+      hours = 6
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_nehru_republic_charter
+  icon = GFX_BSM_cw_ind_charter
+  x = -2
+  y = 1
+  relative_position_id = IND_cw_bsm_root
+  cost = 10
+  prerequisite = { focus = IND_cw_bsm_root }
+  available = {
+    OR = {
+      date > 1940.1.1
+      has_country_flag = IND_independent
+    }
+  }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 8 }
+  completion_reward = {
+    add_ideas = IND_cw_commonwealth_republic_charter
+    country_event = {
+      id = ind_cw.2
+      hours = 6
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_patel_integration_bureau
+  icon = GFX_goal_RAJ_dreams_of_ahand_hindustan
+  x = -3
+  y = 2
+  relative_position_id = IND_cw_bsm_root
+  cost = 10
+  prerequisite = { focus = IND_cw_nehru_republic_charter }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  ai_will_do = { factor = 8 }
+  completion_reward = {
+    add_stability = 0.08
+    add_political_power = 50
+    country_event = {
+      id = ind_cw.3
+      hours = 6
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_british_upheaval_response
+  icon = GFX_focus_RAJ_all_india_forward_bloc
+  x = -3
+  y = 3
+  relative_position_id = IND_cw_bsm_root
+  cost = 8
+  prerequisite = { focus = IND_cw_patel_integration_bureau }
+  available = {
+    OR = {
+      GBR = {
+        OR = {
+          has_government = anarchism
+          has_government = communism_ideology
+          has_government = rightneutrality
+          has_government = fascism_ideology
+          has_government = technicalism
+          has_government = stupidism
+        }
+      }
+      has_global_flag = GBR_museum_hoarding_active
+      NOT = { country_exists = GBR }
+      date > 1939.6.1
+    }
+  }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 7 }
+  completion_reward = {
+    add_political_power = 75
+    country_event = {
+      id = ind_cw.9
+      hours = 6
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_kohinoor_repatriation_demand
+  icon = GFX_focus_generic_monarchy_2
+  x = -3
+  y = 4
+  relative_position_id = IND_cw_bsm_root
+  cost = 8
+  prerequisite = { focus = IND_cw_british_upheaval_response }
+  available = {
+    OR = {
+      has_global_flag = GBR_museum_hoarding_active
+      NOT = { country_exists = GBR }
+      date > 1941.1.1
+    }
+  }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  ai_will_do = {
+    factor = 6
+    modifier = {
+      factor = 3
+      has_global_flag = GBR_museum_hoarding_active
+    }
+  }
+  completion_reward = {
+    add_political_power = 60
+    country_event = {
+      id = ind_cw.10
+      hours = 6
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_non_aligned_asian_diplomacy
+  icon = GFX_goal_RAJ_increased_chinese_cooperation
+  x = -1
+  y = 2
+  relative_position_id = IND_cw_bsm_root
+  cost = 10
+  prerequisite = { focus = IND_cw_nehru_republic_charter }
+  available = {
+    OR = {
+      date > 1945.1.1
+      has_global_flag = bsm_fe_first_awakened
+    }
+  }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 8 }
+  completion_reward = {
+    add_ideas = IND_cw_panchsheel_diplomacy
+    country_event = {
+      id = ind_cw.4
+      hours = 6
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_five_year_industrial_grid
+  icon = GFX_focus_generic_industry_2
+  x = 73
+  y = 0
+  cost = 10
+  offset = {
+    x = -20
+    y = 0
+    trigger = {
+      OR = {
+        has_dlc = "Together for Victory"
+        has_dlc = "Graveyard of Empires"
+      }
+    }
+  }
+  offset = {
+    x = -50
+    y = 0
+    trigger = {
+      NOT = { has_dlc = "Together for Victory" }
+      NOT = { has_dlc = "Graveyard of Empires" }
+    }
+  }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 9 }
+  completion_reward = {
+    add_ideas = IND_cw_bhakra_industrial_surge
+    random_owned_controlled_state = {
+      limit = {
+        free_building_slots = {
+          building = industrial_complex
+          size > 1
+          include_locked = yes
+        }
+      }
+      add_extra_state_shared_building_slots = 2
+      add_building_construction = {
+        type = industrial_complex
+        level = 2
+        instant_build = yes
+      }
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_indian_ocean_sterling_trade
+  icon = GFX_BSM_cw_pact_mdv_ind
+  x = -1
+  y = 1
+  relative_position_id = IND_cw_five_year_industrial_grid
+  cost = 10
+  prerequisite = { focus = IND_cw_five_year_industrial_grid }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 7 }
+  completion_reward = {
+    country_event = {
+      id = ind_cw.5
+      hours = 6
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_trombay_atomic_program
+  icon = GFX_goal_generic_nuclear_energy
+  x = 1
+  y = 1
+  relative_position_id = IND_cw_five_year_industrial_grid
+  cost = 10
+  prerequisite = { focus = IND_cw_five_year_industrial_grid }
+  available = {
+    OR = {
+      date > 1944.1.1
+      has_completed_focus = IND_cw_patel_integration_bureau
+    }
+  }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  ai_will_do = { factor = 8 }
+  completion_reward = {
+    add_ideas = IND_cw_bhabha_atomic_center
+    add_tech_bonus = {
+      name = IND_cw_nuclear_bonus
+      bonus = 0.75
+      uses = 1
+      category = nuclear
+    }
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.03
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_sarabhai_space_committee
+  icon = GFX_goal_generic_double_research
+  x = 1
+  y = 2
+  relative_position_id = IND_cw_five_year_industrial_grid
+  cost = 10
+  prerequisite = { focus = IND_cw_trombay_atomic_program }
+  available = {
+    date > 1950.1.1
+  }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  ai_will_do = { factor = 8 }
+  completion_reward = {
+    add_tech_bonus = {
+      name = IND_cw_rocket_bonus
+      bonus = 1.0
+      uses = 1
+      category = rocketry
+    }
+    add_tech_bonus = {
+      name = IND_cw_elec_bonus
+      bonus = 0.75
+      uses = 1
+      category = electronics
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_manekshaw_army_reform
+  icon = GFX_focus_RAJ_indianisation_of_army
+  x = 79
+  y = 0
+  cost = 10
+  offset = {
+    x = -20
+    y = 0
+    trigger = {
+      OR = {
+        has_dlc = "Together for Victory"
+        has_dlc = "Graveyard of Empires"
+      }
+    }
+  }
+  offset = {
+    x = -50
+    y = 0
+    trigger = {
+      NOT = { has_dlc = "Together for Victory" }
+      NOT = { has_dlc = "Graveyard of Empires" }
+    }
+  }
+  search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+  ai_will_do = { factor = 8 }
+  completion_reward = {
+    army_experience = 25
+    add_ideas = IND_cw_modern_field_army
+    add_doctrine_cost_reduction = {
+      name = IND_cw_land_doc
+      cost_reduction = 0.5
+      uses = 1
+      category = land_doctrine
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_mountain_corps_doctrine
+  icon = GFX_focus_RAJ_indian_gurkhas
+  x = -1
+  y = 1
+  relative_position_id = IND_cw_manekshaw_army_reform
+  cost = 10
+  prerequisite = { focus = IND_cw_manekshaw_army_reform }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  ai_will_do = { factor = 7 }
+  completion_reward = {
+    add_tech_bonus = {
+      name = IND_cw_mountaineer_bonus
+      bonus = 0.75
+      uses = 1
+      category = mountaineers_tech
+    }
+    add_tech_bonus = {
+      name = IND_cw_artillery_bonus
+      bonus = 0.5
+      uses = 1
+      category = artillery
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_indian_navy_expansion
+  icon = GFX_goal_generic_blue_navy
+  x = 1
+  y = 1
+  relative_position_id = IND_cw_manekshaw_army_reform
+  cost = 10
+  prerequisite = { focus = IND_cw_manekshaw_army_reform }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  ai_will_do = { factor = 7 }
+  completion_reward = {
+    navy_experience = 25
+    add_ideas = IND_cw_arabian_bengal_fleet
+    random_owned_controlled_state = {
+      limit = {
+        is_coastal = yes
+        free_building_slots = {
+          building = dockyard
+          size > 1
+          include_locked = yes
+        }
+      }
+      add_extra_state_shared_building_slots = 2
+      add_building_construction = {
+        type = dockyard
+        level = 2
+        instant_build = yes
+      }
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_iaf_jet_modernization
+  icon = GFX_goal_generic_air_jet_new
+  x = 0
+  y = 2
+  relative_position_id = IND_cw_manekshaw_army_reform
+  cost = 10
+  prerequisite = { focus = IND_cw_mountain_corps_doctrine }
+  prerequisite = { focus = IND_cw_indian_navy_expansion }
+  available = {
+    date > 1946.1.1
+  }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  ai_will_do = { factor = 7 }
+  completion_reward = {
+    air_experience = 25
+    add_tech_bonus = {
+      name = IND_cw_jet_bonus
+      bonus = 1.0
+      uses = 1
+      category = jet_technology
+    }
+    add_doctrine_cost_reduction = {
+      name = IND_cw_air_doc
+      cost_reduction = 0.5
+      uses = 1
+      category = air_doctrine
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_himalayan_gandara_watch
+  icon = GFX_BSM_cw_ind_anomaly
+  x = 2
+  y = 1
+  relative_position_id = IND_cw_bsm_root
+  cost = 10
+  prerequisite = { focus = IND_cw_bsm_root }
+  available = {
+    OR = {
+      date > 1941.1.1
+      has_global_flag = bsm_fe_first_awakened
+    }
+  }
+  search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+  ai_will_do = { factor = 8 }
+  completion_reward = {
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 2
+    }
+    add_tech_bonus = {
+      name = IND_cw_himalayan_radar
+      bonus = 0.75
+      uses = 1
+      category = radar_tech
+    }
+    country_event = {
+      id = ind_cw.6
+      hours = 6
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_counter_xenophobe_awakening
+  icon = GFX_focus_RAJ_lions_of_the_great_war
+  x = 2
+  y = 2
+  relative_position_id = IND_cw_bsm_root
+  cost = 10
+  prerequisite = { focus = IND_cw_himalayan_gandara_watch }
+  available = {
+    OR = {
+      date > 1946.1.1
+      has_global_flag = bsm_fe_first_awakened
+    }
+  }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 8 }
+  completion_reward = {
+    country_event = {
+      id = ind_cw.7
+      hours = 6
+    }
+  }
+}
+
+shared_focus = {
+  id = IND_cw_1956_asian_commonwealth_giant
+  icon = GFX_focus_generic_the_giant_wakes
+  x = 0
+  y = 3
+  relative_position_id = IND_cw_bsm_root
+  cost = 10
+  prerequisite = { focus = IND_cw_non_aligned_asian_diplomacy }
+  prerequisite = { focus = IND_cw_counter_xenophobe_awakening }
+  available = {
+    date > 1954.6.1
+  }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 10 }
+  completion_reward = {
+    add_ideas = IND_cw_1956_subcontinent_pillar
+    add_political_power = 100
+    country_event = {
+      id = ind_cw.8
+      hours = 6
+    }
+  }
+}

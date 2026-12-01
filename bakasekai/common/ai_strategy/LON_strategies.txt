@@ -1,0 +1,123 @@
+# LON (ロンドン) AI ストラテジー
+
+# 本土防衛・防空・近海護衛基幹
+LON_metropolitan_defense_core = {
+  allowed = { original_tag = LON }
+  enable = {
+    original_tag = LON
+  }
+  abort = { always = no }
+
+  ai_strategy = { type = role_ratio id = infantry value = 65 }
+  ai_strategy = { type = role_ratio id = garrison value = 30 }
+  ai_strategy = { type = role_ratio id = armor value = -100 }
+  ai_strategy = { type = unit_ratio id = fighter value = 55 }
+  ai_strategy = { type = unit_ratio id = screen_ship value = 35 }
+  ai_strategy = { type = unit_ratio id = convoy value = 20 }
+  ai_strategy = { type = area_priority id = UK value = 130 }
+  ai_strategy = { type = area_priority id = english_channel_canal value = 100 }
+}
+
+# 対等協調憲章ルート
+LON_accord_diplomacy = {
+  allowed = { original_tag = LON }
+  enable = {
+    original_tag = LON
+    OR = {
+      has_country_flag = LON_AI_ACCORD
+      has_country_flag = LON_ts_accord
+    }
+    NOT = { has_war_with = GBR }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = befriend id = "GBR" value = 90 }
+  ai_strategy = { type = alliance id = "GBR" value = 80 }
+  ai_strategy = { type = support id = "GBR" value = 55 }
+  ai_strategy = { type = protect id = "GBR" value = 50 }
+  ai_strategy = { type = befriend id = "IRE" value = 60 }
+  ai_strategy = { type = befriend id = "CAN" value = 55 }
+  ai_strategy = { type = befriend id = "JEY" value = 45 }
+  ai_strategy = { type = befriend id = "GGY" value = 45 }
+  ai_strategy = { type = befriend id = "POS" value = 40 }
+}
+
+# 市民共和・通商ルート
+LON_republic_diplomacy = {
+  allowed = { original_tag = LON }
+  enable = {
+    original_tag = LON
+    OR = {
+      has_country_flag = LON_AI_REPUBLIC
+      has_country_flag = LON_ts_republic
+    }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = befriend id = "IRE" value = 85 }
+  ai_strategy = { type = alliance id = "IRE" value = 65 }
+  ai_strategy = { type = befriend id = "CAN" value = 55 }
+  ai_strategy = { type = befriend id = "FRA" value = 50 }
+  ai_strategy = { type = befriend id = "GBR" value = 35 }
+}
+
+# シティ金融自由港ルート
+LON_city_haven_posture = {
+  allowed = { original_tag = LON }
+  enable = {
+    original_tag = LON
+    OR = {
+      has_country_flag = LON_AI_CITY
+      has_country_flag = LON_ts_city
+    }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = garrison value = 65 }
+  ai_strategy = { type = befriend id = "GBR" value = 55 }
+  ai_strategy = { type = befriend id = "CAN" value = 50 }
+  ai_strategy = { type = befriend id = "USA" value = 45 }
+  ai_strategy = { type = befriend id = "JEY" value = 55 }
+  ai_strategy = { type = befriend id = "GGY" value = 55 }
+}
+
+# 強硬自立・対GBR対抗ルート
+LON_hardline_posture = {
+  allowed = { original_tag = LON }
+  enable = {
+    original_tag = LON
+    OR = {
+      has_country_flag = LON_AI_HARDLINE
+      has_country_flag = LON_ts_hardline
+    }
+    GBR = { exists = yes }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = antagonize id = "GBR" value = 55 }
+  ai_strategy = { type = prepare_for_war id = "GBR" value = 40 }
+  ai_strategy = { type = befriend id = "IRE" value = 75 }
+  ai_strategy = { type = role_ratio id = infantry value = 75 }
+  ai_strategy = { type = unit_ratio id = fighter value = 65 }
+}
+
+# 没落帝国危機: ロンドン金融引受・英連邦後方支援
+LON_fallen_empire_underwriting_defense = {
+  allowed = { original_tag = LON }
+  enable = {
+    original_tag = LON
+    OR = {
+      has_global_flag = bsm_fe_crisis_active
+      has_global_flag = bsm_fe_first_awakened
+      has_global_flag = bsm_fe_war_in_heaven_active
+    }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = garrison value = 75 }
+  ai_strategy = { type = support id = "GBR" value = 65 }
+  ai_strategy = { type = protect id = "GBR" value = 55 }
+  ai_strategy = { type = support id = "IRE" value = 45 }
+  ai_strategy = { type = support id = "CAN" value = 45 }
+  ai_strategy = { type = unit_ratio id = fighter value = 65 }
+}

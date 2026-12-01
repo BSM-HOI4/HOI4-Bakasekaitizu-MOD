@@ -1,0 +1,314 @@
+GGY_cw_bailiwick_category = {
+
+  GGY_cw_dec_tomato_glasshouse_convoy = {
+    icon = generic_construction
+    allowed = { original_tag = GGY }
+    visible = {
+      original_tag = GGY
+      has_completed_focus = GGY_cw_glasshouse_tomato_boom
+    }
+    available = {
+      has_war = no
+    }
+    cost = 25
+    days_re_enable = 365
+    complete_effect = {
+      add_political_power = 45
+      add_equipment_to_stockpile = {
+        type = convoy_1
+        amount = 15
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  GGY_cw_dec_pleinmont_radar_sweep = {
+    icon = generic_research
+    allowed = { original_tag = GGY }
+    visible = {
+      original_tag = GGY
+      has_completed_focus = GGY_cw_atlantic_deep_monolith_watch
+    }
+    available = {
+      controls_state = 1099
+    }
+    cost = 30
+    days_re_enable = 540
+    complete_effect = {
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 1
+      }
+      add_tech_bonus = {
+        name = GGY_cw_dec_radar_bonus
+        bonus = 0.5
+        uses = 1
+        category = radar_tech
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  GGY_cw_dec_sark_alderney_drills = {
+    icon = generic_naval
+    allowed = { original_tag = GGY }
+    visible = {
+      original_tag = GGY
+      has_completed_focus = GGY_cw_alderney_race_patrol
+    }
+    available = {
+      always = yes
+    }
+    cost = 25
+    days_re_enable = 365
+    complete_effect = {
+      army_experience = 15
+      navy_experience = 15
+    }
+    ai_will_do = { factor = 2 }
+  }
+}
+
+GGY_cw_jersey_milk_trade_category = {
+
+  GGY_cw_dec_sell_milk_commonwealth = {
+    icon = generic_trade
+    allowed = { original_tag = GGY }
+    visible = {
+      original_tag = GGY
+      has_completed_focus = GGY_cw_golden_herd_milk_board
+    }
+    available = {
+      has_war = no
+      OR = {
+        country_exists = GBR
+        country_exists = LON
+        country_exists = CAN
+      }
+    }
+    cost = 25
+    fire_only_once = yes
+    complete_effect = {
+      add_political_power = 45
+      add_offsite_building = {
+        type = industrial_complex
+        level = 1
+      }
+      add_to_variable = {
+        var = GGY_milk_markets_opened
+        value = 1
+      }
+      every_other_country = {
+        limit = {
+          OR = {
+            tag = GBR
+            tag = LON
+            tag = CAN
+            tag = AST
+            tag = IND
+          }
+          NOT = { has_war_with = GGY }
+        }
+        add_opinion_modifier = {
+          target = GGY
+          modifier = GGY_global_milk_trade
+        }
+      }
+    }
+    ai_will_do = { factor = 4 }
+  }
+
+  GGY_cw_dec_sell_milk_europe = {
+    icon = generic_trade
+    allowed = { original_tag = GGY }
+    visible = {
+      original_tag = GGY
+      has_completed_focus = GGY_cw_golden_herd_milk_board
+    }
+    available = {
+      has_war = no
+      OR = {
+        country_exists = FRA
+        country_exists = DEU
+        country_exists = ITA
+      }
+    }
+    cost = 25
+    fire_only_once = yes
+    complete_effect = {
+      add_stability = 0.03
+      add_offsite_building = {
+        type = industrial_complex
+        level = 1
+      }
+      add_to_variable = {
+        var = GGY_milk_markets_opened
+        value = 1
+      }
+      every_other_country = {
+        limit = {
+          OR = {
+            tag = FRA
+            tag = DEU
+            tag = ITA
+          }
+          NOT = { has_war_with = GGY }
+        }
+        add_opinion_modifier = {
+          target = GGY
+          modifier = GGY_global_milk_trade
+        }
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  GGY_cw_dec_sell_milk_americas = {
+    icon = generic_trade
+    allowed = { original_tag = GGY }
+    visible = {
+      original_tag = GGY
+      has_completed_focus = GGY_cw_jersey_milk_trademark_summit
+    }
+    available = {
+      country_exists = USA
+      NOT = { has_war_with = USA }
+    }
+    cost = 25
+    fire_only_once = yes
+    complete_effect = {
+      add_offsite_building = {
+        type = industrial_complex
+        level = 1
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      add_to_variable = {
+        var = GGY_milk_markets_opened
+        value = 1
+      }
+      USA = {
+        add_opinion_modifier = {
+          target = GGY
+          modifier = GGY_global_milk_trade
+        }
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  GGY_cw_dec_sell_milk_japan = {
+    icon = generic_trade
+    allowed = { original_tag = GGY }
+    visible = {
+      original_tag = GGY
+      has_completed_focus = GGY_cw_jersey_milk_trademark_summit
+    }
+    available = {
+      country_exists = JPN
+      NOT = { has_war_with = JPN }
+    }
+    cost = 25
+    fire_only_once = yes
+    complete_effect = {
+      add_political_power = 50
+      add_tech_bonus = {
+        name = GGY_cw_dairy_ind_tech
+        bonus = 0.5
+        uses = 1
+        category = industry
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      add_to_variable = {
+        var = GGY_milk_markets_opened
+        value = 1
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = GGY
+          modifier = GGY_global_milk_trade
+        }
+      }
+    }
+    ai_will_do = { factor = 4 }
+  }
+
+  GGY_cw_dec_milk_convoy_shipment = {
+    icon = generic_naval
+    allowed = { original_tag = GGY }
+    visible = {
+      original_tag = GGY
+      has_completed_focus = GGY_cw_refrigerated_milk_tankers
+    }
+    available = {
+      always = yes
+    }
+    cost = 20
+    days_re_enable = 180
+    complete_effect = {
+      add_political_power = 40
+      add_equipment_to_stockpile = {
+        type = convoy_1
+        amount = 15
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.01
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  GGY_cw_dec_milk_ration_aid_allies = {
+    icon = generic_army_support
+    allowed = { original_tag = GGY }
+    visible = {
+      original_tag = GGY
+      has_completed_focus = GGY_cw_condensed_milk_war_rations
+    }
+    available = {
+      always = yes
+    }
+    cost = 25
+    days_re_enable = 365
+    complete_effect = {
+      army_experience = 15
+      add_war_support = 0.03
+      every_other_country = {
+        limit = {
+          OR = {
+            tag = GBR
+            tag = LON
+            tag = JEY
+          }
+          NOT = { has_war_with = GGY }
+        }
+        add_opinion_modifier = {
+          target = GGY
+          modifier = GGY_global_milk_trade
+        }
+      }
+    }
+    ai_will_do = { factor = 3 }
+  }
+}

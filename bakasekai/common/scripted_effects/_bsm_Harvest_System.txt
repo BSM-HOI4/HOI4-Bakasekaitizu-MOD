@@ -1,375 +1,320 @@
-# # HS_call = {
-# # 	ROOT = {
-# # 		set_country_flag = you_are_harvester
-# # 		set_country_flag = HS_START
-# # 		set_country_flag = HS_dev
-# # 		HS_START_HARVEST = yes
-# # 		HS_START_STATE = yes
-# # 		HS_Yield_calculation_MAIN = yes
-# # 		HS_Fishing_calculation = yes
-# # 		HS_Impact_list = yes
-# # 		# country_event = {
-# # 		# 	id = bsm_HS.0
-# # 		# 	days = 1
-# # 		# }
-# # 	}
-# # }
+# Lightweight Aggregate Harvest System (Optional Game Rule: bsm_harvest_system_rule = BSM_HARVEST_ENABLED)
+# Designed for O(1) per-country evaluation every 4 months (global.month = 4 / 8 / 12) with zero state loops or array logs.
 
-# HS_START_STATE = {
-# 	for_each_scope_loop = {
-# 		array = ROOT.owned_states
-# 		add_to_variable = {
-# 			HS_farmland = 1
-# 		}
-# 		add_to_variable = {
-# 			HS_L_farm = 0
-# 		}
-# 		add_to_variable = {
-# 			HS_nomal_farm = 1
-# 		}
-# 		if = {
-# 			limit = {
-# 				is_coastal = yes
-# 			}
-# 			add_to_variable = {
-# 				HS_fishing = 1
-# 			}
-# 		}
-# 	}
-# }
+bsm_harvest_startup = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+		}
+		every_country = {
+			limit = { exists = yes }
+			bsm_harvest_init_country = yes
+		}
+	}
+}
 
-# HS_START_HARVEST = {
-# 	#0実際収量/1計画収量/2予想収量/3農地の広さの合計  /4漁船数/5予想漁獲量/6農業影響値実数/7.StateID/8差分
-# 	# 実際収量＝農業への影響補正＊農業効果度＊農地の広さ（上）＋農業への影響値
-# 	# 計画収量＝農地の広さ＊食糧うんたらど
-# 	# 予想収量＝農業効果度＊農地の広さ
-# 	# 国家の配列：
-# 	# 実際収量  計画収量  予想収量  農地の広さの合計  
-# 	# ステートの配列：
-# 	# 農地の数(広さ)
-# 	# modifier：
-# 	# 農業への影響補正
-# 	# 農業への影響値
-# 	# 農業効果度
-# 	add_to_array = {
-# 		ROOT.HS_farm_dev = 0
-# 	}
-# 	add_to_array = {
-# 		ROOT.HS_farm_dev = 0
-# 	}
-# 	add_to_array = {
-# 		ROOT.HS_farm_dev = 0
-# 	}
-# 	add_to_array = {
-# 		ROOT.HS_farm_dev = 0
-# 	}
-# 	add_to_array = {
-# 		ROOT.HS_farm_dev = 0
-# 	}
-# 	add_to_array = {
-# 		ROOT.HS_farm_dev = 0
-# 	}
-# 	add_to_array = {
-# 		ROOT.HS_farm_dev = 0
-# 	}
-# 	add_to_array = {
-# 		ROOT.HS_farm_dev = ROOT.capital
-# 	}
-# 	add_to_array = {
-# 		ROOT.HS_farm_dev = 0
-# 	}
-# }
+bsm_harvest_init_country = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+			NOT = { has_country_flag = bsm_harvest_initialized }
+		}
+		set_country_flag = bsm_harvest_initialized
+		set_variable = { bsm_harvest_dev_farmland = 0 }
+		set_variable = { bsm_harvest_dev_fishery = 0 }
+		set_variable = { bsm_harvest_quota_factor = 1 }
+		set_variable = { bsm_harvest_last_uc_delta = 0 }
+		set_variable = { bsm_harvest_status = 2 }
 
-# HS_OWNED_STATES = {
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^3 = 0
-# 	}
-# 	for_each_scope_loop = {
-# 		array = ROOT.owned_states
-# 		add_to_variable = {
-# 			ROOT.HS_farm_dev^3 = THIS.HS_farmland
-# 		}
-# 	}
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^4 = 0
-# 	}
-# 	for_each_scope_loop = {
-# 		array = ROOT.owned_states
-# 		add_to_variable = {
-# 			ROOT.HS_farm_dev^4 = THIS.HS_fishing
-# 		}
-# 	}
-# }
+		# Check coastal access once at init (short-circuits at first coastal state)
+		set_variable = { bsm_harvest_coastal_bonus = 0 }
+		if = {
+			limit = {
+				any_owned_state = {
+					is_coastal = yes
+				}
+			}
+			set_variable = { bsm_harvest_coastal_bonus = 2 }
+		}
 
-# HS_Yield_calculation_MAIN = {
-# 	HS_OWNED_STATES = yes
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^1 = 0
-# 	}
-# 	set_temp_variable = {
-# 		temp = ROOT.modifier@food_growth_rate_modifier
-# 	}
-# 	add_to_temp_variable = {
-# 		temp = 1
-# 	}
-# 	multiply_temp_variable = {
-# 		temp = ROOT.HS_farm_dev^3
-# 	}
-# 	multiply_temp_variable = {
-# 		temp = 7
-# 	}
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^1 = temp
-# 	}
-# 	for_each_scope_loop = {
-# 		array = ROOT.owned_states
-# 		ROOT = {
-# 			add_to_variable = {
-# 				HS_farm_dev^1 = 2.5
-# 			}
-# 		}
-# 	}
-# 	################################
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^2 = 0
-# 	}
-# 	set_temp_variable = {
-# 		temp1 = ROOT.modifier@HS_Farming_efficiency
-# 	}
-# 	add_to_temp_variable = {
-# 		temp1 = 1
-# 	}
-# 	multiply_temp_variable = {
-# 		temp1 = ROOT.HS_farm_dev^3
-# 	}
-# 	multiply_temp_variable = {
-# 		temp1 = 7.5
-# 	}
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^2 = temp1
-# 	}
-# 	#################################
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^0 = 0
-# 	}
-# 	set_temp_variable = {
-# 		temp = ROOT.modifier@HS_Farming_efficiency
-# 	}
-# 	set_temp_variable = {
-# 		temp1 = ROOT.modifier@HS_Corrected_impact_on_agriculture
-# 	}
-# 	add_to_temp_variable = {
-# 		temp = 1
-# 	}
-# 	add_to_temp_variable = {
-# 		temp1 = 1
-# 	}
-# 	multiply_temp_variable = {
-# 		temp = ROOT.HS_farm_dev^3
-# 	}
-# 	multiply_temp_variable = {
-# 		temp = temp1
-# 	}
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^0 = temp
-# 	}
-# 	add_to_variable = {
-# 		ROOT.HS_farm_dev^0 = ROOT.modifier@HS_Impact_on_agriculture
-# 	}
-# 	set_temp_variable = {
-# 		mp = HS_farm_dev^3
-# 	}
-# 	multiply_temp_variable = {
-# 		mp = 10
-# 	}
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^6 = ROOT.modifier@HS_Impact_on_agriculture
-# 	}
-# 	add_manpower = mp
-# }
+		# Ensure bsm_living_standard baseline exists if not set by another system so population scaling modifier takes effect
+		if = {
+			limit = { NOT = { has_variable = bsm_living_standard } }
+			set_variable = { bsm_living_standard = 25 }
+		}
 
-# HS_Yield_calculation = {
-# 	set_temp_variable = {
-# 		mp = HS_farm_dev^3
-# 	}
-# 	multiply_temp_variable = {
-# 		mp = 10
-# 	}
-# 	add_manpower = mp
-# 	HS_OWNED_STATES = yes
-# 	# set_variable = {
-# 	# 	ROOT.HS_farm_dev^1 = 0
-# 	# }
-# 	# add_to_variable = {
-# 	# 	ROOT.HS_farm_dev^1 = ROOT.HS_farm_dev^3
-# 	# }
-# 	# set_temp_variable = {
-# 	# 	temp = ROOT.modifier@food_growth_rate_modifier
-# 	# }
-# 	# add_to_temp_variable = {
-# 	# 	temp = 1
-# 	# }
-# 	# multiply_temp_variable = {
-# 	# 	temp = ROOT.HS_farm_dev^1
-# 	# }
-# 	# set_variable = {
-# 	# 	ROOT.HS_farm_dev^1 = temp
-# 	# }
-# 	################################
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^2 = 0
-# 	}
-# 	set_temp_variable = {
-# 		temp1 = ROOT.modifier@HS_Farming_efficiency
-# 	}
-# 	add_to_temp_variable = {
-# 		temp1 = 1
-# 	}
-# 	multiply_temp_variable = {
-# 		temp1 = ROOT.HS_farm_dev^3
-# 	}
-# 	multiply_temp_variable = {
-# 		temp1 = 7.5
-# 	}
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^2 = temp1
-# 	}
-# 	#################################
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^0 = 0
-# 	}
-# 	set_temp_variable = {
-# 		temp = ROOT.modifier@HS_Farming_efficiency
-# 	}
-# 	set_temp_variable = {
-# 		temp1 = ROOT.modifier@HS_Corrected_impact_on_agriculture
-# 	}
-# 	add_to_temp_variable = {
-# 		temp = 1
-# 	}
-# 	add_to_temp_variable = {
-# 		temp1 = 1
-# 	}
-# 	multiply_temp_variable = {
-# 		temp = ROOT.HS_farm_dev^3
-# 	}
-# 	multiply_temp_variable = {
-# 		temp = temp1
-# 	}
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^0 = temp
-# 	}
-# 	add_to_variable = {
-# 		ROOT.HS_farm_dev^0 = ROOT.modifier@HS_Impact_on_agriculture
-# 	}
-# 	set_temp_variable = {
-# 		mp = HS_farm_dev^3
-# 	}
-# 	multiply_temp_variable = {
-# 		mp = -10
-# 	}
-# 	add_manpower = mp
-# }
+		bsm_harvest_recalculate_forecasts = yes
 
-# HS_Fishing_calculation = {
-# 	set_temp_variable = {
-# 		mp = HS_farm_dev^5
-# 	}
-# 	multiply_temp_variable = {
-# 		mp = 20
-# 	}
-# 	add_manpower = mp
-# 	HS_OWNED_STATES = yes
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^5 = 0
-# 	}
-# 	add_to_variable = {
-# 		ROOT.HS_farm_dev^5 = ROOT.HS_farm_dev^4
-# 	}
-# 	multiply_variable = {
-# 		ROOT.HS_farm_dev^5 = 5
-# 	}
-# 	set_temp_variable = {
-# 		temp = ROOT.modifier@HS_Corrected_impact_on_Fishing
-# 	}
-# 	add_to_temp_variable = {
-# 		temp = 1
-# 	}
-# 	multiply_variable = {
-# 		ROOT.HS_farm_dev^5 = temp
-# 	}
-# 	set_temp_variable = {
-# 		mp = HS_farm_dev^5
-# 	}
-# 	multiply_temp_variable = {
-# 		mp = 20
-# 	}
-# 	add_manpower = mp
-# }
+		set_variable = { bsm_harvest_actual = bsm_harvest_expected }
+		set_variable = { bsm_harvest_delta = bsm_harvest_actual }
+		subtract_from_variable = { bsm_harvest_delta = bsm_harvest_planned }
+		round_variable = { var = bsm_harvest_delta }
 
-# HS_Impact_list = {
-# 	# 日時			/HS_Date
-# 	# ステートID	 /HS_State
-# 	# 事象			/HS_event
-# 	#規模			/HS_Impact_Size
-# 	# 補正値		/HS_Impact
-# 	# 対処			/HS_cope
-# 	add_to_array = {
-# 		ROOT.HS_Date = global.date
-# 		index = 0
-# 	}
-# 	add_to_array = {
-# 		ROOT.HS_State = ROOT.capital
-# 		index = 0
-# 	}
-# 	add_to_array = {
-# 		ROOT.HS_Impact_Size = 0
-# 		index = 0
-# 	}
-# 	add_to_array = {
-# 		ROOT.HS_event = 0
-# 		index = 0
-# 	}
-# 	add_to_array = {
-# 		ROOT.HS_Impact = 0
-# 		index = 0
-# 	}
-# 	add_to_array = {
-# 		ROOT.HS_cope = -1
-# 		index = 0
-# 	}
-# }
+		if = {
+			limit = {
+				NOT = { has_idea = HS_harvest_bumper }
+				NOT = { has_idea = HS_harvest_normal }
+				NOT = { has_idea = HS_harvest_poor }
+				NOT = { has_idea = HS_harvest_crisis }
+			}
+			add_ideas = HS_harvest_normal
+		}
+	}
+}
 
-# HS_all_HARVEST = {
-# 	set_variable = {
-# 		ROOT.HS_farm_dev^8 = ROOT.HS_farm_dev^1
-# 	}
-# 	multiply_variable = {
-# 		ROOT.HS_farm_dev^8 = -1
-# 	}
-# 	add_to_variable = {
-# 		ROOT.HS_farm_dev^8 = ROOT.HS_farm_dev^0
-# 	}
-# }
+bsm_harvest_recalculate_forecasts = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = bsm_harvest_quota_factor } }
+			set_variable = { bsm_harvest_quota_factor = 1 }
+		}
 
-# HS_sttttttate = {
-# 	random_owned_state = {
-# 		limit = {
-# 			NOT = {
-# 				AND = {
-# 					check_variable = {
-# 						HS_nomal_farm = 8
-# 					}
-# 					check_variable = {
-# 						HS_L_farm = 4
-# 					}
-# 				}
-# 			}
-# 		}
-# 		ROOT = {
-# 			set_variable = {
-# 				HS_farm_dev^7 = PREV
-# 			}
-# 		}
-# 	}
-# }
+		# Aggregate farmland capacity (O(1) from owned states + player/AI land reclamation)
+		set_variable = { bsm_harvest_farmland = num_owned_states }
+		multiply_variable = { bsm_harvest_farmland = 2 }
+		add_to_variable = { bsm_harvest_farmland = bsm_harvest_dev_farmland }
+		clamp_variable = { var = bsm_harvest_farmland min = 2 max = 500 }
+
+		# Aggregate fishery & livestock scale
+		set_variable = { bsm_harvest_fishery = num_owned_states }
+		multiply_variable = { bsm_harvest_fishery = 0.5 }
+		add_to_variable = { bsm_harvest_fishery = num_of_naval_factories }
+		add_to_variable = { bsm_harvest_fishery = bsm_harvest_coastal_bonus }
+		add_to_variable = { bsm_harvest_fishery = bsm_harvest_dev_fishery }
+		round_variable = { var = bsm_harvest_fishery }
+		clamp_variable = { var = bsm_harvest_fishery min = 1 max = 300 }
+
+		# Expected fishery & livestock yield
+		set_temp_variable = { t_hs_fish_mult = 1 }
+		add_to_temp_variable = { t_hs_fish_mult = modifier@HS_Corrected_impact_on_Fishing }
+		clamp_temp_variable = { var = t_hs_fish_mult min = 0.25 max = 3.0 }
+		set_variable = { bsm_harvest_fish_expected = bsm_harvest_fishery }
+		multiply_variable = { bsm_harvest_fish_expected = 6 }
+		multiply_variable = { bsm_harvest_fish_expected = t_hs_fish_mult }
+		round_variable = { var = bsm_harvest_fish_expected }
+		clamp_variable = { var = bsm_harvest_fish_expected min = 1 max = 5000 }
+
+		# Planned harvest target (scales with farmland, ministerial quota stance, and wartime demand)
+		set_temp_variable = { t_hs_war_demand = 1 }
+		if = {
+			limit = { has_war = yes }
+			set_temp_variable = { t_hs_war_demand = 1.08 }
+		}
+		set_variable = { bsm_harvest_planned = bsm_harvest_farmland }
+		multiply_variable = { bsm_harvest_planned = 10 }
+		multiply_variable = { bsm_harvest_planned = bsm_harvest_quota_factor }
+		multiply_variable = { bsm_harvest_planned = t_hs_war_demand }
+		round_variable = { var = bsm_harvest_planned }
+		clamp_variable = { var = bsm_harvest_planned min = 10 max = 10000 }
+
+		# Expected harvest yield (farmland efficiency + corrected impact + flat bonus + fishery contribution)
+		set_temp_variable = { t_hs_eff = 1 }
+		add_to_temp_variable = { t_hs_eff = modifier@HS_Farming_efficiency }
+		clamp_temp_variable = { var = t_hs_eff min = 0.25 max = 3.0 }
+
+		set_temp_variable = { t_hs_corr = 1 }
+		add_to_temp_variable = { t_hs_corr = modifier@HS_Corrected_impact_on_agriculture }
+		clamp_temp_variable = { var = t_hs_corr min = 0.25 max = 3.0 }
+
+		set_temp_variable = { t_hs_fish_share = bsm_harvest_fish_expected }
+		multiply_temp_variable = { t_hs_fish_share = 0.25 }
+
+		set_variable = { bsm_harvest_expected = bsm_harvest_farmland }
+		multiply_variable = { bsm_harvest_expected = 10 }
+		multiply_variable = { bsm_harvest_expected = t_hs_eff }
+		multiply_variable = { bsm_harvest_expected = t_hs_corr }
+		add_to_variable = { bsm_harvest_expected = modifier@HS_Impact_on_agriculture }
+		add_to_variable = { bsm_harvest_expected = t_hs_fish_share }
+		round_variable = { var = bsm_harvest_expected }
+		clamp_variable = { var = bsm_harvest_expected min = 5 max = 20000 }
+	}
+}
+
+bsm_harvest_clear_tier_ideas = {
+	if = {
+		limit = { has_idea = HS_harvest_bumper }
+		remove_ideas = HS_harvest_bumper
+	}
+	if = {
+		limit = { has_idea = HS_harvest_normal }
+		remove_ideas = HS_harvest_normal
+	}
+	if = {
+		limit = { has_idea = HS_harvest_poor }
+		remove_ideas = HS_harvest_poor
+	}
+	if = {
+		limit = { has_idea = HS_harvest_crisis }
+		remove_ideas = HS_harvest_crisis
+	}
+}
+
+bsm_harvest_periodic_batch = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+		}
+		every_country = {
+			limit = { exists = yes }
+			bsm_harvest_evaluate_country = yes
+		}
+	}
+}
+
+bsm_harvest_evaluate_country = {
+	if = {
+		limit = {
+			has_game_rule = {
+				rule = bsm_harvest_system_rule
+				option = BSM_HARVEST_ENABLED
+			}
+		}
+		if = {
+			limit = { NOT = { has_country_flag = bsm_harvest_initialized } }
+			bsm_harvest_init_country = yes
+		}
+
+		bsm_harvest_recalculate_forecasts = yes
+
+		# Seasonal weather roll (~0.84 to ~1.16)
+		set_temp_variable_to_random = {
+			var = t_weather_pct
+			min = 84
+			max = 117
+			integer = yes
+		}
+		set_temp_variable = { t_weather_factor = t_weather_pct }
+		divide_temp_variable = { t_weather_factor = 100 }
+
+		# Domestic stability and wartime disruption adjustment
+		set_temp_variable = { t_stab_adj = stability }
+		subtract_from_temp_variable = { t_stab_adj = 0.5 }
+		multiply_temp_variable = { t_stab_adj = 0.16 }
+
+		set_temp_variable = { t_cond_factor = 1 }
+		add_to_temp_variable = { t_cond_factor = t_stab_adj }
+		if = {
+			limit = { has_war = yes }
+			add_to_temp_variable = { t_cond_factor = -0.06 }
+		}
+		if = {
+			limit = { surrender_progress > 0.15 }
+			add_to_temp_variable = { t_cond_factor = -0.08 }
+		}
+		clamp_temp_variable = { var = t_cond_factor min = 0.65 max = 1.15 }
+
+		# Compute seasonal actual yield and surplus/deficit delta
+		set_variable = { bsm_harvest_actual = bsm_harvest_expected }
+		multiply_variable = { bsm_harvest_actual = t_weather_factor }
+		multiply_variable = { bsm_harvest_actual = t_cond_factor }
+		round_variable = { var = bsm_harvest_actual }
+		clamp_variable = { var = bsm_harvest_actual min = 1 max = 25000 }
+
+		set_variable = { bsm_harvest_delta = bsm_harvest_actual }
+		subtract_from_variable = { bsm_harvest_delta = bsm_harvest_planned }
+
+		# Ratio vs planned target determines harvest tier
+		set_temp_variable = { t_ratio = bsm_harvest_actual }
+		divide_temp_variable = { t_ratio = bsm_harvest_planned }
+
+		if = {
+			limit = { check_variable = { t_ratio > 1.119 } }
+			set_variable = { bsm_harvest_status = 3 }
+			if = {
+				limit = { NOT = { has_idea = HS_harvest_bumper } }
+				bsm_harvest_clear_tier_ideas = yes
+				add_ideas = HS_harvest_bumper
+			}
+			set_variable = { bsm_harvest_last_uc_delta = bsm_harvest_farmland }
+			multiply_variable = { bsm_harvest_last_uc_delta = 0.8 }
+			round_variable = { var = bsm_harvest_last_uc_delta }
+			clamp_variable = { var = bsm_harvest_last_uc_delta min = 8 max = 120 }
+
+			if = {
+				limit = {
+					is_ai = no
+					NOT = { has_country_flag = bsm_harvest_report_cooldown }
+				}
+				set_country_flag = {
+					flag = bsm_harvest_report_cooldown
+					days = 200
+					value = 1
+				}
+				country_event = { id = bsm_HS.5 days = 1 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { t_ratio > 0.899 } }
+			set_variable = { bsm_harvest_status = 2 }
+			if = {
+				limit = { NOT = { has_idea = HS_harvest_normal } }
+				bsm_harvest_clear_tier_ideas = yes
+				add_ideas = HS_harvest_normal
+			}
+			set_variable = { bsm_harvest_last_uc_delta = bsm_harvest_farmland }
+			multiply_variable = { bsm_harvest_last_uc_delta = 0.25 }
+			round_variable = { var = bsm_harvest_last_uc_delta }
+			clamp_variable = { var = bsm_harvest_last_uc_delta min = 2 max = 35 }
+		}
+		else_if = {
+			limit = { check_variable = { t_ratio > 0.719 } }
+			set_variable = { bsm_harvest_status = 1 }
+			if = {
+				limit = { NOT = { has_idea = HS_harvest_poor } }
+				bsm_harvest_clear_tier_ideas = yes
+				add_ideas = HS_harvest_poor
+			}
+			set_variable = { bsm_harvest_last_uc_delta = bsm_harvest_farmland }
+			multiply_variable = { bsm_harvest_last_uc_delta = -0.35 }
+			round_variable = { var = bsm_harvest_last_uc_delta }
+			clamp_variable = { var = bsm_harvest_last_uc_delta min = -50 max = -5 }
+		}
+		else = {
+			set_variable = { bsm_harvest_status = 0 }
+			if = {
+				limit = { NOT = { has_idea = HS_harvest_crisis } }
+				bsm_harvest_clear_tier_ideas = yes
+				add_ideas = HS_harvest_crisis
+			}
+			set_variable = { bsm_harvest_last_uc_delta = bsm_harvest_farmland }
+			multiply_variable = { bsm_harvest_last_uc_delta = -0.60 }
+			round_variable = { var = bsm_harvest_last_uc_delta }
+			clamp_variable = { var = bsm_harvest_last_uc_delta min = -80 max = -10 }
+
+			if = {
+				limit = {
+					is_ai = no
+					NOT = { has_country_flag = bsm_harvest_report_cooldown }
+				}
+				set_country_flag = {
+					flag = bsm_harvest_report_cooldown
+					days = 200
+					value = 1
+				}
+				country_event = { id = bsm_HS.5 days = 1 }
+			}
+		}
+
+		# Connect 4-month harvest surplus/deficit to Unified Currency
+		if = {
+			limit = { NOT = { has_country_flag = stop_Unified_Currency_gain } }
+			add_to_variable = { Unified_Currency = bsm_harvest_last_uc_delta }
+			clamp_variable = { var = Unified_Currency min = -100000 max = 100000 }
+		}
+	}
+}

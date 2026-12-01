@@ -1,5 +1,5 @@
 # Economic Alliance Power / Influence Calculation
-# 影響力 = IC × (1 + modifier@ea_influence_factor)
+# 影響力 = (IC + 実質GDP/100) × clamp(1 + modifier@ea_influence_factor + 威信補正, 0.1+)
 # 影響力が議席配分と UC/PP バフ配分を駆動する（既存 UC システムと結合）
 
 # ------------------------------------------
@@ -18,16 +18,45 @@ bsm_ea_calc_sphere_influence = {
 			array = global.bsm_ea_member_list_@var:bsm_ea_calc_token
 			value = v_mem
 			var:v_mem = {
-				# 基礎国力 = 民需 + 軍需
-				# 影響力 = (民需 + 軍需) * clamp(1 + modifier@ea_influence_factor, 0.1+)
+				# 基礎国力 = (民需 + 軍需) + 実質GDP / 100
+				# 威信補正 = (威信ランク - 3) * 0.04 + clamp(威信 / 5000, 0, 0.10)
+				# 影響力 = 基礎国力 * max(0.1, 1 + modifier@ea_influence_factor + 威信補正)
+				set_temp_variable = { t_prestige_inf_mod = 0 }
+				if = {
+					limit = { has_variable = bsm_prestige_rank }
+					set_temp_variable = {
+						var = t_prestige_inf_mod
+						value = {
+							value = bsm_prestige_rank
+							subtract = 3
+							multiply = 0.04
+						}
+					}
+				}
+				if = {
+					limit = { has_variable = bsm_prestige }
+					add_to_temp_variable = {
+						var = t_prestige_inf_mod
+						value = {
+							value = bsm_prestige
+							divide = 5000
+							clamp = { min = 0 max = 0.10 }
+						}
+					}
+				}
 				set_variable = {
 					var = bsm_ea_influence
 					value = {
 						value = num_of_civilian_factories
 						add = num_of_military_factories
+						if = {
+							limit = { value = bsm_gdp_real  greater_than = 0 }
+							add = { value = bsm_gdp_real  divide = 100 }
+						}
 						multiply = {
 							value = 1
 							add = modifier@ea_influence_factor
+							add = t_prestige_inf_mod
 							max = 0.1
 						}
 					}
@@ -126,7 +155,25 @@ bsm_update_economic_alliance_power_share = {
 			limit = { check_variable = { global.bsm_ea_member_list_@var:v_token^num > 0 } }
 			set_temp_variable = { t_ldr = global.bsm_ea_member_list_@var:v_token^0 }
 			set_temp_variable = { t_total = 0 }
-			var:t_ldr = { set_temp_variable = { PREV.t_total = bsm_ea_sphere_total_influence } }
+			set_temp_variable = { t_integ = 50 }
+			var:t_ldr = {
+				set_temp_variable = { PREV.t_total = bsm_ea_sphere_total_influence }
+				if = {
+					limit = { has_variable = bsm_ea_integration_score }
+					set_temp_variable = { PREV.t_integ = bsm_ea_integration_score }
+				}
+			}
+			# 統合度に応じた制度シナジー係数 (0.75..1.25)
+			set_variable = {
+				var = global.bsm_ea_g_integ_mult
+				value = {
+					value = t_integ
+					subtract = 50
+					divide = 200
+					add = 1
+					clamp = { min = 0.75 max = 1.25 }
+				}
+			}
 
 			if = {
 				limit = { check_variable = { t_total > 0 } }
@@ -139,7 +186,8 @@ bsm_update_economic_alliance_power_share = {
 							value = {
 								value = bsm_ea_influence
 								divide = global.bsm_ea_g_total_inf
-								clamp = { min = 0 max = 0.05 }
+								multiply = global.bsm_ea_g_integ_mult
+								clamp = { min = 0 max = 0.06 }
 							}
 						}
 

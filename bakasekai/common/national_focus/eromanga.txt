@@ -1,0 +1,610 @@
+focus_tree = {
+  id = ERO_commonwealth_focus
+  country = {
+    factor = 0
+    modifier = {
+      add = 20
+      tag = ERO
+    }
+  }
+  default = no
+  continuous_focus_position = { x = 50 y = 1200 }
+
+  # ============================================================
+  # 政治路線 (x=2..10, y=0..8)
+  # ============================================================
+
+  focus = {
+    id = ERO_cw_islands_assembly
+    icon = GFX_BSM_cw_ero_charter
+    x = 5
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_political_power = 75
+      add_stability = 0.05
+      country_event = {
+        id = ero_bsm.1
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_mythological_publishing_state
+    icon = GFX_BSM_cw_ero_publishing_state
+    x = 2
+    y = 1
+    cost = 5
+    prerequisite = { focus = ERO_cw_islands_assembly }
+    mutually_exclusive = { focus = ERO_cw_parliamentary_commonwealth_turn }
+    mutually_exclusive = { focus = ERO_cw_pacific_senate_neutrality }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_ideas = ERO_cw_creative_archipelago
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_parliamentary_commonwealth_turn
+    icon = GFX_goal_generic_democracy
+    x = 4
+    y = 1
+    cost = 5
+    prerequisite = { focus = ERO_cw_islands_assembly }
+    mutually_exclusive = { focus = ERO_cw_mythological_publishing_state }
+    mutually_exclusive = { focus = ERO_cw_pacific_senate_neutrality }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      set_politics = {
+        ruling_party = democratic_ideology
+        elections_allowed = yes
+      }
+      promote_character = ERO_peter_fraser_envoy
+      add_ideas = ERO_cw_pacific_welfare_charter
+    }
+  }
+
+  focus = {
+    id = ERO_cw_pacific_senate_neutrality
+    icon = GFX_goal_generic_neutrality_focus
+    x = 6
+    y = 1
+    cost = 5
+    prerequisite = { focus = ERO_cw_islands_assembly }
+    mutually_exclusive = { focus = ERO_cw_mythological_publishing_state }
+    mutually_exclusive = { focus = ERO_cw_parliamentary_commonwealth_turn }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 4 }
+    completion_reward = {
+      set_politics = {
+        ruling_party = neutrality_ideology
+        elections_allowed = no
+      }
+      promote_character = ERO_kawai_senate
+      add_ideas = ERO_cw_insular_harmony_spirit
+    }
+  }
+
+  focus = {
+    id = ERO_cw_two_islands_compact
+    icon = GFX_focus_generic_treaty
+    x = 4
+    y = 2
+    cost = 10
+    prerequisite = {
+      focus = ERO_cw_mythological_publishing_state
+      focus = ERO_cw_parliamentary_commonwealth_turn
+      focus = ERO_cw_pacific_senate_neutrality
+    }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_stability = 0.06
+      country_event = {
+        id = ero_bsm.2
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_british_museum_copyright_war
+    icon = GFX_goal_generic_propaganda
+    x = 6
+    y = 3
+    cost = 7
+    prerequisite = { focus = ERO_cw_two_islands_compact }
+    available = {
+      OR = {
+        has_global_flag = GBR_museum_hoarding_active
+        has_global_flag = GBR_absurd_commonwealth_invited
+        has_global_flag = GBR_crown_exiled_to_canada
+        GBR = {
+          OR = {
+            has_government = technicalism
+            has_government = intellectualism
+            has_government = stupidism
+            has_government = communism_ideology
+            has_government = anarchism
+            has_government = fascism_ideology
+            has_government = rightneutrality
+            has_country_flag = GBR_path_turing_technocracy
+            has_country_flag = GBR_path_perfidious_albion
+            has_country_flag = GBR_path_blackshirts
+            has_country_flag = GBR_path_kings_party
+            has_country_flag = GBR_path_union_of_britain
+            has_country_flag = GBR_path_peoples_britannia
+          }
+        }
+        date > 1938.6.1
+        NOT = { country_exists = GBR }
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+    ai_will_do = {
+      factor = 8
+      modifier = {
+        factor = 2.0
+        OR = {
+          has_global_flag = GBR_museum_hoarding_active
+          has_global_flag = GBR_absurd_commonwealth_invited
+          GBR = {
+            OR = {
+              has_government = technicalism
+              has_government = stupidism
+            }
+          }
+        }
+      }
+    }
+    completion_reward = {
+      add_political_power = 70
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.04
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      country_event = {
+        id = ero_bsm.9
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_midcentury_civic_modernization
+    icon = GFX_goal_constitution
+    x = 4
+    y = 3
+    cost = 10
+    prerequisite = { focus = ERO_cw_two_islands_compact }
+    available = {
+      date > 1945.1.1
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_political_power = 75
+      country_event = {
+        id = ero_bsm.3
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_1956_southern_renaissance
+    icon = GFX_focus_research2
+    x = 4
+    y = 4
+    cost = 10
+    prerequisite = { focus = ERO_cw_midcentury_civic_modernization }
+    available = {
+      date > 1954.6.1
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_ideas = ERO_cw_1956_island_renaissance
+      add_political_power = 100
+      country_event = {
+        id = ero_bsm.8
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 経済路線 (x=14..20, y=0..7)
+  # ============================================================
+
+  focus = {
+    id = ERO_cw_cook_strait_free_port
+    icon = GFX_focus_generic_shipbuilding
+    x = 17
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = ERO_cw_cook_strait_trade
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = industrial_complex
+            size > 1
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = industrial_complex
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_geothermal_and_dairy_boom
+    icon = GFX_goal_power_plant
+    x = 16
+    y = 1
+    cost = 10
+    prerequisite = { focus = ERO_cw_cook_strait_free_port }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = ERO_cw_ind_bonus
+        bonus = 0.75
+        uses = 1
+        category = industry
+      }
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = infrastructure
+            size > 0
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_cultural_export_houses
+    icon = GFX_goal_generic_economics_reform
+    x = 18
+    y = 1
+    cost = 10
+    prerequisite = { focus = ERO_cw_cook_strait_free_port }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = ERO_cw_editorial_exports
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.04
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_wellington_academy_science
+    icon = GFX_goal_generic_education
+    x = 17
+    y = 2
+    cost = 10
+    prerequisite = { focus = ERO_cw_geothermal_and_dairy_boom }
+    prerequisite = { focus = ERO_cw_cultural_export_houses }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_research_slot = 1
+      add_tech_bonus = {
+        name = ERO_cw_elec_bonus
+        bonus = 0.75
+        uses = 1
+        category = electronics
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_1950s_trans_tasman_aviation_hub
+    icon = GFX_goal_generic_airport
+    x = 17
+    y = 3
+    cost = 10
+    prerequisite = { focus = ERO_cw_wellington_academy_science }
+    available = {
+      date > 1948.1.1
+    }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_offsite_building = {
+        type = industrial_complex
+        level = 2
+      }
+      country_event = {
+        id = ero_bsm.4
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 軍事路線 (x=23..29, y=0..7)
+  # ============================================================
+
+  focus = {
+    id = ERO_cw_island_territorial_brigades
+    icon = GFX_goal_generic_army_elite
+    x = 22
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      army_experience = 25
+      add_ideas = ERO_cw_island_rangers
+      add_doctrine_cost_reduction = {
+        name = ERO_cw_land_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = land_doctrine
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_tasman_escort_squadron
+    icon = GFX_BSM_cw_ero_tasman_escort
+    x = 24
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_NAVY_XP }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      navy_experience = 25
+      random_owned_controlled_state = {
+        limit = {
+          is_coastal = yes
+          free_building_slots = {
+            building = dockyard
+            size > 1
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = dockyard
+          level = 2
+          instant_build = yes
+        }
+      }
+      add_tech_bonus = {
+        name = ERO_cw_dd_bonus
+        bonus = 0.75
+        uses = 1
+        category = dd_tech
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_maritime_patrol_squadrons
+    icon = GFX_goal_generic_air_naval_bomber2_new
+    x = 23
+    y = 1
+    cost = 10
+    prerequisite = { focus = ERO_cw_island_territorial_brigades }
+    prerequisite = { focus = ERO_cw_tasman_escort_squadron }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      air_experience = 25
+      add_tech_bonus = {
+        name = ERO_cw_air_bonus
+        bonus = 0.75
+        uses = 1
+        category = air_equipment
+      }
+      add_doctrine_cost_reduction = {
+        name = ERO_cw_air_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = air_doctrine
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_amphibious_southern_guard
+    icon = GFX_goal_generic_amphibious_assault
+    x = 23
+    y = 2
+    cost = 10
+    prerequisite = { focus = ERO_cw_maritime_patrol_squadrons }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = ERO_cw_marine_bonus
+        bonus = 0.75
+        uses = 1
+        category = marine_tech
+      }
+      add_doctrine_cost_reduction = {
+        name = ERO_cw_naval_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = naval_doctrine
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_1950s_jet_maritime_shield
+    icon = GFX_goal_generic_air_jet_new
+    x = 23
+    y = 3
+    cost = 10
+    prerequisite = { focus = ERO_cw_amphibious_southern_guard }
+    available = {
+      date > 1948.1.1
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = ERO_cw_jet_bonus
+        bonus = 1.0
+        uses = 1
+        category = jet_technology
+      }
+    }
+  }
+
+  # ============================================================
+  # 外交・没落帝国連動 (x=31..35, y=0..6)
+  # ============================================================
+
+  focus = {
+    id = ERO_cw_waystation_commonwealth_ties
+    icon = GFX_goal_tfv_strengthen_commonwealth_ties
+    x = 11
+    y = 1
+    cost = 5
+    prerequisite = { focus = ERO_cw_islands_assembly }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      country_event = {
+        id = ero_bsm.5
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_south_island_antarctic_listen
+    icon = GFX_BSM_cw_ero_anomaly
+    x = 11
+    y = 2
+    cost = 10
+    prerequisite = { focus = ERO_cw_waystation_commonwealth_ties }
+    available = {
+      OR = {
+        date > 1941.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 2
+      }
+      add_tech_bonus = {
+        name = ERO_cw_radar_bonus
+        bonus = 0.75
+        uses = 1
+        category = radar_tech
+      }
+      country_event = {
+        id = ero_bsm.6
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ERO_cw_utopia_and_tasman_pact
+    icon = GFX_goal_generic_peaceful_diplomacy
+    x = 10
+    y = 3
+    cost = 10
+    prerequisite = { focus = ERO_cw_south_island_antarctic_listen }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      if = {
+        limit = {
+          country_exists = UTP
+          NOT = { has_war_with = UTP }
+        }
+        add_opinion_modifier = {
+          target = UTP
+          modifier = ERO_cw_south_pacific_accord
+        }
+      }
+      if = {
+        limit = {
+          country_exists = AST
+          NOT = { has_war_with = AST }
+        }
+        add_opinion_modifier = {
+          target = AST
+          modifier = ERO_cw_south_pacific_accord
+        }
+      }
+      add_political_power = 40
+    }
+  }
+
+  focus = {
+    id = ERO_cw_awakened_southern_stance
+    icon = GFX_goal_generic_foreign_diplomacy
+    x = 12
+    y = 3
+    cost = 10
+    prerequisite = { focus = ERO_cw_south_island_antarctic_listen }
+    available = {
+      OR = {
+        date > 1948.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      country_event = {
+        id = ero_bsm.7
+        hours = 6
+      }
+    }
+  }
+}

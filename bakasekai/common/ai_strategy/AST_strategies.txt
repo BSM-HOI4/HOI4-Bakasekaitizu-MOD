@@ -1,0 +1,88 @@
+AST_befriend_commonwealth = {
+  allowed = { original_tag = AST }
+  enable = {
+    country_exists = GBR
+    NOT = { has_war_with = GBR }
+  }
+  abort = {
+    OR = {
+      NOT = { country_exists = GBR }
+      has_war_with = GBR
+    }
+  }
+  ai_strategy = {
+    type = befriend
+    id = GBR
+    value = 75
+  }
+  ai_strategy = {
+    type = befriend
+    id = ERO
+    value = 40
+  }
+}
+
+# 第二次エミュー戦争(AUS戦)終了後の平時・CW海洋軍備バランス
+AST_cw_maritime_force_posture = {
+  allowed = { original_tag = AST }
+  enable = {
+    original_tag = AST
+    NOT = { has_war_with = AUS }
+    OR = {
+      has_completed_focus = AST_sew_post_war_hrh_recognition
+      has_completed_focus = AST_sew_reclaim_west
+      has_completed_focus = AST_sew_gbr_independent
+      NOT = { country_exists = AUS }
+      date > 1938.6.1
+    }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = role_ratio id = infantry value = 73 }
+  ai_strategy = { type = role_ratio id = armor value = 14 }
+  ai_strategy = { type = role_ratio id = garrison value = 13 }
+  ai_strategy = { type = unit_ratio id = screen_ship value = 45 }
+  ai_strategy = { type = unit_ratio id = naval_bomber value = 22 }
+  ai_strategy = { type = unit_ratio id = fighter value = 40 }
+  ai_strategy = { type = unit_ratio id = convoy value = 25 }
+  ai_strategy = { type = area_priority id = oceania value = 110 }
+  ai_strategy = { type = area_priority id = pacific value = 70 }
+  ai_strategy = { type = area_priority id = antarctica_area value = 65 }
+}
+
+AST_spl_antarctic_containment = {
+  allowed = { original_tag = AST }
+  enable = {
+    original_tag = AST
+    SPL = { exists = yes }
+    OR = {
+      has_global_flag = bsm_fe_spl_awakened
+      has_completed_focus = AST_cw_macquarie_antarctic_watch
+    }
+    NOT = { is_in_faction_with = SPL }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = contain id = "SPL" value = 100 }
+  ai_strategy = { type = prepare_for_war id = "SPL" value = 75 }
+  ai_strategy = { type = antagonize id = "SPL" value = 65 }
+}
+
+AST_commonwealth_pacific_ties = {
+  allowed = { original_tag = AST }
+  enable = {
+    original_tag = AST
+    NOT = { has_war_with = AUS }
+    OR = {
+      has_global_flag = bsm_fe_crisis_active
+      has_global_flag = bsm_fe_first_awakened
+      GBR = { has_war = yes }
+    }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = support id = "GBR" value = 55 }
+  ai_strategy = { type = support id = "ERO" value = 50 }
+  ai_strategy = { type = protect id = "ERO" value = 50 }
+  ai_strategy = { type = protect id = "HRH" value = 40 }
+}

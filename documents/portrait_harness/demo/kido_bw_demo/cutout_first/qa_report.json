@@ -1,0 +1,125 @@
+{
+  "overall_status": "PASS",
+  "checks": [
+    {
+      "name": "dimensions_large",
+      "status": "PASS",
+      "value": [
+        156,
+        210
+      ],
+      "expected": "156x210",
+      "message": "Large clean/bsm portraits are exact 156x210"
+    },
+    {
+      "name": "dimensions_small",
+      "status": "PASS",
+      "value": [
+        65,
+        67
+      ],
+      "expected": "65x67",
+      "message": "Small advisor portrait is 65x67"
+    },
+    {
+      "name": "format_roundtrip",
+      "status": "PASS",
+      "value": {
+        "verified_files": 6,
+        "errors": []
+      },
+      "expected": "All exported PNG/DDS/TGA decode cleanly with exact dimensions",
+      "message": "Verified 6 exported files"
+    },
+    {
+      "name": "alpha_large",
+      "status": "PASS",
+      "value": 255,
+      "expected": "min_alpha == 255",
+      "message": "Large portrait background/alpha is fully opaque"
+    },
+    {
+      "name": "alpha_small",
+      "status": "PASS",
+      "value": {
+        "corners": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "opaque_ratio": 0.6
+      },
+      "expected": "corners==0 and 0.35<=opaque_ratio<=0.90",
+      "message": "Small advisor transparent corners intact (opaque 60.0%)"
+    },
+    {
+      "name": "foreground_coverage",
+      "status": "PASS",
+      "value": 0.5254,
+      "expected": "0.28 <= coverage <= 0.90",
+      "message": "Foreground occupies 52.5% of portrait frame"
+    },
+    {
+      "name": "headroom",
+      "status": "PASS",
+      "value": 0.0905,
+      "expected": "0.02 <= headroom_ratio <= 0.22",
+      "message": "Top headroom ratio is 0.090"
+    },
+    {
+      "name": "bottom_anchor",
+      "status": "PASS",
+      "value": 0,
+      "expected": "bottom_gap_px_master <= 6 when anchor_bottom=True",
+      "message": "Bottom gap at 4x master is 0px"
+    },
+    {
+      "name": "colorization_chroma",
+      "status": "PASS",
+      "value": 21.35,
+      "expected": ">= 10.0 for colorized portraits",
+      "message": "Grayscale input colorized to foreground mean chroma 21.3"
+    },
+    {
+      "name": "edge_halo",
+      "status": "PASS",
+      "value": 53.75,
+      "expected": "rim vs core luminance delta < 95",
+      "message": "Cutout rim-to-core luminance delta is 53.8"
+    },
+    {
+      "name": "background_match",
+      "status": "PASS",
+      "value": 5.35,
+      "expected": "< 18.0 RGB MAE at upper corners",
+      "message": "Upper corner diff vs hoi4_classic reference is 5.4"
+    },
+    {
+      "name": "bsm_retro_profile",
+      "status": "PASS",
+      "value": {
+        "colors_used": 223,
+        "exact_match": true
+      },
+      "expected": "colors <= 256 and exact r104x140_c256_fs parity",
+      "message": "BSM retro profile verified (223 RGB colors, exact=True)"
+    }
+  ],
+  "metrics": {
+    "source_size": [
+      312,
+      420
+    ],
+    "source_is_grayscale": true,
+    "source_mean_chroma": 0.0,
+    "final_fg_mean_chroma": 21.35,
+    "foreground_coverage": 0.5254,
+    "headroom_ratio": 0.0905,
+    "bottom_gap_px_master": 0,
+    "bsm_colors_used": 223,
+    "corner_bg_mae": 5.35,
+    "halo_delta": 53.75
+  },
+  "vlm_review": null
+}

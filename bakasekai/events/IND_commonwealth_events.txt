@@ -1,0 +1,371 @@
+add_namespace = ind_cw
+
+country_event = {
+  id = ind_cw.1
+  title = ind_cw.1.t
+  desc = ind_cw.1.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = ind_cw.1.a
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = ind_cw.2
+  title = ind_cw.2.t
+  desc = ind_cw.2.desc
+  picture = GFX_news_event_eng_decolonization
+  is_triggered_only = yes
+
+  option = {
+    name = ind_cw.2.a
+    ai_chance = { factor = 75 }
+    promote_character = IND_jawaharlal_nehru
+    add_political_power = 40
+  }
+
+  option = {
+    name = ind_cw.2.b
+    ai_chance = { factor = 25 }
+    add_stability = 0.05
+  }
+}
+
+country_event = {
+  id = ind_cw.3
+  title = ind_cw.3.t
+  desc = ind_cw.3.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ind_cw.3.a
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = ind_cw.4
+  title = ind_cw.4.t
+  desc = ind_cw.4.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = ind_cw.4.a
+    ai_chance = {
+      factor = 60
+      modifier = {
+        factor = 2.0
+        has_country_flag = IND_AI_NON_ALIGNED_GIANT
+      }
+      modifier = {
+        factor = 0.7
+        has_country_flag = IND_AI_COMMONWEALTH_REPUBLIC
+      }
+    }
+    if = {
+      limit = {
+        NOT = { has_idea = bsm_fe_non_aligned_league_idea }
+      }
+      add_ideas = bsm_fe_non_aligned_league_idea
+    }
+  }
+
+  option = {
+    name = ind_cw.4.b
+    ai_chance = {
+      factor = 40
+      modifier = {
+        factor = 1.5
+        has_country_flag = IND_AI_COMMONWEALTH_REPUBLIC
+      }
+    }
+    add_political_power = 50
+  }
+}
+
+country_event = {
+  id = ind_cw.5
+  title = ind_cw.5.t
+  desc = ind_cw.5.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ind_cw.5.a
+    every_country = {
+      limit = {
+        OR = {
+          tag = GBR
+          tag = MDV
+          tag = ZAF
+          tag = AST
+          tag = LON
+        }
+        exists = yes
+        NOT = { has_war_with = IND }
+      }
+      add_opinion_modifier = {
+        target = IND
+        modifier = IND_cw_indian_ocean_trade
+      }
+    }
+  }
+}
+
+country_event = {
+  id = ind_cw.6
+  title = ind_cw.6.t
+  desc = ind_cw.6.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = ind_cw.6.a
+    if = {
+      limit = { country_exists = MON }
+      add_opinion_modifier = {
+        target = MON
+        modifier = IND_cw_gandara_watch_tension
+      }
+    }
+    add_war_support = 0.04
+  }
+}
+
+country_event = {
+  id = ind_cw.7
+  title = ind_cw.7.t
+  desc = ind_cw.7.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = ind_cw.7.a
+    ai_chance = { factor = 70 }
+    if = {
+      limit = {
+        NOT = { has_idea = bsm_fe_sovereign_deterrence }
+      }
+      add_ideas = bsm_fe_sovereign_deterrence
+    }
+  }
+
+  option = {
+    name = ind_cw.7.b
+    ai_chance = { factor = 30 }
+    add_political_power = 50
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = ind_cw.8
+  title = ind_cw.8.t
+  desc = ind_cw.8.desc
+  picture = GFX_news_event_eng_imperial_federation_india
+  is_triggered_only = yes
+
+  option = {
+    name = ind_cw.8.a
+    add_stability = 0.05
+  }
+}
+
+country_event = {
+  id = ind_cw.9
+  title = ind_cw.9.t
+  desc = ind_cw.9.desc
+  picture = GFX_news_event_eng_decolonization
+  is_triggered_only = yes
+
+  option = {
+    name = ind_cw.9.a
+    ai_chance = {
+      factor = 40
+      modifier = {
+        factor = 2
+        GBR = {
+          OR = {
+            has_government = anarchism
+            has_government = communism_ideology
+          }
+        }
+      }
+    }
+    add_ideas = IND_cw_decolonization_windfall_idea
+    add_popularity = {
+      ideology = democratic_ideology
+      popularity = 0.10
+    }
+    add_popularity = {
+      ideology = communism_ideology
+      popularity = 0.05
+    }
+  }
+
+  option = {
+    name = ind_cw.9.b
+    ai_chance = {
+      factor = 35
+      modifier = {
+        factor = 2
+        GBR = {
+          OR = {
+            has_government = rightneutrality
+            has_government = fascism_ideology
+          }
+        }
+      }
+    }
+    add_ideas = IND_cw_swaraj_hardline_defiance_idea
+    add_war_support = 0.08
+    add_political_power = 40
+  }
+
+  option = {
+    name = ind_cw.9.c
+    ai_chance = { factor = 25 }
+    add_stability = 0.05
+    add_political_power = 60
+  }
+}
+
+country_event = {
+  id = ind_cw.10
+  title = ind_cw.10.t
+  desc = ind_cw.10.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = ind_cw.10.a
+    ai_chance = { factor = 80 }
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      GBR = {
+        country_event = {
+          id = ind_cw.11
+          days = 2
+        }
+      }
+    }
+    else = {
+      add_ideas = IND_cw_kohinoor_reclaimed_pride
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 2
+      }
+    }
+  }
+
+  option = {
+    name = ind_cw.10.b
+    ai_chance = { factor = 20 }
+    add_ideas = IND_cw_kohinoor_reclaimed_pride
+    add_political_power = 30
+  }
+}
+
+country_event = {
+  id = ind_cw.11
+  title = ind_cw.11.t
+  desc = ind_cw.11.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = ind_cw.11.a
+    ai_chance = {
+      factor = 70
+      modifier = {
+        factor = 2
+        has_global_flag = GBR_museum_hoarding_active
+      }
+    }
+    add_political_power = 25
+    if = {
+      limit = { country_exists = IND }
+      IND = {
+        country_event = {
+          id = ind_cw.12
+          days = 2
+        }
+      }
+    }
+  }
+
+  option = {
+    name = ind_cw.11.b
+    ai_chance = {
+      factor = 30
+      modifier = {
+        factor = 2
+        OR = {
+          has_government = anarchism
+          has_government = communism_ideology
+          has_government = democratic_ideology
+        }
+      }
+    }
+    add_political_power = 40
+    if = {
+      limit = { country_exists = IND }
+      IND = {
+        country_event = {
+          id = ind_cw.13
+          days = 2
+        }
+      }
+    }
+  }
+}
+
+country_event = {
+  id = ind_cw.12
+  title = ind_cw.12.t
+  desc = ind_cw.12.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = ind_cw.12.a
+    add_ideas = IND_cw_kohinoor_reclaimed_pride
+    add_war_support = 0.06
+    add_political_power = 50
+  }
+}
+
+country_event = {
+  id = ind_cw.13
+  title = ind_cw.13.t
+  desc = ind_cw.13.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ind_cw.13.a
+    add_ideas = IND_cw_kohinoor_reclaimed_pride
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 2
+    }
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = IND_cw_indian_ocean_trade
+      }
+    }
+  }
+}

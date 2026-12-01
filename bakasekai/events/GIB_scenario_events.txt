@@ -1,0 +1,191 @@
+add_namespace = gib_bsm
+
+country_event = {
+  id = gib_bsm.1
+  title = gib_bsm.1.t
+  desc = gib_bsm.1.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = gib_bsm.1.a
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = gib_bsm.2
+  title = gib_bsm.2.t
+  desc = gib_bsm.2.desc
+  picture = GFX_report_event_election_vote
+  is_triggered_only = yes
+
+  option = {
+    name = gib_bsm.2.a
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = gib_bsm.3
+  title = gib_bsm.3.t
+  desc = gib_bsm.3.desc
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+
+  option = {
+    name = gib_bsm.3.a
+    add_political_power = 40
+    add_stability = 0.03
+  }
+}
+
+country_event = {
+  id = gib_bsm.4
+  title = gib_bsm.4.t
+  desc = gib_bsm.4.desc
+  picture = GFX_report_event_generic_naval_treaty
+  is_triggered_only = yes
+
+  option = {
+    name = gib_bsm.4.a
+    navy_experience = 25
+  }
+}
+
+country_event = {
+  id = gib_bsm.5
+  title = gib_bsm.5.t
+  desc = gib_bsm.5.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = gib_bsm.5.a
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = GIB_gatekeeper_strait_accord
+      }
+      GBR = {
+        add_opinion_modifier = {
+          target = GIB
+          modifier = GIB_gatekeeper_strait_accord
+        }
+      }
+    }
+  }
+}
+
+country_event = {
+  id = gib_bsm.6
+  title = gib_bsm.6.t
+  desc = gib_bsm.6.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = gib_bsm.6.a
+    ai_chance = {
+      factor = 85
+    }
+    add_opinion_modifier = {
+      target = GIB
+      modifier = GIB_force_h_basing_compact
+    }
+    GIB = {
+      add_opinion_modifier = {
+        target = GBR
+        modifier = GIB_force_h_basing_compact
+      }
+    }
+  }
+
+  option = {
+    name = gib_bsm.6.b
+    ai_chance = {
+      factor = 15
+    }
+    add_political_power = 15
+  }
+}
+
+country_event = {
+  id = gib_bsm.7
+  title = gib_bsm.7.t
+  desc = gib_bsm.7.desc
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = gib_bsm.7.a
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 1
+    }
+    country_event = {
+      id = gib_bsm.8
+      days = 14
+    }
+  }
+}
+
+country_event = {
+  id = gib_bsm.8
+  title = gib_bsm.8.t
+  desc = gib_bsm.8.desc
+  picture = GFX_report_event_generic_army
+  is_triggered_only = yes
+
+  option = {
+    name = gib_bsm.8.a
+    add_war_support = 0.05
+    add_political_power = 30
+  }
+}
+
+country_event = {
+  id = gib_bsm.9
+  title = gib_bsm.9.t
+  desc = gib_bsm.9.desc
+  picture = GFX_report_event_generic_army
+  is_triggered_only = yes
+
+  option = {
+    name = gib_bsm.9.a
+    ai_chance = { factor = 60 }
+    add_ideas = GIB_cw_macaques_guardian_legend
+    add_political_power = 60
+    add_manpower = 10000
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = GIB_gatekeeper_strait_accord
+      }
+    }
+  }
+
+  option = {
+    name = gib_bsm.9.b
+    ai_chance = { factor = 40 }
+    add_ideas = GIB_cw_strait_brains_and_convoys
+    add_offsite_building = {
+      type = dockyard
+      level = 1
+    }
+    add_tech_bonus = {
+      name = GIB_cw_comp_bonus
+      bonus = 0.5
+      uses = 1
+      category = electronics
+    }
+  }
+}

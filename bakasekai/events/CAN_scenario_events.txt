@@ -1,0 +1,391 @@
+add_namespace = can_bsm
+
+# 1. カナダ自治領憲法再確認
+country_event = {
+  id = can_bsm.1
+  title = can_bsm.1.t
+  desc = can_bsm.1.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = can_bsm.1.a
+    add_political_power = 25
+  }
+}
+
+# 2. 連邦統一法案の審議
+country_event = {
+  id = can_bsm.2
+  title = can_bsm.2.t
+  desc = can_bsm.2.desc
+  picture = GFX_report_event_election_vote
+  is_triggered_only = yes
+
+  option = {
+    name = can_bsm.2.a
+    ai_chance = { factor = 70 }
+    add_stability = 0.04
+  }
+
+  option = {
+    name = can_bsm.2.b
+    ai_chance = { factor = 30 }
+    add_political_power = 50
+  }
+}
+
+# 3. 1940年 国家資源動員法 (大戦有無両対応)
+country_event = {
+  id = can_bsm.3
+  title = can_bsm.3.t
+  desc = can_bsm.3.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = can_bsm.3.a
+    if = {
+      limit = { has_war = yes }
+      add_war_support = 0.06
+    }
+    else = {
+      add_stability = 0.05
+    }
+  }
+}
+
+# 4. 戦後・世紀中葉のサンローラン移行
+country_event = {
+  id = can_bsm.4
+  title = can_bsm.4.t
+  desc = can_bsm.4.desc
+  picture = GFX_report_event_election_vote
+  is_triggered_only = yes
+
+  option = {
+    name = can_bsm.4.a
+    ai_chance = { factor = 75 }
+    promote_character = CAN_louis_st_laurent
+    add_political_power = 40
+  }
+
+  option = {
+    name = can_bsm.4.b
+    ai_chance = { factor = 25 }
+    add_stability = 0.04
+  }
+}
+
+# 5. 1950年代「北方のビジョン」
+country_event = {
+  id = can_bsm.5
+  title = can_bsm.5.t
+  desc = can_bsm.5.desc
+  picture = GFX_report_event_election_vote
+  is_triggered_only = yes
+
+  option = {
+    name = can_bsm.5.a
+    ai_chance = { factor = 60 }
+    promote_character = CAN_john_diefenbaker
+    add_political_power = 50
+  }
+
+  option = {
+    name = can_bsm.5.b
+    ai_chance = { factor = 40 }
+    add_stability = 0.05
+  }
+}
+
+# 6. チョークリバー原子力協力 (対GBR/LON)
+country_event = {
+  id = can_bsm.6
+  title = can_bsm.6.t
+  desc = can_bsm.6.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = can_bsm.6.a
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      GBR = {
+        add_tech_bonus = {
+          name = CAN_cw_uk_chalk_river
+          bonus = 0.5
+          uses = 1
+          category = nuclear
+        }
+      }
+    }
+    add_political_power = 25
+  }
+}
+
+# 7. 英連邦航空訓練計画 (BCATP) 開始
+country_event = {
+  id = can_bsm.7
+  title = can_bsm.7.t
+  desc = can_bsm.7.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = can_bsm.7.a
+    every_country = {
+      limit = {
+        OR = {
+          tag = GBR
+          tag = AST
+          tag = ZAF
+          tag = LON
+        }
+        exists = yes
+        NOT = { has_war_with = CAN }
+      }
+      air_experience = 10
+    }
+  }
+}
+
+# 8. 英連邦・ロンドン外交協定の提案
+country_event = {
+  id = can_bsm.8
+  title = can_bsm.8.t
+  desc = can_bsm.8.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = can_bsm.8.a
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      GBR = {
+        add_opinion_modifier = {
+          target = CAN
+          modifier = CAN_cw_commonwealth_solidarity
+        }
+      }
+    }
+  }
+}
+
+# 9. カナダ・シティ金融協定 (LON受信)
+country_event = {
+  id = can_bsm.9
+  title = can_bsm.9.t
+  desc = can_bsm.9.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = can_bsm.9.a
+    add_political_power = 25
+    add_opinion_modifier = {
+      target = CAN
+      modifier = CAN_cw_city_credit_ties
+    }
+  }
+}
+
+# 10. 北極最前線：北極大陸 (NPL) の異変監視
+country_event = {
+  id = can_bsm.10
+  title = can_bsm.10.t
+  desc = can_bsm.10.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = can_bsm.10.a
+    add_political_power = 25
+    if = {
+      limit = { country_exists = NPL }
+      add_opinion_modifier = {
+        target = NPL
+        modifier = CAN_cw_arctic_watch_tension
+      }
+    }
+  }
+}
+
+# 11. 覚醒時代のカナダ防衛選択
+country_event = {
+  id = can_bsm.11
+  title = can_bsm.11.t
+  desc = can_bsm.11.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = can_bsm.11.a
+    ai_chance = { factor = 55 }
+    if = {
+      limit = {
+        NOT = { has_idea = bsm_fe_non_aligned_league_idea }
+      }
+      add_ideas = bsm_fe_non_aligned_league_idea
+    }
+  }
+
+  option = {
+    name = can_bsm.11.b
+    ai_chance = { factor = 45 }
+    add_ideas = bsm_fe_sovereign_deterrence
+  }
+}
+
+# 12. 1956年：極北の大西洋大国カナダ
+country_event = {
+  id = can_bsm.12
+  title = can_bsm.12.t
+  desc = can_bsm.12.desc
+  picture = GFX_news_event_001
+  is_triggered_only = yes
+
+  option = {
+    name = can_bsm.12.a
+    add_stability = 0.05
+  }
+}
+
+# 13. オタワ亡命王室保護と『帝国防衛雪かき法』
+country_event = {
+  id = can_bsm.13
+  title = can_bsm.13.t
+  desc = can_bsm.13.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = can_bsm.13.a
+    ai_chance = {
+      factor = 25
+      modifier = {
+        factor = 4
+        OR = {
+          has_global_flag = GBR_crown_exiled_to_canada
+          has_country_flag = CAN_exiled_crown_welcomed
+        }
+      }
+    }
+    set_politics = {
+      ruling_party = constitutional_monarchy
+      elections_allowed = yes
+    }
+    add_popularity = {
+      ideology = constitutional_monarchy
+      popularity = 0.30
+    }
+    promote_character = CAN_exiled_crown_regency
+    add_ideas = CAN_cw_ottawa_royal_court
+    add_war_support = 0.05
+  }
+
+  option = {
+    name = can_bsm.13.b
+    ai_chance = { factor = 55 }
+    add_ideas = CAN_cw_ottawa_royal_court
+    add_political_power = 40
+  }
+}
+
+# 14. 新生ブリテンへのオタワ議定書 (技術主義協定 or CCF・組合緩和)
+country_event = {
+  id = can_bsm.14
+  title = can_bsm.14.t
+  desc = can_bsm.14.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = can_bsm.14.a
+    ai_chance = { factor = 50 }
+    add_ideas = CAN_cw_chalk_river_bletchley_accord
+    add_tech_bonus = {
+      name = CAN_cw_bletchley_comp
+      bonus = 0.75
+      uses = 1
+      category = computing_tech
+    }
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = CAN_cw_commonwealth_solidarity
+      }
+    }
+  }
+
+  option = {
+    name = can_bsm.14.b
+    ai_chance = {
+      factor = 15
+      modifier = {
+        factor = 3
+        GBR = {
+          OR = {
+            has_government = technicalism
+            has_government = intellectualism
+          }
+        }
+      }
+    }
+    set_politics = {
+      ruling_party = technicalism
+      elections_allowed = yes
+    }
+    add_popularity = {
+      ideology = technicalism
+      popularity = 0.25
+    }
+    promote_character = CAN_nrc_technocratic_council
+    add_ideas = CAN_cw_chalk_river_bletchley_accord
+  }
+
+  option = {
+    name = can_bsm.14.c
+    ai_chance = {
+      factor = 35
+      modifier = {
+        factor = 2
+        GBR = {
+          OR = {
+            has_government = anarchism
+            has_government = communism_ideology
+          }
+        }
+      }
+    }
+    add_ideas = CAN_cw_ccf_syndicalist_detente
+    add_popularity = {
+      ideology = democratic_ideology
+      popularity = 0.08
+    }
+    add_popularity = {
+      ideology = communism_ideology
+      popularity = 0.05
+    }
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = CAN_cw_commonwealth_solidarity
+      }
+    }
+  }
+}

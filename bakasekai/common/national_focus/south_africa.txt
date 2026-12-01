@@ -1,1 +1,740 @@
-﻿
+focus_tree = {
+  id = ZAF_commonwealth_focus
+  country = {
+    factor = 0
+    modifier = {
+      add = 20
+      tag = ZAF
+    }
+  }
+  default = no
+  continuous_focus_position = { x = 50 y = 1400 }
+
+  # ============================================================
+  # 政治路線 (x=2..12, y=0..5)
+  # ============================================================
+
+  focus = {
+    id = ZAF_cw_cape_parliament_crisis
+    icon = GFX_goal_SAF_flag
+    x = 5
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_political_power = 75
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.02
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      country_event = {
+        id = zaf_bsm.1
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_smuts_constitutional_path
+    icon = GFX_goal_constitution
+    x = 2
+    y = 1
+    cost = 5
+    prerequisite = { focus = ZAF_cw_cape_parliament_crisis }
+    mutually_exclusive = { focus = ZAF_cw_multiracial_civic_reform }
+    mutually_exclusive = { focus = ZAF_cw_cape_fortress_autonomy }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      set_politics = {
+        ruling_party = constitutional_monarchy
+        elections_allowed = yes
+      }
+      promote_character = {
+        character = SAF_jan_smuts
+        ideology = constitutional_royal_government
+      }
+      add_ideas = ZAF_cw_smuts_commonwealth_compact
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_multiracial_civic_reform
+    icon = GFX_goal_SAF_pnp
+    x = 4
+    y = 1
+    cost = 5
+    prerequisite = { focus = ZAF_cw_cape_parliament_crisis }
+    mutually_exclusive = { focus = ZAF_cw_smuts_constitutional_path }
+    mutually_exclusive = { focus = ZAF_cw_cape_fortress_autonomy }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      set_politics = {
+        ruling_party = democratic_ideology
+        elections_allowed = yes
+      }
+      promote_character = ZAF_albert_lutuli
+      add_ideas = ZAF_cw_civic_charter
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_cape_fortress_autonomy
+    icon = GFX_goal_SAF_flag_transvaal
+    x = 6
+    y = 1
+    cost = 5
+    prerequisite = { focus = ZAF_cw_cape_parliament_crisis }
+    mutually_exclusive = { focus = ZAF_cw_smuts_constitutional_path }
+    mutually_exclusive = { focus = ZAF_cw_multiracial_civic_reform }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 3 }
+    completion_reward = {
+      set_politics = {
+        ruling_party = neutrality_ideology
+        elections_allowed = no
+      }
+      promote_character = ZAF_hendrik_verwoerd
+      add_ideas = ZAF_cw_cape_bastion_spirit
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_transvaal_natal_compact
+    icon = GFX_BSM_cw_zaf_charter
+    x = 4
+    y = 2
+    cost = 10
+    prerequisite = {
+      focus = ZAF_cw_smuts_constitutional_path
+      focus = ZAF_cw_multiracial_civic_reform
+      focus = ZAF_cw_cape_fortress_autonomy
+    }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_stability = 0.06
+      country_event = {
+        id = zaf_bsm.2
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_ostrich_albion_axis
+    icon = GFX_focus_eng_the_kings_party
+    x = 2
+    y = 3
+    cost = 8
+    prerequisite = { focus = ZAF_cw_transvaal_natal_compact }
+    available = {
+      OR = {
+        has_global_flag = GBR_absurd_commonwealth_invited
+        GBR = {
+          OR = {
+            has_government = stupidism
+            has_government = rightneutrality
+            has_government = constitutional_monarchy
+          }
+        }
+        has_government = stupidism
+        date > 1939.6.1
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = {
+      factor = 5
+      modifier = {
+        factor = 3
+        has_global_flag = GBR_absurd_commonwealth_invited
+      }
+    }
+    completion_reward = {
+      add_political_power = 60
+      country_event = {
+        id = zaf_bsm.12
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_rand_syndicate_or_tech
+    icon = GFX_focus_generic_socialist_science
+    x = 6
+    y = 3
+    cost = 8
+    prerequisite = { focus = ZAF_cw_transvaal_natal_compact }
+    available = {
+      OR = {
+        GBR = {
+          OR = {
+            has_government = communism_ideology
+            has_government = anarchism
+            has_government = technicalism
+            has_government = intellectualism
+            has_government = fascism_ideology
+          }
+        }
+        NOT = { country_exists = GBR }
+        date > 1940.1.1
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_political_power = 50
+      country_event = {
+        id = zaf_bsm.13
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_emergency_mobilization_act
+    icon = GFX_focus_generic_grand_mobilization
+    x = 4
+    y = 3
+    cost = 10
+    prerequisite = { focus = ZAF_cw_transvaal_natal_compact }
+    available = {
+      OR = {
+        date > 1939.6.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      if = {
+        limit = { has_war = yes }
+        add_war_support = 0.08
+      }
+      else = {
+        add_stability = 0.06
+      }
+      country_event = {
+        id = zaf_bsm.3
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_postwar_union_statute
+    icon = GFX_goal_generic_election
+    x = 4
+    y = 4
+    cost = 10
+    prerequisite = { focus = ZAF_cw_emergency_mobilization_act }
+    available = {
+      date > 1946.1.1
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_political_power = 75
+      country_event = {
+        id = zaf_bsm.4
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_1956_cape_guardian
+    icon = GFX_goal_generic_democracy
+    x = 4
+    y = 5
+    cost = 10
+    prerequisite = { focus = ZAF_cw_postwar_union_statute }
+    available = {
+      date > 1954.6.1
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_ideas = ZAF_cw_1956_southern_pillar
+      country_event = {
+        id = zaf_bsm.11
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 経済路線 (x=14..20, y=0..7)
+  # ============================================================
+
+  focus = {
+    id = ZAF_cw_witwatersrand_mines
+    icon = GFX_BSM_cw_zaf_witwatersrand_gold
+    x = 17
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = ZAF_cw_rand_gold_anchor
+      if = {
+        limit = { owns_state = 275 }
+        275 = {
+          add_resource = {
+            type = steel
+            amount = 6
+          }
+          add_resource = {
+            type = chromium
+            amount = 6
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_iscor_heavy_industry
+    icon = GFX_focus_generic_steel
+    x = 16
+    y = 1
+    cost = 10
+    prerequisite = { focus = ZAF_cw_witwatersrand_mines }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = industrial_complex
+            size > 1
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = industrial_complex
+          level = 2
+          instant_build = yes
+        }
+      }
+      add_tech_bonus = {
+        name = ZAF_cw_iscor_bonus
+        bonus = 0.75
+        uses = 1
+        category = industry
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_cape_natal_ports
+    icon = GFX_focus_generic_shipbuilding
+    x = 18
+    y = 1
+    cost = 10
+    prerequisite = { focus = ZAF_cw_witwatersrand_mines }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      if = {
+        limit = {
+          owns_state = 681
+          controls_state = 681
+        }
+        681 = {
+          add_building_construction = {
+            type = naval_base
+            level = 2
+            instant_build = yes
+            province = 12589
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        random_owned_controlled_state = {
+          limit = {
+            free_building_slots = {
+              building = infrastructure
+              size > 0
+            }
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_pretoria_university_research
+    icon = GFX_goal_generic_education
+    x = 17
+    y = 2
+    cost = 10
+    prerequisite = { focus = ZAF_cw_iscor_heavy_industry }
+    prerequisite = { focus = ZAF_cw_cape_natal_ports }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_research_slot = 1
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_uranium_and_sasol
+    icon = GFX_goal_refining
+    x = 17
+    y = 3
+    cost = 10
+    prerequisite = { focus = ZAF_cw_pretoria_university_research }
+    available = {
+      date > 1945.1.1
+    }
+    search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = ZAF_cw_sasol_complex
+      add_tech_bonus = {
+        name = ZAF_cw_sasol_synth
+        bonus = 0.75
+        uses = 1
+        category = synth_resources
+      }
+      add_tech_bonus = {
+        name = ZAF_cw_pelindaba_nuclear
+        bonus = 0.75
+        uses = 1
+        category = nuclear
+      }
+      country_event = {
+        id = zaf_bsm.5
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 軍事路線 (x=24..30, y=0..7)
+  # ============================================================
+
+  focus = {
+    id = ZAF_cw_union_defence_force
+    icon = GFX_goal_SAF_cape_corps
+    x = 22
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      army_experience = 25
+      add_ideas = ZAF_cw_mobile_commando_corps
+      add_doctrine_cost_reduction = {
+        name = ZAF_cw_land_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = land_doctrine
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_bushveld_mechanized_brigades
+    icon = GFX_goal_mechanized_offensive
+    x = 22
+    y = 1
+    cost = 10
+    prerequisite = { focus = ZAF_cw_union_defence_force }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = ZAF_cw_armor_tech
+        bonus = 0.75
+        uses = 1
+        category = armor
+      }
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = arms_factory
+            size > 0
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_simons_town_dockyard
+    icon = GFX_BSM_cw_zaf_simons_town_fleet
+    x = 24
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_NAVY_XP }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      navy_experience = 25
+      add_ideas = ZAF_cw_cape_sea_lanes_guard
+      random_owned_controlled_state = {
+        limit = {
+          is_coastal = yes
+          free_building_slots = {
+            building = dockyard
+            size > 1
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = dockyard
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_south_atlantic_destroyers
+    icon = GFX_focus_generic_destroyer
+    x = 24
+    y = 1
+    cost = 10
+    prerequisite = { focus = ZAF_cw_simons_town_dockyard }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = ZAF_cw_dd_tech
+        bonus = 0.75
+        uses = 1
+        category = dd_tech
+      }
+      add_doctrine_cost_reduction = {
+        name = ZAF_cw_naval_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = naval_doctrine
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_saaf_long_range_wings
+    icon = GFX_goal_generic_air_naval_bomber2_new
+    x = 26
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      air_experience = 25
+      add_tech_bonus = {
+        name = ZAF_cw_air_equip
+        bonus = 0.75
+        uses = 1
+        category = air_equipment
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_cape_jet_patrols
+    icon = GFX_goal_generic_air_jet_new
+    x = 26
+    y = 1
+    cost = 10
+    prerequisite = { focus = ZAF_cw_saaf_long_range_wings }
+    available = {
+      date > 1945.1.1
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = ZAF_cw_jet_tech
+        bonus = 1.0
+        uses = 1
+        category = jet_technology
+      }
+      add_doctrine_cost_reduction = {
+        name = ZAF_cw_air_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = air_doctrine
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_cape_integrated_command
+    icon = GFX_goal_generic_army_elite
+    x = 24
+    y = 2
+    cost = 10
+    prerequisite = { focus = ZAF_cw_bushveld_mechanized_brigades }
+    prerequisite = { focus = ZAF_cw_south_atlantic_destroyers }
+    prerequisite = { focus = ZAF_cw_cape_jet_patrols }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = ZAF_cw_joint_cape_command
+      army_experience = 15
+      navy_experience = 15
+      air_experience = 15
+    }
+  }
+
+  # ============================================================
+  # 外交・没落帝国連動 (x=34..40, y=0..7)
+  # ============================================================
+
+  focus = {
+    id = ZAF_cw_indian_ocean_commonwealth
+    icon = GFX_BSM_cw_pact_zaf_gbr
+    x = 11
+    y = 1
+    cost = 5
+    prerequisite = { focus = ZAF_cw_cape_parliament_crisis }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_political_power = 40
+      country_event = {
+        id = zaf_bsm.6
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_cape_route_accords
+    icon = GFX_goal_generic_foreign_diplomacy
+    x = 10
+    y = 2
+    cost = 10
+    prerequisite = { focus = ZAF_cw_indian_ocean_commonwealth }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = ZAF_cw_cape_route_clearing
+      country_event = {
+        id = zaf_bsm.7
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_southern_ocean_telemetry
+    icon = GFX_BSM_cw_zaf_anomaly
+    x = 12
+    y = 2
+    cost = 10
+    prerequisite = { focus = ZAF_cw_indian_ocean_commonwealth }
+    available = {
+      OR = {
+        date > 1941.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 2
+      }
+      add_tech_bonus = {
+        name = ZAF_cw_antarctic_radar
+        bonus = 0.75
+        uses = 1
+        category = radar_tech
+      }
+      country_event = {
+        id = zaf_bsm.8
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_spl_maritime_buffer
+    icon = GFX_goal_tfv_saf_secure_interests_in_africa
+    x = 11
+    y = 3
+    cost = 10
+    prerequisite = { focus = ZAF_cw_cape_route_accords }
+    prerequisite = { focus = ZAF_cw_southern_ocean_telemetry }
+    available = {
+      OR = {
+        date > 1946.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      country_event = {
+        id = zaf_bsm.9
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = ZAF_cw_southern_hemisphere_bastion
+    icon = GFX_goal_generic_national_defense_fund
+    x = 11
+    y = 4
+    cost = 10
+    prerequisite = { focus = ZAF_cw_spl_maritime_buffer }
+    available = {
+      OR = {
+        date > 1950.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      country_event = {
+        id = zaf_bsm.10
+        hours = 6
+      }
+    }
+  }
+}

@@ -209,6 +209,47 @@ bsm_nc_currency_union_monthly = {
 			limit = { has_war = yes }
 			subtract_from_variable = { bsm_nc_union_convergence = 4 }
 		}
+		# 盟主の威信ランク・自国金融法による通貨同盟収斂補正
+		set_temp_variable = { t_nc_u_ldr_rank = 0 }
+		if = {
+			limit = {
+				has_variable = bsm_ea_sphere
+				check_variable = { global.bsm_ea_member_list_@var:bsm_ea_sphere^num > 0 }
+			}
+			set_temp_variable = { t_nc_u_tok = bsm_ea_sphere }
+			set_temp_variable = { t_nc_u_ldr = global.bsm_ea_member_list_@var:t_nc_u_tok^0 }
+			var:t_nc_u_ldr = {
+				if = {
+					limit = { has_variable = bsm_prestige_rank }
+					set_temp_variable = { PREV.t_nc_u_ldr_rank = bsm_prestige_rank }
+				}
+			}
+		}
+		if = {
+			limit = { check_variable = { t_nc_u_ldr_rank > 5 } }
+			add_to_variable = { bsm_nc_union_convergence = 3 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { t_nc_u_ldr_rank > 0 }
+				check_variable = { t_nc_u_ldr_rank < 3 }
+			}
+			subtract_from_variable = { bsm_nc_union_convergence = 3 }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_idea = bsm_free_finance
+					has_idea = bsm_financial_hub
+				}
+				check_variable = { bsm_nc_stability > 59 }
+			}
+			add_to_variable = { bsm_nc_union_convergence = 2 }
+		}
+		else_if = {
+			limit = { has_idea = bsm_command_finance }
+			subtract_from_variable = { bsm_nc_union_convergence = 3 }
+		}
 		clamp_variable = { var = bsm_nc_union_convergence min = 0 max = 100 }
 
 		if = {
@@ -237,6 +278,21 @@ bsm_nc_currency_union_monthly = {
 		if = {
 			limit = { check_variable = { bsm_nc_union_convergence > 79 } }
 			subtract_from_variable = { bsm_nc_union_exit_pressure = 10 }
+		}
+		if = {
+			limit = { check_variable = { t_nc_u_ldr_rank > 5 } }
+			subtract_from_variable = { bsm_nc_union_exit_pressure = 3 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { t_nc_u_ldr_rank > 0 }
+				check_variable = { t_nc_u_ldr_rank < 3 }
+			}
+			add_to_variable = { bsm_nc_union_exit_pressure = 4 }
+		}
+		if = {
+			limit = { has_idea = bsm_command_finance }
+			add_to_variable = { bsm_nc_union_exit_pressure = 4 }
 		}
 		clamp_variable = { var = bsm_nc_union_exit_pressure min = 0 max = 100 }
 
@@ -418,7 +474,12 @@ bsm_nc_assign_currency = {
 	}
 	# --- 4: JPY (円) rate=149 ---
 	else_if = {
-		limit = { tag = JPN }
+    limit = {
+      OR = {
+        tag = JPN
+        tag = JSH
+      }
+    }
 		set_variable = { bsm_nc_id = 4 }
 		set_variable = { bsm_nc_base_rate = 149.0 }
 	}
@@ -434,7 +495,6 @@ bsm_nc_assign_currency = {
 				tag = XIC
 				tag = GXC
 				tag = SIL
-				tag = JSH
 				tag = PSE
 				tag = XSM
 			}
@@ -790,6 +850,20 @@ bsm_nc_assign_currency = {
 # ucs_on_monthly と同じタイミングで呼び出し
 # ==========================================
 bsm_nc_monthly_update = {
+	# 生活水準ベースライン未初期化時のみフォールバック設定 (外部システム値を上書きしない)
+	if = {
+		limit = { NOT = { has_variable = bsm_living_standard } }
+		set_variable = {
+			var = bsm_living_standard
+			value = {
+				value = stability
+				multiply = 50
+				add = 10
+				clamp = { min = 10 max = 80 }
+			}
+		}
+	}
+
 	# UC直結国はスキップ
 	if = {
 		limit = { check_variable = { bsm_nc_id = 0 } }
@@ -872,6 +946,101 @@ bsm_nc_monthly_update = {
 			25 = { add_to_temp_variable = { t_nc_factor = 0.02 } }
 		}
 
+		# --- 6c. 金融法・労働法 連動 ---
+		if = {
+			limit = { has_idea = bsm_command_finance }
+			multiply_temp_variable = { t_nc_factor = 0.96 }
+		}
+		else_if = {
+			limit = { has_idea = bsm_state_finance }
+			multiply_temp_variable = { t_nc_factor = 1.02 }
+		}
+		else_if = {
+			limit = { has_idea = bsm_free_finance }
+			if = {
+				limit = {
+					has_stability > 0.50
+					has_war = no
+				}
+				multiply_temp_variable = { t_nc_factor = 1.04 }
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_stability < 0.45
+						has_war = yes
+					}
+				}
+				multiply_temp_variable = { t_nc_factor = 0.96 }
+			}
+		}
+		else_if = {
+			limit = { has_idea = bsm_financial_hub }
+			if = {
+				limit = {
+					has_stability > 0.60
+					has_war = no
+					NOT = { check_variable = { Unified_Currency < 0 } }
+				}
+				multiply_temp_variable = { t_nc_factor = 1.08 }
+			}
+			else = {
+				multiply_temp_variable = { t_nc_factor = 0.90 }
+			}
+		}
+
+		if = {
+			limit = { has_idea = bsm_penal_labor }
+			multiply_temp_variable = { t_nc_factor = 0.97 }
+		}
+		else_if = {
+			limit = { has_idea = bsm_forced_labor }
+			multiply_temp_variable = { t_nc_factor = 0.99 }
+		}
+		else_if = {
+			limit = { has_idea = bsm_worker_protection }
+			multiply_temp_variable = { t_nc_factor = 1.01 }
+		}
+		else_if = {
+			limit = { has_idea = bsm_welfare_labor }
+			multiply_temp_variable = { t_nc_factor = 1.02 }
+			if = {
+				limit = {
+					has_variable = bsm_nc_inflation
+					check_variable = { bsm_nc_inflation > 12 }
+				}
+				multiply_temp_variable = { t_nc_factor = 0.97 }
+			}
+		}
+
+		# --- 6d. GDP成長率・国家威信 連動 (前月キャッシュ値再利用) ---
+		if = {
+			limit = { has_variable = bsm_gdp_growth_pct }
+			if = {
+				limit = { check_variable = { bsm_gdp_growth_pct > 2.0 } }
+				multiply_temp_variable = { t_nc_factor = 1.02 }
+			}
+			else_if = {
+				limit = { check_variable = { bsm_gdp_growth_pct < -2.0 } }
+				multiply_temp_variable = { t_nc_factor = 0.97 }
+			}
+		}
+		if = {
+			limit = { has_variable = bsm_prestige_rank }
+			if = {
+				limit = { check_variable = { bsm_prestige_rank > 5 } }
+				multiply_temp_variable = { t_nc_factor = 1.03 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { bsm_prestige_rank > 0 }
+					check_variable = { bsm_prestige_rank < 2 }
+				}
+				multiply_temp_variable = { t_nc_factor = 0.98 }
+			}
+		}
+		clamp_temp_variable = { var = t_nc_factor min = 0.50 max = 1.50 }
+
 		# --- 7. 新レート計算 ---
 		# factor > 1.0 → 通貨強 → レート低下 (UCに対して強い)
 		# factor < 1.0 → 通貨弱 → レート上昇 (UCに対して弱い)
@@ -929,6 +1098,69 @@ bsm_nc_monthly_update = {
 		if = {
 			limit = { is_subject = yes }
 			subtract_from_temp_variable = { t_nc_stability = 10 }
+		}
+		# 金融法・労働法・GDP/威信の通貨安定度寄与
+		if = {
+			limit = { has_idea = bsm_command_finance }
+			add_to_temp_variable = { t_nc_stability = 10 }
+		}
+		else_if = {
+			limit = { has_idea = bsm_state_finance }
+			add_to_temp_variable = { t_nc_stability = 6 }
+		}
+		else_if = {
+			limit = {
+				has_idea = bsm_free_finance
+				OR = {
+					has_stability < 0.45
+					has_war = yes
+				}
+			}
+			subtract_from_temp_variable = { t_nc_stability = 6 }
+		}
+		else_if = {
+			limit = { has_idea = bsm_financial_hub }
+			if = {
+				limit = {
+					has_stability > 0.60
+					has_war = no
+					NOT = { check_variable = { Unified_Currency < 0 } }
+				}
+				add_to_temp_variable = { t_nc_stability = 5 }
+			}
+			else = {
+				subtract_from_temp_variable = { t_nc_stability = 12 }
+			}
+		}
+		if = {
+			limit = { has_idea = bsm_penal_labor }
+			subtract_from_temp_variable = { t_nc_stability = 8 }
+		}
+		else_if = {
+			limit = { has_idea = bsm_forced_labor }
+			subtract_from_temp_variable = { t_nc_stability = 4 }
+		}
+		else_if = {
+			limit = { has_idea = bsm_worker_protection }
+			add_to_temp_variable = { t_nc_stability = 4 }
+		}
+		else_if = {
+			limit = { has_idea = bsm_welfare_labor }
+			add_to_temp_variable = { t_nc_stability = 6 }
+		}
+		if = {
+			limit = {
+				has_variable = bsm_gdp_growth_pct
+				check_variable = { bsm_gdp_growth_pct < -2.0 }
+			}
+			subtract_from_temp_variable = { t_nc_stability = 5 }
+		}
+		if = {
+			limit = {
+				has_variable = bsm_prestige_rank
+				check_variable = { bsm_prestige_rank > 5 }
+			}
+			add_to_temp_variable = { t_nc_stability = 5 }
 		}
 		clamp_temp_variable = { var = t_nc_stability min = 0 max = 100 }
 		set_variable = { bsm_nc_stability = t_nc_stability }
@@ -1075,6 +1307,20 @@ bsm_nc_calc_uc_modifier = {
 				multiply = 0.3
 			}
 		}
+		# 金融法によるUC決済効率補正
+		if = {
+			limit = {
+				has_idea = bsm_financial_hub
+				has_stability > 0.55
+				has_war = no
+			}
+			add_to_temp_variable = { t_nc_uc_mod = 0.05 }
+		}
+		else_if = {
+			limit = { has_idea = bsm_command_finance }
+			subtract_from_temp_variable = { t_nc_uc_mod = 0.03 }
+		}
+		clamp_temp_variable = { var = t_nc_uc_mod min = -0.35 max = 0.40 }
 	}
 }
 
@@ -1112,7 +1358,9 @@ bsm_nc_prepare_rate_list = {
 		# --- 1: 世界 (全通貨使用国) ---
 		limit = { check_variable = { bsm_nc_filter_mode = 1 } }
 		every_collection_element = {
-			collection = collection:bsm_nc_world_currency_users
+			input = {
+				input = collection:bsm_nc_world_currency_users
+			}
 			add_to_array = { global.bsm_nc_rate_display_list = THIS }
 		}
 	}
@@ -1120,7 +1368,9 @@ bsm_nc_prepare_rate_list = {
 		# --- 2: アジア ---
 		limit = { check_variable = { bsm_nc_filter_mode = 2 } }
 		every_collection_element = {
-			collection = collection:bsm_nc_currency_users_asia
+			input = {
+				input = collection:bsm_nc_currency_users_asia
+			}
 			add_to_array = { global.bsm_nc_rate_display_list = THIS }
 		}
 	}
@@ -1128,7 +1378,9 @@ bsm_nc_prepare_rate_list = {
 		# --- 3: 欧州 ---
 		limit = { check_variable = { bsm_nc_filter_mode = 3 } }
 		every_collection_element = {
-			collection = collection:bsm_nc_currency_users_europe
+			input = {
+				input = collection:bsm_nc_currency_users_europe
+			}
 			add_to_array = { global.bsm_nc_rate_display_list = THIS }
 		}
 	}
@@ -1136,7 +1388,9 @@ bsm_nc_prepare_rate_list = {
 		# --- 4: 北米 ---
 		limit = { check_variable = { bsm_nc_filter_mode = 4 } }
 		every_collection_element = {
-			collection = collection:bsm_nc_currency_users_north_america
+			input = {
+				input = collection:bsm_nc_currency_users_north_america
+			}
 			add_to_array = { global.bsm_nc_rate_display_list = THIS }
 		}
 	}
@@ -1144,7 +1398,9 @@ bsm_nc_prepare_rate_list = {
 		# --- 5: 南米 ---
 		limit = { check_variable = { bsm_nc_filter_mode = 5 } }
 		every_collection_element = {
-			collection = collection:bsm_nc_currency_users_south_america
+			input = {
+				input = collection:bsm_nc_currency_users_south_america
+			}
 			add_to_array = { global.bsm_nc_rate_display_list = THIS }
 		}
 	}
@@ -1152,7 +1408,9 @@ bsm_nc_prepare_rate_list = {
 		# --- 6: アフリカ ---
 		limit = { check_variable = { bsm_nc_filter_mode = 6 } }
 		every_collection_element = {
-			collection = collection:bsm_nc_currency_users_africa
+			input = {
+				input = collection:bsm_nc_currency_users_africa
+			}
 			add_to_array = { global.bsm_nc_rate_display_list = THIS }
 		}
 	}
@@ -1160,7 +1418,9 @@ bsm_nc_prepare_rate_list = {
 		# --- 7: 中東 ---
 		limit = { check_variable = { bsm_nc_filter_mode = 7 } }
 		every_collection_element = {
-			collection = collection:bsm_nc_currency_users_middle_east
+			input = {
+				input = collection:bsm_nc_currency_users_middle_east
+			}
 			add_to_array = { global.bsm_nc_rate_display_list = THIS }
 		}
 	}
@@ -1168,7 +1428,9 @@ bsm_nc_prepare_rate_list = {
 		# --- 8: 大洋州 ---
 		limit = { check_variable = { bsm_nc_filter_mode = 8 } }
 		every_collection_element = {
-			collection = collection:bsm_nc_currency_users_oceania
+			input = {
+				input = collection:bsm_nc_currency_users_oceania
+			}
 			add_to_array = { global.bsm_nc_rate_display_list = THIS }
 		}
 	}
@@ -1176,7 +1438,9 @@ bsm_nc_prepare_rate_list = {
 		# --- 9: 危機 (Collection側で和集合化するため重複なし) ---
 		limit = { check_variable = { bsm_nc_filter_mode = 9 } }
 		every_collection_element = {
-			collection = collection:bsm_nc_dashboard_crisis_countries
+			input = {
+				input = collection:bsm_nc_dashboard_crisis_countries
+			}
 			add_to_array = { global.bsm_nc_rate_display_list = THIS }
 		}
 	}

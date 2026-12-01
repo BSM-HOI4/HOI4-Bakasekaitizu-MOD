@@ -1,37 +1,403 @@
 # ==========================================
-# BSM 経済同盟: 加盟意欲バイアス (誘致 / 妨害)
+# BSM 経済同盟: 加盟意欲バイアス・受諾スコア・威信引力
 # ------------------------------------------
 # 変数: bsm_ea_join_bias@{盟主TAG}  (対象国スコープ, -100..100)
-#   対象国が「その盟主の経済同盟」へ加盟する AI 意欲を増減する。
+#       bsm_ea_recruit_acceptance_score (対象国スコープ, 0..100)
+#   対象国が「その盟主の経済同盟」へ加盟する AI 意欲・受諾評価を計算/増減する。
 #   join ディシジョンの ai_will_do に反映される (ROOT=加盟希望国, FROM=盟主)。
 #
-# 【modder API】 ROOT = 誘致する盟主国
+# 【modder API】 THIS = 誘致する盟主国
 #   1. 対象国を  save_event_target_as = bsm_ea_recruit_target  で保存
 #   2. bsm_ea_recruit_promote / bsm_ea_recruit_discourage を呼ぶ
 #      (任意増減は temp t_delta をセットして bsm_ea_apply_join_bias)
+#   3. 受諾スコアのみ再評価する場合は bsm_ea_evaluate_acceptance を呼ぶ
 # prefix: bsm_ea_
 # ==========================================
 
-# 任意増減 (ROOT=盟主, event_target:bsm_ea_recruit_target=対象, temp t_delta)
-bsm_ea_apply_join_bias = {
+# 誘致側(THIS)の最新GDP/威信/同盟指標を global ステージへ退避 (内部ヘルパー)
+bsm_ea_stage_recruiter_metrics = {
+	set_variable = { global.bsm_ea_g_rec_rank = 3 }
+	if = {
+		limit = { has_variable = bsm_prestige_rank }
+		set_variable = { global.bsm_ea_g_rec_rank = bsm_prestige_rank }
+	}
+	set_variable = { global.bsm_ea_g_rec_gdp = 0 }
+	if = {
+		limit = { has_variable = bsm_gdp_real }
+		set_variable = { global.bsm_ea_g_rec_gdp = bsm_gdp_real }
+	}
+	set_variable = { global.bsm_ea_g_rec_integ = 40 }
+	if = {
+		limit = { has_variable = bsm_ea_integration_score }
+		set_variable = { global.bsm_ea_g_rec_integ = bsm_ea_integration_score }
+	}
+	set_variable = { global.bsm_ea_g_rec_crisis = 0 }
+	if = {
+		limit = { has_variable = bsm_ea_crisis_pressure }
+		set_variable = { global.bsm_ea_g_rec_crisis = bsm_ea_crisis_pressure }
+	}
+	set_variable = { global.bsm_ea_g_rec_attract = 50 }
+	if = {
+		limit = { has_variable = bsm_ea_attractiveness }
+		set_variable = { global.bsm_ea_g_rec_attract = bsm_ea_attractiveness }
+	}
+	set_variable = { global.bsm_ea_g_rec_policy = 0 }
+	if = {
+		limit = {
+			has_variable = bsm_ea_sphere
+			has_variable = global.bsm_ea_policy_@var:bsm_ea_sphere
+		}
+		set_variable = { global.bsm_ea_g_rec_policy = global.bsm_ea_policy_@var:bsm_ea_sphere }
+	}
+}
+
+# 加盟受諾評価スコアの算出 (THIS=盟主, event_target:bsm_ea_recruit_target=対象国)
+# 出力: 対象国に bsm_ea_recruit_acceptance_score (0..100), 呼出元に t_ea_acceptance (temp)
+bsm_ea_evaluate_acceptance = {
+	set_temp_variable = { t_ea_acceptance = 0 }
 	if = {
 		limit = { has_event_target = bsm_ea_recruit_target }
+		bsm_ea_stage_recruiter_metrics = yes
 		event_target:bsm_ea_recruit_target = {
-			# PREV = ROOT (誘致する盟主)
-			add_to_variable = { var = bsm_ea_join_bias@PREV value = PREV.t_delta }
-			clamp_variable = { var = bsm_ea_join_bias@PREV min = -100 max = 100 }
+			set_temp_variable = { t_tgt_rank = 3 }
+			if = {
+				limit = { has_variable = bsm_prestige_rank }
+				set_temp_variable = { t_tgt_rank = bsm_prestige_rank }
+			}
+			set_temp_variable = { t_tgt_gdp = 0 }
+			if = {
+				limit = { has_variable = bsm_gdp_real }
+				set_temp_variable = { t_tgt_gdp = bsm_gdp_real }
+			}
+			set_temp_variable = { t_tgt_ncs = 70 }
+			if = {
+				limit = { has_variable = bsm_nc_stability }
+				set_temp_variable = { t_tgt_ncs = bsm_nc_stability }
+			}
+			set_temp_variable = { t_tgt_bias = 0 }
+			if = {
+				limit = { has_variable = bsm_ea_join_bias@PREV }
+				set_temp_variable = { t_tgt_bias = bsm_ea_join_bias@PREV }
+			}
+			set_temp_variable = { t_tgt_malus = 0 }
+			if = {
+				limit = { has_variable = bsm_ea_join_malus }
+				set_temp_variable = { t_tgt_malus = bsm_ea_join_malus }
+			}
+
+			# 1. 威信ランク差 & 盟主ランク評価 & 好感度スナップショット
+			set_temp_variable = { t_ldr_rank = global.bsm_ea_g_rec_rank }
+			set_temp_variable = { t_ldr_gdp = global.bsm_ea_g_rec_gdp }
+			set_temp_variable = { t_ldr_integ = global.bsm_ea_g_rec_integ }
+			set_temp_variable = { t_ldr_crisis = global.bsm_ea_g_rec_crisis }
+			set_temp_variable = { t_ldr_policy = global.bsm_ea_g_rec_policy }
+			set_temp_variable = { t_tgt_opinion = opinion@PREV }
+			set_temp_variable = { t_rank_diff = t_ldr_rank }
+			subtract_from_temp_variable = { t_rank_diff = t_tgt_rank }
+
+			# 2. GDP経済重力 (盟主と対象の規模比較)
+			set_temp_variable = { t_gdp_grav = 0 }
+			if = {
+				limit = {
+					check_variable = { t_ldr_gdp > t_tgt_gdp }
+					check_variable = { t_ldr_gdp > 0 }
+				}
+				set_temp_variable = {
+					var = t_gdp_grav
+					value = {
+						value = t_ldr_gdp
+						subtract = t_tgt_gdp
+						divide = { value = t_ldr_gdp  max = 1 }
+						multiply = 15
+						clamp = { min = 0 max = 15 }
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { t_tgt_gdp > t_ldr_gdp }
+					check_variable = { t_tgt_gdp > 0 }
+				}
+				set_temp_variable = {
+					var = t_gdp_grav
+					value = {
+						value = t_tgt_gdp
+						subtract = t_ldr_gdp
+						divide = { value = t_tgt_gdp  max = 1 }
+						multiply = -15
+						clamp = { min = -15 max = 0 }
+					}
+				}
+			}
+
+			# 3. 受諾スコア統合 (0..100)
+			set_variable = {
+				var = bsm_ea_recruit_acceptance_score
+				value = {
+					value = 30
+					add = { value = t_rank_diff  multiply = 6  clamp = { min = -18 max = 24 } }
+					add = { value = t_ldr_rank  subtract = 3  multiply = 3 }
+					add = t_gdp_grav
+					add = { value = t_ldr_integ  multiply = 0.20 }
+					subtract = { value = t_ldr_crisis  multiply = 0.25 }
+					add = { value = t_tgt_opinion  multiply = 0.20  clamp = { min = -20 max = 20 } }
+					add = { value = t_tgt_bias  multiply = 0.35 }
+					subtract = { value = t_tgt_malus  multiply = 0.35 }
+					if = {
+						limit = { value = t_ldr_policy  equals = 1 }
+						subtract = 20
+					}
+					else = {
+						add = 5
+					}
+					if = {
+						limit = { value = t_tgt_ncs  less_than = 40 }
+						add = 8
+					}
+					clamp = { min = 0 max = 100 }
+				}
+			}
+			set_temp_variable = { PREV.t_ea_acceptance = bsm_ea_recruit_acceptance_score }
 		}
 	}
 }
 
-# 誘致 (+30)
+# 任意増減 (THIS=盟主, event_target:bsm_ea_recruit_target=対象, temp t_delta)
+# 盟主・対象国の 威信ランク(bsm_prestige_rank) / GDP(bsm_gdp_real) / 同盟統合度・危機圧力で効果をスケーリング
+bsm_ea_apply_join_bias = {
+	if = {
+		limit = { has_event_target = bsm_ea_recruit_target }
+		bsm_ea_stage_recruiter_metrics = yes
+		set_variable = { global.bsm_ea_g_rec_raw_delta = t_delta }
+
+		event_target:bsm_ea_recruit_target = {
+			set_temp_variable = { t_ldr_rank = global.bsm_ea_g_rec_rank }
+			set_temp_variable = { t_ldr_gdp = global.bsm_ea_g_rec_gdp }
+			set_temp_variable = { t_ldr_integ = global.bsm_ea_g_rec_integ }
+			set_temp_variable = { t_ldr_crisis = global.bsm_ea_g_rec_crisis }
+			set_temp_variable = { t_raw_delta = global.bsm_ea_g_rec_raw_delta }
+
+			set_temp_variable = { t_tgt_rank = 3 }
+			if = {
+				limit = { has_variable = bsm_prestige_rank }
+				set_temp_variable = { t_tgt_rank = bsm_prestige_rank }
+			}
+			set_temp_variable = { t_tgt_gdp = 0 }
+			if = {
+				limit = { has_variable = bsm_gdp_real }
+				set_temp_variable = { t_tgt_gdp = bsm_gdp_real }
+			}
+			set_temp_variable = { t_rank_diff = t_ldr_rank }
+			subtract_from_temp_variable = { t_rank_diff = t_tgt_rank }
+
+			set_temp_variable = { t_tgt_gdp_x2 = t_tgt_gdp }
+			multiply_temp_variable = { t_tgt_gdp_x2 = 2 }
+			set_temp_variable = { t_ldr_gdp_x2 = t_ldr_gdp }
+			multiply_temp_variable = { t_ldr_gdp_x2 = 2 }
+
+			set_temp_variable = { t_mult = 1.0 }
+			if = {
+				limit = { check_variable = { t_raw_delta > 0 } }
+				set_temp_variable = {
+					var = t_mult
+					value = {
+						value = 1.0
+						add = { value = t_rank_diff  multiply = 0.12  clamp = { min = -0.35 max = 0.60 } }
+					}
+				}
+				if = {
+					limit = { check_variable = { t_ldr_gdp > t_tgt_gdp_x2 } }
+					add_to_temp_variable = { t_mult = 0.20 }
+				}
+				else_if = {
+					limit = { check_variable = { t_tgt_gdp > t_ldr_gdp_x2 } }
+					subtract_from_temp_variable = { t_mult = 0.20 }
+				}
+				if = {
+					limit = { check_variable = { t_ldr_integ > 59 } }
+					add_to_temp_variable = { t_mult = 0.15 }
+				}
+				if = {
+					limit = { check_variable = { t_ldr_crisis > 49 } }
+					subtract_from_temp_variable = { t_mult = 0.25 }
+				}
+				clamp_temp_variable = { var = t_mult min = 0.40 max = 1.80 }
+			}
+			else_if = {
+				limit = { check_variable = { t_raw_delta < 0 } }
+				set_temp_variable = {
+					var = t_mult
+					value = {
+						value = 1.0
+						add = { value = t_rank_diff  multiply = 0.10  clamp = { min = -0.30 max = 0.50 } }
+					}
+				}
+				if = {
+					limit = { check_variable = { t_ldr_gdp > t_tgt_gdp_x2 } }
+					add_to_temp_variable = { t_mult = 0.15 }
+				}
+				clamp_temp_variable = { var = t_mult min = 0.50 max = 1.65 }
+			}
+
+			set_temp_variable = {
+				var = t_eff_delta
+				value = {
+					value = t_raw_delta
+					multiply = t_mult
+					round = yes
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { t_raw_delta > 0 }
+					check_variable = { t_eff_delta < 1 }
+				}
+				set_temp_variable = { t_eff_delta = 1 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { t_raw_delta < 0 }
+					check_variable = { t_eff_delta > -1 }
+				}
+				set_temp_variable = { t_eff_delta = -1 }
+			}
+
+			# PREV = 誘致する盟主
+			set_variable = { bsm_ea_recruit_last_delta = t_eff_delta }
+			add_to_variable = { var = bsm_ea_join_bias@PREV value = t_eff_delta }
+			clamp_variable = { var = bsm_ea_join_bias@PREV min = -100 max = 100 }
+		}
+		bsm_ea_evaluate_acceptance = yes
+	}
+}
+
+# 誘致 (+30基礎 × 威信/GDP/統合度補正)
 bsm_ea_recruit_promote = {
 	set_temp_variable = { t_delta = 30 }
 	bsm_ea_apply_join_bias = yes
 }
 
-# 妨害 (-30)
+# 妨害 (-30基礎 × 威信/GDP補正)
 bsm_ea_recruit_discourage = {
 	set_temp_variable = { t_delta = -30 }
 	bsm_ea_apply_join_bias = yes
+}
+
+# ------------------------------------------
+# 月次パッシブ引力同期 (盟主スコープ THIS = leader)
+# bsm_ea_update_metrics から月1回のみ呼ばれる (O(隣接国+従属国) で全土走査なし)
+# 高威信・高魅力・互恵陣営は近隣国/自治領の加盟意欲を緩やかに引き上げ、
+# 搾取/危機状態では逆に引力を失わせる。
+# ------------------------------------------
+bsm_ea_sync_leader_passive_pull = {
+	if = {
+		limit = {
+			has_variable = bsm_ea_is_leader
+			has_variable = bsm_ea_leader_of
+			NOT = { has_country_flag = bsm_ea_attract_synced_month }
+		}
+		set_country_flag = { flag = bsm_ea_attract_synced_month days = 25 }
+		set_variable = { global.bsm_ea_g_sync_token = bsm_ea_leader_of }
+
+		set_temp_variable = { t_sync_attract = 50 }
+		if = {
+			limit = { has_variable = bsm_ea_attractiveness }
+			set_temp_variable = { t_sync_attract = bsm_ea_attractiveness }
+		}
+		set_temp_variable = { t_sync_rank = 3 }
+		if = {
+			limit = { has_variable = bsm_prestige_rank }
+			set_temp_variable = { t_sync_rank = bsm_prestige_rank }
+		}
+		set_temp_variable = { t_sync_crisis = 0 }
+		if = {
+			limit = { has_variable = bsm_ea_crisis_pressure }
+			set_temp_variable = { t_sync_crisis = bsm_ea_crisis_pressure }
+		}
+		set_temp_variable = { t_sync_policy = 0 }
+		if = {
+			limit = { has_variable = global.bsm_ea_policy_@var:bsm_ea_leader_of }
+			set_temp_variable = { t_sync_policy = global.bsm_ea_policy_@var:bsm_ea_leader_of }
+		}
+
+		set_variable = {
+			var = global.bsm_ea_g_passive_cap
+			value = {
+				value = t_sync_attract
+				subtract = 45
+				multiply = 0.8
+				clamp = { min = 0 max = 35 }
+			}
+		}
+		set_variable = { global.bsm_ea_g_passive_mode = 0 }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { t_sync_policy = 1 }
+					check_variable = { t_sync_crisis > 74 }
+				}
+			}
+			set_variable = { global.bsm_ea_g_passive_mode = -1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { t_sync_rank > 4 }
+				check_variable = { t_sync_attract > 54 }
+			}
+			set_variable = { global.bsm_ea_g_passive_mode = 1 }
+		}
+
+		# 1. 近隣友好国への自然引力
+		if = {
+			limit = { NOT = { check_variable = { global.bsm_ea_g_passive_mode = 0 } } }
+			every_neighbor_country = {
+				limit = {
+					exists = yes
+					NOT = { tag = XXX }
+					NOT = { has_war_with = PREV }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = global.bsm_ea_g_sync_token } }
+					has_opinion = { target = PREV value > 0 }
+				}
+				set_temp_variable = { t_cap = global.bsm_ea_g_passive_cap }
+				if = {
+					limit = {
+						check_variable = { global.bsm_ea_g_passive_mode = 1 }
+						NOT = { check_variable = { bsm_ea_join_bias@PREV < 0 } }
+						check_variable = { bsm_ea_join_bias@PREV < t_cap }
+					}
+					add_to_variable = { var = bsm_ea_join_bias@PREV value = 3 }
+					if = {
+						limit = { check_variable = { bsm_ea_join_bias@PREV > t_cap } }
+						set_variable = { var = bsm_ea_join_bias@PREV value = t_cap }
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { global.bsm_ea_g_passive_mode = -1 }
+						check_variable = { bsm_ea_join_bias@PREV > -25 }
+					}
+					subtract_from_variable = { var = bsm_ea_join_bias@PREV value = 3 }
+					clamp_variable = { var = bsm_ea_join_bias@PREV min = -100 max = 100 }
+				}
+			}
+		}
+
+		# 2. 自治領・保護国(加入可能な従属国)への宗主国引力
+		every_subject_country = {
+			limit = {
+				exists = yes
+				NOT = { tag = XXX }
+				NOT = { is_in_array = { bsm_ea_joined_spheres = global.bsm_ea_g_sync_token } }
+				bsm_ea_autonomy_allows = yes
+			}
+			if = {
+				limit = {
+					NOT = { check_variable = { global.bsm_ea_g_passive_mode = -1 } }
+					check_variable = { bsm_ea_join_bias@PREV < 45 }
+				}
+				add_to_variable = { var = bsm_ea_join_bias@PREV value = 5 }
+				clamp_variable = { var = bsm_ea_join_bias@PREV min = -100 max = 45 }
+			}
+		}
+	}
 }

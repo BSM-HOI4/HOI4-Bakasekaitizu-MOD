@@ -1,0 +1,4206 @@
+# GBR イギリスシナリオ「日の沈まぬ国の住所録」イベント群
+
+add_namespace = gbr_scenario
+
+# 1. 導入: 帝国の現住所 (GBR_address_book)
+country_event = {
+  id = gbr_scenario.1
+  title = gbr_scenario.1.t
+  desc = gbr_scenario.1.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.1.a
+    ai_chance = { factor = 100 }
+    add_political_power = 15
+  }
+}
+
+# 2. 二つのロンドン問題: 英国からの予備会談提案 (LON受信)
+country_event = {
+  id = gbr_scenario.2
+  title = gbr_scenario.2.t
+  desc = gbr_scenario.2.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = LON
+  }
+
+  option = {
+    name = gbr_scenario.2.a
+    ai_chance = { factor = 80 }
+    trigger = {
+      country_exists = GBR
+      NOT = { has_war_with = GBR }
+    }
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_commonwealth_dialogue
+    }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.200
+        days = 1
+      }
+    }
+    if = {
+      limit = {
+        NOT = { has_country_flag = LON_ts_started }
+        has_war = no
+        owns_state = 113
+        owns_state = 119
+        owns_state = 134
+        owns_state = 135
+        NOT = { country_exists = IRE }
+      }
+      country_event = {
+        id = LON.30
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.2.b
+    ai_chance = { factor = 20 }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.202
+        days = 1
+      }
+    }
+  }
+}
+
+# 200. LON予備会談・共同修繕を受諾 (GBR通知)
+country_event = {
+  id = gbr_scenario.200
+  title = gbr_scenario.200.t
+  desc = gbr_scenario.200.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.200.a
+    ai_chance = { factor = 100 }
+    add_political_power = 25
+  }
+}
+
+# 201. 英国からの共同橋梁修繕案 (LON受信)
+country_event = {
+  id = gbr_scenario.201
+  title = gbr_scenario.201.t
+  desc = gbr_scenario.201.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = LON
+  }
+
+  option = {
+    name = gbr_scenario.201.a
+    ai_chance = { factor = 80 }
+    trigger = {
+      country_exists = GBR
+      NOT = { has_war_with = GBR }
+      has_war = no
+      NOT = { has_country_flag = LON_ts_bridge_settled }
+    }
+    add_ideas = LON_ts_representative_charter
+    set_country_flag = LON_ts_representation
+    LON_ts_repair_bridge = yes
+    GBR = {
+      add_political_power = -50
+      add_timed_idea = {
+        idea = GBR_bridge_funding_burden
+        days = 180
+      }
+      country_event = {
+        id = gbr_scenario.200
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.201.b
+    ai_chance = { factor = 20 }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.202
+        days = 1
+      }
+    }
+  }
+}
+
+# 202. LONが提案を見送り (GBR通知)
+country_event = {
+  id = gbr_scenario.202
+  title = gbr_scenario.202.t
+  desc = gbr_scenario.202.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.202.a
+    ai_chance = { factor = 100 }
+    add_political_power = 15
+  }
+}
+
+# 3. 自治領・関係国への回状 (対象国受信)
+country_event = {
+  id = gbr_scenario.3
+  title = gbr_scenario.3.t
+  desc = gbr_scenario.3.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = gbr_scenario.3.a
+    ai_chance = { factor = 80 }
+    clr_country_flag = GBR_circular_pending
+    set_country_flag = GBR_circular_answered
+    GBR_register_commonwealth_partner = yes
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_commonwealth_dialogue
+    }
+    GBR = {
+      add_opinion_modifier = {
+        target = PREV
+        modifier = GBR_commonwealth_dialogue
+      }
+      country_event = {
+        id = gbr_scenario.301
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.3.b
+    ai_chance = { factor = 20 }
+    clr_country_flag = GBR_circular_pending
+    set_country_flag = GBR_circular_answered
+  }
+}
+
+# 301. 回状への回答受領 (GBR通知)
+country_event = {
+  id = gbr_scenario.301
+  title = gbr_scenario.301.t
+  desc = gbr_scenario.301.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.301.a
+    ai_chance = { factor = 100 }
+    add_political_power = 15
+  }
+}
+
+# 4. ダブリン三者会談: 英国発提案 (LON受信)
+country_event = {
+  id = gbr_scenario.4
+  title = gbr_scenario.4.t
+  desc = gbr_scenario.4.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = LON
+  }
+
+  immediate = {
+    clr_country_flag = GBR_dublin_lon_agreed
+  }
+
+  option = {
+    name = gbr_scenario.4.a
+    ai_chance = {
+      factor = 75
+      modifier = {
+        factor = 1.5
+        has_country_flag = LON_ts_accord
+      }
+    }
+    trigger = {
+      has_war = no
+      country_exists = GBR
+      NOT = { has_war_with = GBR }
+    }
+    set_country_flag = GBR_dublin_lon_agreed
+    if = {
+      limit = {
+        country_exists = IRE
+        NOT = { has_war_with = IRE }
+      }
+      IRE = {
+        country_event = {
+          id = gbr_scenario.401
+          days = 2
+        }
+      }
+    }
+    else = {
+      GBR_register_commonwealth_partner = yes
+      if = {
+        limit = {
+          NOT = { has_idea = LON_ts_three_party_accord }
+        }
+        add_ideas = LON_ts_three_party_accord
+      }
+      GBR = {
+        country_event = {
+          id = gbr_scenario.402
+          days = 1
+        }
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.4.b
+    ai_chance = { factor = 25 }
+    clr_country_flag = GBR_dublin_lon_agreed
+    GBR = {
+      country_event = {
+        id = gbr_scenario.403
+        days = 1
+      }
+    }
+  }
+}
+
+# 401. ダブリン三者会談: IREの承認判断
+country_event = {
+  id = gbr_scenario.401
+  title = gbr_scenario.401.t
+  desc = gbr_scenario.401.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = IRE
+  }
+
+  option = {
+    name = gbr_scenario.401.a
+    ai_chance = { factor = 75 }
+    trigger = {
+      has_war = no
+      country_exists = GBR
+      NOT = { has_war_with = GBR }
+      OR = {
+        NOT = { country_exists = LON }
+        LON = { has_country_flag = GBR_dublin_lon_agreed }
+      }
+    }
+    GBR_register_commonwealth_partner = yes
+    if = {
+      limit = {
+        NOT = { has_idea = LON_ts_three_party_accord }
+      }
+      add_ideas = LON_ts_three_party_accord
+    }
+    if = {
+      limit = {
+        country_exists = LON
+        LON = { has_country_flag = GBR_dublin_lon_agreed }
+      }
+      LON = {
+        GBR_register_commonwealth_partner = yes
+        if = {
+          limit = {
+            NOT = { has_idea = LON_ts_three_party_accord }
+          }
+          add_ideas = LON_ts_three_party_accord
+        }
+      }
+    }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.402
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.401.b
+    ai_chance = { factor = 25 }
+    if = {
+      limit = { country_exists = LON }
+      LON = {
+        clr_country_flag = GBR_dublin_lon_agreed
+      }
+    }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.403
+        days = 1
+      }
+    }
+  }
+}
+
+# 402. ダブリン三者会談成立 (GBR通知)
+country_event = {
+  id = gbr_scenario.402
+  title = gbr_scenario.402.t
+  desc = gbr_scenario.402.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.402.a
+    ai_chance = { factor = 100 }
+    if = {
+      limit = {
+        NOT = { has_idea = LON_ts_three_party_accord }
+      }
+      add_ideas = LON_ts_three_party_accord
+    }
+    add_stability = 0.03
+  }
+}
+
+# 403. ダブリン三者会談不調 (GBR通知)
+country_event = {
+  id = gbr_scenario.403
+  title = gbr_scenario.403.t
+  desc = gbr_scenario.403.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.403.a
+    ai_chance = { factor = 100 }
+    add_political_power = 40
+  }
+}
+
+# 5. 自治領憲章・連邦王国昇格案 (従属国受信)
+country_event = {
+  id = gbr_scenario.5
+  title = gbr_scenario.5.t
+  desc = gbr_scenario.5.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = gbr_scenario.5.a
+    ai_chance = {
+      factor = 80
+      modifier = {
+        factor = 1.5
+        GBR = { has_completed_focus = GBR_dominion_charter }
+      }
+    }
+    trigger = {
+      is_subject_of = GBR
+      has_war = no
+      GBR = { has_war = no }
+    }
+    clr_country_flag = GBR_realm_offer_pending
+    if = {
+      limit = {
+        OR = {
+          has_dlc = "Together for Victory"
+          has_dlc = "Man the Guns"
+        }
+      }
+      GBR = {
+        set_autonomy = {
+          target = PREV
+          autonomous_state = commonwealth_realm
+        }
+      }
+    }
+    if = {
+      limit = {
+        NOT = { has_idea = GBR_free_commonwealth_partner }
+      }
+      add_ideas = GBR_free_commonwealth_partner
+    }
+    GBR_register_commonwealth_partner = yes
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_dominion_charter_goodwill
+    }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.501
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.5.b
+    ai_chance = { factor = 20 }
+    clr_country_flag = GBR_realm_offer_pending
+    set_country_flag = GBR_realm_offer_refused
+  }
+}
+
+# 501. 連邦王国昇格承認通知 (GBR受信)
+country_event = {
+  id = gbr_scenario.501
+  title = gbr_scenario.501.t
+  desc = gbr_scenario.501.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.501.a
+    ai_chance = { factor = 100 }
+    add_political_power = 25
+  }
+}
+
+# 6. 帝国会議招請・連邦署名要請 (対象国受信)
+country_event = {
+  id = gbr_scenario.6
+  title = gbr_scenario.6.t
+  desc = gbr_scenario.6.desc
+  picture = GFX_report_event_election_vote
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = gbr_scenario.6.a
+    ai_chance = {
+      factor = 70
+      modifier = {
+        factor = 1.5
+        is_subject_of = GBR
+      }
+    }
+    trigger = {
+      has_war = no
+      country_exists = GBR
+      NOT = { has_war_with = GBR }
+    }
+    clr_country_flag = GBR_federation_pending
+    clr_country_flag = GBR_federation_refused_flag
+    GBR_register_federation_signatory = yes
+    GBR = {
+      country_event = {
+        id = gbr_scenario.601
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.6.b
+    ai_chance = { factor = 30 }
+    clr_country_flag = GBR_federation_pending
+    set_country_flag = GBR_federation_refused_flag
+  }
+}
+
+# 601. 帝国会議代表参加通知 (GBR受信)
+country_event = {
+  id = gbr_scenario.601
+  title = gbr_scenario.601.t
+  desc = gbr_scenario.601.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.601.a
+    ai_chance = { factor = 100 }
+    add_political_power = 20
+  }
+}
+
+# 7. 共通予算と共同参謀への同意確認 (署名国受信)
+country_event = {
+  id = gbr_scenario.7
+  title = gbr_scenario.7.t
+  desc = gbr_scenario.7.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = gbr_scenario.7.a
+    ai_chance = { factor = 80 }
+    trigger = {
+      has_war = no
+      NOT = { has_war_with = GBR }
+    }
+    clr_country_flag = GBR_common_budget_pending
+    set_country_flag = GBR_common_budget_joined
+    army_experience = 10
+    navy_experience = 10
+    add_timed_idea = {
+      idea = GBR_federation_common_budget
+      days = 365
+    }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.701
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.7.b
+    ai_chance = { factor = 20 }
+    clr_country_flag = GBR_common_budget_pending
+  }
+}
+
+# 701. 共通予算合意通知 (GBR受信)
+country_event = {
+  id = gbr_scenario.701
+  title = gbr_scenario.701.t
+  desc = gbr_scenario.701.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.701.a
+    ai_chance = { factor = 100 }
+    army_experience = 5
+    navy_experience = 5
+  }
+}
+
+# 10. 北部119安全保障線・駐留協定提案 (119領有国受信)
+country_event = {
+  id = gbr_scenario.10
+  title = gbr_scenario.10.t
+  desc = gbr_scenario.10.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = gbr_scenario.10.a
+    ai_chance = { factor = 60 }
+    trigger = {
+      owns_state = 119
+      controls_state = 119
+      has_war = no
+      country_exists = GBR
+      NOT = { has_war_with = GBR }
+    }
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_commonwealth_dialogue
+    }
+    GBR = {
+      add_ideas = GBR_northern_garrison_pact
+      country_event = {
+        id = gbr_scenario.101
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.10.b
+    ai_chance = { factor = 40 }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.102
+        days = 1
+      }
+    }
+  }
+}
+
+# 101. 北部駐留協定成立通知 (GBR受信)
+country_event = {
+  id = gbr_scenario.101
+  title = gbr_scenario.101.t
+  desc = gbr_scenario.101.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.101.a
+    ai_chance = { factor = 100 }
+    army_experience = 15
+  }
+}
+
+# 102. 北部駐留協定拒否通知 (GBR受信)
+country_event = {
+  id = gbr_scenario.102
+  title = gbr_scenario.102.t
+  desc = gbr_scenario.102.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.102.a
+    ai_chance = { factor = 100 }
+    add_war_support = 0.03
+  }
+}
+
+# 11. 王冠の下の再統合交渉 (対象国受信)
+country_event = {
+  id = gbr_scenario.11
+  title = gbr_scenario.11.t
+  desc = gbr_scenario.11.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = gbr_scenario.11.a
+    ai_chance = { factor = 55 }
+    trigger = {
+      has_war = no
+      country_exists = GBR
+      NOT = { has_war_with = GBR }
+    }
+    clr_country_flag = GBR_crown_ultimatum_pending
+    set_country_flag = GBR_crown_reintegrated
+    if = {
+      limit = {
+        is_subject_of = GBR
+        OR = {
+          has_dlc = "Together for Victory"
+          has_dlc = "Man the Guns"
+        }
+      }
+      GBR = {
+        set_autonomy = {
+          target = PREV
+          autonomous_state = dominion
+        }
+      }
+    }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.120
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.11.b
+    ai_chance = { factor = 45 }
+    clr_country_flag = GBR_crown_ultimatum_pending
+    GBR = {
+      country_event = {
+        id = gbr_scenario.12
+        days = 2
+      }
+    }
+  }
+}
+
+# 120. 王冠再統合受諾通知 (GBR受信)
+country_event = {
+  id = gbr_scenario.120
+  title = gbr_scenario.120.t
+  desc = gbr_scenario.120.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.120.a
+    ai_chance = { factor = 100 }
+    add_political_power = 40
+  }
+}
+
+# 12. 再統合拒否への制裁・最後通牒判断 (GBR受信、FROM = 拒否国)
+country_event = {
+  id = gbr_scenario.12
+  title = gbr_scenario.12.t
+  desc = gbr_scenario.12.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.12.a
+    ai_chance = { factor = 60 }
+    trigger = {
+      FROM = {
+        exists = yes
+        NOT = { has_war_with = GBR }
+      }
+    }
+    add_opinion_modifier = {
+      target = FROM
+      modifier = GBR_crown_sanctions
+    }
+    FROM = {
+      add_opinion_modifier = {
+        target = GBR
+        modifier = GBR_crown_sanctions
+      }
+      country_event = {
+        id = gbr_scenario.13
+        days = 3
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.12.b
+    ai_chance = { factor = 40 }
+    add_political_power = 20
+    add_stability = 0.02
+  }
+}
+
+# 13. 最後通牒への最終回答 (拒否国受信)
+country_event = {
+  id = gbr_scenario.13
+  title = gbr_scenario.13.t
+  desc = gbr_scenario.13.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = gbr_scenario.13.a
+    ai_chance = { factor = 45 }
+    trigger = {
+      has_war = no
+      country_exists = GBR
+      NOT = { has_war_with = GBR }
+    }
+    set_country_flag = GBR_crown_reintegrated
+    GBR = {
+      country_event = {
+        id = gbr_scenario.120
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.13.b
+    ai_chance = { factor = 55 }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.130
+        days = 2
+      }
+    }
+  }
+}
+
+# 130. 最後通牒決裂に対する明示的開戦判断 (GBR受信、FROM = 拒否国)
+country_event = {
+  id = gbr_scenario.130
+  title = gbr_scenario.130.t
+  desc = gbr_scenario.130.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.130.a
+    ai_chance = { factor = 35 }
+    trigger = {
+      FROM = {
+        exists = yes
+        NOT = { has_war_with = GBR }
+      }
+    }
+    create_wargoal = {
+      type = puppet_wargoal_focus
+      target = FROM
+    }
+  }
+
+  option = {
+    name = gbr_scenario.130.b
+    ai_chance = { factor = 65 }
+    add_stability = 0.02
+  }
+}
+
+# 14. 島の行政を島の住民へ: LON同意確認
+country_event = {
+  id = gbr_scenario.14
+  title = gbr_scenario.14.t
+  desc = gbr_scenario.14.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = LON
+  }
+
+  option = {
+    name = gbr_scenario.14.a
+    ai_chance = { factor = 75 }
+    trigger = {
+      has_war = no
+      NOT = { country_exists = IRE }
+      owns_state = 134
+      owns_state = 135
+      controls_state = 134
+      controls_state = 135
+    }
+    LON_ts_establish_ireland = yes
+    GBR = {
+      country_event = {
+        id = gbr_scenario.141
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.14.b
+    ai_chance = { factor = 25 }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.142
+        days = 1
+      }
+    }
+  }
+}
+
+# 140. 既成立IREとの自治友好確認
+country_event = {
+  id = gbr_scenario.140
+  title = gbr_scenario.140.t
+  desc = gbr_scenario.140.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = IRE
+  }
+
+  option = {
+    name = gbr_scenario.140.a
+    ai_chance = { factor = 85 }
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_dominion_charter_goodwill
+    }
+    GBR = {
+      add_opinion_modifier = {
+        target = IRE
+        modifier = GBR_dominion_charter_goodwill
+      }
+      country_event = {
+        id = gbr_scenario.141
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.140.b
+    ai_chance = { factor = 15 }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.142
+        days = 1
+      }
+    }
+  }
+}
+
+# 141. アイルランド行政移行合意通知 (GBR)
+country_event = {
+  id = gbr_scenario.141
+  title = gbr_scenario.141.t
+  desc = gbr_scenario.141.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.141.a
+    ai_chance = { factor = 100 }
+    add_stability = 0.03
+  }
+}
+
+# 142. LONまたはIREが行政提案を見送り (GBR)
+country_event = {
+  id = gbr_scenario.142
+  title = gbr_scenario.142.t
+  desc = gbr_scenario.142.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.142.a
+    ai_chance = { factor = 100 }
+    add_political_power = 25
+  }
+}
+
+# 15. ロンドン126↔113交換移譲提案 第一段階 (LON受信)
+country_event = {
+  id = gbr_scenario.15
+  title = gbr_scenario.15.t
+  desc = gbr_scenario.15.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = LON
+  }
+
+  immediate = {
+    clr_country_flag = GBR_london_exchange_lon_consent
+  }
+
+  option = {
+    name = gbr_scenario.15.a
+    ai_chance = { factor = 60 }
+    trigger = {
+      has_war = no
+      owns_state = 113
+      controls_state = 113
+      country_exists = GBR
+      country_exists = IRE
+      GBR = {
+        has_war = no
+        owns_state = 126
+        controls_state = 126
+        GBR_has_backup_capital_candidate = yes
+      }
+      IRE = {
+        has_war = no
+      }
+    }
+    set_country_flag = GBR_london_exchange_lon_consent
+    IRE = {
+      clr_country_flag = GBR_london_exchange_ire_consent
+      country_event = {
+        id = gbr_scenario.16
+        days = 2
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.15.b
+    ai_chance = { factor = 40 }
+    clr_country_flag = GBR_london_exchange_lon_consent
+    GBR = {
+      clr_country_flag = GBR_london_exchange_pending
+      country_event = {
+        id = gbr_scenario.171
+        days = 1
+      }
+    }
+  }
+}
+
+# 16. ロンドン126↔113交換移譲提案 第二段階 (IRE受信)
+country_event = {
+  id = gbr_scenario.16
+  title = gbr_scenario.16.t
+  desc = gbr_scenario.16.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = IRE
+  }
+
+  immediate = {
+    clr_country_flag = GBR_london_exchange_ire_consent
+  }
+
+  option = {
+    name = gbr_scenario.16.a
+    ai_chance = { factor = 80 }
+    trigger = {
+      has_war = no
+      country_exists = GBR
+      country_exists = LON
+      GBR = {
+        has_war = no
+        owns_state = 126
+        controls_state = 126
+        GBR_has_backup_capital_candidate = yes
+      }
+      LON = {
+        has_war = no
+        owns_state = 113
+        controls_state = 113
+        has_country_flag = GBR_london_exchange_lon_consent
+      }
+    }
+    set_country_flag = GBR_london_exchange_ire_consent
+    GBR = {
+      GBR_execute_london_exchange = yes
+      if = {
+        limit = { has_country_flag = GBR_london_exchanged }
+        country_event = {
+          id = gbr_scenario.17
+          days = 1
+        }
+      }
+      else = {
+        clr_country_flag = GBR_london_exchange_pending
+        country_event = {
+          id = gbr_scenario.171
+          days = 1
+        }
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.16.b
+    ai_chance = { factor = 20 }
+    clr_country_flag = GBR_london_exchange_ire_consent
+    LON = {
+      clr_country_flag = GBR_london_exchange_lon_consent
+    }
+    GBR = {
+      clr_country_flag = GBR_london_exchange_pending
+      country_event = {
+        id = gbr_scenario.171
+        days = 1
+      }
+    }
+  }
+}
+
+# 17. ロンドン交換移譲成立 (GBR通知)
+country_event = {
+  id = gbr_scenario.17
+  title = gbr_scenario.17.t
+  desc = gbr_scenario.17.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.17.a
+    ai_chance = { factor = 100 }
+    add_political_power = 75
+  }
+}
+
+# 171. ロンドン交換不調・本土再建完結 (GBR通知)
+country_event = {
+  id = gbr_scenario.171
+  title = gbr_scenario.171.t
+  desc = gbr_scenario.171.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.171.a
+    ai_chance = { factor = 100 }
+    add_ideas = GBR_home_renewal_idea
+    add_political_power = 50
+  }
+}
+
+# 18. 大蔵省とシティの金融協定 (LON受信)
+country_event = {
+  id = gbr_scenario.18
+  title = gbr_scenario.18.t
+  desc = gbr_scenario.18.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = LON
+  }
+
+  option = {
+    name = gbr_scenario.18.a
+    ai_chance = { factor = 75 }
+    trigger = {
+      country_exists = GBR
+      NOT = { has_war_with = GBR }
+    }
+    add_political_power = 50
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_commonwealth_dialogue
+    }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.19
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.18.b
+    ai_chance = { factor = 25 }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.191
+        days = 1
+      }
+    }
+  }
+}
+
+# 19. シティ金融協定の成立 (GBR)
+country_event = {
+  id = gbr_scenario.19
+  title = gbr_scenario.19.t
+  desc = gbr_scenario.19.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.19.a
+    ai_chance = { factor = 100 }
+    add_ideas = GBR_city_financial_compact
+  }
+}
+
+# 191. シティ拒否→国内公債案へ切替 (GBR)
+country_event = {
+  id = gbr_scenario.191
+  title = gbr_scenario.191.t
+  desc = gbr_scenario.191.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.191.a
+    ai_chance = { factor = 100 }
+    add_timed_idea = {
+      idea = GBR_domestic_bond_program
+      days = 365
+    }
+  }
+}
+
+# 20. アイリッシュ海の共同警備協定 (LON/IRE受信)
+country_event = {
+  id = gbr_scenario.20
+  title = gbr_scenario.20.t
+  desc = gbr_scenario.20.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = gbr_scenario.20.a
+    ai_chance = { factor = 75 }
+    trigger = {
+      country_exists = GBR
+      NOT = { has_war_with = GBR }
+    }
+    set_country_flag = GBR_irish_sea_patrol_agreed
+    navy_experience = 15
+    if = {
+      limit = { NOT = { has_idea = GBR_irish_sea_security_idea } }
+      add_ideas = GBR_irish_sea_security_idea
+    }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.21
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.20.b
+    ai_chance = { factor = 25 }
+  }
+}
+
+# 21. アイリッシュ海共同警備の受諾通知 (GBR)
+country_event = {
+  id = gbr_scenario.21
+  title = gbr_scenario.21.t
+  desc = gbr_scenario.21.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.21.a
+    ai_chance = { factor = 100 }
+    navy_experience = 20
+  }
+}
+
+# 22. 対岸のドーバー地位協議 (FRA受信)
+country_event = {
+  id = gbr_scenario.22
+  title = gbr_scenario.22.t
+  desc = gbr_scenario.22.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = FRA
+  }
+
+  option = {
+    name = gbr_scenario.22.a
+    ai_chance = {
+      factor = 65
+      modifier = {
+        factor = 2.0
+        has_completed_focus = FRA_channel_entente
+      }
+    }
+    add_political_power = 25
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_commonwealth_dialogue
+    }
+    GBR = {
+      add_opinion_modifier = {
+        target = FRA
+        modifier = GBR_commonwealth_dialogue
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.22.b
+    ai_chance = {
+      factor = 35
+      modifier = {
+        factor = 2.0
+        has_completed_focus = FRA_channel_rivalry
+      }
+    }
+    add_war_support = 0.03
+  }
+}
+
+# 23. 海峡航行協定の打診 (FRA受信)
+country_event = {
+  id = gbr_scenario.23
+  title = gbr_scenario.23.t
+  desc = gbr_scenario.23.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = FRA
+  }
+
+  option = {
+    name = gbr_scenario.23.a
+    ai_chance = {
+      factor = 70
+      modifier = {
+        factor = 2.0
+        has_completed_focus = FRA_channel_entente
+      }
+    }
+    trigger = {
+      has_war = no
+      country_exists = GBR
+      NOT = { has_war_with = GBR }
+    }
+    add_ideas = GBR_channel_navigation_pact
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_channel_accord_opinion
+    }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.231
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.23.b
+    ai_chance = {
+      factor = 30
+      modifier = {
+        factor = 2.5
+        has_completed_focus = FRA_channel_rivalry
+      }
+    }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.232
+        days = 1
+      }
+    }
+  }
+}
+
+# 231. 海峡航行協定成立 (GBR)
+country_event = {
+  id = gbr_scenario.231
+  title = gbr_scenario.231.t
+  desc = gbr_scenario.231.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.231.a
+    ai_chance = { factor = 100 }
+    add_ideas = GBR_channel_navigation_pact
+    add_opinion_modifier = {
+      target = FRA
+      modifier = GBR_channel_accord_opinion
+    }
+  }
+}
+
+# 232. 海峡航行協定拒否 (GBR)
+country_event = {
+  id = gbr_scenario.232
+  title = gbr_scenario.232.t
+  desc = gbr_scenario.232.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.232.a
+    ai_chance = { factor = 100 }
+    add_political_power = 25
+  }
+}
+
+# 24. ドーバー州835返還要求 (FRA受信)
+country_event = {
+  id = gbr_scenario.24
+  title = gbr_scenario.24.t
+  desc = gbr_scenario.24.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = FRA
+  }
+
+  option = {
+    name = gbr_scenario.24.a
+    ai_chance = {
+      factor = 25
+      modifier = {
+        factor = 2.0
+        has_completed_focus = FRA_channel_entente
+      }
+    }
+    trigger = {
+      has_war = no
+      owns_state = 835
+      controls_state = 835
+      country_exists = GBR
+      NOT = { has_war_with = GBR }
+    }
+    add_political_power = 75
+    GBR = {
+      transfer_state = 835
+      clr_country_flag = GBR_dover_claim_pending
+      set_country_flag = GBR_dover_resolved
+      country_event = {
+        id = gbr_scenario.25
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.24.b
+    ai_chance = { factor = 35 }
+    trigger = {
+      has_war = no
+      owns_state = 835
+      controls_state = 835
+      country_exists = GBR
+      NOT = { has_war_with = GBR }
+    }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.251
+        days = 2
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.24.c
+    ai_chance = {
+      factor = 40
+      modifier = {
+        factor = 2.0
+        has_completed_focus = FRA_channel_rivalry
+      }
+    }
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_dover_dispute_opinion
+    }
+    GBR = {
+      clr_country_flag = GBR_dover_claim_pending
+      country_event = {
+        id = gbr_scenario.252
+        days = 1
+      }
+    }
+  }
+}
+
+# 25. フランスが835返還に同意 (GBR)
+country_event = {
+  id = gbr_scenario.25
+  title = gbr_scenario.25.t
+  desc = gbr_scenario.25.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.25.a
+    ai_chance = { factor = 100 }
+    add_stability = 0.05
+  }
+}
+
+# 251. フランスからの補償案提示 (GBR)
+country_event = {
+  id = gbr_scenario.251
+  title = gbr_scenario.251.t
+  desc = gbr_scenario.251.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.251.a
+    ai_chance = { factor = 70 }
+    trigger = {
+      has_war = no
+      country_exists = FRA
+      NOT = { has_war_with = FRA }
+      FRA = {
+        has_war = no
+        owns_state = 835
+        controls_state = 835
+      }
+    }
+    add_political_power = -50
+    transfer_state = 835
+    FRA = {
+      add_political_power = 100
+      add_timed_idea = {
+        idea = GBR_channel_navigation_pact
+        days = 365
+      }
+    }
+    clr_country_flag = GBR_dover_claim_pending
+    set_country_flag = GBR_dover_resolved
+  }
+
+  option = {
+    name = gbr_scenario.251.b
+    ai_chance = { factor = 30 }
+    clr_country_flag = GBR_dover_claim_pending
+    add_war_support = 0.05
+  }
+}
+
+# 252. フランスが835返還を拒否 (GBR)
+country_event = {
+  id = gbr_scenario.252
+  title = gbr_scenario.252.t
+  desc = gbr_scenario.252.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.252.a
+    ai_chance = { factor = 100 }
+    add_opinion_modifier = {
+      target = FRA
+      modifier = GBR_dover_dispute_opinion
+    }
+    add_war_support = 0.05
+  }
+}
+
+# 26. 海峡諸島憲章: JEY受信
+country_event = {
+  id = gbr_scenario.26
+  title = gbr_scenario.26.t
+  desc = gbr_scenario.26.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = JEY
+  }
+
+  option = {
+    name = gbr_scenario.26.a
+    ai_chance = { factor = 85 }
+    add_ideas = GBR_channel_island_charter
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_dominion_charter_goodwill
+    }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.261
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.26.b
+    ai_chance = { factor = 15 }
+    add_political_power = 15
+  }
+}
+
+# 27. 海峡諸島憲章: GGY受信
+country_event = {
+  id = gbr_scenario.27
+  title = gbr_scenario.27.t
+  desc = gbr_scenario.27.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = GGY
+  }
+
+  option = {
+    name = gbr_scenario.27.a
+    ai_chance = { factor = 85 }
+    add_ideas = GBR_channel_island_charter
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_dominion_charter_goodwill
+    }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.261
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.27.b
+    ai_chance = { factor = 15 }
+    add_political_power = 15
+  }
+}
+
+# 261. 海峡諸島個別憲章締結 (GBR通知)
+country_event = {
+  id = gbr_scenario.261
+  title = gbr_scenario.261.t
+  desc = gbr_scenario.261.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.261.a
+    ai_chance = { factor = 100 }
+    add_political_power = 15
+  }
+}
+
+# 28. ジブラルタルの門番協定 (GIB受信)
+country_event = {
+  id = gbr_scenario.28
+  title = gbr_scenario.28.t
+  desc = gbr_scenario.28.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = GIB
+  }
+
+  option = {
+    name = gbr_scenario.28.a
+    ai_chance = { factor = 85 }
+    add_ideas = GBR_gibraltar_base_accord
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_dominion_charter_goodwill
+    }
+    GBR = {
+      country_event = {
+        id = gbr_scenario.281
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.28.b
+    ai_chance = { factor = 15 }
+    add_political_power = 20
+  }
+}
+
+# 281. ジブラルタル協定承認通知 (GBR)
+country_event = {
+  id = gbr_scenario.281
+  title = gbr_scenario.281.t
+  desc = gbr_scenario.281.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.281.a
+    ai_chance = { factor = 100 }
+    add_ideas = GBR_gibraltar_base_accord
+    navy_experience = 15
+  }
+}
+
+# 29. 大洋の中継点: MDV受信
+country_event = {
+  id = gbr_scenario.29
+  title = gbr_scenario.29.t
+  desc = gbr_scenario.29.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = MDV
+  }
+
+  option = {
+    name = gbr_scenario.29.a
+    ai_chance = { factor = 80 }
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_waystation_friendship
+    }
+    GBR_sync_commonwealth_membership = yes
+    GBR = {
+      add_opinion_modifier = {
+        target = MDV
+        modifier = GBR_waystation_friendship
+      }
+      country_event = {
+        id = gbr_scenario.302
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.29.b
+    ai_chance = { factor = 20 }
+    add_political_power = 15
+  }
+}
+
+# 30. 大洋の中継点: ERO受信
+country_event = {
+  id = gbr_scenario.30
+  title = gbr_scenario.30.t
+  desc = gbr_scenario.30.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = ERO
+  }
+
+  option = {
+    name = gbr_scenario.30.a
+    ai_chance = { factor = 80 }
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_waystation_friendship
+    }
+    GBR_sync_commonwealth_membership = yes
+    GBR = {
+      add_opinion_modifier = {
+        target = ERO
+        modifier = GBR_waystation_friendship
+      }
+      country_event = {
+        id = gbr_scenario.302
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.30.b
+    ai_chance = { factor = 20 }
+    add_political_power = 15
+  }
+}
+
+# 302. 大洋の中継点合意通知 (GBR)
+country_event = {
+  id = gbr_scenario.302
+  title = gbr_scenario.302.t
+  desc = gbr_scenario.302.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.302.a
+    ai_chance = { factor = 100 }
+    navy_experience = 10
+  }
+}
+
+# 31. 帝国通商の再契約 (対象国受信)
+country_event = {
+  id = gbr_scenario.31
+  title = gbr_scenario.31.t
+  desc = gbr_scenario.31.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = gbr_scenario.31.a
+    ai_chance = { factor = 80 }
+    trigger = {
+      has_war = no
+      country_exists = GBR
+      NOT = { has_war_with = GBR }
+    }
+    clr_country_flag = GBR_trade_offer_pending
+    set_country_flag = GBR_trade_renewed_flag
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_dominion_charter_goodwill
+    }
+    GBR = {
+      add_opinion_modifier = {
+        target = PREV
+        modifier = GBR_dominion_charter_goodwill
+      }
+      country_event = {
+        id = gbr_scenario.311
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.31.b
+    ai_chance = { factor = 20 }
+    clr_country_flag = GBR_trade_offer_pending
+  }
+}
+
+# 311. 帝国通商再契約成立通知 (GBR)
+country_event = {
+  id = gbr_scenario.311
+  title = gbr_scenario.311.t
+  desc = gbr_scenario.311.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.311.a
+    ai_chance = { factor = 100 }
+    add_political_power = 20
+  }
+}
+
+# ============================================================
+# Phase II-IV (1939-1956) 長期シナリオ・大戦非依存イベント群
+# ============================================================
+
+# 400. 1940年 王位継承と首相選択
+country_event = {
+  id = gbr_scenario.800
+  title = gbr_scenario.800.t
+  desc = gbr_scenario.800.desc
+  picture = GFX_report_event_eng_royal_family
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  immediate = {
+    if = {
+      limit = {
+        has_idea = george_v
+      }
+      remove_ideas = george_v
+      add_ideas = ENG_george_vi
+    }
+  }
+
+  option = {
+    name = gbr_scenario.800.a
+    ai_chance = { factor = 45 }
+    if = {
+      limit = { has_government = constitutional_monarchy }
+      promote_character = {
+        character = ENG_winston_churchill
+        ideology = constitutional_royal_government
+      }
+    }
+    else = {
+      promote_character = {
+        character = ENG_winston_churchill
+        ideology = Conservatism
+      }
+    }
+    add_war_support = 0.05
+  }
+
+  option = {
+    name = gbr_scenario.800.b
+    ai_chance = { factor = 20 }
+    if = {
+      limit = { has_government = constitutional_monarchy }
+      promote_character = {
+        character = ENG_neville_chamberlain
+        ideology = constitutional_royal_government
+      }
+    }
+    else = {
+      promote_character = {
+        character = ENG_neville_chamberlain
+        ideology = liberalism
+      }
+    }
+    add_stability = 0.05
+  }
+
+  option = {
+    name = gbr_scenario.800.c
+    ai_chance = { factor = 15 }
+    if = {
+      limit = { has_government = constitutional_monarchy }
+      promote_character = {
+        character = ENG_clement_attlee
+        ideology = constitutional_royal_government
+      }
+    }
+    else = {
+      promote_character = {
+        character = ENG_clement_attlee
+        ideology = socialism
+      }
+    }
+    add_political_power = 50
+  }
+
+  option = {
+    name = gbr_scenario.800.d
+    ai_chance = { factor = 20 }
+    set_politics = {
+      ruling_party = conservative_democracy
+      elections_allowed = yes
+    }
+    add_popularity = {
+      ideology = conservative_democracy
+      popularity = 0.25
+    }
+    promote_character = {
+      character = ENG_winston_churchill
+      ideology = Conservatism
+    }
+    add_war_support = 0.05
+    add_political_power = 25
+  }
+}
+
+# 408. チューブ・アロイズ共同原子力研究
+country_event = {
+  id = gbr_scenario.808
+  title = gbr_scenario.808.t
+  desc = gbr_scenario.808.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.808.a
+    ai_chance = { factor = 85 }
+    add_political_power = 25
+    if = {
+      limit = {
+        country_exists = CAN
+        NOT = { has_war_with = CAN }
+      }
+      CAN = {
+        country_event = {
+          id = gbr_scenario.881
+          days = 2
+        }
+      }
+    }
+    if = {
+      limit = {
+        country_exists = LON
+        NOT = { has_war_with = LON }
+      }
+      LON = {
+        country_event = {
+          id = gbr_scenario.881
+          days = 2
+        }
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.808.b
+    ai_chance = { factor = 15 }
+    add_tech_bonus = {
+      name = GBR_solo_tube_alloys
+      bonus = 0.5
+      uses = 1
+      category = nuclear
+    }
+  }
+}
+
+# 4081. チューブ・アロイズ研究協力打診 (CAN/LON)
+country_event = {
+  id = gbr_scenario.881
+  title = gbr_scenario.881.t
+  desc = gbr_scenario.881.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.881.a
+    ai_chance = { factor = 85 }
+    add_tech_bonus = {
+      name = GBR_partner_tube_alloys
+      bonus = 0.5
+      uses = 1
+      category = nuclear
+    }
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_commonwealth_dialogue
+    }
+  }
+
+  option = {
+    name = gbr_scenario.881.b
+    ai_chance = { factor = 15 }
+    add_political_power = 15
+  }
+}
+
+# 409. 大英博物館・古代文明監視課の初報
+country_event = {
+  id = gbr_scenario.809
+  title = gbr_scenario.809.t
+  desc = gbr_scenario.809.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.809.a
+    add_political_power = 20
+  }
+}
+
+# 412. 第二滋賀・ロンドン通貨会議の提唱
+country_event = {
+  id = gbr_scenario.812
+  title = gbr_scenario.812.t
+  desc = gbr_scenario.812.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.812.a
+    if = {
+      limit = {
+        country_exists = LON
+        NOT = { has_war_with = LON }
+      }
+      LON = {
+        country_event = {
+          id = gbr_scenario.813
+          days = 2
+        }
+      }
+    }
+    every_country = {
+      limit = {
+        GBR_is_commonwealth_negotiation_target = yes
+        NOT = { tag = LON }
+        exists = yes
+        NOT = { has_war_with = GBR }
+        OR = {
+          is_subject_of = GBR
+          has_country_flag = GBR_commonwealth_partner_flag
+          has_country_flag = GBR_federation_signatory_flag
+        }
+      }
+      country_event = {
+        id = gbr_scenario.813
+        days = 3
+      }
+    }
+  }
+}
+
+# 413. 第二滋賀・ロンドン通貨会議への参加打診
+country_event = {
+  id = gbr_scenario.813
+  title = gbr_scenario.813.t
+  desc = gbr_scenario.813.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.813.a
+    ai_chance = { factor = 85 }
+    GBR_sync_commonwealth_membership = yes
+    add_political_power = 30
+    GBR = {
+      country_event = {
+        id = gbr_scenario.882
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.813.b
+    ai_chance = { factor = 15 }
+    add_political_power = 15
+  }
+}
+
+# 4131. 第二滋賀・ロンドン通貨協定への調印通知 (GBR)
+country_event = {
+  id = gbr_scenario.882
+  title = gbr_scenario.882.t
+  desc = gbr_scenario.882.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.882.a
+    add_political_power = 15
+  }
+}
+
+# 414. 戦後・世紀中葉の自治領／植民地再編
+country_event = {
+  id = gbr_scenario.814
+  title = gbr_scenario.814.t
+  desc = gbr_scenario.814.desc
+  picture = GFX_news_event_eng_decolonization
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.814.a
+    ai_chance = { factor = 75 }
+    add_stability = 0.05
+    every_country = {
+      limit = {
+        OR = {
+          tag = IND
+          tag = ZAF
+          tag = ERO
+          tag = MDV
+          tag = HRH
+        }
+        exists = yes
+        NOT = { has_war_with = GBR }
+        is_subject_of = GBR
+      }
+      country_event = {
+        id = gbr_scenario.815
+        days = 2
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.814.b
+    ai_chance = { factor = 25 }
+    add_political_power = 60
+  }
+}
+
+# 415. 本国からの自治拡充提案 (対象自治領受信)
+country_event = {
+  id = gbr_scenario.815
+  title = gbr_scenario.815.t
+  desc = gbr_scenario.815.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.815.a
+    ai_chance = { factor = 85 }
+    if = {
+      limit = {
+        is_subject_of = GBR
+        NOT = { has_autonomy_state = commonwealth_realm }
+        OR = {
+          has_dlc = "Together for Victory"
+          has_dlc = "Man the Guns"
+        }
+      }
+      GBR = {
+        set_autonomy = {
+          target = PREV
+          autonomous_state = commonwealth_realm
+        }
+      }
+    }
+    GBR_register_commonwealth_partner = yes
+  }
+
+  option = {
+    name = gbr_scenario.815.b
+    ai_chance = { factor = 15 }
+    add_political_power = 25
+  }
+}
+
+# 416. 1949/50年 新英連邦憲章の発布
+country_event = {
+  id = gbr_scenario.816
+  title = gbr_scenario.816.t
+  desc = gbr_scenario.816.desc
+  picture = GFX_news_event_eng_imperial_federation
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.816.a
+    every_country = {
+      limit = {
+        GBR_is_commonwealth_negotiation_target = yes
+        exists = yes
+        NOT = { has_war_with = GBR }
+      }
+      country_event = {
+        id = gbr_scenario.817
+        days = 2
+      }
+    }
+  }
+}
+
+# 417. 新英連邦憲章への参加打診
+country_event = {
+  id = gbr_scenario.817
+  title = gbr_scenario.817.t
+  desc = gbr_scenario.817.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.817.a
+    ai_chance = { factor = 80 }
+    GBR_register_commonwealth_partner = yes
+    add_political_power = 30
+    GBR = {
+      country_event = {
+        id = gbr_scenario.883
+        days = 1
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.817.b
+    ai_chance = { factor = 20 }
+    add_political_power = 10
+  }
+}
+
+# 4171. 新英連邦憲章への署名報告 (GBR)
+country_event = {
+  id = gbr_scenario.883
+  title = gbr_scenario.883.t
+  desc = gbr_scenario.883.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.883.a
+    add_political_power = 10
+  }
+}
+
+# 418. 古代文明外交議定書：英国の方針選択
+country_event = {
+  id = gbr_scenario.818
+  title = gbr_scenario.818.t
+  desc = gbr_scenario.818.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.818.a
+    ai_chance = { factor = 45 }
+    set_country_flag = bsm_fe_non_aligned_member
+    if = {
+      limit = {
+        NOT = { has_idea = bsm_fe_non_aligned_league_idea }
+      }
+      add_ideas = bsm_fe_non_aligned_league_idea
+    }
+    if = {
+      limit = {
+        has_global_flag = bsm_fe_first_awakened
+        NOT = { has_global_flag = bsm_fe_non_aligned_league_formed }
+      }
+      set_global_flag = bsm_fe_non_aligned_league_formed
+      every_country = {
+        limit = {
+          is_ai = no
+          NOT = { has_country_flag = management_system }
+        }
+        country_event = {
+          id = baka_super.12
+          hours = 6
+        }
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.818.b
+    ai_chance = { factor = 30 }
+    add_timed_idea = {
+      idea = bsm_fe_scholarly_patronage
+      days = 1095
+    }
+    if = {
+      limit = {
+        country_exists = SPL
+      }
+      add_opinion_modifier = {
+        target = SPL
+        modifier = bsm_fe_awakened_accord
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.818.c
+    ai_chance = { factor = 25 }
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 3
+    }
+    add_tech_bonus = {
+      name = GBR_ancient_reverse_eng
+      bonus = 0.75
+      uses = 1
+      category = electronics
+    }
+  }
+}
+
+# 420. 1951年 大英博覧会
+country_event = {
+  id = gbr_scenario.820
+  title = gbr_scenario.820.t
+  desc = gbr_scenario.820.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.820.a
+    add_political_power = 50
+  }
+}
+
+# 422. 1952年 新女王戴冠式
+country_event = {
+  id = gbr_scenario.822
+  title = gbr_scenario.822.t
+  desc = gbr_scenario.822.desc
+  picture = GFX_report_event_eng_royal_family
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  immediate = {
+    GBR_clear_legacy_monarchs = yes
+    if = {
+      limit = {
+        NOT = { has_idea = GBR_elizabeth_ii_crown }
+      }
+      add_ideas = GBR_elizabeth_ii_crown
+    }
+  }
+
+  option = {
+    name = gbr_scenario.822.a
+    ai_chance = { factor = 80 }
+    if = {
+      limit = { has_government = rightneutrality }
+      promote_character = {
+        character = GBR_elizabeth_ii
+        ideology = Kingdom
+      }
+    }
+    else = {
+      promote_character = {
+        character = GBR_elizabeth_ii
+        ideology = constitutional_royal_government
+      }
+    }
+    add_political_power = 40
+    add_stability = 0.03
+    every_country = {
+      limit = {
+        GBR_is_commonwealth_negotiation_target = yes
+        exists = yes
+        NOT = { has_war_with = GBR }
+        OR = {
+          is_subject_of = GBR
+          is_in_faction_with = GBR
+          has_country_flag = GBR_commonwealth_partner_flag
+          has_country_flag = GBR_federation_signatory_flag
+        }
+      }
+      country_event = {
+        id = gbr_scenario.823
+        days = 2
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.822.b
+    ai_chance = { factor = 20 }
+    trigger = {
+      NOT = { has_government = constitutional_monarchy }
+    }
+    set_politics = {
+      ruling_party = constitutional_monarchy
+      elections_allowed = yes
+    }
+    add_popularity = {
+      ideology = constitutional_monarchy
+      popularity = 0.25
+    }
+    promote_character = {
+      character = GBR_elizabeth_ii
+      ideology = constitutional_royal_government
+    }
+    add_stability = 0.05
+    every_country = {
+      limit = {
+        GBR_is_commonwealth_negotiation_target = yes
+        exists = yes
+        NOT = { has_war_with = GBR }
+        OR = {
+          is_subject_of = GBR
+          is_in_faction_with = GBR
+          has_country_flag = GBR_commonwealth_partner_flag
+          has_country_flag = GBR_federation_signatory_flag
+        }
+      }
+      country_event = {
+        id = gbr_scenario.823
+        days = 2
+      }
+    }
+  }
+}
+
+# 423. 新女王戴冠への祝電 (連邦諸国)
+country_event = {
+  id = gbr_scenario.823
+  title = gbr_scenario.823.t
+  desc = gbr_scenario.823.desc
+  picture = GFX_report_event_eng_royal_family
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.823.a
+    add_stability = 0.03
+    add_political_power = 25
+  }
+}
+
+# 424. 1954年 大洋回廊の試練
+country_event = {
+  id = gbr_scenario.824
+  title = gbr_scenario.824.t
+  desc = gbr_scenario.824.desc
+  picture = GFX_news_event_005
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.824.a
+    ai_chance = { factor = 70 }
+    add_stability = 0.04
+    every_country = {
+      limit = {
+        OR = {
+          tag = GIB
+          tag = MDV
+          tag = ERO
+          tag = LON
+        }
+        exists = yes
+        NOT = { has_war_with = GBR }
+      }
+      country_event = {
+        id = gbr_scenario.825
+        days = 2
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.824.b
+    ai_chance = { factor = 30 }
+    add_war_support = 0.06
+    navy_experience = 30
+  }
+}
+
+# 425. 大洋回廊協定の確認 (中継諸国)
+country_event = {
+  id = gbr_scenario.825
+  title = gbr_scenario.825.t
+  desc = gbr_scenario.825.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.825.a
+    add_political_power = 20
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_waystation_friendship
+    }
+  }
+}
+
+# 426. 1955年 英連邦新世紀会議
+country_event = {
+  id = gbr_scenario.826
+  title = gbr_scenario.826.t
+  desc = gbr_scenario.826.desc
+  picture = GFX_news_event_eng_imperial_conference
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.826.a
+    every_country = {
+      limit = {
+        GBR_is_commonwealth_negotiation_target = yes
+        exists = yes
+        NOT = { has_war_with = GBR }
+        OR = {
+          is_subject_of = GBR
+          is_in_faction_with = GBR
+          has_country_flag = GBR_commonwealth_partner_flag
+          has_country_flag = GBR_federation_signatory_flag
+        }
+      }
+      country_event = {
+        id = gbr_scenario.827
+        days = 2
+      }
+    }
+  }
+}
+
+# 427. 1955年会議の成果 (参加国)
+country_event = {
+  id = gbr_scenario.827
+  title = gbr_scenario.827.t
+  desc = gbr_scenario.827.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.827.a
+    add_political_power = 40
+    add_stability = 0.03
+  }
+}
+
+# 428. ブルー・ストリーク計画と宇宙地図への展望
+country_event = {
+  id = gbr_scenario.828
+  title = gbr_scenario.828.t
+  desc = gbr_scenario.828.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.828.a
+    add_political_power = 50
+  }
+}
+
+# 430. 1956年「書き換えられた住所録」グランドフィナーレ
+country_event = {
+  id = gbr_scenario.830
+  title = gbr_scenario.830.t
+  desc = gbr_scenario.830.desc
+  picture = GFX_news_event_eng_churchill_sign_treaty
+  is_triggered_only = yes
+
+  option = {
+    name = gbr_scenario.830.a
+    add_stability = 0.05
+    add_political_power = 100
+  }
+}
+
+# ============================================================
+# Phase V: 5分岐イデオロギー路線別イベント群 (900-987)
+# ============================================================
+
+# 900. ベヴァリッジ報告と国民保健・紅茶配給庁 (Path 1A)
+country_event = {
+  id = gbr_scenario.900
+  title = gbr_scenario.900.t
+  desc = gbr_scenario.900.desc
+  picture = GFX_report_event_generic_parliament
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.900.a
+    ai_chance = { factor = 80 }
+    set_politics = {
+      ruling_party = democratic_ideology
+      elections_allowed = yes
+    }
+    add_popularity = {
+      ideology = democratic_ideology
+      popularity = 0.35
+    }
+    promote_character = {
+      character = ENG_clement_attlee
+      ideology = socialism
+    }
+    if = {
+      limit = { NOT = { has_idea = GBR_nhs_and_tea_ration_idea } }
+      add_ideas = GBR_nhs_and_tea_ration_idea
+    }
+    add_stability = 0.06
+    add_political_power = 50
+  }
+
+  option = {
+    name = gbr_scenario.900.b
+    ai_chance = { factor = 20 }
+    set_politics = {
+      ruling_party = democratic_ideology
+      elections_allowed = yes
+    }
+    add_popularity = {
+      ideology = democratic_ideology
+      popularity = 0.35
+    }
+    promote_character = {
+      character = ENG_clement_attlee
+      ideology = socialism
+    }
+    if = {
+      limit = { NOT = { has_idea = GBR_nhs_and_tea_ration_idea } }
+      add_ideas = GBR_nhs_and_tea_ration_idea
+    }
+    add_war_support = 0.04
+    add_political_power = 35
+  }
+}
+
+# 905. 栄光ある孤立 2.0 (Path 1C)
+country_event = {
+  id = gbr_scenario.905
+  title = gbr_scenario.905.t
+  desc = gbr_scenario.905.desc
+  picture = GFX_report_event_chamberlain
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.905.a
+    ai_chance = { factor = 45 }
+    set_politics = {
+      ruling_party = philanthropy
+      elections_allowed = yes
+    }
+    add_popularity = {
+      ideology = philanthropy
+      popularity = 0.35
+    }
+    promote_character = {
+      character = ENG_neville_chamberlain
+      ideology = neutrality_democracy
+    }
+    add_stability = 0.06
+    add_political_power = 50
+  }
+
+  option = {
+    name = gbr_scenario.905.b
+    ai_chance = { factor = 55 }
+    if = {
+      limit = { NOT = { has_government = constitutional_monarchy } }
+      set_politics = {
+        ruling_party = constitutional_monarchy
+        elections_allowed = yes
+      }
+    }
+    add_popularity = {
+      ideology = constitutional_monarchy
+      popularity = 0.15
+    }
+    add_war_support = 0.04
+    add_political_power = 60
+  }
+}
+
+# 906. 1956年：勝利せる本島諸島 (Path 1C フィナーレ)
+country_event = {
+  id = gbr_scenario.906
+  title = gbr_scenario.906.t
+  desc = gbr_scenario.906.desc
+  picture = GFX_news_event_eng_churchill_sign_treaty
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.906.a
+    add_stability = 0.08
+    GBR_apply_1956_finale_rewards = yes
+  }
+}
+
+# 920. 国王党の決起とエドワード八世の親政 (Branch 2)
+country_event = {
+  id = gbr_scenario.920
+  title = gbr_scenario.920.t
+  desc = gbr_scenario.920.desc
+  picture = GFX_report_event_eng_edward_and_wallis
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.920.a
+    ai_chance = { factor = 100 }
+    GBR_clear_legacy_monarchs = yes
+    add_ideas = ENG_king_edward
+    set_country_flag = monarchy_state_flag
+    set_politics = {
+      ruling_party = rightneutrality
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = rightneutrality
+      popularity = 0.40
+    }
+    promote_character = {
+      character = GBR_edward_viii
+      ideology = Kingdom
+    }
+    set_cosmetic_tag = GBR_royal_empire
+    add_political_power = 75
+    add_war_support = 0.05
+  }
+}
+
+# 922. カンタベリー大主教と王権神授説 (Branch 2)
+country_event = {
+  id = gbr_scenario.922
+  title = gbr_scenario.922.t
+  desc = gbr_scenario.922.desc
+  picture = GFX_report_event_king_speech
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.922.a
+    ai_chance = { factor = 70 }
+    set_politics = {
+      ruling_party = rightneutrality
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = rightneutrality
+      popularity = 0.25
+    }
+    promote_character = {
+      character = GBR_edward_viii
+      ideology = Empires
+    }
+    add_war_support = 0.05
+    add_political_power = 75
+  }
+
+  option = {
+    name = gbr_scenario.922.b
+    ai_chance = { factor = 30 }
+    set_politics = {
+      ruling_party = mythologicalism
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = mythologicalism
+      popularity = 0.45
+    }
+    promote_character = {
+      character = GBR_edward_viii
+      ideology = Christianity
+    }
+    add_stability = 0.08
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.04
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+}
+
+# 924. 皇帝陛下万歳——自治領とロンドン市への通知 (Branch 2)
+country_event = {
+  id = gbr_scenario.924
+  title = gbr_scenario.924.t
+  desc = gbr_scenario.924.desc
+  picture = GFX_report_event_royal_parade
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.924.a
+    add_political_power = 60
+    add_war_support = 0.04
+    every_other_country = {
+      limit = {
+        GBR_is_commonwealth_negotiation_target = yes
+        exists = yes
+        NOT = { has_war_with = GBR }
+      }
+      country_event = {
+        id = gbr_scenario.925
+        days = 2
+      }
+    }
+  }
+}
+
+# 925. 帝冠戴冠通知への応答 (自治領・LON受信)
+country_event = {
+  id = gbr_scenario.925
+  title = gbr_scenario.925.t
+  desc = gbr_scenario.925.desc
+  picture = GFX_report_event_royal_visit
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = gbr_scenario.925.a
+    ai_chance = {
+      factor = 60
+      modifier = {
+        factor = 1.8
+        is_subject_of = GBR
+      }
+    }
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_commonwealth_dialogue
+    }
+    GBR = {
+      add_opinion_modifier = {
+        target = PREV
+        modifier = GBR_commonwealth_dialogue
+      }
+    }
+    add_political_power = 25
+  }
+
+  option = {
+    name = gbr_scenario.925.b
+    ai_chance = { factor = 40 }
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_privilege_audit_friction
+    }
+    add_political_power = 20
+  }
+}
+
+# 926. 1956年：永遠の王冠 (Branch 2 フィナーレ + エリザベス二世＆コーギー隠し継承)
+country_event = {
+  id = gbr_scenario.926
+  title = gbr_scenario.926.t
+  desc = gbr_scenario.926.desc
+  picture = GFX_report_event_eng_royal_family
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.926.a
+    ai_chance = { factor = 70 }
+    add_stability = 0.05
+    GBR_apply_1956_finale_rewards = yes
+  }
+
+  option = {
+    name = gbr_scenario.926.b
+    ai_chance = { factor = 30 }
+    GBR_clear_legacy_monarchs = yes
+    if = {
+      limit = { NOT = { has_idea = GBR_elizabeth_ii_crown } }
+      add_ideas = GBR_elizabeth_ii_crown
+    }
+    set_politics = {
+      ruling_party = rightneutrality
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = rightneutrality
+      popularity = 0.25
+    }
+    promote_character = {
+      character = GBR_elizabeth_ii
+      ideology = Kingdom
+    }
+    add_stability = 0.08
+    GBR_apply_1956_finale_rewards = yes
+  }
+}
+
+# 930. ケーブル街の攻防 (Branch 3)
+country_event = {
+  id = gbr_scenario.930
+  title = gbr_scenario.930.t
+  desc = gbr_scenario.930.desc
+  picture = GFX_report_event_eng_blackshirt_march
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.930.a
+    ai_chance = { factor = 75 }
+    add_popularity = {
+      ideology = fascism_ideology
+      popularity = 0.25
+    }
+    add_war_support = 0.06
+    add_stability = -0.02
+    add_political_power = 40
+  }
+
+  option = {
+    name = gbr_scenario.930.b
+    ai_chance = { factor = 25 }
+    add_popularity = {
+      ideology = fascism_ideology
+      popularity = 0.20
+    }
+    add_political_power = 60
+  }
+}
+
+# 931. ダウニング街への進軍 (Branch 3)
+country_event = {
+  id = gbr_scenario.931
+  title = gbr_scenario.931.t
+  desc = gbr_scenario.931.desc
+  picture = GFX_report_event_eng_mosley_march_on_downing_street
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.931.a
+    ai_chance = { factor = 100 }
+    GBR_clear_legacy_monarchs = yes
+    set_politics = {
+      ruling_party = fascism_ideology
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = fascism_ideology
+      popularity = 0.40
+    }
+    promote_character = {
+      character = ENG_oswald_mosley
+      ideology = fascism_ideology
+    }
+    set_cosmetic_tag = GBR_britannian_empire
+    add_war_support = 0.06
+    add_political_power = 50
+  }
+}
+
+# 932. 実力による自治領再掌握 (Branch 3)
+country_event = {
+  id = gbr_scenario.932
+  title = gbr_scenario.932.t
+  desc = gbr_scenario.932.desc
+  picture = GFX_news_event_eng_blackshirts
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.932.a
+    add_war_support = 0.05
+    every_other_country = {
+      limit = {
+        GBR_is_commonwealth_negotiation_target = yes
+        exists = yes
+        NOT = { has_war_with = GBR }
+      }
+      country_event = {
+        id = gbr_scenario.933
+        days = 2
+      }
+    }
+  }
+}
+
+# 933. 黒シャツ隊ロンドンからの威圧通告 (CW自治領・連邦諸国受信)
+country_event = {
+  id = gbr_scenario.933
+  title = gbr_scenario.933.t
+  desc = gbr_scenario.933.desc
+  picture = GFX_report_event_fascist_militia
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = gbr_scenario.933.a
+    ai_chance = {
+      factor = 40
+      modifier = {
+        factor = 2.0
+        is_subject_of = GBR
+      }
+      modifier = {
+        factor = 3.0
+        has_government = fascism_ideology
+      }
+    }
+    set_country_flag = GBR_blackshirt_submitted
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_commonwealth_dialogue
+    }
+    add_political_power = 15
+  }
+
+  option = {
+    name = gbr_scenario.933.b
+    ai_chance = {
+      factor = 60
+      modifier = {
+        factor = 1.5
+        NOT = { is_subject_of = GBR }
+      }
+    }
+    set_country_flag = GBR_blackshirt_defied
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_blackshirt_intimidation
+    }
+    GBR = {
+      add_opinion_modifier = {
+        target = PREV
+        modifier = GBR_blackshirt_intimidation
+      }
+    }
+    add_war_support = 0.05
+    add_political_power = 30
+  }
+}
+
+# 934. インペリウム・ブリタニクム (Branch 3 / coastisim 選択可)
+country_event = {
+  id = gbr_scenario.934
+  title = gbr_scenario.934.t
+  desc = gbr_scenario.934.desc
+  picture = GFX_report_event_eng_mosley_speech
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.934.a
+    ai_chance = { factor = 60 }
+    add_political_power = 75
+    add_war_support = 0.05
+    add_stability = 0.04
+  }
+
+  option = {
+    name = gbr_scenario.934.b
+    ai_chance = { factor = 40 }
+    promote_character = {
+      character = ENG_oswald_mosley
+      ideology = coastisim
+    }
+    navy_experience = 25
+    add_war_support = 0.06
+    add_political_power = 50
+  }
+}
+
+# 935. 一つの国としてのヨーロッパ (Branch 3)
+country_event = {
+  id = gbr_scenario.935
+  title = gbr_scenario.935.t
+  desc = gbr_scenario.935.desc
+  picture = GFX_report_event_eng_mosley_mussolini
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.935.a
+    ai_chance = { factor = 65 }
+    add_war_support = 0.06
+    add_political_power = 50
+    every_other_country = {
+      limit = {
+        OR = {
+          tag = FRA
+          tag = GER
+          tag = ITA
+        }
+        exists = yes
+        NOT = { has_war_with = GBR }
+        NOT = { is_in_faction_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = GBR_blackshirt_intimidation
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.935.b
+    ai_chance = { factor = 35 }
+    add_stability = 0.04
+    add_political_power = 75
+  }
+}
+
+# 936. 1956年：鉄のブリタニア (Branch 3 フィナーレ)
+country_event = {
+  id = gbr_scenario.936
+  title = gbr_scenario.936.t
+  desc = gbr_scenario.936.desc
+  picture = GFX_report_event_fascist_militia
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.936.a
+    add_war_support = 0.05
+    GBR_apply_1956_finale_rewards = yes
+  }
+}
+
+# 940. ゼネラル・ストライキと茶釜修復組合の蜂起 (Branch 4)
+country_event = {
+  id = gbr_scenario.940
+  title = gbr_scenario.940.t
+  desc = gbr_scenario.940.desc
+  picture = GFX_report_event_generic_strike
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.940.a
+    add_popularity = {
+      ideology = anarchism
+      popularity = 0.18
+    }
+    add_popularity = {
+      ideology = communism_ideology
+      popularity = 0.18
+    }
+    add_political_power = 40
+  }
+}
+
+# 941. 英国革命と王室のカナダ亡命 (Branch 4)
+country_event = {
+  id = gbr_scenario.941
+  title = gbr_scenario.941.t
+  desc = gbr_scenario.941.desc
+  picture = GFX_report_event_worker_protests
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.941.a
+    GBR_clear_all_monarchs = yes
+    set_global_flag = GBR_crown_exiled_to_canada
+    set_cosmetic_tag = GBR_union_of_britain
+    set_politics = {
+      ruling_party = anarchism
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = anarchism
+      popularity = 0.30
+    }
+    add_popularity = {
+      ideology = communism_ideology
+      popularity = 0.20
+    }
+    promote_character = {
+      character = ENG_sylvia_pankhurst
+      ideology = Anarcho_syndicalism
+    }
+    if = {
+      limit = {
+        country_exists = CAN
+        NOT = { has_war_with = CAN }
+      }
+      CAN = {
+        country_event = {
+          id = gbr_scenario.942
+          days = 2
+        }
+      }
+    }
+  }
+}
+
+# 942. 亡命英国王室オタワ到着 (CAN受信)
+country_event = {
+  id = gbr_scenario.942
+  title = gbr_scenario.942.t
+  desc = gbr_scenario.942.desc
+  picture = GFX_report_event_royal_visit
+  is_triggered_only = yes
+  timeout_days = 14
+
+  trigger = {
+    tag = CAN
+  }
+
+  option = {
+    name = gbr_scenario.942.a
+    ai_chance = { factor = 85 }
+    set_country_flag = CAN_exiled_crown_welcomed
+    add_stability = 0.05
+    add_political_power = 50
+    add_popularity = {
+      ideology = constitutional_monarchy
+      popularity = 0.15
+    }
+  }
+
+  option = {
+    name = gbr_scenario.942.b
+    ai_chance = { factor = 15 }
+    set_country_flag = CAN_royal_exile_declined
+    add_political_power = 25
+  }
+}
+
+# 943. イギリス労働組合会議：ブリテン連合成立 (Branch 4A)
+country_event = {
+  id = gbr_scenario.943
+  title = gbr_scenario.943.t
+  desc = gbr_scenario.943.desc
+  picture = GFX_report_event_generic_communist_congress
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.943.a
+    GBR_clear_all_monarchs = yes
+    set_politics = {
+      ruling_party = anarchism
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = anarchism
+      popularity = 0.35
+    }
+    promote_character = {
+      character = ENG_sylvia_pankhurst
+      ideology = Anarcho_syndicalism
+    }
+    set_cosmetic_tag = GBR_union_of_britain
+    add_political_power = 50
+    add_stability = 0.04
+  }
+}
+
+# 944. ケルト自治コミューンへの連帯呼びかけ (Branch 4A)
+country_event = {
+  id = gbr_scenario.944
+  title = gbr_scenario.944.t
+  desc = gbr_scenario.944.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.944.a
+    add_political_power = 35
+    every_other_country = {
+      limit = {
+        OR = {
+          tag = IRE
+          tag = LON
+        }
+        exists = yes
+        NOT = { has_war_with = GBR }
+      }
+      country_event = {
+        id = gbr_scenario.947
+        days = 2
+      }
+    }
+  }
+}
+
+# 947. ブリテン連合からのケルト・コミューン連帯案 (IRE/LON受信)
+country_event = {
+  id = gbr_scenario.947
+  title = gbr_scenario.947.t
+  desc = gbr_scenario.947.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = gbr_scenario.947.a
+    ai_chance = { factor = 75 }
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_red_solidarity_opinion
+    }
+    GBR = {
+      add_opinion_modifier = {
+        target = PREV
+        modifier = GBR_red_solidarity_opinion
+      }
+    }
+    add_political_power = 30
+    add_stability = 0.03
+  }
+
+  option = {
+    name = gbr_scenario.947.b
+    ai_chance = { factor = 25 }
+    add_political_power = 15
+  }
+}
+
+# 945. 帝国の廃止と諸人民の解放 (Branch 4A)
+country_event = {
+  id = gbr_scenario.945
+  title = gbr_scenario.945.t
+  desc = gbr_scenario.945.desc
+  picture = GFX_news_event_eng_decolonization
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.945.a
+    ai_chance = { factor = 80 }
+    add_stability = 0.08
+    add_political_power = 75
+    every_other_country = {
+      limit = {
+        is_subject_of = GBR
+        NOT = { has_war_with = GBR }
+      }
+      if = {
+        limit = {
+          OR = {
+            has_dlc = "Together for Victory"
+            has_dlc = "Man the Guns"
+          }
+        }
+        GBR = {
+          set_autonomy = {
+            target = PREV
+            autonomous_state = autonomy_free
+          }
+        }
+      }
+      else = {
+        GBR = {
+          end_puppet = PREV
+        }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = GBR_red_solidarity_opinion
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.945.b
+    ai_chance = { factor = 20 }
+    add_political_power = 50
+    add_war_support = 0.04
+  }
+}
+
+# 946. 1956年：赤い夜明けのブリタニア (Branch 4A フィナーレ)
+country_event = {
+  id = gbr_scenario.946
+  title = gbr_scenario.946.t
+  desc = gbr_scenario.946.desc
+  picture = GFX_report_event_communists_cheer
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.946.a
+    add_stability = 0.06
+    GBR_apply_1956_finale_rewards = yes
+  }
+}
+
+# 950. 人民ブリタニア共和国の樹立 (Branch 4B)
+country_event = {
+  id = gbr_scenario.950
+  title = gbr_scenario.950.t
+  desc = gbr_scenario.950.desc
+  picture = GFX_report_event_communist_leader
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.950.a
+    GBR_clear_all_monarchs = yes
+    set_politics = {
+      ruling_party = communism_ideology
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = communism_ideology
+      popularity = 0.40
+    }
+    promote_character = {
+      character = ENG_harry_pollitt
+      ideology = leninism
+    }
+    set_cosmetic_tag = GBR_peoples_britannia
+    add_political_power = 60
+  }
+}
+
+# 951. BBC真理省——ジョージ・オーウェルの抗議とチョコレート増配 (Branch 4B)
+country_event = {
+  id = gbr_scenario.951
+  title = gbr_scenario.951.t
+  desc = gbr_scenario.951.desc
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.951.a
+    ai_chance = { factor = 65 }
+    add_political_power = 60
+    add_war_support = 0.05
+    add_stability = -0.02
+  }
+
+  option = {
+    name = gbr_scenario.951.b
+    ai_chance = { factor = 35 }
+    add_stability = 0.04
+    add_political_power = 40
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.02
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+}
+
+# 952. マルクスの故郷を解放せよ (Branch 4B)
+country_event = {
+  id = gbr_scenario.952
+  title = gbr_scenario.952.t
+  desc = gbr_scenario.952.desc
+  picture = GFX_report_event_generic_military_parade
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.952.a
+    ai_chance = { factor = 60 }
+    add_war_support = 0.08
+    army_experience = 25
+    if = {
+      limit = {
+        country_exists = GER
+        NOT = { has_war_with = GER }
+        NOT = { is_in_faction_with = GER }
+      }
+      add_opinion_modifier = {
+        target = GER
+        modifier = GBR_dover_dispute_opinion
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.952.b
+    ai_chance = { factor = 40 }
+    add_political_power = 75
+    add_stability = 0.04
+  }
+}
+
+# 953. 1956年：永遠のオセアニア（にしないでおこう）(Branch 4B フィナーレ)
+country_event = {
+  id = gbr_scenario.953
+  title = gbr_scenario.953.t
+  desc = gbr_scenario.953.desc
+  picture = GFX_report_event_communist_leader
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.953.a
+    add_war_support = 0.05
+    GBR_apply_1956_finale_rewards = yes
+  }
+}
+
+# 960. 偏屈なるブリタニアの覚醒 (Branch 5)
+country_event = {
+  id = gbr_scenario.960
+  title = gbr_scenario.960.t
+  desc = gbr_scenario.960.desc
+  picture = GFX_report_event_generic_parliament
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.960.a
+    add_political_power = 50
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.02
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+}
+
+# 961. ブレッチリー・クロスワード・クーデター (Branch 5A)
+country_event = {
+  id = gbr_scenario.961
+  title = gbr_scenario.961.t
+  desc = gbr_scenario.961.desc
+  picture = GFX_report_event_generic_research_lab
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.961.a
+    set_politics = {
+      ruling_party = technicalism
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = technicalism
+      popularity = 0.40
+    }
+    promote_character = {
+      character = ENG_alan_turing
+      ideology = hightechnicalism
+    }
+    set_cosmetic_tag = GBR_royal_technocracy
+    add_tech_bonus = {
+      name = GBR_crossword_coup_bonus
+      bonus = 0.75
+      uses = 1
+      category = computing_tech
+    }
+    add_political_power = 50
+  }
+}
+
+# 962. 大英博物館・恒久的「安全保管」宣言 (Branch 5A)
+country_event = {
+  id = gbr_scenario.962
+  title = gbr_scenario.962.t
+  desc = gbr_scenario.962.desc
+  picture = GFX_report_event_generic_ruins
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.962.a
+    set_global_flag = GBR_museum_hoarding_active
+    add_to_variable = {
+      var = COUNTRY_resource_minor_artifacts
+      value = 3
+    }
+    add_political_power = 40
+    every_other_country = {
+      limit = {
+        OR = {
+          tag = IND
+          tag = ERO
+          tag = MDV
+          tag = LON
+          tag = FRA
+        }
+        exists = yes
+      }
+      country_event = {
+        id = gbr_scenario.963
+        days = 2
+      }
+    }
+  }
+}
+
+# 963. 大英博物館「安全保管」への抗議 (IND/ERO/MDV/LON/FRA受信)
+country_event = {
+  id = gbr_scenario.963
+  title = gbr_scenario.963.t
+  desc = gbr_scenario.963.desc
+  picture = GFX_report_event_generic_riot
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = gbr_scenario.963.a
+    ai_chance = { factor = 80 }
+    set_country_flag = GBR_museum_return_demanded
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_museum_hoarding_outrage
+    }
+    GBR = {
+      add_opinion_modifier = {
+        target = PREV
+        modifier = GBR_museum_hoarding_outrage
+      }
+    }
+    add_political_power = 30
+  }
+
+  option = {
+    name = gbr_scenario.963.b
+    ai_chance = { factor = 20 }
+    add_political_power = 15
+    add_stability = 0.02
+  }
+}
+
+# 964. オックスフォード＝ケンブリッジ・シナプス (Branch 5A / intellectualism 選択可)
+country_event = {
+  id = gbr_scenario.964
+  title = gbr_scenario.964.t
+  desc = gbr_scenario.964.desc
+  picture = GFX_report_event_generic_research_lab
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.964.a
+    ai_chance = { factor = 50 }
+    set_politics = {
+      ruling_party = intellectualism
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = intellectualism
+      popularity = 0.45
+    }
+    promote_character = {
+      character = ENG_alan_turing
+      ideology = knowledge_intensiveism
+    }
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.05
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+
+  option = {
+    name = gbr_scenario.964.b
+    ai_chance = { factor = 50 }
+    add_popularity = {
+      ideology = technicalism
+      popularity = 0.15
+    }
+    add_tech_bonus = {
+      name = GBR_oxbridge_electronics
+      bonus = 0.75
+      uses = 1
+      category = electronics
+    }
+  }
+}
+
+# 965. ヤード・ポンド・シリング対メートル法大暴動 (Branch 5A)
+country_event = {
+  id = gbr_scenario.965
+  title = gbr_scenario.965.t
+  desc = gbr_scenario.965.desc
+  picture = GFX_report_event_generic_riot
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.965.a
+    ai_chance = { factor = 60 }
+    add_political_power = 50
+    add_stability = -0.02
+    add_tech_bonus = {
+      name = GBR_metric_standard_bonus
+      bonus = 0.75
+      uses = 1
+      category = industry
+    }
+    every_other_country = {
+      limit = {
+        GBR_is_commonwealth_negotiation_target = yes
+        exists = yes
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = GBR_metric_confusion_diplomacy
+      }
+    }
+  }
+
+  option = {
+    name = gbr_scenario.965.b
+    ai_chance = { factor = 40 }
+    add_stability = 0.04
+    add_political_power = 40
+  }
+}
+
+# 966. 1956年：シリコン・ブリタニア (Branch 5A フィナーレ)
+country_event = {
+  id = gbr_scenario.966
+  title = gbr_scenario.966.t
+  desc = gbr_scenario.966.desc
+  picture = GFX_report_event_generic_research_lab
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.966.a
+    add_stability = 0.05
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.03
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+    GBR_apply_1956_finale_rewards = yes
+  }
+}
+
+# 980. 愚策省（ミニストリー・オブ・シリー・ポリシー）発足 (Branch 5B)
+country_event = {
+  id = gbr_scenario.980
+  title = gbr_scenario.980.t
+  desc = gbr_scenario.980.desc
+  picture = GFX_report_event_generic_parliament
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.980.a
+    set_politics = {
+      ruling_party = stupidism
+      elections_allowed = no
+    }
+    add_popularity = {
+      ideology = stupidism
+      popularity = 0.45
+    }
+    promote_character = {
+      character = ENG_horatio_dundas
+      ideology = exclusionism
+    }
+    set_cosmetic_tag = GBR_perfidious_albion
+    add_political_power = 60
+  }
+}
+
+# 981. 料理抑止力：スターゲイジー・パイ、ウナギゼリー、トースト・サンドイッチ (Branch 5B)
+country_event = {
+  id = gbr_scenario.981
+  title = gbr_scenario.981.t
+  desc = gbr_scenario.981.desc
+  picture = GFX_report_event_generic_conference
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.981.a
+    ai_chance = { factor = 60 }
+    add_political_power = 50
+    add_war_support = 0.05
+  }
+
+  option = {
+    name = gbr_scenario.981.b
+    ai_chance = { factor = 40 }
+    army_experience = 15
+    add_war_support = 0.04
+    add_political_power = 25
+  }
+}
+
+# 982. 信用ならざるアルビオンの三枚舌外交 (Branch 5B)
+country_event = {
+  id = gbr_scenario.982
+  title = gbr_scenario.982.t
+  desc = gbr_scenario.982.desc
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.982.a
+    ai_chance = { factor = 65 }
+    add_political_power = 75
+    add_stability = 0.03
+  }
+
+  option = {
+    name = gbr_scenario.982.b
+    ai_chance = { factor = 35 }
+    add_political_power = 45
+    add_war_support = 0.03
+  }
+}
+
+# 983. 強制整列と戦車内沸騰装置（BV）紅茶義務法 (Branch 5B)
+country_event = {
+  id = gbr_scenario.983
+  title = gbr_scenario.983.t
+  desc = gbr_scenario.983.desc
+  picture = GFX_report_event_generic_army
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.983.a
+    army_experience = 20
+    add_stability = 0.06
+    add_war_support = 0.03
+  }
+}
+
+# 984. コーギー枢密院 (Branch 5B)
+country_event = {
+  id = gbr_scenario.984
+  title = gbr_scenario.984.t
+  desc = gbr_scenario.984.desc
+  picture = GFX_report_event_eng_royal_family
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.984.a
+    ai_chance = { factor = 45 }
+    set_country_flag = GBR_corgi_council_unlocked
+    add_political_power = 50
+    add_stability = 0.04
+  }
+
+  option = {
+    name = gbr_scenario.984.b
+    ai_chance = { factor = 55 }
+    set_country_flag = GBR_corgi_council_unlocked
+    promote_character = {
+      character = GBR_corgi_council
+      ideology = exclusionism
+    }
+    add_stability = 0.06
+    add_political_power = 75
+  }
+}
+
+# 985. 不条理連邦（コモンウェルス・オブ・アブサーディティ）の結成 (Branch 5B)
+country_event = {
+  id = gbr_scenario.985
+  title = gbr_scenario.985.t
+  desc = gbr_scenario.985.desc
+  picture = GFX_news_event_eng_imperial_conference
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.985.a
+    set_global_flag = GBR_absurd_commonwealth_invited
+    add_political_power = 50
+    every_other_country = {
+      limit = {
+        OR = {
+          tag = ZAF
+          tag = POS
+          tag = HRH
+          tag = ERO
+          tag = LON
+        }
+        exists = yes
+        NOT = { has_war_with = GBR }
+      }
+      country_event = {
+        id = gbr_scenario.987
+        days = 2
+      }
+    }
+  }
+}
+
+# 987. 不条理連邦への招待状 (ZAF/POS/HRH/ERO/LON受信)
+country_event = {
+  id = gbr_scenario.987
+  title = gbr_scenario.987.t
+  desc = gbr_scenario.987.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+  timeout_days = 14
+
+  option = {
+    name = gbr_scenario.987.a
+    ai_chance = {
+      factor = 70
+      modifier = {
+        factor = 2.0
+        has_government = stupidism
+      }
+    }
+    set_country_flag = GBR_absurd_commonwealth_member
+    add_opinion_modifier = {
+      target = GBR
+      modifier = GBR_absurd_commonwealth_toast
+    }
+    GBR = {
+      add_opinion_modifier = {
+        target = PREV
+        modifier = GBR_absurd_commonwealth_toast
+      }
+    }
+    GBR_sync_commonwealth_membership = yes
+    add_political_power = 40
+  }
+
+  option = {
+    name = gbr_scenario.987.b
+    ai_chance = { factor = 30 }
+    add_political_power = 15
+  }
+}
+
+# 986. 1956年：「海峡に濃霧、全世界が孤立」 (Branch 5B フィナーレ)
+country_event = {
+  id = gbr_scenario.986
+  title = gbr_scenario.986.t
+  desc = gbr_scenario.986.desc
+  picture = GFX_news_event_eng_churchill_sign_treaty
+  is_triggered_only = yes
+
+  trigger = {
+    tag = GBR
+  }
+
+  option = {
+    name = gbr_scenario.986.a
+    add_stability = 0.08
+    GBR_apply_1956_finale_rewards = yes
+  }
+}

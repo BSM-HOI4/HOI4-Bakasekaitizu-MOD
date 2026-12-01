@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CLI_PY="$SCRIPT_DIR/cli.py"
+CODEX_PY="/Users/eightman/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+
+if [[ -n "${PORTRAIT_PYTHON:-}" ]] && [[ -x "$PORTRAIT_PYTHON" ]]; then
+  exec "$PORTRAIT_PYTHON" -B "$CLI_PY" "$@"
+fi
+
+if [[ -x "$CODEX_PY" ]] && "$CODEX_PY" -c "import PIL, numpy" 2>/dev/null; then
+  exec "$CODEX_PY" -B "$CLI_PY" "$@"
+fi
+
+if command -v python3 >/dev/null 2>&1 && python3 -c "import PIL, numpy" 2>/dev/null; then
+  exec python3 -B "$CLI_PY" "$@"
+fi
+
+if command -v uv >/dev/null 2>&1; then
+  exec uv run --no-project --with pillow --with numpy python -B "$CLI_PY" "$@"
+fi
+
+echo "Error: No Python 3 environment with Pillow and NumPy found. Set PORTRAIT_PYTHON or install uv." >&2
+exit 1

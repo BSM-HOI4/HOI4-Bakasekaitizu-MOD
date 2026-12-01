@@ -1,0 +1,55 @@
+HRH_befriend_micronations = {
+  allowed = { original_tag = HRH }
+  enable = {
+    country_exists = AST
+    NOT = { has_war_with = AST }
+  }
+  abort = {
+    OR = {
+      NOT = { country_exists = AST }
+      has_war_with = AST
+    }
+  }
+  ai_strategy = {
+    type = befriend
+    id = AST
+    value = 60
+  }
+  ai_strategy = {
+    type = befriend
+    id = GBR
+    value = 50
+  }
+}
+
+HRH_cw_post_sew_diplomacy = {
+  allowed = { original_tag = HRH }
+  enable = {
+    original_tag = HRH
+    NOT = { has_war_with = AUS }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = befriend id = "POS" value = 55 }
+  ai_strategy = { type = befriend id = "ERO" value = 45 }
+  ai_strategy = { type = befriend id = "JEY" value = 40 }
+  ai_strategy = { type = befriend id = "GGY" value = 40 }
+  ai_strategy = { type = area_priority id = oceania value = 100 }
+}
+
+HRH_cw_spl_crisis_watch = {
+  allowed = { original_tag = HRH }
+  enable = {
+    original_tag = HRH
+    OR = {
+      has_global_flag = bsm_fe_spl_awakened
+      has_global_flag = bsm_fe_crisis_active
+      has_global_flag = bsm_fe_first_awakened
+    }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = garrison value = 65 }
+  ai_strategy = { type = protect id = "AST" value = 40 }
+  ai_strategy = { type = support id = "AST" value = 35 }
+}

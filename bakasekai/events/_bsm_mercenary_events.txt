@@ -1,0 +1,44 @@
+# ==========================================
+# BSM 傭兵システム イベント
+# ==========================================
+add_namespace = bsm_mercenary
+
+# 維持費の連続未払いによる傭兵隊の反発・契約破棄危機
+country_event = {
+	id = bsm_mercenary.1
+	title = bsm_mercenary.1.t
+	desc = bsm_mercenary.1.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = { # 特別手当で宥める（契約継続）
+		name = bsm_mercenary.1.a
+		add_political_power = -75
+		add_stability = -0.03
+		set_variable = { mercenary_unpaid_months = 0 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = { # 契約を打ち切り解散させる
+		name = bsm_mercenary.1.b
+		set_variable = { MS_sum_num = 0 }
+		set_variable = { mercenary_unpaid_months = 0 }
+		mercenary_sync_remaining = yes
+		delete_units = {
+			division_template = MS_NAME
+			disband = no
+		}
+		delete_units = {
+			division_template = MS_NAME_2
+			disband = no
+		}
+		add_stability = -0.05
+		add_war_support = -0.05
+		ai_chance = {
+			factor = 60
+		}
+	}
+}

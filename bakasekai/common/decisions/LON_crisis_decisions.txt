@@ -5,7 +5,7 @@ LON_respond_battle_crisis_category = { # このブロックがカテゴリーと
     # picture = GFX_decision_cat_picture_crisis # カテゴリーの大きな画像
 
     LON_respond_to_bank_crisis_1 = {
-        icon = GFX_decision_empty # 空のアイコン
+        icon = GFX_decision_generic_political_discourse
         cost = 50
         available = {
             has_idea = LON_economic_downturn
@@ -24,7 +24,7 @@ LON_respond_battle_crisis_category = { # このブロックがカテゴリーと
     }
 
     LON_respond_to_bank_crisis_2 = {
-        icon = GFX_decision_empty # 空のアイコン
+        icon = GFX_decision_generic_national_unity
         cost = 75
         available = {
             has_idea = LON_economic_recovery_effort
@@ -54,7 +54,7 @@ LON_infrastructure_category = { # このブロックがカテゴリーとして�
     # icon = GFX_decision_category_generic_industry # カテゴリーのアイコン
     
     LON_repair_london_bridge_minor = {
-        icon = GFX_decision_empty
+        icon = generic_industry
         cost = 25
         available = {
             # check_variable は var = 変数名 の形式か、省略形式で直接比較する
@@ -66,7 +66,7 @@ LON_infrastructure_category = { # このブロックがカテゴリーとして�
             # 一時変数は temp_variable の形式で定義し、参照時は var: は不要
             set_temp_variable = { temp_repair_amount = 20 }
             # 変数の減算も `変数名 = 値` の省略形式を使用
-            subtract_from_variable = { LON_london_bridge_condition = temp:temp_repair_amount }
+            subtract_from_variable = { LON_london_bridge_condition = temp_repair_amount }
             clamp_variable = { var = LON_london_bridge_condition min = 0 }
             add_stability = 0.02
             clr_country_flag = LON_bridge_critical_warning_sent
@@ -89,14 +89,14 @@ LON_infrastructure_category = { # このブロックがカテゴリーとして�
     }
 
     LON_repair_london_bridge_major = {
-        icon = GFX_decision_empty
+        icon = generic_industry
         cost = 50
         available = {
             check_variable = { var = LON_london_bridge_condition compare = greater_than value = 50 }
         }
         complete_effect = {
             set_temp_variable = { temp_repair_amount = 50 }
-            subtract_from_variable = { LON_london_bridge_condition = temp:temp_repair_amount }
+            subtract_from_variable = { LON_london_bridge_condition = temp_repair_amount }
             clamp_variable = { var = LON_london_bridge_condition min = 0 }
             add_stability = 0.05
             add_war_support = 0.02

@@ -1,0 +1,93 @@
+JPN_diet_is_unlocked = {
+  original_tag = JPN
+  has_completed_focus = JPN_restore_diet_order
+}
+
+# The Diet GUI uses the same unlock condition as the decision categories.
+JPN_diet_is_open = {
+  JPN_diet_is_unlocked = yes
+}
+
+JPN_subject_uses_modern_system = {
+  OR = {
+    has_autonomy_state = bsm_jpn_prefecture
+    has_autonomy_state = bsm_jpn_tokubetsu_shi
+    has_autonomy_state = bsm_jpn_tokubetsu_ku
+  }
+}
+
+JPN_subject_uses_bakufu_system = {
+  OR = {
+    has_autonomy_state = bsm_jpn_tozama
+    has_autonomy_state = bsm_jpn_han
+    has_autonomy_state = bsm_jpn_fudai
+    has_autonomy_state = bsm_jpn_tenryo
+    has_autonomy_state = bsm_jpn_ryoseikoku
+  }
+}
+
+JPN_has_utp_accord = {
+  country_exists = UTP
+  UTP = {
+    has_country_flag = UTP_jpn_accord_signed
+  }
+  NOT = {
+    has_war_with = UTP
+  }
+}
+
+JPN_fe_crisis_is_active = {
+  OR = {
+    has_global_flag = bsm_fe_war_in_heaven_active
+    has_global_flag = bsm_fe_crisis_active
+  }
+}
+
+JPN_fe_conference_available = {
+  OR = {
+    date > 1944.1.1
+    has_war = yes
+    has_global_flag = bsm_fe_first_awakened
+    JPN_fe_crisis_is_active = yes
+  }
+}
+
+JPN_fe_is_awakened_guardian = {
+  exists = yes
+  is_subject = no
+  has_capitulated = no
+  is_awakened_empire = yes
+  NOR = {
+    has_country_flag = JPN_polar_accord_pending
+    has_war_with = ROOT
+  }
+  OR = {
+    AND = {
+      original_tag = NPL
+      has_global_flag = bsm_fe_npl_awakened
+    }
+    AND = {
+      original_tag = MON
+      has_global_flag = bsm_fe_mon_awakened
+    }
+    AND = {
+      original_tag = SPL
+      has_global_flag = bsm_fe_spl_awakened
+    }
+  }
+}
+
+JPN_can_raise_shiga_crisis = {
+  original_tag = JPN
+  check_variable = {
+    var = JPN_shiga_bubble_strain
+    value = 80
+    compare = greater_than_or_equals
+  }
+  NOT = {
+    has_country_flag = JPN_shiga_crisis_triggered
+  }
+  NOT = {
+    has_country_flag = JPN_shiga_crisis_resolved
+  }
+}

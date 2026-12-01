@@ -2,36 +2,628 @@ on_actions = {
 
   on_startup = {
     effect = {
-      NPL = {
-        add_ideas = fallen_empire_isolationist
-        bsm_fallen_empire_setup = yes
+      if = {
+        limit = {
+          country_exists = NPL
+        }
+        NPL = {
+          add_ideas = fallen_empire_isolationist
+          bsm_fallen_empire_setup = yes
+        }
       }
-      MON = {
-        add_ideas = fallen_empire_xenophobe
-        bsm_fallen_empire_setup = yes
+      if = {
+        limit = {
+          country_exists = MON
+        }
+        MON = {
+          add_ideas = fallen_empire_xenophobe
+          bsm_fallen_empire_setup = yes
+        }
       }
-      SPL = {
-        add_ideas = fallen_empire_watchers
-        bsm_fallen_empire_setup = yes
+      if = {
+        limit = {
+          country_exists = SPL
+        }
+        SPL = {
+          add_ideas = fallen_empire_watchers
+          bsm_fallen_empire_setup = yes
+        }
       }
-      XXX = {
-        add_ideas = fallen_empire_machine
-        bsm_fallen_empire_setup = yes
+      if = {
+        limit = {
+          country_exists = XXX
+        }
+        XXX = {
+          set_variable = {
+            var = global.bsm_fe_awakening_pressure
+            value = 0
+          }
+          add_ideas = fallen_empire_machine
+          bsm_fallen_empire_setup = yes
+        }
       }
     }
   }
 
-  on_monthly = {
+  on_yearly = {
     effect = {
       if = {
-        limit = { date > 1936.12.1 }
-        every_country = {
-          limit = { _bsm_fe_can_give_gift = yes }
-          random_country = {
-            limit = { _bsm_fe_can_receive_gift = yes }
-            country_event = { id = fallen_empire.1 days = 1 }
+        limit = { tag = XXX }
+      XXX = {
+        # 1. 休眠期の稀な贈り物 (1937-1945)
+        if = {
+          limit = {
+            date > 1936.12.1
+            date < 1946.1.1
+          }
+          if = {
+            limit = {
+              NPL = {
+                _bsm_fe_can_give_gift = yes
+              }
+            }
+            NPL = {
+              random = {
+                chance = 35
+                set_country_flag = {
+                  flag = bsm_fe_gift_cooldown
+                  days = 730
+                  value = 1
+                }
+                random_country = {
+                  limit = {
+                    _bsm_fe_can_receive_gift = yes
+                    has_war = no
+                  }
+                  set_country_flag = {
+                    flag = bsm_fe_received_recent_gift
+                    days = 1095
+                    value = 1
+                  }
+                  country_event = {
+                    id = bsm_fallen_empire.2
+                    days = 15
+                  }
+                }
+              }
+            }
+          }
+          if = {
+            limit = {
+              MON = {
+                _bsm_fe_can_give_gift = yes
+              }
+            }
+            MON = {
+              random = {
+                chance = 30
+                set_country_flag = {
+                  flag = bsm_fe_gift_cooldown
+                  days = 730
+                  value = 1
+                }
+                random_country = {
+                  limit = {
+                    _bsm_fe_can_receive_gift = yes
+                    has_war = no
+                  }
+                  set_country_flag = {
+                    flag = bsm_fe_received_recent_gift
+                    days = 1095
+                    value = 1
+                  }
+                  country_event = {
+                    id = bsm_fallen_empire.2
+                    days = 25
+                  }
+                }
+              }
+            }
+          }
+          if = {
+            limit = {
+              SPL = {
+                _bsm_fe_can_give_gift = yes
+              }
+            }
+            SPL = {
+              random = {
+                chance = 40
+                set_country_flag = {
+                  flag = bsm_fe_gift_cooldown
+                  days = 730
+                  value = 1
+                }
+                random_country = {
+                  limit = {
+                    _bsm_fe_can_receive_gift = yes
+                    has_war = no
+                  }
+                  set_country_flag = {
+                    flag = bsm_fe_received_recent_gift
+                    days = 1095
+                    value = 1
+                  }
+                  country_event = {
+                    id = bsm_fallen_empire.2
+                    days = 35
+                  }
+                }
+              }
+            }
           }
         }
+
+        # 2. 胎動・要求フェーズと覚醒圧力蓄積 (1941-1955)
+        if = {
+          limit = {
+            date > 1941.1.1
+            NOT = {
+              has_game_rule = {
+                rule = BSM_FE_CRISIS_MODE
+                option = COLD_OBSERVERS
+              }
+            }
+          }
+          add_to_variable = {
+            var = global.bsm_fe_awakening_pressure
+            value = 1
+          }
+          if = {
+            limit = {
+              _bsm_fe_world_is_mostly_peaceful = yes
+            }
+            add_to_variable = {
+              var = global.bsm_fe_awakening_pressure
+              value = 1
+            }
+          }
+          if = {
+            limit = {
+              date > 1945.1.1
+            }
+            add_to_variable = {
+              var = global.bsm_fe_awakening_pressure
+              value = 1
+            }
+          }
+        }
+
+        if = {
+          limit = {
+            date > 1941.1.1
+            date < 1953.1.1
+          }
+          if = {
+            limit = {
+              SPL = {
+                _bsm_fe_can_give_gift = yes
+                NOT = {
+                  has_country_flag = bsm_fe_directive_cooldown
+                }
+              }
+            }
+            SPL = {
+              set_country_flag = {
+                flag = bsm_fe_directive_cooldown
+                days = 1095
+                value = 1
+              }
+              random_country = {
+                limit = {
+                  exists = yes
+                  is_ancient_civilization = no
+                  NOT = {
+                    has_country_flag = management_system
+                  }
+                  OR = {
+                    is_ai = no
+                    is_major = yes
+                  }
+                  NOT = {
+                    has_country_flag = bsm_fe_received_recent_directive
+                  }
+                }
+                set_country_flag = {
+                  flag = bsm_fe_received_recent_directive
+                  days = 730
+                  value = 1
+                }
+                country_event = {
+                  id = bsm_fallen_empire.20
+                  days = 20
+                }
+              }
+            }
+          }
+          if = {
+            limit = {
+              NPL = {
+                _bsm_fe_can_give_gift = yes
+                NOT = {
+                  has_country_flag = bsm_fe_directive_cooldown
+                }
+              }
+            }
+            NPL = {
+              set_country_flag = {
+                flag = bsm_fe_directive_cooldown
+                days = 1095
+                value = 1
+              }
+              random_country = {
+                limit = {
+                  exists = yes
+                  is_ancient_civilization = no
+                  NOT = {
+                    has_country_flag = management_system
+                  }
+                  OR = {
+                    is_ai = no
+                    is_major = yes
+                  }
+                  NOT = {
+                    has_country_flag = bsm_fe_received_recent_directive
+                  }
+                }
+                set_country_flag = {
+                  flag = bsm_fe_received_recent_directive
+                  days = 730
+                  value = 1
+                }
+                country_event = {
+                  id = bsm_fallen_empire.21
+                  days = 40
+                }
+              }
+            }
+          }
+          if = {
+            limit = {
+              MON = {
+                _bsm_fe_can_give_gift = yes
+                NOT = {
+                  has_country_flag = bsm_fe_directive_cooldown
+                }
+              }
+            }
+            MON = {
+              set_country_flag = {
+                flag = bsm_fe_directive_cooldown
+                days = 1095
+                value = 1
+              }
+              random_country = {
+                limit = {
+                  exists = yes
+                  is_ancient_civilization = no
+                  NOT = {
+                    has_country_flag = management_system
+                  }
+                  OR = {
+                    is_ai = no
+                    is_major = yes
+                  }
+                  NOT = {
+                    has_country_flag = bsm_fe_received_recent_directive
+                  }
+                }
+                set_country_flag = {
+                  flag = bsm_fe_received_recent_directive
+                  days = 730
+                  value = 1
+                }
+                country_event = {
+                  id = bsm_fallen_empire.22
+                  days = 60
+                }
+              }
+            }
+          }
+        }
+
+        # 3. 第一次覚醒フェーズ (1946-1952)
+        if = {
+          limit = {
+            date > 1946.1.1
+            NOT = {
+              has_global_flag = bsm_fe_first_awakened
+            }
+            NOT = {
+              has_game_rule = {
+                rule = BSM_FE_CRISIS_MODE
+                option = COLD_OBSERVERS
+              }
+            }
+            OR = {
+              date > 1947.6.1
+              check_variable = {
+                var = global.bsm_fe_awakening_pressure
+                value = 5
+                compare = greater_than_or_equals
+              }
+              threat > 0.55
+            }
+          }
+          if = {
+            limit = {
+              NPL = {
+                exists = yes
+                has_idea = fallen_empire_isolationist
+              }
+              SPL = {
+                exists = yes
+                has_idea = fallen_empire_watchers
+              }
+              OR = {
+                has_game_rule = {
+                  rule = BSM_FE_CRISIS_MODE
+                  option = FORCE_WAR_IN_HEAVEN
+                }
+                AND = {
+                  has_game_rule = {
+                    rule = BSM_FE_CRISIS_MODE
+                    option = DYNAMIC
+                  }
+                  OR = {
+                    _bsm_fe_world_is_mostly_peaceful = yes
+                    NOT = {
+                      MON = {
+                        exists = yes
+                        has_idea = fallen_empire_xenophobe
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            set_global_flag = bsm_fe_polar_crisis_path
+            set_global_flag = {
+              flag = bsm_fe_guardian_delay
+              days = 540
+              value = 1
+            }
+            NPL = {
+              bsm_fe_awaken_isolationist = yes
+            }
+            random_country = {
+              limit = {
+                exists = yes
+                NOT = {
+                  has_country_flag = management_system
+                }
+              }
+              news_event = {
+                id = bsm_fallen_empire.32
+                days = 1
+              }
+            }
+          }
+          else_if = {
+            limit = {
+              MON = {
+                exists = yes
+                has_idea = fallen_empire_xenophobe
+              }
+              OR = {
+                has_game_rule = {
+                  rule = BSM_FE_CRISIS_MODE
+                  option = FORCE_GANDARA
+                }
+                has_game_rule = {
+                  rule = BSM_FE_CRISIS_MODE
+                  option = DYNAMIC
+                }
+                has_game_rule = {
+                  rule = BSM_FE_CRISIS_MODE
+                  option = FORCE_WAR_IN_HEAVEN
+                }
+              }
+            }
+            set_global_flag = {
+              flag = bsm_fe_guardian_delay
+              days = 730
+              value = 1
+            }
+            MON = {
+              bsm_fe_awaken_xenophobe = yes
+            }
+            random_country = {
+              limit = {
+                exists = yes
+                NOT = {
+                  has_country_flag = management_system
+                }
+              }
+              news_event = {
+                id = bsm_fallen_empire.30
+                days = 1
+              }
+            }
+            every_country = {
+              limit = {
+                is_ai = no
+                NOT = {
+                  has_country_flag = management_system
+                }
+              }
+              country_event = {
+                id = baka_super.10
+                hours = 2
+              }
+            }
+            every_country = {
+              limit = {
+                exists = yes
+                is_ancient_civilization = no
+                NOT = {
+                  has_country_flag = management_system
+                }
+                OR = {
+                  is_ai = no
+                  is_major = yes
+                  is_faction_leader = yes
+                  tag = GBR
+                  tag = LON
+                  tag = CAN
+                  tag = IND
+                  tag = UTP
+                }
+              }
+              country_event = {
+                id = bsm_fallen_empire.34
+                days = 5
+              }
+            }
+          }
+          else_if = {
+            limit = {
+              NPL = {
+                exists = yes
+                has_idea = fallen_empire_isolationist
+              }
+            }
+            set_global_flag = bsm_fe_polar_crisis_path
+            set_global_flag = {
+              flag = bsm_fe_guardian_delay
+              days = 540
+              value = 1
+            }
+            NPL = {
+              bsm_fe_awaken_isolationist = yes
+            }
+            random_country = {
+              limit = {
+                exists = yes
+                NOT = {
+                  has_country_flag = management_system
+                }
+              }
+              news_event = {
+                id = bsm_fallen_empire.32
+                days = 1
+              }
+            }
+          }
+        }
+
+        # 4. 対抗覚醒 / 極地天上の戦い (1948-1955)
+        if = {
+          limit = {
+            date > 1948.1.1
+            has_global_flag = bsm_fe_first_awakened
+            NOT = {
+              has_global_flag = bsm_fe_guardian_awakened
+            }
+            NOT = {
+              has_global_flag = bsm_fe_guardian_delay
+            }
+            NOT = {
+              has_game_rule = {
+                rule = BSM_FE_CRISIS_MODE
+                option = COLD_OBSERVERS
+              }
+            }
+          }
+          if = {
+            limit = {
+              SPL = {
+                exists = yes
+                has_idea = fallen_empire_watchers
+              }
+            }
+            SPL = {
+              bsm_fe_awaken_watchers = yes
+            }
+            random_country = {
+              limit = {
+                exists = yes
+                NOT = {
+                  has_country_flag = management_system
+                }
+              }
+              news_event = {
+                id = bsm_fallen_empire.31
+                days = 1
+              }
+            }
+            if = {
+              limit = {
+                has_global_flag = bsm_fe_polar_crisis_path
+                NPL = {
+                  exists = yes
+                  is_awakened_empire = yes
+                }
+              }
+              bsm_fe_trigger_war_in_heaven = yes
+            }
+            else = {
+              every_country = {
+                limit = {
+                  exists = yes
+                  is_ancient_civilization = no
+                  NOT = {
+                    has_country_flag = management_system
+                  }
+                  OR = {
+                    is_ai = no
+                    is_major = yes
+                    tag = GBR
+                    tag = LON
+                  }
+                }
+                country_event = {
+                  id = bsm_fallen_empire.35
+                  days = 4
+                }
+              }
+            }
+          }
+          else_if = {
+            limit = {
+              NPL = {
+                exists = yes
+                has_idea = fallen_empire_isolationist
+              }
+            }
+            NPL = {
+              bsm_fe_awaken_isolationist = yes
+            }
+            set_global_flag = bsm_fe_guardian_awakened
+            random_country = {
+              limit = {
+                exists = yes
+                NOT = {
+                  has_country_flag = management_system
+                }
+              }
+              news_event = {
+                id = bsm_fallen_empire.32
+                days = 1
+              }
+            }
+            every_country = {
+              limit = {
+                exists = yes
+                is_ancient_civilization = no
+                NOT = {
+                  has_country_flag = management_system
+                }
+                OR = {
+                  is_ai = no
+                  is_major = yes
+                  tag = GBR
+                  tag = LON
+                }
+              }
+              country_event = {
+                id = bsm_fallen_empire.35
+                days = 4
+              }
+            }
+          }
+        }
+      }
       }
     }
   }

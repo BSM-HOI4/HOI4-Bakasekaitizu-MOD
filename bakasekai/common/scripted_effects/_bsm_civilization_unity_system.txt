@@ -38,43 +38,81 @@ bsm_calc_cultural_degree_weekly = {
 	clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
 }
 
-# 週次: 統合力の上昇（文明度からの基礎貢献 + 戦時/宗教/宗主国補正込みdaily gain）
-# daily_National_Unity_Power_gain / National_Unity_Power_gain_factor は既存ideaが
-# 付与しているが、これまでどこからも読まれていなかった("宙に浮いたフック")。
-# このeffectで初めて配線する。該当ideaを持たない国はdaily gain=0のため無影響(後方互換)。
+# 週次: 統合力の上昇
+# 基礎獲得（全国共通 週12）+ 文明度貢献（clamp(Cultural_Degree, 0, 1) * 12、最大+12/週）
+# + 日次獲得modifier（daily_National_Unity_Power_gain * 7）の合計に対し、
+# 獲得補正・宗教・戦時・宗主国/従属国ファクター(temp_nup_factor)を一括適用する。
 bsm_calc_national_unity_power_weekly = {
-	# 既存: 文明度からの基礎貢献（維持）
-	set_variable = { National_Unity_Power_Last_Week_gain = Cultural_Degree }
-	add_to_variable = { National_Unity_Power = Cultural_Degree }
+  # 文明度からの週次貢献（Cultural_Degree は [-1, 1] の小数。負値でも減算せず 0 下限）
+  set_temp_variable = {
+    var = temp_nup_cd_base
+    value = {
+      value = Cultural_Degree
+      clamp = {
+        min = 0
+        max = 1
+      }
+      multiply = 12
+    }
+  }
 
-	# 新規: 戦時下・宗教・宗主国補正込みのdaily gain(週7日分)
-	set_temp_variable = {
-		var = temp_nup_factor
-		value = {
-			value = 1
-			add = modifier@National_Unity_Power_gain_factor
-			add = modifier@National_Unity_Power_religion_factor
-			add = modifier@National_Unity_Power_war_factor
-		}
-	}
+  # 日次獲得modifierの週7日分
+  set_temp_variable = {
+    var = temp_nup_daily_week
+    value = {
+      value = modifier@daily_National_Unity_Power_gain
+      multiply = 7
+    }
+  }
 
-	# 宗主国ファクター（共有effect）
-	bsm_calc_autonomy_penalty = yes
-	add_to_temp_variable = { temp_nup_factor = temp_autonomy_penalty }
-	add_to_temp_variable = { temp_nup_factor = temp_autonomy_bonus_total }
+  # 週次基礎合計 = 基礎12 + 文明度貢献(0〜12) + 日次獲得×7
+  set_temp_variable = {
+    var = temp_nup_raw
+    value = {
+      value = 12
+      add = temp_nup_cd_base
+      add = temp_nup_daily_week
+    }
+  }
+  clamp_temp_variable = {
+    var = temp_nup_raw
+    min = 0
+  }
 
-	clamp_temp_variable = { var = temp_nup_factor min = 0.1 }
+  # 獲得補正・宗教・戦時・宗主国/従属国ファクター
+  set_temp_variable = {
+    var = temp_nup_factor
+    value = {
+      value = 1
+      add = modifier@National_Unity_Power_gain_factor
+      add = modifier@National_Unity_Power_religion_factor
+      add = modifier@National_Unity_Power_war_factor
+    }
+  }
 
-	set_temp_variable = {
-		var = temp_nup_gain
-		value = {
-			value = modifier@daily_National_Unity_Power_gain
-			multiply = 7
-			multiply = temp_nup_factor
-		}
-	}
+  # 宗主国ファクター（共有effect）
+  bsm_calc_autonomy_penalty = yes
+  add_to_temp_variable = { temp_nup_factor = temp_autonomy_penalty }
+  add_to_temp_variable = { temp_nup_factor = temp_autonomy_bonus_total }
 
-	add_to_variable = { National_Unity_Power = temp_nup_gain }
-	add_to_variable = { National_Unity_Power_Last_Week_gain = temp_nup_gain }
-	clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+  clamp_temp_variable = {
+    var = temp_nup_factor
+    min = 0.1
+  }
+
+  set_temp_variable = {
+    var = temp_nup_gain
+    value = {
+      value = temp_nup_raw
+      multiply = temp_nup_factor
+    }
+  }
+
+  set_variable = { National_Unity_Power_Last_Week_gain = temp_nup_gain }
+  add_to_variable = { National_Unity_Power = temp_nup_gain }
+  clamp_variable = {
+    var = National_Unity_Power
+    min = -10000
+    max = 10000
+  }
 }

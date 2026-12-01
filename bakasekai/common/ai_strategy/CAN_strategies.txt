@@ -1,0 +1,97 @@
+CAN_befriend_commonwealth = {
+  allowed = { original_tag = CAN }
+  enable = {
+    country_exists = GBR
+    NOT = { has_war_with = GBR }
+  }
+  abort = {
+    OR = {
+      NOT = { country_exists = GBR }
+      has_war_with = GBR
+    }
+  }
+  ai_strategy = {
+    type = befriend
+    id = GBR
+    value = 80
+  }
+  ai_strategy = {
+    type = befriend
+    id = LON
+    value = 50
+  }
+}
+
+CAN_watch_north_pole = {
+  allowed = { original_tag = CAN }
+  enable = {
+    country_exists = NPL
+    has_completed_focus = CAN_cw_north_pole_frontier_watch
+  }
+  abort = {
+    NOT = { country_exists = NPL }
+  }
+  ai_strategy = {
+    type = antagonize
+    id = NPL
+    value = 40
+  }
+}
+
+CAN_dominion_force_balance = {
+  allowed = { original_tag = CAN }
+  enable = {
+    original_tag = CAN
+  }
+  abort = { always = no }
+
+  ai_strategy = { type = role_ratio id = infantry value = 70 }
+  ai_strategy = { type = role_ratio id = armor value = 18 }
+  ai_strategy = { type = role_ratio id = garrison value = 12 }
+  ai_strategy = { type = unit_ratio id = screen_ship value = 45 }
+  ai_strategy = { type = unit_ratio id = convoy value = 25 }
+  ai_strategy = { type = unit_ratio id = fighter value = 45 }
+  ai_strategy = { type = unit_ratio id = naval_bomber value = 15 }
+  ai_strategy = { type = area_priority id = north_america value = 100 }
+  ai_strategy = { type = area_priority id = arctic_area value = 75 }
+  ai_strategy = { type = area_priority id = UK value = 50 }
+}
+
+CAN_npl_arctic_containment = {
+  allowed = { original_tag = CAN }
+  enable = {
+    original_tag = CAN
+    NPL = { exists = yes }
+    OR = {
+      has_global_flag = bsm_fe_npl_awakened
+      has_completed_focus = CAN_cw_dew_line_defense
+    }
+    NOT = { is_in_faction_with = NPL }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = contain id = "NPL" value = 110 }
+  ai_strategy = { type = prepare_for_war id = "NPL" value = 80 }
+  ai_strategy = { type = antagonize id = "NPL" value = 70 }
+  ai_strategy = { type = area_priority id = arctic_area value = 110 }
+}
+
+CAN_commonwealth_expeditionary_aid = {
+  allowed = { original_tag = CAN }
+  enable = {
+    original_tag = CAN
+    GBR = { exists = yes }
+    NOT = { has_war_with = GBR }
+    OR = {
+      GBR = { has_war = yes }
+      has_global_flag = bsm_fe_crisis_active
+      has_global_flag = bsm_fe_first_awakened
+    }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = support id = "GBR" value = 75 }
+  ai_strategy = { type = force_defend_ally_borders id = "GBR" value = 65 }
+  ai_strategy = { type = protect id = "GBR" value = 60 }
+  ai_strategy = { type = support id = "LON" value = 45 }
+}

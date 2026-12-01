@@ -1,0 +1,672 @@
+# 英連邦諸国 師団テンプレートAI
+# ※ AST (infantry/marines/garrison) および HRH (infantry/garrison/suppression) は sew_templates.txt と非重複に設計
+
+######################################
+# GBR (イギリス)
+######################################
+
+infantry_GBR = {
+  available_for = { GBR }
+  role = infantry
+  upgrade_prio = {
+    factor = 5
+  }
+
+  GBR_infantry_early = {
+    upgrade_prio = {
+      factor = 2
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        recon = 1
+        artillery = 1
+        anti_air = 1
+      }
+      regiments = {
+        infantry = 9
+      }
+    }
+    replace_at_match = 0.8
+    replace_with = GBR_infantry_heavy
+    target_min_match = 0.5
+  }
+
+  GBR_infantry_heavy = {
+    upgrade_prio = {
+      factor = 1
+      modifier = {
+        factor = 4
+        has_army_experience > 25
+      }
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        recon = 1
+        artillery = 1
+        anti_air = 1
+        logistics_company = 1
+      }
+      regiments = {
+        infantry = 9
+        artillery_brigade = 2
+      }
+    }
+    target_min_match = 0.5
+  }
+}
+
+armor_GBR = {
+  available_for = { GBR }
+  role = armor
+  upgrade_prio = {
+    factor = 3
+    modifier = {
+      factor = 2
+      OR = {
+        has_tech = basic_medium_tank
+        has_tech = basic_medium_tank_chassis
+      }
+    }
+  }
+
+  GBR_light_armor = {
+    upgrade_prio = {
+      factor = 2
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        mot_recon = 1
+        artillery = 1
+        logistics_company = 1
+      }
+      regiments = {
+        light_armor = 4
+        motorized = 4
+      }
+    }
+    replace_at_match = 1.5
+    replace_with = GBR_medium_armor
+    target_min_match = 0.5
+  }
+
+  GBR_medium_armor = {
+    upgrade_prio = {
+      factor = 1
+      modifier = {
+        factor = 4
+        OR = {
+          has_tech = basic_medium_tank
+          has_tech = basic_medium_tank_chassis
+        }
+      }
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        mot_recon = 1
+        artillery = 1
+        logistics_company = 1
+        signal_company = 1
+      }
+      regiments = {
+        medium_armor = 6
+        motorized = 4
+      }
+    }
+    target_min_match = 0.5
+  }
+}
+
+marines_GBR = {
+  available_for = { GBR }
+  role = marines
+  upgrade_prio = {
+    factor = 2
+    modifier = {
+      factor = 3
+      has_tech = marines
+    }
+  }
+
+  GBR_royal_marines = {
+    upgrade_prio = {
+      factor = 2
+      modifier = {
+        factor = 3
+        has_completed_focus = GBR_joint_landing_exercises
+      }
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        recon = 1
+        artillery = 1
+        logistics_company = 1
+      }
+      regiments = {
+        marine = 6
+      }
+    }
+    target_min_match = 0.5
+  }
+}
+
+garrison_GBR = {
+  available_for = { GBR }
+  role = garrison
+  upgrade_prio = {
+    factor = 1
+  }
+
+  GBR_home_garrison = {
+    reinforce_prio = 0
+    custom_icon = 7
+    upgrade_prio = {
+      factor = 1
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        anti_air = 1
+      }
+      regiments = {
+        infantry = 5
+      }
+    }
+    target_min_match = 0.6
+  }
+}
+
+######################################
+# LON (ロンドン)
+######################################
+
+infantry_LON = {
+  available_for = { LON }
+  role = infantry
+  upgrade_prio = {
+    factor = 4
+  }
+
+  LON_thames_guard_infantry = {
+    upgrade_prio = {
+      factor = 2
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        recon = 1
+        artillery = 1
+        anti_air = 1
+      }
+      regiments = {
+        infantry = 9
+      }
+    }
+    target_min_match = 0.5
+  }
+}
+
+garrison_LON = {
+  available_for = { LON }
+  role = garrison
+  upgrade_prio = {
+    factor = 2
+  }
+
+  LON_city_garrison = {
+    reinforce_prio = 0
+    custom_icon = 7
+    upgrade_prio = {
+      factor = 2
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        anti_air = 1
+      }
+      regiments = {
+        infantry = 4
+      }
+    }
+    target_min_match = 0.6
+  }
+}
+
+######################################
+# 主要自治領 (CAN / ZAF / IRE / AST装甲)
+######################################
+
+infantry_CW_dominion = {
+  available_for = { CAN ZAF IRE }
+  role = infantry
+  upgrade_prio = {
+    factor = 4
+  }
+
+  CW_dominion_infantry = {
+    upgrade_prio = {
+      factor = 2
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        recon = 1
+        artillery = 1
+        anti_air = 1
+      }
+      regiments = {
+        infantry = 9
+      }
+    }
+    replace_at_match = 0.9
+    replace_with = CW_dominion_infantry_art
+    target_min_match = 0.5
+  }
+
+  CW_dominion_infantry_art = {
+    upgrade_prio = {
+      factor = 1
+      modifier = {
+        factor = 3
+        has_army_experience > 20
+      }
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        recon = 1
+        artillery = 1
+        anti_air = 1
+        logistics_company = 1
+      }
+      regiments = {
+        infantry = 9
+        artillery_brigade = 1
+      }
+    }
+    target_min_match = 0.5
+  }
+}
+
+garrison_CW_dominion = {
+  available_for = { CAN ZAF IRE }
+  role = garrison
+  upgrade_prio = {
+    factor = 1
+  }
+
+  CW_dominion_garrison = {
+    reinforce_prio = 0
+    custom_icon = 7
+    upgrade_prio = {
+      factor = 1
+    }
+    target_template = {
+      support = {
+        engineer = 1
+      }
+      regiments = {
+        infantry = 4
+      }
+    }
+    target_min_match = 0.6
+  }
+}
+
+armor_CW_dominion = {
+  available_for = { CAN ZAF AST }
+  role = armor
+  upgrade_prio = {
+    factor = 2
+    modifier = {
+      factor = 2
+      OR = {
+        has_tech = basic_medium_tank
+        has_tech = basic_medium_tank_chassis
+      }
+    }
+  }
+
+  CW_dominion_light_armor = {
+    upgrade_prio = {
+      factor = 2
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        mot_recon = 1
+        artillery = 1
+      }
+      regiments = {
+        light_armor = 3
+        motorized = 4
+      }
+    }
+    replace_at_match = 1.5
+    replace_with = CW_dominion_medium_armor
+    target_min_match = 0.5
+  }
+
+  CW_dominion_medium_armor = {
+    upgrade_prio = {
+      factor = 1
+      modifier = {
+        factor = 4
+        OR = {
+          has_tech = basic_medium_tank
+          has_tech = basic_medium_tank_chassis
+        }
+      }
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        mot_recon = 1
+        artillery = 1
+        logistics_company = 1
+      }
+      regiments = {
+        medium_armor = 5
+        motorized = 4
+      }
+    }
+    target_min_match = 0.5
+  }
+}
+
+marines_CW_dominion = {
+  available_for = { CAN ZAF }
+  role = marines
+  upgrade_prio = {
+    factor = 1
+    modifier = {
+      factor = 2
+      has_tech = marines
+    }
+  }
+
+  CW_dominion_marines = {
+    upgrade_prio = {
+      factor = 1
+      modifier = {
+        factor = 3
+        has_tech = marines
+      }
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        recon = 1
+        artillery = 1
+      }
+      regiments = {
+        marine = 6
+      }
+    }
+    target_min_match = 0.5
+  }
+}
+
+######################################
+# IND (インド)
+######################################
+
+infantry_IND = {
+  available_for = { IND }
+  role = infantry
+  upgrade_prio = {
+    factor = 4
+  }
+
+  IND_line_infantry = {
+    upgrade_prio = {
+      factor = 2
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        recon = 1
+        artillery = 1
+      }
+      regiments = {
+        infantry = 9
+      }
+    }
+    replace_at_match = 0.9
+    replace_with = IND_manekshaw_infantry
+    target_min_match = 0.5
+  }
+
+  IND_manekshaw_infantry = {
+    upgrade_prio = {
+      factor = 1
+      modifier = {
+        factor = 3
+        has_completed_focus = IND_cw_manekshaw_army_reform
+      }
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        recon = 1
+        artillery = 1
+        anti_air = 1
+        logistics_company = 1
+      }
+      regiments = {
+        infantry = 9
+        artillery_brigade = 2
+      }
+    }
+    target_min_match = 0.5
+  }
+}
+
+mountaineers_IND = {
+  available_for = { IND }
+  role = mountaineers
+  upgrade_prio = {
+    factor = 2
+    modifier = {
+      factor = 3
+      OR = {
+        has_completed_focus = IND_cw_mountain_corps_doctrine
+        has_global_flag = bsm_fe_mon_awakened
+      }
+    }
+  }
+
+  IND_himalayan_mountaineers = {
+    upgrade_prio = {
+      factor = 1
+      modifier = {
+        factor = 3
+        has_tech = tech_mountaineers
+      }
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        recon = 1
+        artillery = 1
+        logistics_company = 1
+      }
+      regiments = {
+        mountaineers = 8
+      }
+    }
+    target_min_match = 0.5
+  }
+}
+
+armor_IND = {
+  available_for = { IND }
+  role = armor
+  upgrade_prio = {
+    factor = 1
+    modifier = {
+      factor = 3
+      has_completed_focus = IND_cw_manekshaw_army_reform
+    }
+  }
+
+  IND_light_armor_brigade = {
+    upgrade_prio = {
+      factor = 2
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        mot_recon = 1
+        artillery = 1
+      }
+      regiments = {
+        light_armor = 3
+        motorized = 4
+      }
+    }
+    replace_at_match = 1.5
+    replace_with = IND_armored_brigade
+    target_min_match = 0.5
+  }
+
+  IND_armored_brigade = {
+    upgrade_prio = {
+      factor = 1
+      modifier = {
+        factor = 3
+        OR = {
+          has_tech = basic_medium_tank
+          has_tech = basic_medium_tank_chassis
+        }
+      }
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        mot_recon = 1
+        artillery = 1
+        logistics_company = 1
+      }
+      regiments = {
+        medium_armor = 4
+        motorized = 4
+      }
+    }
+    target_min_match = 0.5
+  }
+}
+
+garrison_IND = {
+  available_for = { IND }
+  role = garrison
+  upgrade_prio = {
+    factor = 1
+  }
+
+  IND_regional_garrison = {
+    reinforce_prio = 0
+    custom_icon = 7
+    upgrade_prio = {
+      factor = 1
+    }
+    target_template = {
+      support = {
+        engineer = 1
+      }
+      regiments = {
+        infantry = 4
+      }
+    }
+    target_min_match = 0.6
+  }
+}
+
+######################################
+# 中継拠点・極小諸国 (ERO / MDV / JEY / GGY / GIB / POS)
+######################################
+
+infantry_CW_waystation = {
+  available_for = { ERO MDV JEY GGY GIB POS }
+  role = infantry
+  upgrade_prio = {
+    factor = 3
+  }
+
+  CW_waystation_infantry = {
+    upgrade_prio = {
+      factor = 2
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        artillery = 1
+      }
+      regiments = {
+        infantry = 6
+      }
+    }
+    target_min_match = 0.5
+  }
+}
+
+garrison_CW_waystation = {
+  available_for = { ERO MDV JEY GGY GIB POS }
+  role = garrison
+  upgrade_prio = {
+    factor = 2
+  }
+
+  CW_waystation_garrison = {
+    reinforce_prio = 0
+    custom_icon = 7
+    upgrade_prio = {
+      factor = 2
+    }
+    target_template = {
+      support = {
+        engineer = 1
+      }
+      regiments = {
+        infantry = 4
+      }
+    }
+    target_min_match = 0.6
+  }
+}
+
+marines_CW_waystation = {
+  available_for = { ERO MDV POS }
+  role = marines
+  upgrade_prio = {
+    factor = 2
+    modifier = {
+      factor = 2
+      has_tech = marines
+    }
+  }
+
+  CW_waystation_marines = {
+    upgrade_prio = {
+      factor = 1
+      modifier = {
+        factor = 3
+        has_tech = marines
+      }
+    }
+    target_template = {
+      support = {
+        engineer = 1
+        recon = 1
+      }
+      regiments = {
+        marine = 6
+      }
+    }
+    target_min_match = 0.5
+  }
+}

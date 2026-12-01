@@ -28,6 +28,15 @@ bsm_stellaris_country_init = {
   set_variable = { bsm_stellaris_tradition_harmony = 0 }
   set_variable = { bsm_stellaris_tradition_adopted_count = 0 }
   set_variable = { bsm_stellaris_tradition_cost = 100 }
+  set_variable = { bsm_stellaris_tradition_cost_affinity = 75 }
+  set_variable = { bsm_stellaris_active_tab = 1 }
+  set_variable = { bsm_stellaris_cost_exploration = 100 }
+  set_variable = { bsm_stellaris_cost_expansion = 100 }
+  set_variable = { bsm_stellaris_cost_prosperity = 100 }
+  set_variable = { bsm_stellaris_cost_armaments = 100 }
+  set_variable = { bsm_stellaris_cost_diplomacy = 100 }
+  set_variable = { bsm_stellaris_cost_governance = 100 }
+  set_variable = { bsm_stellaris_cost_harmony = 100 }
 
   set_variable = { bsm_stellaris_ascension_adopted = 0 }
   set_variable = { bsm_stellaris_ascension_slots = 0 }
@@ -52,6 +61,7 @@ bsm_stellaris_country_init = {
   set_variable = { bsm_stellaris_expedition_active = 0 }
 
   bsm_stellaris_update_trait_slots = yes
+  bsm_stellaris_update_tradition_cost = yes
 }
 
 # ------------------------------------------
@@ -61,19 +71,19 @@ bsm_stellaris_update_trait_slots = {
   set_variable = { bsm_stellaris_trait_slots = 0 }
 
   if = {
-    limit = { check_variable = { var = Cultural_Degree value = 30 compare = greater_than_or_equals } }
+    limit = { check_variable = { var = Cultural_Degree value = 0.3 compare = greater_than_or_equals } }
     set_variable = { bsm_stellaris_trait_slots = 1 }
   }
   if = {
-    limit = { check_variable = { var = Cultural_Degree value = 50 compare = greater_than_or_equals } }
+    limit = { check_variable = { var = Cultural_Degree value = 0.5 compare = greater_than_or_equals } }
     set_variable = { bsm_stellaris_trait_slots = 3 }
   }
   if = {
-    limit = { check_variable = { var = Cultural_Degree value = 80 compare = greater_than_or_equals } }
+    limit = { check_variable = { var = Cultural_Degree value = 0.8 compare = greater_than_or_equals } }
     set_variable = { bsm_stellaris_trait_slots = 5 }
   }
   if = {
-    limit = { check_variable = { var = Cultural_Degree value = 100 compare = greater_than_or_equals } }
+    limit = { check_variable = { var = Cultural_Degree value = 1.0 compare = greater_than_or_equals } }
     set_variable = { bsm_stellaris_trait_slots = 6 }
   }
 }
@@ -94,6 +104,7 @@ bsm_stellaris_set_effective_tradition_cost = {
   if = {
     limit = { bsm_stellaris_has_current_tradition_affinity = yes }
     multiply_temp_variable = { t_cost = 0.75 }
+    round_temp_variable = t_cost
   }
 }
 
@@ -227,12 +238,15 @@ bsm_stellaris_unlock_tradition = {
 
       bsm_stellaris_update_tradition_count = yes
       bsm_stellaris_set_effective_tradition_cost = yes
+      bsm_stellaris_update_tradition_cost = yes
+      bsm_AS_update_exp_max = yes
+      bsm_stellaris_anomaly_research_speed_calc = yes
     }
   }
 }
 
 # ------------------------------------------
-# 次回伝統コスト更新（表示用・適性は加味しない概算）
+# 次回伝統コスト更新（基本コスト＋思想適性割引コスト＋ツリー別コスト）
 # ------------------------------------------
 bsm_stellaris_update_tradition_cost = {
   bsm_stellaris_update_tradition_count = yes
@@ -241,6 +255,60 @@ bsm_stellaris_update_tradition_cost = {
   multiply_temp_variable = { t_tradition_cost_growth = 25 }
   add_to_variable = { bsm_stellaris_tradition_cost = t_tradition_cost_growth }
   clamp_variable = { var = bsm_stellaris_tradition_cost min = 100 max = 600 }
+
+  set_variable = { bsm_stellaris_tradition_cost_affinity = bsm_stellaris_tradition_cost }
+  multiply_variable = { bsm_stellaris_tradition_cost_affinity = 0.75 }
+  round_variable = bsm_stellaris_tradition_cost_affinity
+
+  if = {
+    limit = { bsm_stellaris_has_exploration_tradition_affinity = yes }
+    set_variable = { bsm_stellaris_cost_exploration = bsm_stellaris_tradition_cost_affinity }
+  }
+  else = {
+    set_variable = { bsm_stellaris_cost_exploration = bsm_stellaris_tradition_cost }
+  }
+  if = {
+    limit = { bsm_stellaris_has_expansion_tradition_affinity = yes }
+    set_variable = { bsm_stellaris_cost_expansion = bsm_stellaris_tradition_cost_affinity }
+  }
+  else = {
+    set_variable = { bsm_stellaris_cost_expansion = bsm_stellaris_tradition_cost }
+  }
+  if = {
+    limit = { bsm_stellaris_has_prosperity_tradition_affinity = yes }
+    set_variable = { bsm_stellaris_cost_prosperity = bsm_stellaris_tradition_cost_affinity }
+  }
+  else = {
+    set_variable = { bsm_stellaris_cost_prosperity = bsm_stellaris_tradition_cost }
+  }
+  if = {
+    limit = { bsm_stellaris_has_armaments_tradition_affinity = yes }
+    set_variable = { bsm_stellaris_cost_armaments = bsm_stellaris_tradition_cost_affinity }
+  }
+  else = {
+    set_variable = { bsm_stellaris_cost_armaments = bsm_stellaris_tradition_cost }
+  }
+  if = {
+    limit = { bsm_stellaris_has_diplomacy_tradition_affinity = yes }
+    set_variable = { bsm_stellaris_cost_diplomacy = bsm_stellaris_tradition_cost_affinity }
+  }
+  else = {
+    set_variable = { bsm_stellaris_cost_diplomacy = bsm_stellaris_tradition_cost }
+  }
+  if = {
+    limit = { bsm_stellaris_has_governance_tradition_affinity = yes }
+    set_variable = { bsm_stellaris_cost_governance = bsm_stellaris_tradition_cost_affinity }
+  }
+  else = {
+    set_variable = { bsm_stellaris_cost_governance = bsm_stellaris_tradition_cost }
+  }
+  if = {
+    limit = { bsm_stellaris_has_harmony_tradition_affinity = yes }
+    set_variable = { bsm_stellaris_cost_harmony = bsm_stellaris_tradition_cost_affinity }
+  }
+  else = {
+    set_variable = { bsm_stellaris_cost_harmony = bsm_stellaris_tradition_cost }
+  }
 }
 
 # ------------------------------------------
@@ -506,18 +574,29 @@ bsm_stellaris_unlock_tradition_harmony = {
 }
 
 bsm_stellaris_unlock_ascension_park_1 = {
-  set_variable = { bsm_stellaris_ascension_park_token = token:bsm_stellaris_ascension_park_1 }
-  bsm_stellaris_unlock_ascension_park = yes
+  if = {
+    limit = { bsm_stellaris_prefers_technical_ascension = yes }
+    set_variable = { bsm_stellaris_ascension_park_token = token:bsm_stellaris_ascension_park_1 }
+    bsm_stellaris_unlock_ascension_park = yes
+    bsm_AS_update_exp_max = yes
+    bsm_stellaris_anomaly_research_speed_calc = yes
+  }
 }
 
 bsm_stellaris_unlock_ascension_park_2 = {
-  set_variable = { bsm_stellaris_ascension_park_token = token:bsm_stellaris_ascension_park_2 }
-  bsm_stellaris_unlock_ascension_park = yes
+  if = {
+    limit = { bsm_stellaris_prefers_administrative_ascension = yes }
+    set_variable = { bsm_stellaris_ascension_park_token = token:bsm_stellaris_ascension_park_2 }
+    bsm_stellaris_unlock_ascension_park = yes
+  }
 }
 
 bsm_stellaris_unlock_ascension_park_3 = {
   if = {
-    limit = { NOT = { has_idea = bsm_stellaris_ascension_park_4 } }
+    limit = {
+      bsm_stellaris_prefers_crisis_ascension = yes
+      NOT = { has_idea = bsm_stellaris_ascension_park_4 }
+    }
     set_variable = { bsm_stellaris_ascension_park_token = token:bsm_stellaris_ascension_park_3 }
     bsm_stellaris_unlock_ascension_park = yes
   }
@@ -525,30 +604,46 @@ bsm_stellaris_unlock_ascension_park_3 = {
 
 bsm_stellaris_unlock_ascension_park_4 = {
   if = {
-    limit = { NOT = { has_idea = bsm_stellaris_ascension_park_3 } }
+    limit = {
+      bsm_stellaris_prefers_catastrophe_ascension = yes
+      NOT = { has_idea = bsm_stellaris_ascension_park_3 }
+    }
     set_variable = { bsm_stellaris_ascension_park_token = token:bsm_stellaris_ascension_park_4 }
     bsm_stellaris_unlock_ascension_park = yes
   }
 }
 
 bsm_stellaris_unlock_ascension_park_5 = {
-  set_variable = { bsm_stellaris_ascension_park_token = token:bsm_stellaris_ascension_park_5 }
-  bsm_stellaris_unlock_ascension_park = yes
+  if = {
+    limit = { bsm_stellaris_prefers_terrain_ascension = yes }
+    set_variable = { bsm_stellaris_ascension_park_token = token:bsm_stellaris_ascension_park_5 }
+    bsm_stellaris_unlock_ascension_park = yes
+    bsm_AS_update_exp_max = yes
+  }
 }
 
 bsm_stellaris_unlock_ascension_park_6 = {
-  set_variable = { bsm_stellaris_ascension_park_token = token:bsm_stellaris_ascension_park_6 }
-  bsm_stellaris_unlock_ascension_park = yes
+  if = {
+    limit = { bsm_stellaris_prefers_trade_ascension = yes }
+    set_variable = { bsm_stellaris_ascension_park_token = token:bsm_stellaris_ascension_park_6 }
+    bsm_stellaris_unlock_ascension_park = yes
+  }
 }
 
 bsm_stellaris_unlock_ascension_park_7 = {
-  set_variable = { bsm_stellaris_ascension_park_token = token:bsm_stellaris_ascension_park_7 }
-  bsm_stellaris_unlock_ascension_park = yes
+  if = {
+    limit = { bsm_stellaris_prefers_evolution_ascension = yes }
+    set_variable = { bsm_stellaris_ascension_park_token = token:bsm_stellaris_ascension_park_7 }
+    bsm_stellaris_unlock_ascension_park = yes
+  }
 }
 
 bsm_stellaris_unlock_ascension_park_8 = {
-  set_variable = { bsm_stellaris_ascension_park_token = token:bsm_stellaris_ascension_park_8 }
-  bsm_stellaris_unlock_ascension_park = yes
+  if = {
+    limit = { bsm_stellaris_prefers_spiritual_ascension = yes }
+    set_variable = { bsm_stellaris_ascension_park_token = token:bsm_stellaris_ascension_park_8 }
+    bsm_stellaris_unlock_ascension_park = yes
+  }
 }
 
 bsm_stellaris_equip_trait_aggressive = {
@@ -612,12 +707,132 @@ bsm_stellaris_unequip_trait_materialist = {
 }
 
 bsm_stellaris_equip_trait_technologically_advanced = {
-  set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_technologically_advanced }
-  bsm_stellaris_equip_trait = yes
+  if = {
+    limit = { has_idea = bsm_stellaris_trait_available_technologically_advanced }
+    set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_technologically_advanced }
+    bsm_stellaris_equip_trait = yes
+  }
 }
 
 bsm_stellaris_unequip_trait_technologically_advanced = {
   set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_technologically_advanced }
+  bsm_stellaris_unequip_trait = yes
+}
+
+bsm_stellaris_equip_trait_militarist = {
+  if = {
+    limit = { has_idea = bsm_stellaris_trait_available_militarist }
+    set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_militarist }
+    bsm_stellaris_equip_trait = yes
+  }
+}
+
+bsm_stellaris_unequip_trait_militarist = {
+  set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_militarist }
+  bsm_stellaris_unequip_trait = yes
+}
+
+bsm_stellaris_equip_trait_diplomatic = {
+  if = {
+    limit = { has_idea = bsm_stellaris_trait_available_diplomatic }
+    set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_diplomatic }
+    bsm_stellaris_equip_trait = yes
+  }
+}
+
+bsm_stellaris_unequip_trait_diplomatic = {
+  set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_diplomatic }
+  bsm_stellaris_unequip_trait = yes
+}
+
+bsm_stellaris_equip_trait_eco_friendly = {
+  if = {
+    limit = { has_idea = bsm_stellaris_trait_available_eco_friendly }
+    set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_eco_friendly }
+    bsm_stellaris_equip_trait = yes
+  }
+}
+
+bsm_stellaris_unequip_trait_eco_friendly = {
+  set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_eco_friendly }
+  bsm_stellaris_unequip_trait = yes
+}
+
+bsm_stellaris_equip_trait_industrial_power = {
+  if = {
+    limit = { has_idea = bsm_stellaris_trait_available_industrial_power }
+    set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_industrial_power }
+    bsm_stellaris_equip_trait = yes
+  }
+}
+
+bsm_stellaris_unequip_trait_industrial_power = {
+  set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_industrial_power }
+  bsm_stellaris_unequip_trait = yes
+}
+
+bsm_stellaris_equip_trait_cultural_heritage = {
+  if = {
+    limit = { has_idea = bsm_stellaris_trait_available_cultural_heritage }
+    set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_cultural_heritage }
+    bsm_stellaris_equip_trait = yes
+  }
+}
+
+bsm_stellaris_unequip_trait_cultural_heritage = {
+  set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_cultural_heritage }
+  bsm_stellaris_unequip_trait = yes
+}
+
+bsm_stellaris_equip_trait_scientific_breakthrough = {
+  if = {
+    limit = { has_idea = bsm_stellaris_trait_available_scientific_breakthrough }
+    set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_scientific_breakthrough }
+    bsm_stellaris_equip_trait = yes
+  }
+}
+
+bsm_stellaris_unequip_trait_scientific_breakthrough = {
+  set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_scientific_breakthrough }
+  bsm_stellaris_unequip_trait = yes
+}
+
+bsm_stellaris_equip_trait_war_honored = {
+  if = {
+    limit = { has_idea = bsm_stellaris_trait_available_war_honored }
+    set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_war_honored }
+    bsm_stellaris_equip_trait = yes
+  }
+}
+
+bsm_stellaris_unequip_trait_war_honored = {
+  set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_war_honored }
+  bsm_stellaris_unequip_trait = yes
+}
+
+bsm_stellaris_equip_trait_trading_hub = {
+  if = {
+    limit = { has_idea = bsm_stellaris_trait_available_trading_hub }
+    set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_trading_hub }
+    bsm_stellaris_equip_trait = yes
+  }
+}
+
+bsm_stellaris_unequip_trait_trading_hub = {
+  set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_trading_hub }
+  bsm_stellaris_unequip_trait = yes
+}
+
+bsm_stellaris_equip_trait_naval_supremacy = {
+  if = {
+    limit = { has_idea = bsm_stellaris_trait_available_naval_supremacy }
+    set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_naval_supremacy }
+    bsm_stellaris_equip_trait = yes
+  }
+}
+
+bsm_stellaris_unequip_trait_naval_supremacy = {
+  set_variable = { bsm_stellaris_trait_token = token:bsm_stellaris_trait_naval_supremacy }
   bsm_stellaris_unequip_trait = yes
 }
 
@@ -684,26 +899,248 @@ bsm_stellaris_monthly_essence = {
 }
 
 bsm_stellaris_calculate_anomaly_bonus = {
-  set_variable = { bsm_stellaris_anomaly_research_bonus = 0 }
+  bsm_stellaris_anomaly_research_speed_calc = yes
+}
 
+# ------------------------------------------
+# AI向け 4ヶ月ごとの軽量ステラリス自動投資
+#  on_monthly から global.month = 4 / 8 / 12 に呼び出す
+# ------------------------------------------
+bsm_stellaris_ai_quarterly_step = {
+  if = {
+    limit = { NOT = { has_variable = bsm_stellaris_tradition_exploration } }
+    bsm_stellaris_country_init = yes
+  }
+  bsm_stellaris_update_trait_slots = yes
+  bsm_stellaris_update_tradition_cost = yes
+
+  # 1) 伝統取得（国家統合力が最も安い適性ツリー相当以上なら1段階進める）
   if = {
     limit = {
-      has_variable = bsm_stellaris_tradition_exploration
-      check_variable = { var = bsm_stellaris_tradition_exploration value = 0 compare = greater_than }
+      has_variable = National_Unity_Power
+      has_variable = bsm_stellaris_tradition_cost_affinity
+      check_variable = { var = National_Unity_Power value = bsm_stellaris_tradition_cost_affinity compare = greater_than_or_equals }
+      OR = {
+        AND = {
+          check_variable = { var = bsm_stellaris_tradition_exploration value = 7 compare = less_than }
+          check_variable = { var = National_Unity_Power value = bsm_stellaris_cost_exploration compare = greater_than_or_equals }
+        }
+        AND = {
+          check_variable = { var = bsm_stellaris_tradition_expansion value = 7 compare = less_than }
+          check_variable = { var = National_Unity_Power value = bsm_stellaris_cost_expansion compare = greater_than_or_equals }
+        }
+        AND = {
+          check_variable = { var = bsm_stellaris_tradition_prosperity value = 7 compare = less_than }
+          check_variable = { var = National_Unity_Power value = bsm_stellaris_cost_prosperity compare = greater_than_or_equals }
+        }
+        AND = {
+          check_variable = { var = bsm_stellaris_tradition_armaments value = 7 compare = less_than }
+          check_variable = { var = National_Unity_Power value = bsm_stellaris_cost_armaments compare = greater_than_or_equals }
+        }
+        AND = {
+          check_variable = { var = bsm_stellaris_tradition_diplomacy value = 7 compare = less_than }
+          check_variable = { var = National_Unity_Power value = bsm_stellaris_cost_diplomacy compare = greater_than_or_equals }
+        }
+        AND = {
+          check_variable = { var = bsm_stellaris_tradition_governance value = 7 compare = less_than }
+          check_variable = { var = National_Unity_Power value = bsm_stellaris_cost_governance compare = greater_than_or_equals }
+        }
+        AND = {
+          check_variable = { var = bsm_stellaris_tradition_harmony value = 7 compare = less_than }
+          check_variable = { var = National_Unity_Power value = bsm_stellaris_cost_harmony compare = greater_than_or_equals }
+        }
+      }
     }
-    add_to_variable = { bsm_stellaris_anomaly_research_bonus = 5 }
+    random_list = {
+      10 = {
+        modifier = {
+          factor = 0
+          OR = {
+            check_variable = { var = bsm_stellaris_tradition_exploration value = 7 compare = greater_than_or_equals }
+            check_variable = { var = National_Unity_Power value = bsm_stellaris_cost_exploration compare = less_than }
+          }
+        }
+        modifier = { factor = 3 bsm_stellaris_has_exploration_tradition_affinity = yes }
+        modifier = { factor = 2 check_variable = { var = bsm_stellaris_tradition_exploration value = 0 compare = greater_than } }
+        set_variable = { bsm_stellaris_tradition_category = 1 }
+        bsm_stellaris_unlock_tradition = yes
+      }
+      10 = {
+        modifier = {
+          factor = 0
+          OR = {
+            check_variable = { var = bsm_stellaris_tradition_expansion value = 7 compare = greater_than_or_equals }
+            check_variable = { var = National_Unity_Power value = bsm_stellaris_cost_expansion compare = less_than }
+          }
+        }
+        modifier = { factor = 3 bsm_stellaris_has_expansion_tradition_affinity = yes }
+        modifier = { factor = 2 check_variable = { var = bsm_stellaris_tradition_expansion value = 0 compare = greater_than } }
+        set_variable = { bsm_stellaris_tradition_category = 2 }
+        bsm_stellaris_unlock_tradition = yes
+      }
+      10 = {
+        modifier = {
+          factor = 0
+          OR = {
+            check_variable = { var = bsm_stellaris_tradition_prosperity value = 7 compare = greater_than_or_equals }
+            check_variable = { var = National_Unity_Power value = bsm_stellaris_cost_prosperity compare = less_than }
+          }
+        }
+        modifier = { factor = 3 bsm_stellaris_has_prosperity_tradition_affinity = yes }
+        modifier = { factor = 2 check_variable = { var = bsm_stellaris_tradition_prosperity value = 0 compare = greater_than } }
+        set_variable = { bsm_stellaris_tradition_category = 3 }
+        bsm_stellaris_unlock_tradition = yes
+      }
+      10 = {
+        modifier = {
+          factor = 0
+          OR = {
+            check_variable = { var = bsm_stellaris_tradition_armaments value = 7 compare = greater_than_or_equals }
+            check_variable = { var = National_Unity_Power value = bsm_stellaris_cost_armaments compare = less_than }
+          }
+        }
+        modifier = { factor = 3 bsm_stellaris_has_armaments_tradition_affinity = yes }
+        modifier = { factor = 2 check_variable = { var = bsm_stellaris_tradition_armaments value = 0 compare = greater_than } }
+        modifier = { factor = 2 has_war = yes }
+        set_variable = { bsm_stellaris_tradition_category = 4 }
+        bsm_stellaris_unlock_tradition = yes
+      }
+      10 = {
+        modifier = {
+          factor = 0
+          OR = {
+            check_variable = { var = bsm_stellaris_tradition_diplomacy value = 7 compare = greater_than_or_equals }
+            check_variable = { var = National_Unity_Power value = bsm_stellaris_cost_diplomacy compare = less_than }
+          }
+        }
+        modifier = { factor = 3 bsm_stellaris_has_diplomacy_tradition_affinity = yes }
+        modifier = { factor = 2 check_variable = { var = bsm_stellaris_tradition_diplomacy value = 0 compare = greater_than } }
+        set_variable = { bsm_stellaris_tradition_category = 5 }
+        bsm_stellaris_unlock_tradition = yes
+      }
+      10 = {
+        modifier = {
+          factor = 0
+          OR = {
+            check_variable = { var = bsm_stellaris_tradition_governance value = 7 compare = greater_than_or_equals }
+            check_variable = { var = National_Unity_Power value = bsm_stellaris_cost_governance compare = less_than }
+          }
+        }
+        modifier = { factor = 3 bsm_stellaris_has_governance_tradition_affinity = yes }
+        modifier = { factor = 2 check_variable = { var = bsm_stellaris_tradition_governance value = 0 compare = greater_than } }
+        set_variable = { bsm_stellaris_tradition_category = 6 }
+        bsm_stellaris_unlock_tradition = yes
+      }
+      10 = {
+        modifier = {
+          factor = 0
+          OR = {
+            check_variable = { var = bsm_stellaris_tradition_harmony value = 7 compare = greater_than_or_equals }
+            check_variable = { var = National_Unity_Power value = bsm_stellaris_cost_harmony compare = less_than }
+          }
+        }
+        modifier = { factor = 3 bsm_stellaris_has_harmony_tradition_affinity = yes }
+        modifier = { factor = 2 check_variable = { var = bsm_stellaris_tradition_harmony value = 0 compare = greater_than } }
+        set_variable = { bsm_stellaris_tradition_category = 7 }
+        bsm_stellaris_unlock_tradition = yes
+      }
+    }
   }
 
+  # 2) アセンションパーク取得（空きスロット＋思想適性あり）
   if = {
     limit = {
-      has_variable = bsm_stellaris_tradition_prosperity
-      check_variable = { var = bsm_stellaris_tradition_prosperity value = 0 compare = greater_than }
+      has_variable = bsm_stellaris_ascension_slots
+      check_variable = { var = bsm_stellaris_ascension_slots value = 0 compare = greater_than }
+      OR = {
+        AND = { bsm_stellaris_prefers_technical_ascension = yes NOT = { has_idea = bsm_stellaris_ascension_park_1 } }
+        AND = { bsm_stellaris_prefers_administrative_ascension = yes NOT = { has_idea = bsm_stellaris_ascension_park_2 } }
+        AND = { bsm_stellaris_prefers_crisis_ascension = yes NOT = { has_idea = bsm_stellaris_ascension_park_3 } NOT = { has_idea = bsm_stellaris_ascension_park_4 } }
+        AND = { bsm_stellaris_prefers_catastrophe_ascension = yes NOT = { has_idea = bsm_stellaris_ascension_park_4 } NOT = { has_idea = bsm_stellaris_ascension_park_3 } }
+        AND = { bsm_stellaris_prefers_terrain_ascension = yes NOT = { has_idea = bsm_stellaris_ascension_park_5 } }
+        AND = { bsm_stellaris_prefers_trade_ascension = yes NOT = { has_idea = bsm_stellaris_ascension_park_6 } }
+        AND = { bsm_stellaris_prefers_evolution_ascension = yes NOT = { has_idea = bsm_stellaris_ascension_park_7 } }
+        AND = { bsm_stellaris_prefers_spiritual_ascension = yes NOT = { has_idea = bsm_stellaris_ascension_park_8 } }
+      }
     }
-    add_to_variable = { bsm_stellaris_anomaly_research_bonus = 3 }
+    random_list = {
+      10 = {
+        modifier = { factor = 0 OR = { has_idea = bsm_stellaris_ascension_park_1 NOT = { bsm_stellaris_prefers_technical_ascension = yes } } }
+        bsm_stellaris_unlock_ascension_park_1 = yes
+      }
+      10 = {
+        modifier = { factor = 0 OR = { has_idea = bsm_stellaris_ascension_park_2 NOT = { bsm_stellaris_prefers_administrative_ascension = yes } } }
+        bsm_stellaris_unlock_ascension_park_2 = yes
+      }
+      10 = {
+        modifier = { factor = 0 OR = { has_idea = bsm_stellaris_ascension_park_3 has_idea = bsm_stellaris_ascension_park_4 NOT = { bsm_stellaris_prefers_crisis_ascension = yes } } }
+        bsm_stellaris_unlock_ascension_park_3 = yes
+      }
+      10 = {
+        modifier = { factor = 0 OR = { has_idea = bsm_stellaris_ascension_park_4 has_idea = bsm_stellaris_ascension_park_3 NOT = { bsm_stellaris_prefers_catastrophe_ascension = yes } } }
+        bsm_stellaris_unlock_ascension_park_4 = yes
+      }
+      10 = {
+        modifier = { factor = 0 OR = { has_idea = bsm_stellaris_ascension_park_5 NOT = { bsm_stellaris_prefers_terrain_ascension = yes } } }
+        bsm_stellaris_unlock_ascension_park_5 = yes
+      }
+      10 = {
+        modifier = { factor = 0 OR = { has_idea = bsm_stellaris_ascension_park_6 NOT = { bsm_stellaris_prefers_trade_ascension = yes } } }
+        bsm_stellaris_unlock_ascension_park_6 = yes
+      }
+      10 = {
+        modifier = { factor = 0 OR = { has_idea = bsm_stellaris_ascension_park_7 NOT = { bsm_stellaris_prefers_evolution_ascension = yes } } }
+        bsm_stellaris_unlock_ascension_park_7 = yes
+      }
+      10 = {
+        modifier = { factor = 0 OR = { has_idea = bsm_stellaris_ascension_park_8 NOT = { bsm_stellaris_prefers_spiritual_ascension = yes } } }
+        bsm_stellaris_unlock_ascension_park_8 = yes
+      }
+    }
   }
 
+  # 3) 特性装備（空きスロットあり時に1つ装備、解禁済み追加特性を優先）
   if = {
-    limit = { has_idea = bsm_stellaris_trait_technologically_advanced }
-    add_to_variable = { bsm_stellaris_anomaly_research_bonus = 10 }
+    limit = {
+      has_variable = bsm_stellaris_trait_slots
+      has_variable = bsm_stellaris_traits_equipped
+      check_variable = { var = bsm_stellaris_traits_equipped value = bsm_stellaris_trait_slots compare = less_than }
+      OR = {
+        NOT = { has_idea = bsm_stellaris_trait_aggressive }
+        NOT = { has_idea = bsm_stellaris_trait_peaceful }
+        NOT = { has_idea = bsm_stellaris_trait_expansionist }
+        NOT = { has_idea = bsm_stellaris_trait_isolationist }
+        NOT = { has_idea = bsm_stellaris_trait_spiritualist }
+        NOT = { has_idea = bsm_stellaris_trait_materialist }
+        AND = { has_idea = bsm_stellaris_trait_available_technologically_advanced NOT = { has_idea = bsm_stellaris_trait_technologically_advanced } }
+        AND = { has_idea = bsm_stellaris_trait_available_militarist NOT = { has_idea = bsm_stellaris_trait_militarist } }
+        AND = { has_idea = bsm_stellaris_trait_available_diplomatic NOT = { has_idea = bsm_stellaris_trait_diplomatic } }
+        AND = { has_idea = bsm_stellaris_trait_available_eco_friendly NOT = { has_idea = bsm_stellaris_trait_eco_friendly } }
+        AND = { has_idea = bsm_stellaris_trait_available_industrial_power NOT = { has_idea = bsm_stellaris_trait_industrial_power } }
+        AND = { has_idea = bsm_stellaris_trait_available_cultural_heritage NOT = { has_idea = bsm_stellaris_trait_cultural_heritage } }
+        AND = { has_idea = bsm_stellaris_trait_available_scientific_breakthrough NOT = { has_idea = bsm_stellaris_trait_scientific_breakthrough } }
+        AND = { has_idea = bsm_stellaris_trait_available_war_honored NOT = { has_idea = bsm_stellaris_trait_war_honored } }
+        AND = { has_idea = bsm_stellaris_trait_available_trading_hub NOT = { has_idea = bsm_stellaris_trait_trading_hub } }
+        AND = { has_idea = bsm_stellaris_trait_available_naval_supremacy NOT = { has_idea = bsm_stellaris_trait_naval_supremacy } }
+      }
+    }
+    random_list = {
+      10 = { modifier = { factor = 0 has_idea = bsm_stellaris_trait_aggressive } modifier = { factor = 2 has_war = yes } bsm_stellaris_equip_trait_aggressive = yes }
+      10 = { modifier = { factor = 0 has_idea = bsm_stellaris_trait_peaceful } modifier = { factor = 2 has_war = no } bsm_stellaris_equip_trait_peaceful = yes }
+      10 = { modifier = { factor = 0 has_idea = bsm_stellaris_trait_expansionist } bsm_stellaris_equip_trait_expansionist = yes }
+      10 = { modifier = { factor = 0 has_idea = bsm_stellaris_trait_isolationist } bsm_stellaris_equip_trait_isolationist = yes }
+      10 = { modifier = { factor = 0 has_idea = bsm_stellaris_trait_spiritualist } bsm_stellaris_equip_trait_spiritualist = yes }
+      10 = { modifier = { factor = 0 has_idea = bsm_stellaris_trait_materialist } bsm_stellaris_equip_trait_materialist = yes }
+      20 = { modifier = { factor = 0 OR = { has_idea = bsm_stellaris_trait_technologically_advanced NOT = { has_idea = bsm_stellaris_trait_available_technologically_advanced } } } bsm_stellaris_equip_trait_technologically_advanced = yes }
+      20 = { modifier = { factor = 0 OR = { has_idea = bsm_stellaris_trait_militarist NOT = { has_idea = bsm_stellaris_trait_available_militarist } } } bsm_stellaris_equip_trait_militarist = yes }
+      20 = { modifier = { factor = 0 OR = { has_idea = bsm_stellaris_trait_diplomatic NOT = { has_idea = bsm_stellaris_trait_available_diplomatic } } } bsm_stellaris_equip_trait_diplomatic = yes }
+      20 = { modifier = { factor = 0 OR = { has_idea = bsm_stellaris_trait_eco_friendly NOT = { has_idea = bsm_stellaris_trait_available_eco_friendly } } } bsm_stellaris_equip_trait_eco_friendly = yes }
+      20 = { modifier = { factor = 0 OR = { has_idea = bsm_stellaris_trait_industrial_power NOT = { has_idea = bsm_stellaris_trait_available_industrial_power } } } bsm_stellaris_equip_trait_industrial_power = yes }
+      20 = { modifier = { factor = 0 OR = { has_idea = bsm_stellaris_trait_cultural_heritage NOT = { has_idea = bsm_stellaris_trait_available_cultural_heritage } } } bsm_stellaris_equip_trait_cultural_heritage = yes }
+      20 = { modifier = { factor = 0 OR = { has_idea = bsm_stellaris_trait_scientific_breakthrough NOT = { has_idea = bsm_stellaris_trait_available_scientific_breakthrough } } } bsm_stellaris_equip_trait_scientific_breakthrough = yes }
+      20 = { modifier = { factor = 0 OR = { has_idea = bsm_stellaris_trait_war_honored NOT = { has_idea = bsm_stellaris_trait_available_war_honored } } } bsm_stellaris_equip_trait_war_honored = yes }
+      20 = { modifier = { factor = 0 OR = { has_idea = bsm_stellaris_trait_trading_hub NOT = { has_idea = bsm_stellaris_trait_available_trading_hub } } } bsm_stellaris_equip_trait_trading_hub = yes }
+      20 = { modifier = { factor = 0 OR = { has_idea = bsm_stellaris_trait_naval_supremacy NOT = { has_idea = bsm_stellaris_trait_available_naval_supremacy } } } bsm_stellaris_equip_trait_naval_supremacy = yes }
+    }
   }
 }

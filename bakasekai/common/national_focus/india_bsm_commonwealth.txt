@@ -1,0 +1,120 @@
+focus_tree = {
+  id = indian_bsm_commonwealth_focus
+  country = {
+    factor = 0
+    modifier = {
+      add = 5
+      tag = IND
+      NOT = { has_dlc = "Together for Victory" }
+      NOT = { has_dlc = "Graveyard of Empires" }
+    }
+  }
+  default = no
+  continuous_focus_position = { x = 50 y = 1200 }
+
+  shared_focus = IND_cw_bsm_root
+  shared_focus = IND_cw_five_year_industrial_grid
+  shared_focus = IND_cw_manekshaw_army_reform
+
+  focus = {
+    id = IND_cw_base_delhi_administration
+    icon = GFX_focus_RAJ_clamp_down_on_corruption
+    x = 6
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_political_power = 75
+      if = {
+        limit = { has_idea = RAJ_risk_of_famine }
+        remove_ideas = RAJ_risk_of_famine
+      }
+    }
+  }
+
+  focus = {
+    id = IND_cw_base_railway_consolidation
+    icon = GFX_goal_generic_train
+    x = 3
+    y = 1
+    cost = 10
+    prerequisite = { focus = IND_cw_base_delhi_administration }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = infrastructure
+            size > 0
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = IND_cw_base_ordinance_factories
+    icon = GFX_goal_ammunitions
+    x = 6
+    y = 1
+    cost = 10
+    prerequisite = { focus = IND_cw_base_delhi_administration }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = arms_factory
+            size > 1
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = arms_factory
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = IND_cw_base_science_institutes
+    icon = GFX_goal_generic_education
+    x = 9
+    y = 1
+    cost = 10
+    prerequisite = { focus = IND_cw_base_delhi_administration }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_research_slot = 1
+    }
+  }
+
+  focus = {
+    id = IND_cw_base_provincial_autonomy
+    icon = GFX_focus_RAJ_british_investors
+    x = 6
+    y = 2
+    cost = 10
+    prerequisite = { focus = IND_cw_base_railway_consolidation }
+    prerequisite = { focus = IND_cw_base_ordinance_factories }
+    prerequisite = { focus = IND_cw_base_science_institutes }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_stability = 0.06
+      add_political_power = 50
+    }
+  }
+}

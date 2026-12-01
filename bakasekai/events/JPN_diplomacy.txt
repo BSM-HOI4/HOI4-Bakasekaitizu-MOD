@@ -1,0 +1,5237 @@
+# 日本の外交。日本側が発送した提案だけを各相手国の受諾選択肢で処理する。
+# 回答期限は14日。先頭の選択肢を辞退とし、受諾時に期限・領有・和平を再確認する。
+# 日本側入口: 1 四国、2 香港府、3 両租界、8/13 中国、16 円、17 南洋、23 ベーリング、30 北方、43 諸島、44 英国。
+add_namespace = jpn_diplo
+
+# 四国県連合の再開発方針
+country_event = {
+  id = jpn_diplo.1
+  title = jpn_diplo.1.t
+  desc = jpn_diplo.1.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    tag = JPN
+    country_exists = JSH
+    JSH = {
+      is_subject_of = JPN
+    }
+  }
+  option = {
+    name = jpn_diplo.1.a
+    ai_chance = {
+      factor = 60
+    }
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+        country_exists = JSH
+        JSH = {
+          is_subject_of = JPN
+        }
+      }
+      set_country_flag = JPN_diplo_jsh_garrison
+      if = {
+        limit = {
+          OR = {
+            has_country_flag = JPN_diplo_jsh_garrison
+            AND = {
+              has_country_flag = JPN_diplo_jsh_diet
+              has_country_flag = bsm_jpn_modern_flag
+            }
+            AND = {
+              has_country_flag = JPN_diplo_jsh_han
+              has_country_flag = bsm_jpn_bakufu_flag
+            }
+          }
+          country_exists = JSH
+          NOT = {
+            has_war_with = JSH
+          }
+          JSH = {
+            is_subject_of = JPN
+            NOT = {
+              has_country_flag = JPN_diplo_sent_jsh
+            }
+          }
+        }
+        JSH = {
+          set_country_flag = JPN_diplo_sent_jsh
+          set_country_flag = {
+            flag = JPN_diplo_pending_jsh
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.4
+          }
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.1.b
+    ai_chance = {
+      factor = 20
+    }
+    trigger = {
+      has_country_flag = bsm_jpn_modern_flag
+      country_exists = JSH
+      JSH = {
+        is_subject_of = JPN
+      }
+    }
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+        has_country_flag = bsm_jpn_modern_flag
+        country_exists = JSH
+        JSH = {
+          is_subject_of = JPN
+        }
+      }
+      set_country_flag = JPN_diplo_jsh_diet
+      if = {
+        limit = {
+          OR = {
+            has_country_flag = JPN_diplo_jsh_garrison
+            AND = {
+              has_country_flag = JPN_diplo_jsh_diet
+              has_country_flag = bsm_jpn_modern_flag
+            }
+            AND = {
+              has_country_flag = JPN_diplo_jsh_han
+              has_country_flag = bsm_jpn_bakufu_flag
+            }
+          }
+          country_exists = JSH
+          NOT = {
+            has_war_with = JSH
+          }
+          JSH = {
+            is_subject_of = JPN
+            NOT = {
+              has_country_flag = JPN_diplo_sent_jsh
+            }
+          }
+        }
+        JSH = {
+          set_country_flag = JPN_diplo_sent_jsh
+          set_country_flag = {
+            flag = JPN_diplo_pending_jsh
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.4
+          }
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.1.c
+    ai_chance = {
+      factor = 20
+    }
+    trigger = {
+      has_country_flag = bsm_jpn_bakufu_flag
+      country_exists = JSH
+      JSH = {
+        is_subject_of = JPN
+      }
+    }
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+        has_country_flag = bsm_jpn_bakufu_flag
+        country_exists = JSH
+        JSH = {
+          is_subject_of = JPN
+        }
+      }
+      set_country_flag = JPN_diplo_jsh_han
+      if = {
+        limit = {
+          OR = {
+            has_country_flag = JPN_diplo_jsh_garrison
+            AND = {
+              has_country_flag = JPN_diplo_jsh_diet
+              has_country_flag = bsm_jpn_modern_flag
+            }
+            AND = {
+              has_country_flag = JPN_diplo_jsh_han
+              has_country_flag = bsm_jpn_bakufu_flag
+            }
+          }
+          country_exists = JSH
+          NOT = {
+            has_war_with = JSH
+          }
+          JSH = {
+            is_subject_of = JPN
+            NOT = {
+              has_country_flag = JPN_diplo_sent_jsh
+            }
+          }
+        }
+        JSH = {
+          set_country_flag = JPN_diplo_sent_jsh
+          set_country_flag = {
+            flag = JPN_diplo_pending_jsh
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.4
+          }
+        }
+      }
+    }
+  }
+}
+
+# 瀬戸内・香港府の処遇
+country_event = {
+  id = jpn_diplo.2
+  title = jpn_diplo.2.t
+  desc = jpn_diplo.2.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    tag = JPN
+  }
+  option = {
+    name = jpn_diplo.2.a
+    ai_chance = {
+      factor = 65
+    }
+    if = {
+      limit = {
+        530 = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+      }
+      set_country_flag = JPN_setouchi_free_port
+      530 = {
+        add_building_construction = {
+          type = naval_base
+          level = 1
+          instant_build = yes
+          province = {
+            id = 7197
+          }
+        }
+      }
+      add_to_variable = {
+        var = bsm_living_standard
+        value = 2
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.2.b
+    ai_chance = {
+      factor = 35
+    }
+    if = {
+      limit = {
+        530 = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+      }
+      set_country_flag = JPN_setouchi_mainland_integrated
+      add_state_core = 530
+      530 = {
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+      add_political_power = 25
+    }
+  }
+}
+
+# 上海・威海衛両租界の総督人事
+country_event = {
+  id = jpn_diplo.3
+  title = jpn_diplo.3.t
+  desc = jpn_diplo.3.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    tag = JPN
+  }
+  option = {
+    name = jpn_diplo.3.a
+    ai_chance = {
+      factor = 90
+    }
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+      }
+      if = {
+        limit = {
+          country_exists = SCC
+          NOT = {
+            has_war_with = SCC
+          }
+          SCC = {
+            is_subject_of = JPN
+            945 = {
+              is_owned_by = SCC
+              is_controlled_by = SCC
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_scc
+            }
+          }
+        }
+        SCC = {
+          set_country_flag = JPN_diplo_sent_scc
+          set_country_flag = {
+            flag = JPN_diplo_pending_scc
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.5
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = CTO
+          NOT = {
+            has_war_with = CTO
+          }
+          CTO = {
+            is_subject_of = JPN
+            942 = {
+              is_owned_by = CTO
+              is_controlled_by = CTO
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_cto
+            }
+          }
+        }
+        CTO = {
+          set_country_flag = JPN_diplo_sent_cto
+          set_country_flag = {
+            flag = JPN_diplo_pending_cto
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.6
+          }
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.3.b
+    ai_chance = {
+      factor = 10
+    }
+  }
+}
+
+# 四国県連合の自治憲章
+country_event = {
+  id = jpn_diplo.4
+  title = jpn_diplo.4.t
+  desc = jpn_diplo.4.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = JSH
+    has_country_flag = JPN_diplo_pending_jsh
+  }
+  option = {
+    name = jpn_diplo.4.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_jsh
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_jsh
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_jsh
+  }
+  option = {
+    name = jpn_diplo.4.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_jsh
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = JSH
+          is_controlled_by = JSH
+        }
+        is_subject_of = JPN
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          OR = {
+            has_country_flag = JPN_diplo_jsh_garrison
+            AND = {
+              has_country_flag = JPN_diplo_jsh_diet
+              has_country_flag = bsm_jpn_modern_flag
+            }
+            AND = {
+              has_country_flag = JPN_diplo_jsh_han
+              has_country_flag = bsm_jpn_bakufu_flag
+            }
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_jsh
+      JPN = {
+        set_country_flag = JPN_diplo_signed_jsh
+      }
+      if = {
+        limit = {
+          JPN = {
+            has_country_flag = JPN_diplo_jsh_garrison
+          }
+        }
+        if = {
+          limit = {
+            853 = {
+              is_owned_by = JSH
+              is_controlled_by = JSH
+            }
+          }
+          853 = {
+            add_building_construction = {
+              type = bunker
+              level = 2
+              instant_build = yes
+              province = {
+                id = 14458
+              }
+            }
+          }
+        }
+        if = {
+          limit = {
+            854 = {
+              is_owned_by = JSH
+              is_controlled_by = JSH
+            }
+          }
+          854 = {
+            add_building_construction = {
+              type = bunker
+              level = 2
+              instant_build = yes
+              province = {
+                id = 15164
+              }
+            }
+          }
+        }
+        if = {
+          limit = {
+            855 = {
+              is_owned_by = JSH
+              is_controlled_by = JSH
+            }
+          }
+          855 = {
+            add_building_construction = {
+              type = bunker
+              level = 2
+              instant_build = yes
+              province = {
+                id = 14468
+              }
+            }
+          }
+        }
+        if = {
+          limit = {
+            856 = {
+              is_owned_by = JSH
+              is_controlled_by = JSH
+            }
+          }
+          856 = {
+            add_building_construction = {
+              type = bunker
+              level = 2
+              instant_build = yes
+              province = {
+                id = 14441
+              }
+            }
+          }
+        }
+        navy_experience = 15
+      }
+      else_if = {
+        limit = {
+          JPN = {
+            has_country_flag = JPN_diplo_jsh_diet
+            has_country_flag = bsm_jpn_modern_flag
+          }
+        }
+        add_opinion_modifier = {
+          target = JPN
+          modifier = bsm_economic_alliance_relation_boost
+        }
+        JPN = {
+          add_opinion_modifier = {
+            target = JSH
+            modifier = bsm_economic_alliance_relation_boost
+          }
+        }
+        save_event_target_as = bsm_ea_recruit_target
+        JPN = {
+          if = {
+            limit = {
+              has_variable = bsm_ea_leader_of
+              has_variable = global.bsm_ea_token_east_asia_league
+              check_variable = {
+                bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+              }
+            }
+            bsm_ea_recruit_promote = yes
+          }
+        }
+        add_stability = 0.04
+        JPN = {
+          set_country_flag = JPN_jsh_ea_charter
+        }
+      }
+      else_if = {
+        limit = {
+          JPN = {
+            has_country_flag = JPN_diplo_jsh_han
+            has_country_flag = bsm_jpn_bakufu_flag
+          }
+        }
+        JPN = {
+          set_autonomy = {
+            target = JSH
+            autonomy_state = bsm_jpn_han
+            end_wars = no
+          }
+        }
+        add_stability = 0.03
+      }
+      JPN = {
+        if = {
+          limit = {
+            country_exists = JSH
+            JSH = {
+              is_subject_of = JPN
+              NOT = {
+                has_war_with = FRP
+              }
+            }
+            country_exists = FRP
+            NOT = {
+              has_war_with = FRP
+            }
+            FRP = {
+              997 = {
+                is_owned_by = FRP
+                is_controlled_by = FRP
+              }
+              NOT = {
+                has_country_flag = JPN_diplo_sent_frp
+              }
+            }
+          }
+          FRP = {
+            set_country_flag = JPN_diplo_sent_frp
+            set_country_flag = {
+              flag = JPN_diplo_pending_frp
+              days = 14
+            }
+            country_event = {
+              id = jpn_diplo.7
+            }
+          }
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_jsh
+  }
+}
+
+# 上海租界の米内総督案
+country_event = {
+  id = jpn_diplo.5
+  title = jpn_diplo.5.t
+  desc = jpn_diplo.5.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = SCC
+    has_country_flag = JPN_diplo_pending_scc
+  }
+  option = {
+    name = jpn_diplo.5.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_scc
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_scc
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_scc
+  }
+  option = {
+    name = jpn_diplo.5.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_scc
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = SCC
+          is_controlled_by = SCC
+        }
+        is_subject_of = JPN
+        945 = {
+          is_owned_by = SCC
+          is_controlled_by = SCC
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_scc
+      JPN = {
+        set_country_flag = JPN_diplo_signed_scc
+      }
+      set_country_flag = JPN_scc_yonai_governor
+      JPN = {
+        set_country_flag = JPN_scc_yonai_governor
+      }
+      add_stability = 0.02
+      add_political_power = 15
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = SCC
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_scc
+  }
+}
+
+# 威海衛租界の東久邇宮総督案
+country_event = {
+  id = jpn_diplo.6
+  title = jpn_diplo.6.t
+  desc = jpn_diplo.6.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = CTO
+    has_country_flag = JPN_diplo_pending_cto
+  }
+  option = {
+    name = jpn_diplo.6.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_cto
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_cto
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_cto
+  }
+  option = {
+    name = jpn_diplo.6.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_cto
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = CTO
+          is_controlled_by = CTO
+        }
+        is_subject_of = JPN
+        942 = {
+          is_owned_by = CTO
+          is_controlled_by = CTO
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_cto
+      JPN = {
+        set_country_flag = JPN_diplo_signed_cto
+      }
+      set_country_flag = JPN_cto_higashikuni_governor
+      JPN = {
+        set_country_flag = JPN_cto_higashikuni_governor
+      }
+      add_stability = 0.02
+      add_political_power = 15
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = CTO
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_cto
+  }
+}
+
+# 第三の四国の共同開発案
+country_event = {
+  id = jpn_diplo.7
+  title = jpn_diplo.7.t
+  desc = jpn_diplo.7.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = FRP
+    has_country_flag = JPN_diplo_pending_frp
+  }
+  option = {
+    name = jpn_diplo.7.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_frp
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_frp
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_frp
+  }
+  option = {
+    name = jpn_diplo.7.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_frp
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = FRP
+          is_controlled_by = FRP
+        }
+        997 = {
+          is_owned_by = FRP
+          is_controlled_by = FRP
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          country_exists = JSH
+          JSH = {
+            is_subject_of = JPN
+            NOT = {
+              has_war_with = FRP
+            }
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_frp
+      JPN = {
+        set_country_flag = JPN_diplo_signed_frp
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = FRP
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      997 = {
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+      JSH = {
+        add_opinion_modifier = {
+          target = FRP
+          modifier = bsm_economic_alliance_relation_boost
+        }
+        add_stability = 0.02
+      }
+      add_opinion_modifier = {
+        target = JSH
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_frp
+  }
+}
+
+# 東アジア・租界協調と通商
+country_event = {
+  id = jpn_diplo.8
+  title = jpn_diplo.8.t
+  desc = jpn_diplo.8.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    tag = JPN
+  }
+  option = {
+    name = jpn_diplo.8.a
+    ai_chance = {
+      factor = 85
+    }
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+      }
+      set_country_flag = JPN_continental_cooperation
+      if = {
+        limit = {
+          country_exists = SCC
+          country_exists = CTO
+          SCC = {
+            is_subject_of = JPN
+            945 = {
+              is_owned_by = SCC
+              is_controlled_by = SCC
+            }
+          }
+          CTO = {
+            is_subject_of = JPN
+            942 = {
+              is_owned_by = CTO
+              is_controlled_by = CTO
+            }
+          }
+          country_exists = CHN
+          NOT = {
+            has_war_with = CHN
+          }
+          CHN = {
+            SCC = {
+              NOT = {
+                has_war_with = CHN
+              }
+            }
+            CTO = {
+              NOT = {
+                has_war_with = CHN
+              }
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_chn
+            }
+          }
+        }
+        CHN = {
+          set_country_flag = JPN_diplo_sent_chn
+          set_country_flag = {
+            flag = JPN_diplo_pending_chn
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.9
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = CHI
+          NOT = {
+            has_war_with = CHI
+          }
+          CHI = {
+            NOT = {
+              has_country_flag = JPN_diplo_sent_chi
+            }
+          }
+        }
+        CHI = {
+          set_country_flag = JPN_diplo_sent_chi
+          set_country_flag = {
+            flag = JPN_diplo_pending_chi
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.10
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = KOR
+          NOT = {
+            has_war_with = KOR
+          }
+          KOR = {
+            NOT = {
+              has_country_flag = JPN_diplo_sent_kor
+            }
+          }
+        }
+        KOR = {
+          set_country_flag = JPN_diplo_sent_kor
+          set_country_flag = {
+            flag = JPN_diplo_pending_kor
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.11
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = CCS
+          NOT = {
+            has_war_with = CCS
+          }
+          CCS = {
+            926 = {
+              is_owned_by = CCS
+              is_controlled_by = CCS
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_ccs
+            }
+          }
+        }
+        CCS = {
+          set_country_flag = JPN_diplo_sent_ccs
+          set_country_flag = {
+            flag = JPN_diplo_pending_ccs
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.12
+          }
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.8.b
+    ai_chance = {
+      factor = 15
+    }
+  }
+}
+
+# 中華との租界共同管理案
+country_event = {
+  id = jpn_diplo.9
+  title = jpn_diplo.9.t
+  desc = jpn_diplo.9.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = CHN
+    has_country_flag = JPN_diplo_pending_chn
+  }
+  option = {
+    name = jpn_diplo.9.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_chn
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_chn
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_chn
+  }
+  option = {
+    name = jpn_diplo.9.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_chn
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = CHN
+          is_controlled_by = CHN
+        }
+        SCC = {
+          NOT = {
+            has_war_with = CHN
+          }
+        }
+        CTO = {
+          NOT = {
+            has_war_with = CHN
+          }
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          country_exists = SCC
+          country_exists = CTO
+          SCC = {
+            is_subject_of = JPN
+            945 = {
+              is_owned_by = SCC
+              is_controlled_by = SCC
+            }
+          }
+          CTO = {
+            is_subject_of = JPN
+            942 = {
+              is_owned_by = CTO
+              is_controlled_by = CTO
+            }
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_chn
+      JPN = {
+        set_country_flag = JPN_diplo_signed_chn
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = CHN
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      set_country_flag = JPN_concession_joint_administration
+      JPN = {
+        set_country_flag = JPN_concession_joint_administration
+        add_political_power = 30
+      }
+      SCC = {
+        add_opinion_modifier = {
+          target = CHN
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      CTO = {
+        add_opinion_modifier = {
+          target = CHN
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      add_opinion_modifier = {
+        target = SCC
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      add_opinion_modifier = {
+        target = CTO
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_chn
+  }
+}
+
+# 中華民国・通商と円の決済
+country_event = {
+  id = jpn_diplo.10
+  title = jpn_diplo.10.t
+  desc = jpn_diplo.10.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = CHI
+    has_country_flag = JPN_diplo_pending_chi
+  }
+  option = {
+    name = jpn_diplo.10.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_chi
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_chi
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_chi
+  }
+  option = {
+    name = jpn_diplo.10.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_chi
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = CHI
+          is_controlled_by = CHI
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_chi
+      JPN = {
+        set_country_flag = JPN_diplo_signed_chi
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = CHI
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+      add_political_power = 15
+    }
+    clr_country_flag = JPN_diplo_pending_chi
+  }
+}
+
+# 朝鮮の東亜経済連帯
+country_event = {
+  id = jpn_diplo.11
+  title = jpn_diplo.11.t
+  desc = jpn_diplo.11.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = KOR
+    has_country_flag = JPN_diplo_pending_kor
+  }
+  option = {
+    name = jpn_diplo.11.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_kor
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_kor
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_kor
+  }
+  option = {
+    name = jpn_diplo.11.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_kor
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = KOR
+          is_controlled_by = KOR
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_kor
+      JPN = {
+        set_country_flag = JPN_diplo_signed_kor
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = KOR
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+      add_political_power = 15
+    }
+    clr_country_flag = JPN_diplo_pending_kor
+  }
+}
+
+# 南西諸島の共同市場
+country_event = {
+  id = jpn_diplo.12
+  title = jpn_diplo.12.t
+  desc = jpn_diplo.12.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = CCS
+    has_country_flag = JPN_diplo_pending_ccs
+  }
+  option = {
+    name = jpn_diplo.12.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_ccs
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_ccs
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_ccs
+  }
+  option = {
+    name = jpn_diplo.12.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_ccs
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = CCS
+          is_controlled_by = CCS
+        }
+        926 = {
+          is_owned_by = CCS
+          is_controlled_by = CCS
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_ccs
+      JPN = {
+        set_country_flag = JPN_diplo_signed_ccs
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = CCS
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+      add_political_power = 15
+    }
+    clr_country_flag = JPN_diplo_pending_ccs
+  }
+}
+
+# 大陸への介入・北田公使の連絡
+country_event = {
+  id = jpn_diplo.13
+  title = jpn_diplo.13.t
+  desc = jpn_diplo.13.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    tag = JPN
+  }
+  option = {
+    name = jpn_diplo.13.a
+    ai_chance = {
+      factor = 70
+    }
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+      }
+      set_country_flag = JPN_continental_intervention_active
+      if = {
+        limit = {
+          country_exists = CHN
+          NOT = {
+            has_war_with = CHN
+          }
+        }
+        add_war_support = 0.03
+      }
+      if = {
+        limit = {
+          country_exists = MME
+          NOT = {
+            has_war_with = MME
+          }
+          MME = {
+            has_global_flag = chn_mme_civ
+            NOT = {
+              has_country_flag = JPN_diplo_sent_mme
+            }
+          }
+        }
+        MME = {
+          set_country_flag = JPN_diplo_sent_mme
+          set_country_flag = {
+            flag = JPN_diplo_pending_mme
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.14
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = NTS
+          NOT = {
+            has_war_with = NTS
+          }
+          NTS = {
+            405 = {
+              is_owned_by = NTS
+              is_controlled_by = NTS
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_nts
+            }
+          }
+        }
+        NTS = {
+          set_country_flag = JPN_diplo_sent_nts
+          set_country_flag = {
+            flag = JPN_diplo_pending_nts
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.15
+          }
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.13.b
+    ai_chance = {
+      factor = 30
+    }
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+      }
+      if = {
+        limit = {
+          country_exists = NTS
+          NOT = {
+            has_war_with = NTS
+          }
+          NTS = {
+            405 = {
+              is_owned_by = NTS
+              is_controlled_by = NTS
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_nts
+            }
+          }
+        }
+        NTS = {
+          set_country_flag = JPN_diplo_sent_nts
+          set_country_flag = {
+            flag = JPN_diplo_pending_nts
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.15
+          }
+        }
+      }
+    }
+  }
+}
+
+# 満蒙への戦時指導団
+country_event = {
+  id = jpn_diplo.14
+  title = jpn_diplo.14.t
+  desc = jpn_diplo.14.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  fire_only_once = yes
+  mean_time_to_happen = {
+    days = 1
+  }
+  immediate = {
+    if = {
+      limit = {
+        NOT = {
+          has_country_flag = JPN_diplo_sent_mme
+        }
+      }
+      set_country_flag = JPN_diplo_sent_mme
+      set_country_flag = {
+        flag = JPN_diplo_pending_mme
+        days = 14
+      }
+    }
+  }
+  trigger = {
+    tag = MME
+    OR = {
+      has_country_flag = JPN_diplo_pending_mme
+      AND = {
+        NOT = {
+          has_country_flag = JPN_diplo_sent_mme
+        }
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = MME
+          is_controlled_by = MME
+        }
+        has_global_flag = chn_mme_civ
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          has_country_flag = JPN_continental_intervention_active
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.14.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_mme
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_mme
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_mme
+  }
+  option = {
+    name = jpn_diplo.14.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_mme
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = MME
+          is_controlled_by = MME
+        }
+        has_global_flag = chn_mme_civ
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_mme
+      JPN = {
+        set_country_flag = JPN_diplo_signed_mme
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = MME
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      set_country_flag = JPN_mme_wartime_mission
+      army_experience = 20
+      give_military_access = JPN
+      JPN = {
+        set_country_flag = JPN_mme_wartime_mission
+        army_experience = 10
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_mme
+  }
+}
+
+# ナントカスタン・北田公使の伝書
+country_event = {
+  id = jpn_diplo.15
+  title = jpn_diplo.15.t
+  desc = jpn_diplo.15.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = NTS
+    has_country_flag = JPN_diplo_pending_nts
+  }
+  option = {
+    name = jpn_diplo.15.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_nts
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_nts
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_nts
+  }
+  option = {
+    name = jpn_diplo.15.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_nts
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = NTS
+          is_controlled_by = NTS
+        }
+        405 = {
+          is_owned_by = NTS
+          is_controlled_by = NTS
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_nts
+      JPN = {
+        set_country_flag = JPN_diplo_signed_nts
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = NTS
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      set_country_flag = JPN_kitada_legation
+      JPN = {
+        set_country_flag = JPN_kitada_legation
+        add_political_power = 20
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_nts
+  }
+}
+
+# 東亜連盟への円決済議案
+country_event = {
+  id = jpn_diplo.16
+  title = jpn_diplo.16.t
+  desc = jpn_diplo.16.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  trigger = {
+    tag = JPN
+  }
+  option = {
+    name = jpn_diplo.16.a
+    ai_chance = {
+      factor = 100
+    }
+    if = {
+      limit = {
+        has_variable = global.bsm_ea_token_east_asia_league
+        has_variable = bsm_ea_leader_of
+        check_variable = {
+          bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+        }
+      }
+      set_temp_variable = {
+        var = bsm_ea_token
+        value = global.bsm_ea_token_east_asia_league
+      }
+      set_temp_variable = {
+        var = bsm_ea_goal_token
+        value = token:bsm_ea_goal_03_currency
+      }
+      if = {
+        limit = {
+          NOT = {
+            is_in_array = {
+              global.bsm_ea_goal_list_@var:bsm_ea_token = token:bsm_ea_goal_03_currency
+            }
+          }
+          NOT = {
+            check_variable = {
+              bsm_ea_vote_active = 1
+            }
+          }
+        }
+        if = {
+          limit = {
+            check_variable = {
+              bsm_ea_governance_mode = 2
+            }
+          }
+          bsm_ea_start_goal_vote = yes
+        }
+        else = {
+          bsm_ea_add_goal_to_sphere = yes
+        }
+      }
+    }
+  }
+}
+
+# 南洋協商・クロムと同人誌とエミュー
+country_event = {
+  id = jpn_diplo.17
+  title = jpn_diplo.17.t
+  desc = jpn_diplo.17.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    tag = JPN
+  }
+  option = {
+    name = jpn_diplo.17.a
+    ai_chance = {
+      factor = 90
+    }
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+      }
+      set_country_flag = JPN_south_pacific_talks
+      if = {
+        limit = {
+          country_exists = UTP
+          NOT = {
+            has_war_with = UTP
+          }
+          UTP = {
+            635 = {
+              is_owned_by = UTP
+              is_controlled_by = UTP
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_utp
+            }
+          }
+        }
+        UTP = {
+          set_country_flag = JPN_diplo_sent_utp
+          set_country_flag = {
+            flag = JPN_diplo_pending_utp
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.18
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = ERO
+          NOT = {
+            has_war_with = ERO
+          }
+          ERO = {
+            NOT = {
+              has_country_flag = JPN_diplo_sent_ero
+            }
+          }
+        }
+        ERO = {
+          set_country_flag = JPN_diplo_sent_ero
+          set_country_flag = {
+            flag = JPN_diplo_pending_ero
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.20
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = AUS
+          country_exists = AST
+          NOT = {
+            has_war_with = AUS
+          }
+          NOT = {
+            has_war_with = AST
+          }
+          AUS = {
+            521 = {
+              is_owned_by = AUS
+              is_controlled_by = AUS
+            }
+            has_war_with = AST
+          }
+          AST = {
+            518 = {
+              is_owned_by = AST
+              is_controlled_by = AST
+            }
+            has_war_with = AUS
+          }
+        }
+        set_country_flag = {
+          flag = JPN_diplo_emu_pending
+          days = 14
+        }
+        if = {
+          limit = {
+            country_exists = AUS
+            country_exists = AST
+            NOT = {
+              has_war_with = AUS
+            }
+            NOT = {
+              has_war_with = AST
+            }
+            AUS = {
+              521 = {
+                is_owned_by = AUS
+                is_controlled_by = AUS
+              }
+              has_war_with = AST
+            }
+            AST = {
+              518 = {
+                is_owned_by = AST
+                is_controlled_by = AST
+              }
+              has_war_with = AUS
+            }
+            country_exists = AUS
+            NOT = {
+              has_war_with = AUS
+            }
+            AUS = {
+              521 = {
+                is_owned_by = AUS
+                is_controlled_by = AUS
+              }
+              has_war_with = AST
+              JPN = {
+                has_country_flag = JPN_diplo_emu_pending
+              }
+              NOT = {
+                has_country_flag = JPN_diplo_sent_aus
+              }
+            }
+          }
+          AUS = {
+            set_country_flag = JPN_diplo_sent_aus
+            set_country_flag = {
+              flag = JPN_diplo_pending_aus
+              days = 14
+            }
+            country_event = {
+              id = jpn_diplo.21
+            }
+          }
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.17.b
+    ai_chance = {
+      factor = 10
+    }
+  }
+}
+
+# ユートピアのクロム返礼協定
+country_event = {
+  id = jpn_diplo.18
+  title = jpn_diplo.18.t
+  desc = jpn_diplo.18.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = UTP
+    has_country_flag = JPN_diplo_pending_utp
+  }
+  option = {
+    name = jpn_diplo.18.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_utp
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_utp
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_utp
+  }
+  option = {
+    name = jpn_diplo.18.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_utp
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = UTP
+          is_controlled_by = UTP
+        }
+        635 = {
+          is_owned_by = UTP
+          is_controlled_by = UTP
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_utp
+      JPN = {
+        set_country_flag = JPN_diplo_signed_utp
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = UTP_chromium_trade_partner
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = UTP
+          modifier = UTP_chromium_trade_partner
+        }
+      }
+      set_country_flag = UTP_jpn_accord_signed
+      UTP_happiness_add_5 = yes
+      add_political_power = 30
+      JPN = {
+        create_import = {
+          resource = chromium
+          amount = 8
+          exporter = UTP
+        }
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_utp
+  }
+}
+
+# 楽園幸福度OSのブルースクリーン
+country_event = {
+  id = jpn_diplo.19
+  title = jpn_diplo.19.t
+  desc = jpn_diplo.19.d
+  picture = GFX_report_event_generic_sign_treaty1
+  fire_only_once = yes
+  mean_time_to_happen = {
+    days = 1
+  }
+  trigger = {
+    tag = JPN
+    country_exists = UTP
+    NOT = {
+      has_war_with = UTP
+    }
+    UTP = {
+      635 = {
+        is_owned_by = UTP
+        is_controlled_by = UTP
+      }
+      has_country_flag = UTP_jpn_accord_signed
+      has_country_flag = UTP_bsod_crisis_active
+    }
+    capital_scope = {
+      is_owned_by = JPN
+      is_controlled_by = JPN
+    }
+  }
+  option = {
+    name = jpn_diplo.19.a
+    ai_chance = {
+      factor = 70
+    }
+    if = {
+      limit = {
+        country_exists = UTP
+        NOT = {
+          has_war_with = UTP
+        }
+        UTP = {
+          635 = {
+            is_owned_by = UTP
+            is_controlled_by = UTP
+          }
+          has_country_flag = UTP_jpn_accord_signed
+          has_country_flag = UTP_bsod_crisis_active
+        }
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+        has_political_power > 24
+      }
+      add_political_power = -25
+      UTP = {
+        set_country_flag = JPN_bsod_recovery_assistance
+        UTP_reality_gap_sub_5 = yes
+        add_political_power = 25
+        add_stability = 0.03
+        add_opinion_modifier = {
+          target = JPN
+          modifier = UTP_authentic_diplomacy
+        }
+      }
+      add_opinion_modifier = {
+        target = UTP
+        modifier = UTP_authentic_diplomacy
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.19.b
+    ai_chance = {
+      factor = 30
+    }
+    if = {
+      limit = {
+        country_exists = UTP
+        NOT = {
+          has_war_with = UTP
+        }
+        UTP = {
+          635 = {
+            is_owned_by = UTP
+            is_controlled_by = UTP
+          }
+          has_country_flag = UTP_jpn_accord_signed
+          has_country_flag = UTP_bsod_crisis_active
+        }
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+      }
+      set_country_flag = JPN_bsod_import_review
+      add_opinion_modifier = {
+        target = UTP
+        modifier = UTP_forced_smile_distrust
+      }
+    }
+  }
+}
+
+# エロマンガ島・相互同人誌条約
+country_event = {
+  id = jpn_diplo.20
+  title = jpn_diplo.20.t
+  desc = jpn_diplo.20.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = ERO
+    has_country_flag = JPN_diplo_pending_ero
+  }
+  option = {
+    name = jpn_diplo.20.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_ero
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_ero
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_ero
+  }
+  option = {
+    name = jpn_diplo.20.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_ero
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = ERO
+          is_controlled_by = ERO
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_ero
+      JPN = {
+        set_country_flag = JPN_diplo_signed_ero
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = ERO
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      JPN = {
+        add_to_variable = {
+          var = Cultural_Degree
+          value = 0.03
+        }
+        clamp_variable = {
+          var = Cultural_Degree
+          min = -1
+          max = 1
+        }
+        add_to_variable = {
+          var = bsm_living_standard
+          value = 2
+        }
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_ero
+  }
+}
+
+# 第二次エミュー戦争調停・エミュー側の承認
+country_event = {
+  id = jpn_diplo.21
+  title = jpn_diplo.21.t
+  desc = jpn_diplo.21.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  fire_only_once = yes
+  mean_time_to_happen = {
+    days = 1
+  }
+  immediate = {
+    if = {
+      limit = {
+        NOT = {
+          has_country_flag = JPN_diplo_sent_aus
+        }
+      }
+      set_country_flag = JPN_diplo_sent_aus
+      set_country_flag = {
+        flag = JPN_diplo_pending_aus
+        days = 14
+      }
+      JPN = {
+        set_country_flag = {
+          flag = JPN_diplo_emu_pending
+          days = 14
+        }
+      }
+    }
+  }
+  trigger = {
+    tag = AUS
+    OR = {
+      has_country_flag = JPN_diplo_pending_aus
+      AND = {
+        NOT = {
+          has_country_flag = JPN_diplo_sent_aus
+        }
+        country_exists = JPN
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          has_country_flag = JPN_south_pacific_talks
+          country_exists = AUS
+          country_exists = AST
+          NOT = {
+            has_war_with = AUS
+          }
+          NOT = {
+            has_war_with = AST
+          }
+          AUS = {
+            521 = {
+              is_owned_by = AUS
+              is_controlled_by = AUS
+            }
+            has_war_with = AST
+          }
+          AST = {
+            518 = {
+              is_owned_by = AST
+              is_controlled_by = AST
+            }
+            has_war_with = AUS
+          }
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.21.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_aus
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_aus
+        clr_country_flag = JPN_diplo_emu_pending
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_aus
+  }
+  option = {
+    name = jpn_diplo.21.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_aus
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = AUS
+          is_controlled_by = AUS
+        }
+        521 = {
+          is_owned_by = AUS
+          is_controlled_by = AUS
+        }
+        has_war_with = AST
+        JPN = {
+          has_country_flag = JPN_diplo_emu_pending
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          country_exists = AUS
+          country_exists = AST
+          NOT = {
+            has_war_with = AUS
+          }
+          NOT = {
+            has_war_with = AST
+          }
+          AUS = {
+            521 = {
+              is_owned_by = AUS
+              is_controlled_by = AUS
+            }
+            has_war_with = AST
+          }
+          AST = {
+            518 = {
+              is_owned_by = AST
+              is_controlled_by = AST
+            }
+            has_war_with = AUS
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_aus
+      JPN = {
+        set_country_flag = JPN_diplo_signed_aus
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = AUS
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      JPN = {
+        if = {
+          limit = {
+            country_exists = AUS
+            country_exists = AST
+            NOT = {
+              has_war_with = AUS
+            }
+            NOT = {
+              has_war_with = AST
+            }
+            AUS = {
+              521 = {
+                is_owned_by = AUS
+                is_controlled_by = AUS
+              }
+              has_war_with = AST
+            }
+            AST = {
+              518 = {
+                is_owned_by = AST
+                is_controlled_by = AST
+              }
+              has_war_with = AUS
+            }
+            has_country_flag = JPN_diplo_signed_aus
+            country_exists = AST
+            NOT = {
+              has_war_with = AST
+            }
+            AST = {
+              518 = {
+                is_owned_by = AST
+                is_controlled_by = AST
+              }
+              has_war_with = AUS
+              JPN = {
+                has_country_flag = JPN_diplo_emu_pending
+              }
+              NOT = {
+                has_country_flag = JPN_diplo_sent_ast
+              }
+            }
+          }
+          AST = {
+            set_country_flag = JPN_diplo_sent_ast
+            set_country_flag = {
+              flag = JPN_diplo_pending_ast
+              days = 14
+            }
+            country_event = {
+              id = jpn_diplo.22
+            }
+          }
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_aus
+  }
+}
+
+# 第二次エミュー戦争調停・豪州側の批准
+country_event = {
+  id = jpn_diplo.22
+  title = jpn_diplo.22.t
+  desc = jpn_diplo.22.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = AST
+    has_country_flag = JPN_diplo_pending_ast
+  }
+  option = {
+    name = jpn_diplo.22.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_ast
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_ast
+        clr_country_flag = JPN_diplo_emu_pending
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_ast
+  }
+  option = {
+    name = jpn_diplo.22.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_ast
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = AST
+          is_controlled_by = AST
+        }
+        518 = {
+          is_owned_by = AST
+          is_controlled_by = AST
+        }
+        has_war_with = AUS
+        JPN = {
+          has_country_flag = JPN_diplo_emu_pending
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          country_exists = AUS
+          country_exists = AST
+          NOT = {
+            has_war_with = AUS
+          }
+          NOT = {
+            has_war_with = AST
+          }
+          AUS = {
+            521 = {
+              is_owned_by = AUS
+              is_controlled_by = AUS
+            }
+            has_war_with = AST
+          }
+          AST = {
+            518 = {
+              is_owned_by = AST
+              is_controlled_by = AST
+            }
+            has_war_with = AUS
+          }
+          has_country_flag = JPN_diplo_signed_aus
+        }
+      }
+      set_country_flag = JPN_diplo_signed_ast
+      JPN = {
+        set_country_flag = JPN_diplo_signed_ast
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = AST
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      AUS = {
+        white_peace = {
+          tag = AST
+          message = jpn_diplo.22.t
+        }
+      }
+      if = {
+        limit = {
+          NOT = {
+            has_war_with = AUS
+          }
+        }
+        set_country_flag = JPN_diplo_emu_mediated
+        AUS = {
+          set_country_flag = JPN_diplo_emu_mediated
+        }
+        JPN = {
+          set_country_flag = JPN_diplo_emu_mediated
+          add_political_power = 30
+        }
+      }
+      JPN = {
+        clr_country_flag = JPN_diplo_emu_pending
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_ast
+  }
+}
+
+# 漂流沖縄とベーリング海を結ぶ
+country_event = {
+  id = jpn_diplo.23
+  title = jpn_diplo.23.t
+  desc = jpn_diplo.23.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    tag = JPN
+  }
+  option = {
+    name = jpn_diplo.23.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        526 = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+      }
+      set_country_flag = JPN_okinawa_free_port
+      526 = {
+        add_building_construction = {
+          type = naval_base
+          level = 1
+          instant_build = yes
+          province = {
+            id = 11932
+          }
+        }
+      }
+      if = {
+        limit = {
+          526 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          650 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          country_exists = CAN
+          NOT = {
+            has_war_with = CAN
+          }
+          CAN = {
+            NOT = {
+              has_country_flag = JPN_diplo_sent_can
+            }
+          }
+        }
+        CAN = {
+          set_country_flag = JPN_diplo_sent_can
+          set_country_flag = {
+            flag = JPN_diplo_pending_can
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.24
+          }
+        }
+      }
+      if = {
+        limit = {
+          526 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          country_exists = NMX
+          NOT = {
+            has_war_with = NMX
+          }
+          NMX = {
+            NOT = {
+              has_country_flag = JPN_diplo_sent_nmx
+            }
+          }
+        }
+        NMX = {
+          set_country_flag = JPN_diplo_sent_nmx
+          set_country_flag = {
+            flag = JPN_diplo_pending_nmx
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.25
+          }
+        }
+      }
+      if = {
+        limit = {
+          526 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          country_exists = MAC
+          NOT = {
+            has_war_with = MAC
+          }
+          MAC = {
+            NOT = {
+              has_country_flag = JPN_diplo_sent_mac
+            }
+          }
+        }
+        MAC = {
+          set_country_flag = JPN_diplo_sent_mac
+          set_country_flag = {
+            flag = JPN_diplo_pending_mac
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.26
+          }
+        }
+      }
+      if = {
+        limit = {
+          526 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          country_exists = LVE
+          NOT = {
+            has_war_with = LVE
+          }
+          LVE = {
+            NOT = {
+              has_country_flag = JPN_diplo_sent_lve
+            }
+          }
+        }
+        LVE = {
+          set_country_flag = JPN_diplo_sent_lve
+          set_country_flag = {
+            flag = JPN_diplo_pending_lve
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.27
+          }
+        }
+      }
+      if = {
+        limit = {
+          526 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          country_exists = CLF
+          NOT = {
+            has_war_with = CLF
+          }
+          CLF = {
+            NOT = {
+              has_country_flag = JPN_diplo_sent_clf
+            }
+          }
+        }
+        CLF = {
+          set_country_flag = JPN_diplo_sent_clf
+          set_country_flag = {
+            flag = JPN_diplo_pending_clf
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.28
+          }
+        }
+      }
+      if = {
+        limit = {
+          526 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          country_exists = ECU
+          NOT = {
+            has_war_with = ECU
+          }
+          ECU = {
+            649 = {
+              is_owned_by = ECU
+              is_controlled_by = ECU
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_ecu
+            }
+          }
+        }
+        ECU = {
+          set_country_flag = JPN_diplo_sent_ecu
+          set_country_flag = {
+            flag = JPN_diplo_pending_ecu
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.29
+          }
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.23.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        650 = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+      }
+      650 = {
+        add_building_construction = {
+          type = naval_base
+          level = 1
+          instant_build = yes
+          province = {
+            id = 13067
+          }
+        }
+      }
+      add_state_core = 650
+      navy_experience = 10
+    }
+  }
+}
+
+# カナダ・ベーリング海連絡協定
+country_event = {
+  id = jpn_diplo.24
+  title = jpn_diplo.24.t
+  desc = jpn_diplo.24.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = CAN
+    has_country_flag = JPN_diplo_pending_can
+  }
+  option = {
+    name = jpn_diplo.24.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_can
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_can
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_can
+  }
+  option = {
+    name = jpn_diplo.24.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_can
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = CAN
+          is_controlled_by = CAN
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          526 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          650 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_can
+      JPN = {
+        set_country_flag = JPN_diplo_signed_can
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = CAN_cw_commonwealth_solidarity
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = CAN
+          modifier = CAN_cw_commonwealth_solidarity
+        }
+      }
+      give_military_access = JPN
+      JPN = {
+        give_military_access = CAN
+        navy_experience = 15
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_can
+  }
+}
+
+# ねこ国との沖縄自由港通商
+country_event = {
+  id = jpn_diplo.25
+  title = jpn_diplo.25.t
+  desc = jpn_diplo.25.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = NMX
+    has_country_flag = JPN_diplo_pending_nmx
+  }
+  option = {
+    name = jpn_diplo.25.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_nmx
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_nmx
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_nmx
+  }
+  option = {
+    name = jpn_diplo.25.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_nmx
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = NMX
+          is_controlled_by = NMX
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          526 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_nmx
+      JPN = {
+        set_country_flag = JPN_diplo_signed_nmx
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = NMX
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      add_political_power = 15
+      JPN = {
+        add_political_power = 15
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_nmx
+  }
+}
+
+# マクドナルド商業団の沖縄進出
+country_event = {
+  id = jpn_diplo.26
+  title = jpn_diplo.26.t
+  desc = jpn_diplo.26.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = MAC
+    has_country_flag = JPN_diplo_pending_mac
+  }
+  option = {
+    name = jpn_diplo.26.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_mac
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_mac
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_mac
+  }
+  option = {
+    name = jpn_diplo.26.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_mac
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = MAC
+          is_controlled_by = MAC
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          526 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_mac
+      JPN = {
+        set_country_flag = JPN_diplo_signed_mac
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = MAC
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      JPN = {
+        set_temp_variable = {
+          var = add_value
+          value = 10
+        }
+        ucs_add_Unified_Currency = yes
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_mac
+  }
+}
+
+# ラスベガスとの船客協定
+country_event = {
+  id = jpn_diplo.27
+  title = jpn_diplo.27.t
+  desc = jpn_diplo.27.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = LVE
+    has_country_flag = JPN_diplo_pending_lve
+  }
+  option = {
+    name = jpn_diplo.27.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_lve
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_lve
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_lve
+  }
+  option = {
+    name = jpn_diplo.27.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_lve
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = LVE
+          is_controlled_by = LVE
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          526 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_lve
+      JPN = {
+        set_country_flag = JPN_diplo_signed_lve
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = LVE
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      JPN = {
+        add_to_variable = {
+          var = bsm_living_standard
+          value = 2
+        }
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_lve
+  }
+}
+
+# カリフォルニアとの太平洋貨物協定
+country_event = {
+  id = jpn_diplo.28
+  title = jpn_diplo.28.t
+  desc = jpn_diplo.28.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = CLF
+    has_country_flag = JPN_diplo_pending_clf
+  }
+  option = {
+    name = jpn_diplo.28.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_clf
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_clf
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_clf
+  }
+  option = {
+    name = jpn_diplo.28.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_clf
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = CLF
+          is_controlled_by = CLF
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          526 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_clf
+      JPN = {
+        set_country_flag = JPN_diplo_signed_clf
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = CLF
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      navy_experience = 10
+      JPN = {
+        add_equipment_to_stockpile = {
+          type = convoy_1
+          amount = 10
+          producer = JPN
+        }
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_clf
+  }
+}
+
+# エクアドルとの太平洋商船航路
+country_event = {
+  id = jpn_diplo.29
+  title = jpn_diplo.29.t
+  desc = jpn_diplo.29.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = ECU
+    has_country_flag = JPN_diplo_pending_ecu
+  }
+  option = {
+    name = jpn_diplo.29.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_ecu
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_ecu
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_ecu
+  }
+  option = {
+    name = jpn_diplo.29.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_ecu
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = ECU
+          is_controlled_by = ECU
+        }
+        649 = {
+          is_owned_by = ECU
+          is_controlled_by = ECU
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          526 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_ecu
+      JPN = {
+        set_country_flag = JPN_diplo_signed_ecu
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = ECU
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+      JPN = {
+        navy_experience = 10
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_ecu
+  }
+}
+
+# 北方交渉・樺太と沿海州
+country_event = {
+  id = jpn_diplo.30
+  title = jpn_diplo.30.t
+  desc = jpn_diplo.30.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    tag = JPN
+  }
+  option = {
+    name = jpn_diplo.30.a
+    ai_chance = {
+      factor = 70
+    }
+    trigger = {
+      NOT = {
+        has_completed_focus = JPN_northern_expedition_and_sbr
+      }
+    }
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+        NOT = {
+          has_completed_focus = JPN_northern_expedition_and_sbr
+        }
+      }
+      if = {
+        limit = {
+          has_war = no
+          is_subject = no
+          has_political_power > 99
+          country_exists = SOV
+          NOT = {
+            has_war_with = SOV
+          }
+          SOV = {
+            has_war = no
+            is_subject = no
+            537 = {
+              is_owned_by = SOV
+              is_controlled_by = SOV
+            }
+            555 = {
+              is_owned_by = SOV
+              is_controlled_by = SOV
+            }
+            655 = {
+              is_owned_by = SOV
+              is_controlled_by = SOV
+            }
+          }
+        }
+        if = {
+          limit = {
+            has_war = no
+            is_subject = no
+            has_political_power > 99
+            country_exists = SOV
+            NOT = {
+              has_war_with = SOV
+            }
+            SOV = {
+              has_war = no
+              is_subject = no
+              537 = {
+                is_owned_by = SOV
+                is_controlled_by = SOV
+              }
+              555 = {
+                is_owned_by = SOV
+                is_controlled_by = SOV
+              }
+              655 = {
+                is_owned_by = SOV
+                is_controlled_by = SOV
+              }
+              NOT = {
+                has_country_flag = JPN_diplo_sent_sov
+              }
+            }
+          }
+          SOV = {
+            set_country_flag = JPN_diplo_sent_sov
+            set_country_flag = {
+              flag = JPN_diplo_pending_sov
+              days = 14
+            }
+            country_event = {
+              id = jpn_diplo.31
+            }
+          }
+        }
+      }
+      else = {
+        if = {
+          limit = {
+            country_exists = RUS
+            NOT = {
+              has_war_with = RUS
+            }
+            RUS = {
+              NOT = {
+                has_country_flag = JPN_diplo_sent_rus
+              }
+            }
+          }
+          RUS = {
+            set_country_flag = JPN_diplo_sent_rus
+            set_country_flag = {
+              flag = JPN_diplo_pending_rus
+              days = 14
+            }
+            country_event = {
+              id = jpn_diplo.32
+            }
+          }
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.30.b
+    ai_chance = {
+      factor = 30
+    }
+    trigger = {
+      NOT = {
+        has_completed_focus = JPN_sakhalin_purchase_and_rus_pact
+      }
+    }
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+        NOT = {
+          has_completed_focus = JPN_sakhalin_purchase_and_rus_pact
+        }
+      }
+      if = {
+        limit = {
+          country_exists = SBR
+          NOT = {
+            has_war_with = SBR
+          }
+          SBR = {
+            NOT = {
+              has_country_flag = JPN_diplo_sent_sbr
+            }
+          }
+        }
+        SBR = {
+          set_country_flag = JPN_diplo_sent_sbr
+          set_country_flag = {
+            flag = JPN_diplo_pending_sbr
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.33
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = MON
+          MON = {
+            capital_scope = {
+              is_owned_by = MON
+              is_controlled_by = MON
+            }
+          }
+        }
+        country_event = {
+          id = jpn_diplo.34
+        }
+      }
+    }
+  }
+}
+
+# ソ連との樺太・周辺領有地の買い戻し
+country_event = {
+  id = jpn_diplo.31
+  title = jpn_diplo.31.t
+  desc = jpn_diplo.31.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = SOV
+    has_country_flag = JPN_diplo_pending_sov
+  }
+  option = {
+    name = jpn_diplo.31.b
+    ai_chance = {
+      factor = 35
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_sov
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_sov
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_sov
+  }
+  option = {
+    name = jpn_diplo.31.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_sov
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = SOV
+          is_controlled_by = SOV
+        }
+        has_war = no
+        is_subject = no
+        537 = {
+          is_owned_by = SOV
+          is_controlled_by = SOV
+        }
+        555 = {
+          is_owned_by = SOV
+          is_controlled_by = SOV
+        }
+        655 = {
+          is_owned_by = SOV
+          is_controlled_by = SOV
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          has_war = no
+          is_subject = no
+          has_political_power > 99
+        }
+      }
+      set_country_flag = JPN_diplo_signed_sov
+      JPN = {
+        set_country_flag = JPN_diplo_signed_sov
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = SOV
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      add_political_power = 100
+      JPN = {
+        add_political_power = -100
+        transfer_state = 537
+        transfer_state = 555
+        transfer_state = 655
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_sov
+  }
+}
+
+# ロシア・オリガ朝との北方協定
+country_event = {
+  id = jpn_diplo.32
+  title = jpn_diplo.32.t
+  desc = jpn_diplo.32.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = RUS
+    has_country_flag = JPN_diplo_pending_rus
+  }
+  option = {
+    name = jpn_diplo.32.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_rus
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_rus
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_rus
+  }
+  option = {
+    name = jpn_diplo.32.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_rus
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = RUS
+          is_controlled_by = RUS
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_rus
+      JPN = {
+        set_country_flag = JPN_diplo_signed_rus
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = RUS
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      give_military_access = JPN
+      JPN = {
+        give_military_access = RUS
+        navy_experience = 10
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_rus
+  }
+}
+
+# シベリアとの極東連絡協定
+country_event = {
+  id = jpn_diplo.33
+  title = jpn_diplo.33.t
+  desc = jpn_diplo.33.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = SBR
+    has_country_flag = JPN_diplo_pending_sbr
+  }
+  option = {
+    name = jpn_diplo.33.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_sbr
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_sbr
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_sbr
+  }
+  option = {
+    name = jpn_diplo.33.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_sbr
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = SBR
+          is_controlled_by = SBR
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_sbr
+      JPN = {
+        set_country_flag = JPN_diplo_signed_sbr
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = SBR
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      give_military_access = JPN
+      army_experience = 10
+      JPN = {
+        give_military_access = SBR
+        army_experience = 10
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_sbr
+  }
+}
+
+# 北方緩衝地帯・ガンダーラ警戒
+country_event = {
+  id = jpn_diplo.34
+  title = jpn_diplo.34.t
+  desc = jpn_diplo.34.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  fire_only_once = yes
+  trigger = {
+    tag = JPN
+  }
+  option = {
+    name = jpn_diplo.34.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        country_exists = MON
+        MON = {
+          capital_scope = {
+            is_owned_by = MON
+            is_controlled_by = MON
+          }
+        }
+      }
+      set_country_flag = JPN_gandara_frontier_watch
+      army_experience = 15
+      if = {
+        limit = {
+          has_global_flag = bsm_fe_mon_awakened
+        }
+        set_country_flag = JPN_gandara_awakened_alert
+      }
+      if = {
+        limit = {
+          862 = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+        862 = {
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.34.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        country_exists = MON
+        MON = {
+          capital_scope = {
+            is_owned_by = MON
+            is_controlled_by = MON
+          }
+        }
+        NOT = {
+          has_war_with = MON
+        }
+      }
+      set_country_flag = JPN_gandara_frontier_observation
+      add_political_power = 20
+    }
+  }
+}
+
+# ハワイ・東伏見王室親善
+country_event = {
+  id = jpn_diplo.35
+  title = jpn_diplo.35.t
+  desc = jpn_diplo.35.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = HAW
+    has_country_flag = JPN_diplo_pending_haw
+  }
+  option = {
+    name = jpn_diplo.35.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_haw
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_haw
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_haw
+  }
+  option = {
+    name = jpn_diplo.35.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_haw
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = HAW
+          is_controlled_by = HAW
+        }
+        629 = {
+          is_owned_by = HAW
+          is_controlled_by = HAW
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_haw
+      JPN = {
+        set_country_flag = JPN_diplo_signed_haw
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = HAW
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      add_stability = 0.03
+      JPN = {
+        add_stability = 0.03
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_haw
+  }
+}
+
+# シンガポール・艦隊協定
+country_event = {
+  id = jpn_diplo.36
+  title = jpn_diplo.36.t
+  desc = jpn_diplo.36.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = DRS
+    has_country_flag = JPN_diplo_pending_drs
+  }
+  option = {
+    name = jpn_diplo.36.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_drs
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_drs
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_drs
+  }
+  option = {
+    name = jpn_diplo.36.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_drs
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = DRS
+          is_controlled_by = DRS
+        }
+        839 = {
+          is_owned_by = DRS
+          is_controlled_by = DRS
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_drs
+      JPN = {
+        set_country_flag = JPN_diplo_signed_drs
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = DRS
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      give_military_access = JPN
+      JPN = {
+        give_military_access = DRS
+        navy_experience = 10
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_drs
+  }
+}
+
+# 北センチネル島への選別寄港
+country_event = {
+  id = jpn_diplo.37
+  title = jpn_diplo.37.t
+  desc = jpn_diplo.37.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = NSI
+    has_country_flag = JPN_diplo_pending_nsi
+  }
+  option = {
+    name = jpn_diplo.37.b
+    ai_chance = {
+      factor = 110
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_nsi
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_nsi
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_nsi
+  }
+  option = {
+    name = jpn_diplo.37.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_nsi
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = NSI
+          is_controlled_by = NSI
+        }
+        943 = {
+          is_owned_by = NSI
+          is_controlled_by = NSI
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_nsi
+      JPN = {
+        set_country_flag = JPN_diplo_signed_nsi
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = NSI
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      give_military_access = JPN
+      JPN = {
+        navy_experience = 10
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_nsi
+  }
+}
+
+# アンダマンのグアム寄港協定
+country_event = {
+  id = jpn_diplo.38
+  title = jpn_diplo.38.t
+  desc = jpn_diplo.38.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = GMI
+    has_country_flag = JPN_diplo_pending_gmi
+  }
+  option = {
+    name = jpn_diplo.38.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_gmi
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_gmi
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_gmi
+  }
+  option = {
+    name = jpn_diplo.38.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_gmi
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = GMI
+          is_controlled_by = GMI
+        }
+        733 = {
+          is_owned_by = GMI
+          is_controlled_by = GMI
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_gmi
+      JPN = {
+        set_country_flag = JPN_diplo_signed_gmi
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = GMI
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      give_military_access = JPN
+      JPN = {
+        navy_experience = 10
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_gmi
+  }
+}
+
+# インドネシアのゴム・石油協定
+country_event = {
+  id = jpn_diplo.39
+  title = jpn_diplo.39.t
+  desc = jpn_diplo.39.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = IDN
+    has_country_flag = JPN_diplo_pending_idn
+  }
+  option = {
+    name = jpn_diplo.39.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_idn
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_idn
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_idn
+  }
+  option = {
+    name = jpn_diplo.39.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_idn
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = IDN
+          is_controlled_by = IDN
+        }
+        672 = {
+          is_owned_by = IDN
+          is_controlled_by = IDN
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_idn
+      JPN = {
+        set_country_flag = JPN_diplo_signed_idn
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = IDN
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      add_political_power = 30
+      JPN = {
+        create_import = {
+          resource = rubber
+          amount = 16
+          exporter = IDN
+        }
+        create_import = {
+          resource = oil
+          amount = 4
+          exporter = IDN
+        }
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_idn
+  }
+}
+
+# バンコク・長名条約の表記調整
+country_event = {
+  id = jpn_diplo.40
+  title = jpn_diplo.40.t
+  desc = jpn_diplo.40.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = BKK
+    has_country_flag = JPN_diplo_pending_bkk
+  }
+  option = {
+    name = jpn_diplo.40.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_bkk
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_bkk
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_bkk
+  }
+  option = {
+    name = jpn_diplo.40.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_bkk
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = BKK
+          is_controlled_by = BKK
+        }
+        289 = {
+          is_owned_by = BKK
+          is_controlled_by = BKK
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_bkk
+      JPN = {
+        set_country_flag = JPN_diplo_signed_bkk
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = BKK
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      add_political_power = 15
+      JPN = {
+        add_political_power = 15
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_bkk
+  }
+}
+
+# スリジャヤワルダナプラコッテ・長名条約
+country_event = {
+  id = jpn_diplo.41
+  title = jpn_diplo.41.t
+  desc = jpn_diplo.41.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = SJK
+    has_country_flag = JPN_diplo_pending_sjk
+  }
+  option = {
+    name = jpn_diplo.41.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_sjk
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_sjk
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_sjk
+  }
+  option = {
+    name = jpn_diplo.41.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_sjk
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = SJK
+          is_controlled_by = SJK
+        }
+        713 = {
+          is_owned_by = SJK
+          is_controlled_by = SJK
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_sjk
+      JPN = {
+        set_country_flag = JPN_diplo_signed_sjk
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = SJK
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      add_political_power = 15
+      JPN = {
+        add_political_power = 15
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_sjk
+  }
+}
+
+# マダガスカルの台湾へ誤配された招待状
+country_event = {
+  id = jpn_diplo.42
+  title = jpn_diplo.42.t
+  desc = jpn_diplo.42.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = TWN
+    has_country_flag = JPN_diplo_pending_twn
+  }
+  option = {
+    name = jpn_diplo.42.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_twn
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_twn
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_twn
+  }
+  option = {
+    name = jpn_diplo.42.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_twn
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = TWN
+          is_controlled_by = TWN
+        }
+        543 = {
+          is_owned_by = TWN
+          is_controlled_by = TWN
+        }
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+        }
+      }
+      set_country_flag = JPN_diplo_signed_twn
+      JPN = {
+        set_country_flag = JPN_diplo_signed_twn
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = bsm_economic_alliance_relation_boost
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = TWN
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      set_country_flag = JPN_twn_misdelivery_corrected
+      JPN = {
+        set_country_flag = JPN_twn_misdelivery_corrected
+        add_political_power = 15
+      }
+      save_event_target_as = bsm_ea_recruit_target
+      JPN = {
+        if = {
+          limit = {
+            has_variable = bsm_ea_leader_of
+            has_variable = global.bsm_ea_token_east_asia_league
+            check_variable = {
+              bsm_ea_leader_of = global.bsm_ea_token_east_asia_league
+            }
+          }
+          bsm_ea_recruit_promote = yes
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_twn
+  }
+}
+
+# 諸島連合の交渉窓口
+country_event = {
+  id = jpn_diplo.43
+  title = jpn_diplo.43.t
+  desc = jpn_diplo.43.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  trigger = {
+    tag = JPN
+    OR = {
+      AND = {
+        has_completed_focus = JPN_island_union
+        NOT = {
+          has_country_flag = JPN_island_diplomacy_started
+        }
+      }
+      AND = {
+        has_completed_focus = JPN_royal_hawaii_and_singapore
+        NOT = {
+          has_country_flag = JPN_royal_ports_started
+        }
+      }
+      AND = {
+        has_completed_focus = JPN_indonesian_resource_charter
+        NOT = {
+          has_country_flag = JPN_indonesian_diplomacy_started
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.43.a
+    ai_chance = {
+      factor = 100
+    }
+    trigger = {
+      has_completed_focus = JPN_island_union
+      NOT = {
+        has_country_flag = JPN_island_diplomacy_started
+      }
+    }
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+        has_completed_focus = JPN_island_union
+        NOT = {
+          has_country_flag = JPN_island_diplomacy_started
+        }
+      }
+      set_country_flag = JPN_island_diplomacy_started
+      if = {
+        limit = {
+          country_exists = TWN
+          NOT = {
+            has_war_with = TWN
+          }
+          TWN = {
+            543 = {
+              is_owned_by = TWN
+              is_controlled_by = TWN
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_twn
+            }
+          }
+        }
+        TWN = {
+          set_country_flag = JPN_diplo_sent_twn
+          set_country_flag = {
+            flag = JPN_diplo_pending_twn
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.42
+          }
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.43.b
+    ai_chance = {
+      factor = 45
+    }
+    trigger = {
+      has_completed_focus = JPN_royal_hawaii_and_singapore
+      NOT = {
+        has_country_flag = JPN_royal_ports_started
+      }
+    }
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+        has_completed_focus = JPN_royal_hawaii_and_singapore
+        NOT = {
+          has_country_flag = JPN_royal_ports_started
+        }
+      }
+      set_country_flag = JPN_royal_ports_started
+      if = {
+        limit = {
+          country_exists = HAW
+          NOT = {
+            has_war_with = HAW
+          }
+          HAW = {
+            629 = {
+              is_owned_by = HAW
+              is_controlled_by = HAW
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_haw
+            }
+          }
+        }
+        HAW = {
+          set_country_flag = JPN_diplo_sent_haw
+          set_country_flag = {
+            flag = JPN_diplo_pending_haw
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.35
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = DRS
+          NOT = {
+            has_war_with = DRS
+          }
+          DRS = {
+            839 = {
+              is_owned_by = DRS
+              is_controlled_by = DRS
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_drs
+            }
+          }
+        }
+        DRS = {
+          set_country_flag = JPN_diplo_sent_drs
+          set_country_flag = {
+            flag = JPN_diplo_pending_drs
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.36
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = NSI
+          NOT = {
+            has_war_with = NSI
+          }
+          NSI = {
+            943 = {
+              is_owned_by = NSI
+              is_controlled_by = NSI
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_nsi
+            }
+          }
+        }
+        NSI = {
+          set_country_flag = JPN_diplo_sent_nsi
+          set_country_flag = {
+            flag = JPN_diplo_pending_nsi
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.37
+          }
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.43.c
+    ai_chance = {
+      factor = 55
+    }
+    trigger = {
+      has_completed_focus = JPN_royal_hawaii_and_singapore
+      NOT = {
+        has_country_flag = JPN_royal_ports_started
+      }
+    }
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+        has_completed_focus = JPN_royal_hawaii_and_singapore
+        NOT = {
+          has_country_flag = JPN_royal_ports_started
+        }
+      }
+      set_country_flag = JPN_royal_ports_started
+      if = {
+        limit = {
+          country_exists = HAW
+          NOT = {
+            has_war_with = HAW
+          }
+          HAW = {
+            629 = {
+              is_owned_by = HAW
+              is_controlled_by = HAW
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_haw
+            }
+          }
+        }
+        HAW = {
+          set_country_flag = JPN_diplo_sent_haw
+          set_country_flag = {
+            flag = JPN_diplo_pending_haw
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.35
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = DRS
+          NOT = {
+            has_war_with = DRS
+          }
+          DRS = {
+            839 = {
+              is_owned_by = DRS
+              is_controlled_by = DRS
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_drs
+            }
+          }
+        }
+        DRS = {
+          set_country_flag = JPN_diplo_sent_drs
+          set_country_flag = {
+            flag = JPN_diplo_pending_drs
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.36
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = GMI
+          NOT = {
+            has_war_with = GMI
+          }
+          GMI = {
+            733 = {
+              is_owned_by = GMI
+              is_controlled_by = GMI
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_gmi
+            }
+          }
+        }
+        GMI = {
+          set_country_flag = JPN_diplo_sent_gmi
+          set_country_flag = {
+            flag = JPN_diplo_pending_gmi
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.38
+          }
+        }
+      }
+    }
+  }
+  option = {
+    name = jpn_diplo.43.d
+    ai_chance = {
+      factor = 100
+    }
+    trigger = {
+      has_completed_focus = JPN_indonesian_resource_charter
+      NOT = {
+        has_country_flag = JPN_indonesian_diplomacy_started
+      }
+    }
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+        has_completed_focus = JPN_indonesian_resource_charter
+        NOT = {
+          has_country_flag = JPN_indonesian_diplomacy_started
+        }
+      }
+      set_country_flag = JPN_indonesian_diplomacy_started
+      if = {
+        limit = {
+          country_exists = IDN
+          NOT = {
+            has_war_with = IDN
+          }
+          IDN = {
+            672 = {
+              is_owned_by = IDN
+              is_controlled_by = IDN
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_idn
+            }
+          }
+        }
+        IDN = {
+          set_country_flag = JPN_diplo_sent_idn
+          set_country_flag = {
+            flag = JPN_diplo_pending_idn
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.39
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = BKK
+          NOT = {
+            has_war_with = BKK
+          }
+          BKK = {
+            289 = {
+              is_owned_by = BKK
+              is_controlled_by = BKK
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_bkk
+            }
+          }
+        }
+        BKK = {
+          set_country_flag = JPN_diplo_sent_bkk
+          set_country_flag = {
+            flag = JPN_diplo_pending_bkk
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.40
+          }
+        }
+      }
+      if = {
+        limit = {
+          country_exists = SJK
+          NOT = {
+            has_war_with = SJK
+          }
+          SJK = {
+            713 = {
+              is_owned_by = SJK
+              is_controlled_by = SJK
+            }
+            NOT = {
+              has_country_flag = JPN_diplo_sent_sjk
+            }
+          }
+        }
+        SJK = {
+          set_country_flag = JPN_diplo_sent_sjk
+          set_country_flag = {
+            flag = JPN_diplo_pending_sjk
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.41
+          }
+        }
+      }
+    }
+  }
+}
+
+# 日英協商案の発送。jpn_pol.3 から呼び出す。
+country_event = {
+  id = jpn_diplo.44
+  is_triggered_only = yes
+  hidden = yes
+  trigger = {
+    tag = JPN
+  }
+  immediate = {
+    if = {
+      limit = {
+        capital_scope = {
+          is_owned_by = JPN
+          is_controlled_by = JPN
+        }
+      }
+      if = {
+        limit = {
+          is_subject = no
+          country_exists = GBR
+          NOT = {
+            has_war_with = GBR
+          }
+          GBR = {
+            is_subject = no
+            NOT = {
+              has_country_flag = JPN_diplo_sent_gbr
+            }
+          }
+        }
+        GBR = {
+          set_country_flag = JPN_diplo_sent_gbr
+          set_country_flag = {
+            flag = JPN_diplo_pending_gbr
+            days = 14
+          }
+          country_event = {
+            id = jpn_diplo.45
+          }
+        }
+      }
+    }
+  }
+}
+
+# 英国への日英協商案
+country_event = {
+  id = jpn_diplo.45
+  title = jpn_diplo.45.t
+  desc = jpn_diplo.45.d
+  picture = GFX_report_event_generic_sign_treaty1
+  timeout_days = 14
+  is_triggered_only = yes
+  trigger = {
+    tag = GBR
+    has_country_flag = JPN_diplo_pending_gbr
+  }
+  option = {
+    name = jpn_diplo.45.b
+    ai_chance = {
+      factor = 20
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_gbr
+        country_exists = JPN
+      }
+      JPN = {
+        set_country_flag = JPN_diplo_declined_gbr
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_gbr
+  }
+  option = {
+    name = jpn_diplo.45.a
+    ai_chance = {
+      factor = 80
+    }
+    if = {
+      limit = {
+        has_country_flag = JPN_diplo_pending_gbr
+        country_exists = JPN
+        NOT = {
+          has_war_with = JPN
+        }
+        capital_scope = {
+          is_owned_by = GBR
+          is_controlled_by = GBR
+        }
+        is_subject = no
+        JPN = {
+          capital_scope = {
+            is_owned_by = JPN
+            is_controlled_by = JPN
+          }
+          is_subject = no
+        }
+      }
+      set_country_flag = JPN_diplo_signed_gbr
+      JPN = {
+        set_country_flag = JPN_diplo_signed_gbr
+      }
+      add_opinion_modifier = {
+        target = JPN
+        modifier = GBR_commonwealth_dialogue
+      }
+      JPN = {
+        add_opinion_modifier = {
+          target = GBR
+          modifier = GBR_commonwealth_dialogue
+        }
+      }
+      give_guarantee = JPN
+      JPN = {
+        give_guarantee = GBR
+        news_event = {
+          id = jpn_news.4
+        }
+      }
+    }
+    clr_country_flag = JPN_diplo_pending_gbr
+  }
+}

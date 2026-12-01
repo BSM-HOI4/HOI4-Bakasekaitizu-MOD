@@ -7,9 +7,10 @@
 # ==========================================
 
 # ------------------------------------------
-# 加盟国平均値の更新
+# 加盟国平均値・GDP/威信集計の更新
 #   bsm_ea_avg_trust, bsm_ea_avg_nc_stability
 #   bsm_ea_member_count
+#   bsm_ea_total_gdp, bsm_ea_avg_gdp, bsm_ea_avg_prestige
 # ------------------------------------------
 bsm_ea_update_alliance_averages = {
 	if = {
@@ -20,6 +21,8 @@ bsm_ea_update_alliance_averages = {
 		set_temp_variable = { t_trust_sum = 0 }
 		set_temp_variable = { t_nc_sum = 0 }
 		set_temp_variable = { t_nc_count = 0 }
+		set_temp_variable = { t_gdp_sum = 0 }
+		set_temp_variable = { t_prestige_sum = 0 }
 
 		for_each_loop = {
 			array = global.bsm_ea_member_list_@var:bsm_ea_token
@@ -38,6 +41,18 @@ bsm_ea_update_alliance_averages = {
 					add_to_temp_variable = { PREV.t_nc_sum = bsm_nc_stability }
 					add_to_temp_variable = { PREV.t_nc_count = 1 }
 				}
+				if = {
+					limit = {
+						has_variable = bsm_gdp_real
+					}
+					add_to_temp_variable = { PREV.t_gdp_sum = bsm_gdp_real }
+				}
+				if = {
+					limit = {
+						has_variable = bsm_prestige
+					}
+					add_to_temp_variable = { PREV.t_prestige_sum = bsm_prestige }
+				}
 			}
 		}
 
@@ -48,9 +63,19 @@ bsm_ea_update_alliance_averages = {
 				var = t_avg_trust
 				value = { value = t_trust_sum  divide = t_member_count }
 			}
+			set_temp_variable = {
+				var = t_avg_gdp
+				value = { value = t_gdp_sum  divide = t_member_count }
+			}
+			set_temp_variable = {
+				var = t_avg_prestige
+				value = { value = t_prestige_sum  divide = t_member_count }
+			}
 		}
 		else = {
 			set_temp_variable = { t_avg_trust = 0 }
+			set_temp_variable = { t_avg_gdp = 0 }
+			set_temp_variable = { t_avg_prestige = 0 }
 		}
 
 		# 平均通貨安定度 (NC保有国のみ)
@@ -71,6 +96,9 @@ bsm_ea_update_alliance_averages = {
 			set_variable = { bsm_ea_avg_trust = PREV.t_avg_trust }
 			set_variable = { bsm_ea_avg_nc_stability = PREV.t_avg_nc }
 			set_variable = { bsm_ea_member_count = PREV.t_member_count }
+			set_variable = { bsm_ea_total_gdp = PREV.t_gdp_sum }
+			set_variable = { bsm_ea_avg_gdp = PREV.t_avg_gdp }
+			set_variable = { bsm_ea_avg_prestige = PREV.t_avg_prestige }
 		}
 	}
 }
@@ -135,6 +163,8 @@ bsm_ea_update_crisis_counts = {
 #     + uc_deficit_count * 10
 #     - integration_score(prev) * 0.15
 #     - reserve_uc / 100
+#     - clamp(total_gdp / 1000, 0, 8)
+#     - (leader_prestige_rank - 3) * 1.5
 #   bsm_ea_monthly_update の sphere ループ内で
 #   bsm_ea_update_integration_score の前に呼ぶこと。
 # ------------------------------------------
@@ -149,12 +179,16 @@ bsm_ea_update_crisis_pressure = {
 		set_temp_variable = { t_deficit = 0 }
 		set_temp_variable = { t_integ = 0 }
 		set_temp_variable = { t_reserve = 0 }
+		set_temp_variable = { t_total_gdp = 0 }
+		set_temp_variable = { t_ldr_rank = 3 }
 		var:t_leader = {
 			if = { limit = { has_variable = bsm_ea_weak_currency_count } set_temp_variable = { PREV.t_weak = bsm_ea_weak_currency_count } }
 			if = { limit = { has_variable = bsm_ea_high_inflation_count } set_temp_variable = { PREV.t_infl = bsm_ea_high_inflation_count } }
 			if = { limit = { has_variable = bsm_ea_uc_deficit_count } set_temp_variable = { PREV.t_deficit = bsm_ea_uc_deficit_count } }
 			if = { limit = { has_variable = bsm_ea_integration_score } set_temp_variable = { PREV.t_integ = bsm_ea_integration_score } }
 			if = { limit = { has_variable = bsm_ea_reserve_uc } set_temp_variable = { PREV.t_reserve = bsm_ea_reserve_uc } }
+			if = { limit = { has_variable = bsm_ea_total_gdp } set_temp_variable = { PREV.t_total_gdp = bsm_ea_total_gdp } }
+			if = { limit = { has_variable = bsm_prestige_rank } set_temp_variable = { PREV.t_ldr_rank = bsm_prestige_rank } }
 		}
 
 		set_temp_variable = {
@@ -166,6 +200,8 @@ bsm_ea_update_crisis_pressure = {
 				add = { value = t_deficit  multiply = 10 }
 				subtract = { value = t_integ  multiply = 0.15 }
 				subtract = { value = t_reserve  divide = 100 }
+				subtract = { value = t_total_gdp  divide = 1000  clamp = { min = 0 max = 8 } }
+				subtract = { value = t_ldr_rank  subtract = 3  multiply = 1.5 }
 				clamp = { min = 0 max = 100 }
 			}
 		}
@@ -177,12 +213,14 @@ bsm_ea_update_crisis_pressure = {
 }
 
 # ------------------------------------------
-# EA統合度スコアの更新
+# EA統合度スコア・魅力度スコアの更新
 #   integration =
-#     avg_trust * 0.35
-#     + avg_nc_stability * 0.25
-#     + min(member_count * 6, 30)
+#     avg_trust * 0.30
+#     + avg_nc_stability * 0.20
+#     + clamp(member_count * 3, 0, 15)
+#     + clamp(total_gdp / 250, 0, 15)
 #     + goal_count * 5
+#     + (leader_prestige_rank - 3) * 2.5
 #     - crisis_pressure * 0.30
 #     clamp 0-100
 # ------------------------------------------
@@ -197,42 +235,82 @@ bsm_ea_update_integration_score = {
 		set_temp_variable = { t_mem = 0 }
 		set_temp_variable = { t_goal = 0 }
 		set_temp_variable = { t_pressure = 0 }
+		set_temp_variable = { t_total_gdp = 0 }
+		set_temp_variable = { t_ldr_rank = 3 }
+		set_temp_variable = { t_policy = 0 }
 		var:t_leader = {
 			if = { limit = { has_variable = bsm_ea_avg_trust } set_temp_variable = { PREV.t_avg_trust = bsm_ea_avg_trust } }
 			if = { limit = { has_variable = bsm_ea_avg_nc_stability } set_temp_variable = { PREV.t_avg_nc = bsm_ea_avg_nc_stability } }
 			if = { limit = { has_variable = bsm_ea_member_count } set_temp_variable = { PREV.t_mem = bsm_ea_member_count } }
 			if = { limit = { has_variable = bsm_ea_crisis_pressure } set_temp_variable = { PREV.t_pressure = bsm_ea_crisis_pressure } }
+			if = { limit = { has_variable = bsm_ea_total_gdp } set_temp_variable = { PREV.t_total_gdp = bsm_ea_total_gdp } }
+			if = { limit = { has_variable = bsm_prestige_rank } set_temp_variable = { PREV.t_ldr_rank = bsm_prestige_rank } }
 		}
 		set_temp_variable = { t_goal = global.bsm_ea_goal_list_@var:bsm_ea_token^num }
+		if = {
+			limit = { has_variable = global.bsm_ea_policy_@var:bsm_ea_token }
+			set_temp_variable = { t_policy = global.bsm_ea_policy_@var:bsm_ea_token }
+		}
 
 		set_temp_variable = {
 			var = t_score
 			value = {
 				value = 0
-				add = { value = t_avg_trust  multiply = 0.35 }
-				add = { value = t_avg_nc  multiply = 0.25 }
-				add = { value = t_mem  multiply = 6  max = 30 }
+				add = { value = t_avg_trust  multiply = 0.30 }
+				add = { value = t_avg_nc  multiply = 0.20 }
+				add = { value = t_mem  multiply = 3  clamp = { min = 0 max = 15 } }
+				add = { value = t_total_gdp  divide = 250  clamp = { min = 0 max = 15 } }
 				add = { value = t_goal  multiply = 5 }
+				add = { value = t_ldr_rank  subtract = 3  multiply = 2.5 }
 				subtract = { value = t_pressure  multiply = 0.30 }
+				clamp = { min = 0 max = 100 }
+			}
+		}
+
+		set_temp_variable = {
+			var = t_attract
+			value = {
+				value = 0
+				add = { value = t_score  multiply = 0.40 }
+				add = { value = t_ldr_rank  multiply = 6 }
+				add = { value = t_total_gdp  divide = 300  clamp = { min = 0 max = 15 } }
+				subtract = { value = t_pressure  multiply = 0.35 }
+				if = {
+					limit = { value = t_policy  equals = 1 }
+					subtract = 12
+				}
+				else = {
+					add = 5
+				}
 				clamp = { min = 0 max = 100 }
 			}
 		}
 
 		var:t_leader = {
 			set_variable = { bsm_ea_integration_score = PREV.t_score }
+			set_variable = { bsm_ea_attractiveness = PREV.t_attract }
 		}
 	}
 }
 
 # ------------------------------------------
 # 指標一括更新 (sphere ループから呼ぶ)
-# 呼び出し順: averages -> crisis_counts -> crisis_pressure -> integration
+# 呼び出し順: averages -> crisis_counts -> crisis_pressure -> integration -> passive_pull
 # ------------------------------------------
 bsm_ea_update_metrics = {
 	bsm_ea_update_alliance_averages = yes
 	bsm_ea_update_crisis_counts = yes
 	bsm_ea_update_crisis_pressure = yes
 	bsm_ea_update_integration_score = yes
+	if = {
+		limit = {
+			check_variable = { global.bsm_ea_member_list_@var:bsm_ea_token^num > 0 }
+		}
+		set_temp_variable = { t_leader = global.bsm_ea_member_list_@var:bsm_ea_token^0 }
+		var:t_leader = {
+			bsm_ea_sync_leader_passive_pull = yes
+		}
+	}
 }
 
 # ------------------------------------------
@@ -250,13 +328,19 @@ bsm_ea_apply_crisis_effects = {
 		set_temp_variable = { t_leader = global.bsm_ea_member_list_@var:bsm_ea_token^0 }
 		set_temp_variable = { t_pressure = 0 }
 		set_temp_variable = { t_severe = 0 }
+		set_temp_variable = { t_ldr_rank = 3 }
 		var:t_leader = {
 			if = { limit = { has_variable = bsm_ea_crisis_pressure } set_temp_variable = { PREV.t_pressure = bsm_ea_crisis_pressure } }
+			if = { limit = { has_variable = bsm_prestige_rank } set_temp_variable = { PREV.t_ldr_rank = bsm_prestige_rank } }
 		}
 		if = {
 			limit = { check_variable = { t_pressure > 74 } }
 			set_temp_variable = { t_severe = 1 }
 		}
+		# var:v_member スコープ跨ぎで PREV.temp が 0 にならないよう global へ退避
+		set_variable = { global.bsm_ea_g_crisis_pressure = t_pressure }
+		set_variable = { global.bsm_ea_g_crisis_severe = t_severe }
+		set_variable = { global.bsm_ea_g_crisis_ldr_rank = t_ldr_rank }
 
 		for_each_loop = {
 			array = global.bsm_ea_member_list_@var:bsm_ea_token
@@ -264,7 +348,7 @@ bsm_ea_apply_crisis_effects = {
 			var:v_member = {
 				# pressure >= 50: 軽度ペナルティ
 				if = {
-					limit = { check_variable = { PREV.t_pressure > 49 } }
+					limit = { check_variable = { global.bsm_ea_g_crisis_pressure > 49 } }
 					if = {
 						limit = { NOT = { has_dynamic_modifier = { modifier = bsm_ea_crisis_strain_member } } }
 						add_dynamic_modifier = { modifier = bsm_ea_crisis_strain_member }
@@ -278,7 +362,7 @@ bsm_ea_apply_crisis_effects = {
 				}
 				# pressure >= 75: 重度ペナルティ
 				if = {
-					limit = { check_variable = { PREV.t_severe = 1 } }
+					limit = { check_variable = { global.bsm_ea_g_crisis_severe = 1 } }
 					if = {
 						limit = { NOT = { has_dynamic_modifier = { modifier = bsm_ea_crisis_severe_member } } }
 						add_dynamic_modifier = { modifier = bsm_ea_crisis_severe_member }
@@ -293,10 +377,21 @@ bsm_ea_apply_crisis_effects = {
 				# pressure >= 90: 通貨同盟離脱圧力加速
 				if = {
 					limit = {
-						check_variable = { PREV.t_pressure > 89 }
+						check_variable = { global.bsm_ea_g_crisis_pressure > 89 }
 						has_variable = bsm_nc_union_exit_pressure
 					}
 					add_to_variable = { bsm_nc_union_exit_pressure = 6 }
+					clamp_variable = { var = bsm_nc_union_exit_pressure min = 0 max = 100 }
+				}
+				# 平時(危機圧力 < 50)かつ高威信盟主(ランク5+)は加盟国の通貨同盟離脱圧力を緩和
+				else_if = {
+					limit = {
+						check_variable = { global.bsm_ea_g_crisis_pressure < 50 }
+						check_variable = { global.bsm_ea_g_crisis_ldr_rank > 4 }
+						has_variable = bsm_nc_union_exit_pressure
+						check_variable = { bsm_nc_union_exit_pressure > 0 }
+					}
+					subtract_from_variable = { bsm_nc_union_exit_pressure = 1 }
 					clamp_variable = { var = bsm_nc_union_exit_pressure min = 0 max = 100 }
 				}
 			}
@@ -524,15 +619,39 @@ bsm_ea_spend_reserve_for_investment = {
 # ------------------------------------------
 # 加盟国の投資必要度を更新
 #   need =
-#     max(100 - Unified_Currency, 0) * 0.20
-#     + max(60 - bsm_nc_stability, 0) * 0.80
-#     + max(10 - civ_factories, 0) * 4
-#     + max(10 - mil_factories, 0) * 2
+#     clamp((100 - Unified_Currency) * 0.20, 0, 40)
+#     + clamp((60 - bsm_nc_stability) * 0.80, 0, 48)
+#     + clamp((10 - civ_factories) * 4, 0, 40)
+#     + clamp((10 - mil_factories) * 2, 0, 20)
+#     + GDP相対格差(圏内平均GDP比 0..25)
+#     + GDP縮小ペナルティ(負成長 0..20)
+#     + UC/GDP流動性不足(0..15)
+#     + 威信ランク戦略重要度(0..15)
 #     + inflation_penalty(>10 の場合 +10)
 #     + trust_bonus(>60 の場合 +5)
 # 入力: bsm_ea_token (temp)
 # ------------------------------------------
 bsm_ea_update_investment_need_scores = {
+	if = {
+		limit = {
+			check_variable = { global.bsm_ea_member_list_@var:bsm_ea_token^num > 0 }
+		}
+		set_temp_variable = { t_leader = global.bsm_ea_member_list_@var:bsm_ea_token^0 }
+		set_variable = { global.bsm_ea_g_avg_gdp = 300 }
+		var:t_leader = {
+			if = {
+				limit = {
+					has_variable = bsm_ea_avg_gdp
+					check_variable = { bsm_ea_avg_gdp > 0 }
+				}
+				set_variable = { global.bsm_ea_g_avg_gdp = bsm_ea_avg_gdp }
+			}
+		}
+	}
+	else = {
+		set_variable = { global.bsm_ea_g_avg_gdp = 300 }
+	}
+
 	for_each_loop = {
 		array = global.bsm_ea_member_list_@var:bsm_ea_token
 		value = v_member
@@ -543,17 +662,55 @@ bsm_ea_update_investment_need_scores = {
 				limit = { check_variable = { v_i > 0 } }
 				set_temp_variable = { t_uc = 0 }
 				set_temp_variable = { t_ncs = 0 }
+				set_temp_variable = { t_gdp = 0 }
+				set_temp_variable = { t_growth = 0 }
+				set_temp_variable = { t_rank = 3 }
+				set_temp_variable = { t_avg_gdp = global.bsm_ea_g_avg_gdp }
 				if = { limit = { has_variable = Unified_Currency } set_temp_variable = { t_uc = Unified_Currency } }
 				if = { limit = { has_variable = bsm_nc_stability } set_temp_variable = { t_ncs = bsm_nc_stability } }
+				if = { limit = { has_variable = bsm_gdp_real } set_temp_variable = { t_gdp = bsm_gdp_real } }
+				if = { limit = { has_variable = bsm_gdp_growth_pct } set_temp_variable = { t_growth = bsm_gdp_growth_pct } }
+				if = { limit = { has_variable = bsm_prestige_rank } set_temp_variable = { t_rank = bsm_prestige_rank } }
+
+				# 経済規模に応じた適正UC流動性バッファ (100..1000)
+				set_temp_variable = {
+					var = t_exp_uc
+					value = {
+						value = t_gdp
+						multiply = 0.25
+						clamp = { min = 100 max = 1000 }
+					}
+				}
 
 				set_variable = {
 					var = bsm_ea_investment_need_score
 					value = {
 						value = 0
-						add = { value = 100  subtract = t_uc  min = 0  multiply = 0.20 }
-						add = { value = 60  subtract = t_ncs  min = 0  multiply = 0.80 }
-						add = { value = 10  subtract = num_of_civilian_factories  min = 0  multiply = 4 }
-						add = { value = 10  subtract = num_of_military_factories  min = 0  multiply = 2 }
+						add = { value = 100  subtract = t_uc  multiply = 0.20  clamp = { min = 0 max = 40 } }
+						add = { value = 60  subtract = t_ncs  multiply = 0.80  clamp = { min = 0 max = 48 } }
+						add = { value = 10  subtract = num_of_civilian_factories  multiply = 4  clamp = { min = 0 max = 40 } }
+						add = { value = 10  subtract = num_of_military_factories  multiply = 2  clamp = { min = 0 max = 20 } }
+						add = {
+							value = t_avg_gdp
+							subtract = t_gdp
+							divide = { value = t_avg_gdp  max = 1 }
+							multiply = 25
+							clamp = { min = 0 max = 25 }
+						}
+						add = {
+							value = 0
+							subtract = t_growth
+							multiply = 2
+							clamp = { min = 0 max = 20 }
+						}
+						add = {
+							value = t_exp_uc
+							subtract = t_uc
+							divide = { value = t_exp_uc  max = 1 }
+							multiply = 15
+							clamp = { min = 0 max = 15 }
+						}
+						add = { value = t_rank  subtract = 2  multiply = 3  clamp = { min = 0 max = 15 } }
 						clamp = { min = 0 max = 200 }
 					}
 				}
@@ -575,27 +732,52 @@ bsm_ea_update_investment_need_scores = {
 					add_to_variable = { bsm_ea_investment_need_score = 5 }
 				}
 
-				# 推奨アクション判定
+				# 推奨アクション判定 (優先順位付き else_if)
 				# 1=ODA/短融資, 2=通貨安定化, 3=インフラ, 4=技術支援
-				set_variable = { bsm_ea_preferred_action = 1 }
 				if = {
 					limit = {
-						has_variable = bsm_nc_stability
-						check_variable = { bsm_nc_stability < 40 }
+						OR = {
+							AND = {
+								has_variable = bsm_nc_stability
+								check_variable = { bsm_nc_stability < 40 }
+							}
+							AND = {
+								has_variable = bsm_nc_inflation
+								check_variable = { bsm_nc_inflation > 15 }
+							}
+						}
 					}
 					set_variable = { bsm_ea_preferred_action = 2 }
 				}
-				if = {
-					limit = { check_variable = { num_of_civilian_factories < 5 } }
+				else_if = {
+					limit = {
+						has_variable = Unified_Currency
+						check_variable = { Unified_Currency < 0 }
+					}
+					set_variable = { bsm_ea_preferred_action = 1 }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							check_variable = { num_of_civilian_factories < 5 }
+							AND = {
+								has_variable = bsm_gdp_real
+								check_variable = { bsm_gdp_real < 200 }
+							}
+						}
+					}
 					set_variable = { bsm_ea_preferred_action = 3 }
 				}
-				if = {
+				else_if = {
 					limit = {
 						has_variable = bsm_ea_trust
 						check_variable = { bsm_ea_trust > 70 }
 						check_variable = { amount_research_slots < 3 }
 					}
 					set_variable = { bsm_ea_preferred_action = 4 }
+				}
+				else = {
+					set_variable = { bsm_ea_preferred_action = 1 }
 				}
 
 				clamp_variable = { var = bsm_ea_investment_need_score min = 0 max = 200 }
@@ -680,7 +862,7 @@ bsm_ea_update_resource_security_score = {
 
 # ------------------------------------------
 # 盟主側でバスケットレートを計算 (重みも同時算出)
-#   weight = trust * 0.50 + nc_stability * 0.30 + clamp(UC/1000, 0, 20)
+#   weight = trust * 0.45 + nc_stability * 0.25 + clamp(UC/1000, 0, 15) + clamp(GDP/150, 0, 30) + clamp(rank*2, 0, 14)
 #   basket_rate = SUM(member_rate * weight) / SUM(weight)
 # 入力: bsm_ea_token (temp)
 # 結果: 盟主に bsm_nc_basket_rate, bsm_nc_basket_total_weight を保存
@@ -703,18 +885,24 @@ bsm_nc_update_basket_rate = {
 					set_temp_variable = { t_m_trust = 0 }
 					set_temp_variable = { t_m_ncs = 0 }
 					set_temp_variable = { t_m_uc = 0 }
+					set_temp_variable = { t_m_gdp = 0 }
+					set_temp_variable = { t_m_rank = 3 }
 					if = { limit = { has_variable = bsm_ea_trust } set_temp_variable = { t_m_trust = bsm_ea_trust } }
 					if = { limit = { has_variable = bsm_nc_stability } set_temp_variable = { t_m_ncs = bsm_nc_stability } }
 					if = { limit = { has_variable = Unified_Currency } set_temp_variable = { t_m_uc = Unified_Currency } }
+					if = { limit = { has_variable = bsm_gdp_real } set_temp_variable = { t_m_gdp = bsm_gdp_real } }
+					if = { limit = { has_variable = bsm_prestige_rank } set_temp_variable = { t_m_rank = bsm_prestige_rank } }
 
 					set_temp_variable = {
 						var = t_m_weight
 						value = {
 							value = 0
-							add = { value = t_m_trust  multiply = 0.50 }
-							add = { value = t_m_ncs  multiply = 0.30 }
-							add = { value = t_m_uc  divide = 1000  clamp = { min = 0 max = 20 } }
-							clamp = { min = 0 max = 100 }
+							add = { value = t_m_trust  multiply = 0.45 }
+							add = { value = t_m_ncs  multiply = 0.25 }
+							add = { value = t_m_uc  divide = 1000  clamp = { min = 0 max = 15 } }
+							add = { value = t_m_gdp  divide = 150  clamp = { min = 0 max = 30 } }
+							add = { value = t_m_rank  multiply = 2  clamp = { min = 0 max = 14 } }
+							clamp = { min = 0 max = 130 }
 						}
 					}
 					# 加盟国にも重みを保存 (表示用)
@@ -722,9 +910,9 @@ bsm_nc_update_basket_rate = {
 
 					if = {
 						limit = { check_variable = { t_m_weight > 0 } }
-						# rate * weight を累積
-						set_temp_variable = { PREV.t_wr = bsm_nc_rate }
-						multiply_temp_variable = { PREV.t_wr = t_m_weight }
+						# rate * weight をローカルで計算し親スコープへ累積
+						set_temp_variable = { t_wr = bsm_nc_rate }
+						multiply_temp_variable = { t_wr = t_m_weight }
 						add_to_temp_variable = { PREV.t_weighted_sum = t_wr }
 						add_to_temp_variable = { PREV.t_total_weight = t_m_weight }
 					}
@@ -758,7 +946,7 @@ bsm_nc_update_basket_rate = {
 # バスケットレートへの収斂を適用 (通貨同盟加盟国のみ)
 #   new_rate = current_rate * (1 - conv_ratio) + basket_rate * conv_ratio
 #   conv_ratio = clamp(bsm_nc_union_convergence / 100, 0.1, 0.8)
-# 適用条件: Goal03通貨同盟 + 統合度70以上 + 準備金300以上
+# 適用条件: Goal03通貨同盟 + (統合度70以上 または 準備金300以上)
 # 入力: bsm_ea_token (temp)
 # ------------------------------------------
 bsm_nc_apply_basket_convergence = {
@@ -790,6 +978,7 @@ bsm_nc_apply_basket_convergence = {
 
 		if = {
 			limit = { check_variable = { t_basket_active = 1 } }
+			set_variable = { global.bsm_nc_g_basket_rate = t_basket_rate }
 			for_each_loop = {
 				array = global.bsm_ea_member_list_@var:bsm_ea_token
 				value = v_member
@@ -800,8 +989,8 @@ bsm_nc_apply_basket_convergence = {
 							has_variable = bsm_nc_union_convergence
 							has_idea = bsm_ea_goal_03_currency
 						}
-						# 外部スコープからローカルへコピー
-						set_temp_variable = { t_basket = PREV.t_basket_rate }
+						# 外部スコープから global 経由で取得
+						set_temp_variable = { t_basket = global.bsm_nc_g_basket_rate }
 						# 収斂比率
 						set_temp_variable = {
 							var = t_conv_ratio

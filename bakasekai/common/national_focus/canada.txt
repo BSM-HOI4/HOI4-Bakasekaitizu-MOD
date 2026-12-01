@@ -1,1 +1,972 @@
-﻿
+focus_tree = {
+  id = CAN_commonwealth_focus
+  country = {
+    factor = 0
+    modifier = {
+      add = 20
+      tag = CAN
+    }
+  }
+  default = no
+  continuous_focus_position = { x = 50 y = 1450 }
+
+  # ============================================================
+  # 政治路線 (x=1..12, y=0..7)
+  # ============================================================
+
+  focus = {
+    id = CAN_cw_westminster_statute
+    icon = GFX_BSM_cw_can_charter
+    x = 5
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_political_power = 75
+      add_ideas = CAN_cw_dominion_charter
+      country_event = {
+        id = can_bsm.1
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_shelter_exiled_crown
+    icon = GFX_focus_eng_god_save_the_king
+    x = 1
+    y = 1
+    cost = 5
+    prerequisite = { focus = CAN_cw_westminster_statute }
+    available = {
+      OR = {
+        has_global_flag = GBR_crown_exiled_to_canada
+        has_country_flag = CAN_exiled_crown_welcomed
+        GBR = {
+          OR = {
+            has_government = communism_ideology
+            has_government = anarchism
+            has_government = fascism_ideology
+            has_government = stupidism
+            has_government = rightneutrality
+          }
+        }
+        NOT = { country_exists = GBR }
+        date > 1940.1.1
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+    ai_will_do = {
+      factor = 8
+      modifier = {
+        factor = 3
+        OR = {
+          has_global_flag = GBR_crown_exiled_to_canada
+          has_country_flag = CAN_exiled_crown_welcomed
+        }
+      }
+    }
+    completion_reward = {
+      add_political_power = 60
+      add_stability = 0.04
+      country_event = {
+        id = can_bsm.13
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_loyal_dominion
+    icon = GFX_goal_CAN_maple_leaf
+    x = 3
+    y = 1
+    cost = 5
+    prerequisite = { focus = CAN_cw_westminster_statute }
+    mutually_exclusive = { focus = CAN_cw_north_american_course }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = CAN_cw_imperial_anchor
+      if = {
+        limit = {
+          country_exists = GBR
+          NOT = { has_war_with = GBR }
+        }
+        add_opinion_modifier = {
+          target = GBR
+          modifier = CAN_cw_commonwealth_solidarity
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_north_american_course
+    icon = GFX_Goal_CAN_canada_united
+    x = 5
+    y = 1
+    cost = 5
+    prerequisite = { focus = CAN_cw_westminster_statute }
+    mutually_exclusive = { focus = CAN_cw_loyal_dominion }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 4 }
+    completion_reward = {
+      add_ideas = CAN_cw_sovereign_federation
+      add_political_power = 50
+      add_stability = 0.04
+    }
+  }
+
+  focus = {
+    id = CAN_cw_federal_unity_bill
+    icon = GFX_goal_tfv_can_compromise_with_quebec
+    x = 4
+    y = 2
+    cost = 10
+    prerequisite = {
+      focus = CAN_cw_loyal_dominion
+      focus = CAN_cw_north_american_course
+    }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_stability = 0.06
+      country_event = {
+        id = can_bsm.2
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_new_britain_protocol
+    icon = GFX_goal_tfv_generic_tech_sharing
+    x = 1
+    y = 3
+    cost = 8
+    prerequisite = { focus = CAN_cw_federal_unity_bill }
+    available = {
+      OR = {
+        GBR = {
+          OR = {
+            has_government = technicalism
+            has_government = intellectualism
+            has_government = anarchism
+            has_government = communism_ideology
+            has_government = stupidism
+          }
+        }
+        NOT = { country_exists = GBR }
+        date > 1939.6.1
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_political_power = 50
+      country_event = {
+        id = can_bsm.14
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_king_cabinet_mandate
+    icon = GFX_goal_CAN_parliament
+    x = 4
+    y = 3
+    cost = 10
+    prerequisite = { focus = CAN_cw_federal_unity_bill }
+    available = {
+      OR = {
+        date > 1938.6.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_political_power = 75
+      if = {
+        limit = { has_war = yes }
+        add_war_support = 0.06
+      }
+      else = {
+        add_stability = 0.05
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_national_resources_mobilization
+    icon = GFX_goal_CAN_depression_recovery
+    x = 4
+    y = 4
+    cost = 10
+    prerequisite = { focus = CAN_cw_king_cabinet_mandate }
+    available = {
+      OR = {
+        date > 1940.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = CAN_cw_readiness_act
+      country_event = {
+        id = can_bsm.3
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_st_laurent_transition
+    icon = GFX_goal_generic_democracy
+    x = 4
+    y = 5
+    cost = 10
+    prerequisite = { focus = CAN_cw_national_resources_mobilization }
+    available = {
+      date > 1945.6.1
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      country_event = {
+        id = can_bsm.4
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_newfoundland_confederation
+    icon = GFX_goal_CAN_newfoundland_labrador
+    x = 3
+    y = 6
+    cost = 10
+    prerequisite = { focus = CAN_cw_st_laurent_transition }
+    available = {
+      date > 1948.1.1
+    }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_stability = 0.05
+      if = {
+        limit = {
+          owns_state = 331
+          controls_state = 331
+        }
+        331 = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        random_owned_controlled_state = {
+          limit = {
+            free_building_slots = {
+              building = industrial_complex
+              size > 0
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 1
+          add_building_construction = {
+            type = industrial_complex
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_northern_vision_1955
+    icon = GFX_goal_northern_lights
+    x = 5
+    y = 6
+    cost = 10
+    prerequisite = { focus = CAN_cw_st_laurent_transition }
+    available = {
+      date > 1951.1.1
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      country_event = {
+        id = can_bsm.5
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_1956_arctic_atlantic_power
+    icon = GFX_goal_CAN_tovictory
+    x = 4
+    y = 7
+    cost = 10
+    prerequisite = { focus = CAN_cw_newfoundland_confederation }
+    prerequisite = { focus = CAN_cw_northern_vision_1955 }
+    available = {
+      date > 1954.6.1
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_ideas = CAN_cw_1956_northern_pillar
+      add_political_power = 100
+      country_event = {
+        id = can_bsm.12
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 経済路線 (x=14..22, y=0..8)
+  # ============================================================
+
+  focus = {
+    id = CAN_cw_crown_corporations
+    icon = GFX_goal_r56_CAN_industry
+    x = 17
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_ideas = CAN_cw_cd_howe_corporations
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = industrial_complex
+            size > 1
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = industrial_complex
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_yukon_and_shield_mining
+    icon = GFX_goal_CAN_aluminium_company
+    x = 16
+    y = 1
+    cost = 10
+    prerequisite = { focus = CAN_cw_crown_corporations }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      if = {
+        limit = {
+          owns_state = 471
+        }
+        471 = {
+          add_resource = {
+            type = steel
+            amount = 8
+          }
+          add_resource = {
+            type = aluminium
+            amount = 6
+          }
+        }
+      }
+      add_tech_bonus = {
+        name = CAN_cw_mining_bonus
+        bonus = 0.75
+        uses = 1
+        category = excavation_tech
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_rail_and_st_lawrence
+    icon = GFX_goal_CAN_cpr
+    x = 18
+    y = 1
+    cost = 10
+    prerequisite = { focus = CAN_cw_crown_corporations }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = CAN_cw_transcontinental_freight
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = infrastructure
+            size > 0
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_munitions_and_supply
+    icon = GFX_goal_CAN_inglis
+    x = 16
+    y = 2
+    cost = 10
+    prerequisite = { focus = CAN_cw_yukon_and_shield_mining }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = arms_factory
+            size > 1
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = arms_factory
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_alberta_energy_corridor
+    icon = GFX_goal_CAN_imperial_oil
+    x = 18
+    y = 2
+    cost = 10
+    prerequisite = { focus = CAN_cw_rail_and_st_lawrence }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      if = {
+        limit = {
+          owns_state = 470
+        }
+        470 = {
+          add_resource = {
+            type = oil
+            amount = 10
+          }
+        }
+      }
+      else = {
+        capital_scope = {
+          add_resource = {
+            type = oil
+            amount = 8
+          }
+        }
+      }
+      add_tech_bonus = {
+        name = CAN_cw_synth_bonus
+        bonus = 0.75
+        uses = 1
+        category = synth_resources
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_national_research_council
+    icon = GFX_goal_CAN_NUP
+    x = 17
+    y = 3
+    cost = 10
+    prerequisite = { focus = CAN_cw_munitions_and_supply }
+    prerequisite = { focus = CAN_cw_alberta_energy_corridor }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_research_slot = 1
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_chalk_river_nuclear
+    icon = GFX_goal_CAN_montreal_lab
+    x = 16
+    y = 4
+    cost = 10
+    prerequisite = { focus = CAN_cw_national_research_council }
+    available = {
+      OR = {
+        date > 1942.6.1
+        has_completed_focus = CAN_cw_national_resources_mobilization
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = CAN_cw_chalk_river_lab
+      add_tech_bonus = {
+        name = CAN_cw_nuclear_bonus
+        bonus = 1.0
+        uses = 1
+        category = nuclear
+      }
+      country_event = {
+        id = can_bsm.6
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_sterling_dollar_bridge
+    icon = GFX_goal_CAN_budget
+    x = 18
+    y = 4
+    cost = 10
+    prerequisite = { focus = CAN_cw_national_research_council }
+    available = {
+      date > 1945.1.1
+    }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = CAN_cw_atlantic_trade_boom
+      add_tech_bonus = {
+        name = CAN_cw_postwar_ind_bonus
+        bonus = 0.75
+        uses = 1
+        category = industry
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_seaway_and_uranium_boom
+    icon = GFX_goal_CAN_uranium_mining
+    x = 17
+    y = 5
+    cost = 10
+    prerequisite = { focus = CAN_cw_chalk_river_nuclear }
+    prerequisite = { focus = CAN_cw_sterling_dollar_bridge }
+    available = {
+      date > 1951.1.1
+    }
+    search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = CAN_cw_electronics_50s
+        bonus = 0.75
+        uses = 1
+        category = electronics
+      }
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = industrial_complex
+            size > 1
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = industrial_complex
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  # ============================================================
+  # 軍事路線 (x=26..34, y=0..8)
+  # ============================================================
+
+  focus = {
+    id = CAN_cw_army_reorganization
+    icon = GFX_goal_CAN_coa_army
+    x = 22
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      army_experience = 25
+      add_doctrine_cost_reduction = {
+        name = CAN_cw_land_doc_1
+        cost_reduction = 0.5
+        uses = 1
+        category = land_doctrine
+      }
+      add_tech_bonus = {
+        name = CAN_cw_infantry_1
+        bonus = 0.75
+        uses = 1
+        category = infantry_weapons
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_armored_and_arctic_corps
+    icon = GFX_goal_CAN_ram_tank
+    x = 22
+    y = 1
+    cost = 10
+    prerequisite = { focus = CAN_cw_army_reorganization }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = CAN_cw_first_canadian_army
+      add_tech_bonus = {
+        name = CAN_cw_armor_bonus
+        bonus = 0.75
+        uses = 1
+        category = armor
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_royal_canadian_navy
+    icon = GFX_goal_CAN_coa_navy
+    x = 24
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_NAVY_XP }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      navy_experience = 25
+      random_owned_controlled_state = {
+        limit = {
+          is_coastal = yes
+          free_building_slots = {
+            building = dockyard
+            size > 1
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = dockyard
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_north_atlantic_escort
+    icon = GFX_goal_CAN_degaussing
+    x = 24
+    y = 1
+    cost = 10
+    prerequisite = { focus = CAN_cw_royal_canadian_navy }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = CAN_cw_escort_doctrine_idea
+      add_tech_bonus = {
+        name = CAN_cw_dd_bonus
+        bonus = 0.75
+        uses = 1
+        category = dd_tech
+      }
+      add_doctrine_cost_reduction = {
+        name = CAN_cw_naval_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = naval_doctrine
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_air_training_plan
+    icon = GFX_goal_CAN_coa_air_force
+    x = 26
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      air_experience = 30
+      add_ideas = CAN_cw_bcatp_school
+      country_event = {
+        id = can_bsm.7
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_rcaf_long_range_wings
+    icon = GFX_goal_CAN_fairchild
+    x = 26
+    y = 1
+    cost = 10
+    prerequisite = { focus = CAN_cw_air_training_plan }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = CAN_cw_air_tech
+        bonus = 0.75
+        uses = 1
+        category = air_equipment
+      }
+      add_doctrine_cost_reduction = {
+        name = CAN_cw_air_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = air_doctrine
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_combined_dominion_staff
+    icon = GFX_goal_CAN_pjnd
+    x = 24
+    y = 2
+    cost = 10
+    prerequisite = { focus = CAN_cw_armored_and_arctic_corps }
+    prerequisite = { focus = CAN_cw_north_atlantic_escort }
+    prerequisite = { focus = CAN_cw_rcaf_long_range_wings }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = CAN_cw_tri_service_command
+      army_experience = 15
+      navy_experience = 15
+      air_experience = 15
+    }
+  }
+
+  focus = {
+    id = CAN_cw_avro_jet_interceptors
+    icon = GFX_goal_generic_air_jet_new
+    x = 24
+    y = 3
+    cost = 10
+    prerequisite = { focus = CAN_cw_combined_dominion_staff }
+    available = {
+      date > 1947.1.1
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = CAN_cw_avro_aerospace
+      add_tech_bonus = {
+        name = CAN_cw_jet_bonus
+        bonus = 1.0
+        uses = 1
+        category = jet_technology
+      }
+      add_tech_bonus = {
+        name = CAN_cw_radar_bonus
+        bonus = 0.75
+        uses = 1
+        category = radar_tech
+      }
+    }
+  }
+
+  # ============================================================
+  # 外交・没落帝国連動 (x=38..44, y=0..8)
+  # ============================================================
+
+  focus = {
+    id = CAN_cw_london_ottawa_pact
+    icon = GFX_BSM_cw_pact_can_gbr
+    x = 11
+    y = 1
+    cost = 5
+    prerequisite = { focus = CAN_cw_westminster_statute }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_political_power = 40
+      country_event = {
+        id = can_bsm.8
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_city_financial_channel
+    icon = GFX_goal_CAN_budget2
+    x = 10
+    y = 2
+    cost = 10
+    prerequisite = { focus = CAN_cw_london_ottawa_pact }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      if = {
+        limit = {
+          country_exists = LON
+          NOT = { has_war_with = LON }
+        }
+        add_opinion_modifier = {
+          target = LON
+          modifier = CAN_cw_city_credit_ties
+        }
+        LON = {
+          country_event = {
+            id = can_bsm.9
+            days = 2
+          }
+        }
+      }
+      else = {
+        add_political_power = 40
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_arctic_sovereignty_patrols
+    icon = GFX_goal_CAN_commando
+    x = 12
+    y = 2
+    cost = 10
+    prerequisite = { focus = CAN_cw_london_ottawa_pact }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = CAN_cw_arctic_rangers
+      if = {
+        limit = {
+          owns_state = 1108
+        }
+        1108 = {
+          add_building_construction = {
+            type = radar_station
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_north_pole_frontier_watch
+    icon = GFX_BSM_cw_can_anomaly
+    x = 11
+    y = 3
+    cost = 10
+    prerequisite = { focus = CAN_cw_city_financial_channel }
+    prerequisite = { focus = CAN_cw_arctic_sovereignty_patrols }
+    available = {
+      OR = {
+        date > 1941.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 2
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      country_event = {
+        id = can_bsm.10
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_dew_line_defense
+    icon = GFX_goal_CAN_CAMP_X
+    x = 11
+    y = 4
+    cost = 10
+    prerequisite = { focus = CAN_cw_north_pole_frontier_watch }
+    available = {
+      OR = {
+        date > 1946.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = CAN_cw_dew_line_network
+      add_tech_bonus = {
+        name = CAN_cw_dew_radar
+        bonus = 1.0
+        uses = 1
+        category = radar_tech
+      }
+    }
+  }
+
+  focus = {
+    id = CAN_cw_awakened_age_stance
+    icon = GFX_goal_CAN_our_own_alliance
+    x = 11
+    y = 5
+    cost = 10
+    prerequisite = { focus = CAN_cw_dew_line_defense }
+    available = {
+      OR = {
+        date > 1949.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      country_event = {
+        id = can_bsm.11
+        hours = 6
+      }
+    }
+  }
+}

@@ -1,0 +1,209 @@
+add_namespace = ero_bsm
+
+country_event = {
+  id = ero_bsm.1
+  title = ero_bsm.1.t
+  desc = ero_bsm.1.desc
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = ero_bsm.1.a
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = ero_bsm.2
+  title = ero_bsm.2.t
+  desc = ero_bsm.2.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ero_bsm.2.a
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = ero_bsm.3
+  title = ero_bsm.3.t
+  desc = ero_bsm.3.desc
+  picture = GFX_report_event_election_vote
+  is_triggered_only = yes
+
+  option = {
+    name = ero_bsm.3.a
+    add_political_power = 40
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.03
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+  }
+}
+
+country_event = {
+  id = ero_bsm.4
+  title = ero_bsm.4.t
+  desc = ero_bsm.4.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ero_bsm.4.a
+    add_stability = 0.03
+  }
+}
+
+country_event = {
+  id = ero_bsm.5
+  title = ero_bsm.5.t
+  desc = ero_bsm.5.desc
+  picture = GFX_report_event_generic_handshake
+  is_triggered_only = yes
+
+  option = {
+    name = ero_bsm.5.a
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = ERO_cw_south_pacific_accord
+      }
+      GBR = {
+        add_opinion_modifier = {
+          target = ERO
+          modifier = ERO_cw_south_pacific_accord
+        }
+      }
+    }
+  }
+}
+
+country_event = {
+  id = ero_bsm.6
+  title = ero_bsm.6.t
+  desc = ero_bsm.6.desc
+  picture = GFX_report_event_generic_research
+  is_triggered_only = yes
+
+  option = {
+    name = ero_bsm.6.a
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = ero_bsm.7
+  title = ero_bsm.7.t
+  desc = ero_bsm.7.desc
+  picture = GFX_report_event_generic_diplomacy
+  is_triggered_only = yes
+
+  option = {
+    name = ero_bsm.7.a
+    ai_chance = { factor = 60 }
+    if = {
+      limit = {
+        NOT = { has_idea = bsm_fe_non_aligned_league_idea }
+      }
+      add_ideas = bsm_fe_non_aligned_league_idea
+    }
+  }
+
+  option = {
+    name = ero_bsm.7.b
+    ai_chance = { factor = 40 }
+    add_ideas = bsm_fe_sovereign_deterrence
+  }
+}
+
+country_event = {
+  id = ero_bsm.8
+  title = ero_bsm.8.t
+  desc = ero_bsm.8.desc
+  picture = GFX_news_event_002
+  is_triggered_only = yes
+
+  option = {
+    name = ero_bsm.8.a
+    add_political_power = 50
+  }
+}
+
+country_event = {
+  id = ero_bsm.9
+  title = ero_bsm.9.t
+  desc = ero_bsm.9.desc
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = ero_bsm.9.a
+    ai_chance = {
+      factor = 60
+      modifier = {
+        factor = 2.0
+        OR = {
+          has_global_flag = GBR_museum_hoarding_active
+          GBR = { has_government = technicalism }
+        }
+      }
+    }
+    add_ideas = ERO_cw_doujin_repatriation_crusade
+    add_to_variable = {
+      var = Cultural_Degree
+      value = 0.05
+    }
+    clamp_variable = {
+      var = Cultural_Degree
+      min = -1
+      max = 1
+    }
+    add_offsite_building = {
+      type = industrial_complex
+      level = 1
+    }
+  }
+
+  option = {
+    name = ero_bsm.9.b
+    ai_chance = {
+      factor = 40
+      modifier = {
+        factor = 2.0
+        OR = {
+          has_global_flag = GBR_absurd_commonwealth_invited
+          GBR = { has_government = stupidism }
+        }
+      }
+    }
+    add_ideas = ERO_cw_museum_bootleg_royalties
+    add_political_power = 80
+    add_tech_bonus = {
+      name = ERO_cw_ind_bonus
+      bonus = 0.75
+      uses = 1
+      category = electronics
+    }
+    if = {
+      limit = {
+        country_exists = GBR
+        NOT = { has_war_with = GBR }
+      }
+      add_opinion_modifier = {
+        target = GBR
+        modifier = ERO_cw_south_pacific_accord
+      }
+    }
+  }
+}

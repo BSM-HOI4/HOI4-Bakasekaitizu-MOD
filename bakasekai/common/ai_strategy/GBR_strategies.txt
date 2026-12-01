@@ -1,0 +1,379 @@
+# GBR イギリス AI ストラテジー
+
+# 自由英連邦・自発的連邦ルート: 同意国およびLON・IREと協調
+GBR_commonwealth_accord_strategy = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    OR = {
+      has_completed_focus = GBR_dominion_charter
+      has_completed_focus = GBR_imperial_conference
+    }
+    NOT = { has_war_with = LON }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = befriend
+    id = "LON"
+    value = 60
+  }
+  ai_strategy = {
+    type = befriend
+    id = "IRE"
+    value = 40
+  }
+  ai_strategy = {
+    type = protect
+    id = "LON"
+    value = 40
+  }
+}
+
+# 王冠統制路線: 離反や拒否国を警戒
+GBR_crown_centralization_strategy = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    has_completed_focus = GBR_review_privileges
+    LON = { exists = yes }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = antagonize
+    id = "LON"
+    value = 35
+  }
+  ai_strategy = {
+    type = prepare_for_war
+    id = "LON"
+    value = 25
+  }
+}
+
+# 対仏海峡協調
+GBR_france_channel_entente = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    FRA = { exists = yes }
+    has_completed_focus = GBR_channel_navigation
+    NOT = { has_war_with = FRA }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = befriend
+    id = "FRA"
+    value = 80
+  }
+}
+
+# ドーバー強硬姿勢
+GBR_france_dover_rivalry = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    FRA = { exists = yes }
+    has_completed_focus = GBR_demand_dover
+    NOT = { has_country_flag = GBR_dover_resolved }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = antagonize
+    id = "FRA"
+    value = 70
+  }
+  ai_strategy = {
+    type = prepare_for_war
+    id = "FRA"
+    value = 40
+  }
+}
+
+# 帝国基幹戦力（王立海軍・RAF・本国及び航路防衛）
+GBR_royal_navy_air_core = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+  }
+  abort = { always = no }
+
+  ai_strategy = { type = role_ratio id = infantry value = 63 }
+  ai_strategy = { type = role_ratio id = garrison value = 20 }
+  ai_strategy = { type = role_ratio id = armor value = 12 }
+  ai_strategy = { type = role_ratio id = naval_carrier value = 15 }
+  ai_strategy = { type = role_ratio id = naval_capital_bb value = 20 }
+  ai_strategy = { type = role_ratio id = naval_cruiser_light value = 20 }
+  ai_strategy = { type = role_ratio id = naval_screen value = 35 }
+  ai_strategy = { type = role_ratio id = naval_escort value = 20 }
+
+  ai_strategy = { type = unit_ratio id = fighter value = 45 }
+  ai_strategy = { type = unit_ratio id = strategic_bomber value = 20 }
+  ai_strategy = { type = unit_ratio id = naval_bomber value = 15 }
+  ai_strategy = { type = unit_ratio id = screen_ship value = 50 }
+  ai_strategy = { type = unit_ratio id = capital_ship value = 25 }
+  ai_strategy = { type = unit_ratio id = convoy value = 20 }
+
+  ai_strategy = { type = area_priority id = UK value = 120 }
+  ai_strategy = { type = area_priority id = english_channel_canal value = 100 }
+  ai_strategy = { type = area_priority id = suez value = 75 }
+  ai_strategy = { type = area_priority id = oceania value = 45 }
+  ai_strategy = { type = area_priority id = asia value = 45 }
+}
+
+# 海兵隊枠（海兵隊技術取得後）
+GBR_royal_marines_posture = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    has_tech = marines
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = role_ratio id = marines value = 10 }
+}
+
+# 戦時・大規模危機時の遠征軍備拡大
+GBR_wartime_expeditionary_posture = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    OR = {
+      has_war = yes
+      threat > 0.35
+      has_global_flag = bsm_fe_crisis_active
+      has_global_flag = bsm_fe_first_awakened
+    }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = role_ratio id = armor value = 20 }
+  ai_strategy = { type = unit_ratio id = fighter value = 55 }
+  ai_strategy = { type = unit_ratio id = strategic_bomber value = 30 }
+  ai_strategy = { type = naval_invasion_focus value = 40 }
+  ai_strategy = { type = area_priority id = mainland_europe value = 85 }
+  ai_strategy = { type = area_priority id = north_africa value = 75 }
+}
+
+# 英連邦加盟諸国の相互防衛シールド（黒シャツ・赤色革命で離反していない場合）
+GBR_commonwealth_mutual_shield = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    NOT = {
+      has_global_flag = GBR_crown_exiled_to_canada
+      has_country_flag = GBR_path_blackshirts
+    }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = protect id = "CAN" value = 80 }
+  ai_strategy = { type = support id = "CAN" value = 50 }
+  ai_strategy = { type = alliance id = "CAN" value = 120 }
+  ai_strategy = { type = protect id = "IND" value = 80 }
+  ai_strategy = { type = support id = "IND" value = 50 }
+  ai_strategy = { type = protect id = "AST" value = 70 }
+  ai_strategy = { type = support id = "AST" value = 45 }
+  ai_strategy = { type = protect id = "ZAF" value = 70 }
+  ai_strategy = { type = support id = "ZAF" value = 40 }
+  ai_strategy = { type = protect id = "ERO" value = 45 }
+  ai_strategy = { type = protect id = "MDV" value = 45 }
+  ai_strategy = { type = protect id = "JEY" value = 50 }
+  ai_strategy = { type = protect id = "GGY" value = 50 }
+  ai_strategy = { type = protect id = "GIB" value = 75 }
+  ai_strategy = { type = protect id = "HRH" value = 35 }
+  ai_strategy = { type = befriend id = "POS" value = 40 }
+}
+
+# 没落帝国危機: 最前線自治領の防衛支援
+GBR_fallen_empire_crisis_response = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    OR = {
+      has_global_flag = bsm_fe_crisis_active
+      has_global_flag = bsm_fe_first_awakened
+      has_global_flag = bsm_fe_war_in_heaven_active
+    }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = force_defend_ally_borders id = "IND" value = 60 }
+  ai_strategy = { type = force_defend_ally_borders id = "CAN" value = 55 }
+  ai_strategy = { type = force_defend_ally_borders id = "AST" value = 45 }
+  ai_strategy = { type = force_defend_ally_borders id = "ZAF" value = 45 }
+  ai_strategy = { type = support id = "IND" value = 70 }
+  ai_strategy = { type = support id = "CAN" value = 65 }
+}
+
+GBR_contain_mon_awakened = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    MON = { exists = yes }
+    has_global_flag = bsm_fe_mon_awakened
+    NOT = { is_in_faction_with = MON }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = contain id = "MON" value = 120 }
+  ai_strategy = { type = antagonize id = "MON" value = 90 }
+  ai_strategy = { type = prepare_for_war id = "MON" value = 70 }
+}
+
+GBR_contain_npl_awakened = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    NPL = { exists = yes }
+    has_global_flag = bsm_fe_npl_awakened
+    NOT = { is_in_faction_with = NPL }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = contain id = "NPL" value = 110 }
+  ai_strategy = { type = antagonize id = "NPL" value = 85 }
+  ai_strategy = { type = prepare_for_war id = "NPL" value = 65 }
+}
+
+GBR_contain_spl_awakened = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    SPL = { exists = yes }
+    has_global_flag = bsm_fe_spl_awakened
+    NOT = { is_in_faction_with = SPL }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = contain id = "SPL" value = 100 }
+  ai_strategy = { type = antagonize id = "SPL" value = 75 }
+  ai_strategy = { type = prepare_for_war id = "SPL" value = 55 }
+}
+
+# 国王党・帝国親政路線: 王立海軍大艦隊と王冠直轄要塞防衛
+GBR_kings_party_imperial_strategy = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    has_completed_focus = GBR_the_kings_party
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = role_ratio id = naval_capital_bb value = 30 }
+  ai_strategy = { type = unit_ratio id = capital_ship value = 35 }
+  ai_strategy = { type = protect id = "GIB" value = 80 }
+  ai_strategy = { type = protect id = "JEY" value = 65 }
+  ai_strategy = { type = protect id = "GGY" value = 65 }
+}
+
+GBR_kings_party_lon_pressure = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    has_completed_focus = GBR_the_kings_party
+    LON = { exists = yes }
+    NOT = { is_in_faction_with = LON }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = antagonize id = "LON" value = 65 }
+  ai_strategy = { type = prepare_for_war id = "LON" value = 40 }
+}
+
+# 黒シャツ隊・ブリタニア帝国路線: 機甲・戦略爆撃・上陸戦重視
+GBR_blackshirts_expansion_strategy = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    has_completed_focus = GBR_organize_the_blackshirts
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = role_ratio id = armor value = 22 }
+  ai_strategy = { type = unit_ratio id = fighter value = 55 }
+  ai_strategy = { type = unit_ratio id = strategic_bomber value = 35 }
+  ai_strategy = { type = naval_invasion_focus value = 50 }
+}
+
+GBR_blackshirts_europe_rivals = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    has_completed_focus = GBR_mosley_europe_a_nation
+    FRA = { exists = yes }
+    NOT = { is_in_faction_with = FRA }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = antagonize id = "FRA" value = 75 }
+  ai_strategy = { type = prepare_for_war id = "FRA" value = 45 }
+}
+
+# 赤色ブリテン路線: オタワ亡命王室への警戒と人民防衛
+GBR_red_britain_internationale_strategy = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    OR = {
+      has_completed_focus = GBR_union_of_britain_tuc
+      has_completed_focus = GBR_vanguard_of_the_proletariat
+    }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = role_ratio id = infantry value = 70 }
+  ai_strategy = { type = unit_ratio id = fighter value = 50 }
+  ai_strategy = { type = unit_ratio id = tactical_bomber value = 20 }
+  ai_strategy = { type = antagonize id = "CAN" value = 75 }
+}
+
+GBR_red_celtic_communes_detente = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    has_completed_focus = GBR_devolve_celtic_communes
+    IRE = { exists = yes }
+    NOT = { has_war_with = IRE }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = befriend id = "IRE" value = 70 }
+  ai_strategy = { type = support id = "IRE" value = 40 }
+}
+
+# ブレッチリー計算技術政権路線: 防空・レーダー・異常監視
+GBR_turing_technocracy_strategy = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    has_completed_focus = GBR_bletchley_technocracy
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = unit_ratio id = fighter value = 60 }
+  ai_strategy = { type = unit_ratio id = strategic_bomber value = 35 }
+  ai_strategy = { type = unit_ratio id = naval_bomber value = 25 }
+  ai_strategy = { type = contain id = "SPL" value = 45 }
+  ai_strategy = { type = contain id = "MON" value = 45 }
+}
+
+# 愚行省・不条理コモンウェルス路線: 不思議な連帯と紅茶輸送船団保護
+GBR_perfidious_albion_strategy = {
+  allowed = { original_tag = GBR }
+  enable = {
+    original_tag = GBR
+    has_completed_focus = GBR_ministry_of_silly_policies
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = { type = befriend id = "ZAF" value = 60 }
+  ai_strategy = { type = befriend id = "POS" value = 65 }
+  ai_strategy = { type = befriend id = "HRH" value = 55 }
+  ai_strategy = { type = befriend id = "ERO" value = 50 }
+  ai_strategy = { type = unit_ratio id = convoy value = 35 }
+  ai_strategy = { type = naval_invasion_focus value = 35 }
+}

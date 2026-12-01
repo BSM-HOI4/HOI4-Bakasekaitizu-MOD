@@ -6,12 +6,21 @@ LON_international_investment_category = {
         available = {
             has_idea = LON_global_financial_network
             has_political_power > 99
-            is_faction_leader = yes
+            OR = {
+                is_faction_leader = yes
+                is_in_faction = yes
+                has_idea = bsm_ea_idea_commonwealth
+            }
         }
         
         target_trigger = {
             FROM = {
-                is_in_faction_with = ROOT
+                OR = {
+                    is_in_faction_with = ROOT
+                    has_idea = bsm_ea_idea_commonwealth
+                }
+                NOT = { tag = ROOT }
+                NOT = { has_war_with = ROOT }
                 NOT = { has_country_flag = LON_recently_invested }
                 is_major = no
             }

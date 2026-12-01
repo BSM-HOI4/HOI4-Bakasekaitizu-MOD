@@ -180,22 +180,27 @@ mercenary_system_koyou = {
 		priority = 50
 		available = {
 			AND = {
-				custom_trigger_tooltip ={
+				custom_trigger_tooltip = {
 					check_variable = {
 						Unified_Currency > 29
 					}
-					tooltip =  need_50_energy
+					tooltip = need_30_uc
 				}
-				custom_trigger_tooltip ={
-					check_variable = {
-						MS_sum_num < MS_max
+				custom_trigger_tooltip = {
+					tooltip = MS_remaining_s_tt
+					OR = {
+						AND = {
+							has_variable = MS_remaining
+							check_variable = { MS_remaining > 1 }
+						}
+						AND = {
+							NOT = { has_variable = MS_remaining }
+							check_variable = { MS_sum_num < MS_max }
+						}
 					}
-					tooltip =  MS_max_tt
 				}
 				has_country_flag = Mercenary_System_Allowed
-
 			}
-
 		}
 		visible = {
 			has_country_flag = Mercenary_System_Allowed
@@ -207,6 +212,7 @@ mercenary_system_koyou = {
 			add_to_variable = {
 				MS_sum_num = 2
 			}
+			mercenary_sync_remaining = yes
 			division_template = { #Improve Irregular template
 				name = MS_NAME
 				is_locked = yes
@@ -230,20 +236,26 @@ mercenary_system_koyou = {
 		priority = 50
 		available = {
 			AND = {
-				custom_trigger_tooltip ={
+				custom_trigger_tooltip = {
 					check_variable = {
-						Unified_Currency  > 49
+						Unified_Currency > 49
 					}
-					tooltip =  need_50_energy
+					tooltip = need_50_uc
 				}
-				custom_trigger_tooltip ={
-					check_variable = {
-						MS_sum_num < MS_max
+				custom_trigger_tooltip = {
+					tooltip = MS_remaining_m_tt
+					OR = {
+						AND = {
+							has_variable = MS_remaining
+							check_variable = { MS_remaining > 3 }
+						}
+						AND = {
+							NOT = { has_variable = MS_remaining }
+							check_variable = { MS_sum_num < MS_max }
+						}
 					}
-					tooltip =  MS_max_tt
 				}
 				has_country_flag = Mercenary_System_Allowed
-
 			}
 		}
 		visible = {
@@ -256,6 +268,7 @@ mercenary_system_koyou = {
 			add_to_variable = {
 				MS_sum_num = 4
 			}
+			mercenary_sync_remaining = yes
 			division_template = { #Improve Irregular template
 				name = MS_NAME_2
 				is_locked = yes
@@ -283,11 +296,18 @@ mercenary_system_koyou = {
 		available = {
 			AND = {
 				has_political_power > 149
-				custom_trigger_tooltip ={
-					check_variable = {
-						MS_sum_num < MS_max
+				custom_trigger_tooltip = {
+					tooltip = MS_remaining_s_tt
+					OR = {
+						AND = {
+							has_variable = MS_remaining
+							check_variable = { MS_remaining > 1 }
+						}
+						AND = {
+							NOT = { has_variable = MS_remaining }
+							check_variable = { MS_sum_num < MS_max }
+						}
 					}
-					tooltip =  MS_max_tt
 				}
 				has_country_flag = Mercenary_System_Allowed
 			}
@@ -300,6 +320,7 @@ mercenary_system_koyou = {
 			add_to_variable = {
 				MS_sum_num = 2
 			}
+			mercenary_sync_remaining = yes
 			division_template = {
 				name = MS_NAME
 				is_locked = yes
@@ -332,11 +353,18 @@ mercenary_system_koyou = {
 		available = {
 			AND = {
 				has_political_power > 249
-				custom_trigger_tooltip ={
-					check_variable = {
-						MS_sum_num < MS_max
+				custom_trigger_tooltip = {
+					tooltip = MS_remaining_m_tt
+					OR = {
+						AND = {
+							has_variable = MS_remaining
+							check_variable = { MS_remaining > 3 }
+						}
+						AND = {
+							NOT = { has_variable = MS_remaining }
+							check_variable = { MS_sum_num < MS_max }
+						}
 					}
-					tooltip =  MS_max_tt
 				}
 				has_country_flag = Mercenary_System_Allowed
 			}
@@ -349,6 +377,7 @@ mercenary_system_koyou = {
 			add_to_variable = {
 				MS_sum_num = 4
 			}
+			mercenary_sync_remaining = yes
 			division_template = {
 				name = MS_NAME_2
 				is_locked = yes
@@ -376,6 +405,35 @@ mercenary_system_koyou = {
 			}
 		}
 	}
+	mercenary_system_regularize = {
+		icon = GFX_decision_generic_political_actions
+		priority = 45
+		visible = {
+			has_country_flag = Mercenary_System_Allowed
+		}
+		available = {
+			has_country_flag = Mercenary_System_Allowed
+			check_variable = { MS_sum_num > 1 }
+			custom_trigger_tooltip = {
+				check_variable = { Unified_Currency > 39 }
+				tooltip = need_30_uc
+			}
+			has_political_power > 74
+		}
+		cost = 75
+		days_re_enable = 90
+		complete_effect = {
+			subtract_from_variable = { Unified_Currency = 40 }
+			subtract_from_variable = { MS_sum_num = 2 }
+			clamp_variable = { var = MS_sum_num min = 0 max = 100 }
+			mercenary_sync_remaining = yes
+			army_experience = 10
+			add_manpower = 2000
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
 	mercenary_system_kaiko = {
 		visible = {
 			has_country_flag = Mercenary_System_Allowed
@@ -389,6 +447,10 @@ mercenary_system_koyou = {
 			set_variable = {
 				MS_sum_num = 0
 			}
+			set_variable = {
+				mercenary_unpaid_months = 0
+			}
+			mercenary_sync_remaining = yes
 			delete_units = {
 				division_template = MS_NAME
 				disband = no #MP or weapons are not ours to take

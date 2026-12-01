@@ -1,0 +1,1287 @@
+# UTP ユートピア (南太平洋「地上最良の共和国」) 国家方針ツリー (全48本)
+
+focus_tree = {
+  id = utopia_focus
+  country = {
+    factor = 0
+    modifier = {
+      add = 20
+      tag = UTP
+    }
+  }
+  default = no
+  continuous_focus_position = {
+    x = 50
+    y = 1350
+  }
+
+  # ============================================================
+  # 幹 (4本)
+  # ============================================================
+
+  # 1. 幸福憲章の定期監査
+  focus = {
+    id = UTP_constitutional_happiness_audit
+    icon = GFX_goal_generic_national_unity
+    x = 18
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 20 }
+    completion_reward = {
+      UTP_init_happiness_system = yes
+      add_political_power = 75
+      country_event = {
+        id = utp_scenario.1
+        hours = 6
+      }
+    }
+  }
+
+  # 2. クロム張りぼて経済の見直し
+  focus = {
+    id = UTP_chromium_facade_review
+    icon = GFX_goal_generic_production
+    relative_position_id = UTP_constitutional_happiness_audit
+    x = -2
+    y = 1
+    cost = 5
+    prerequisite = { focus = UTP_constitutional_happiness_audit }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+      UTP_reality_gap_add_5 = yes
+      add_political_power = 50
+      add_tech_bonus = {
+        name = UTP_chromium_review_bonus
+        bonus = 0.5
+        uses = 1
+        category = industry
+      }
+    }
+  }
+
+  # 3. 環礁感情テレメトリ網
+  focus = {
+    id = UTP_lagoon_telemetry_network
+    icon = GFX_goal_generic_intelligence_exchange
+    relative_position_id = UTP_constitutional_happiness_audit
+    x = 2
+    y = 1
+    cost = 5
+    prerequisite = { focus = UTP_constitutional_happiness_audit }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+      UTP_happiness_add_5 = yes
+      add_stability = 0.05
+      add_tech_bonus = {
+        name = UTP_telemetry_bonus
+        bonus = 0.5
+        uses = 1
+        category = electronics
+      }
+    }
+  }
+
+  # 4. 次世代「幸福OS」選定会議
+  focus = {
+    id = UTP_paradox_blueprint_convention
+    icon = GFX_goal_generic_multipartism
+    relative_position_id = UTP_constitutional_happiness_audit
+    x = 0
+    y = 2
+    cost = 10
+    prerequisite = { focus = UTP_chromium_facade_review }
+    prerequisite = { focus = UTP_lagoon_telemetry_network }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 20 }
+    completion_reward = {
+      add_political_power = 100
+      country_event = {
+        id = utp_scenario.2
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # Stellaris学派 (6本)
+  # ============================================================
+
+  # 5. 電脳幸福テクノクラシー
+  focus = {
+    id = UTP_stellaris_technocracy
+    icon = GFX_goal_generic_secret_weapon
+    relative_position_id = UTP_paradox_blueprint_convention
+    x = -12
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_paradox_blueprint_convention }
+    mutually_exclusive = { focus = UTP_ck_feudal_harmony }
+    mutually_exclusive = { focus = UTP_vic_social_engineering }
+    mutually_exclusive = { focus = UTP_eu4_happiness_colonialism }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 4 }
+    completion_reward = {
+      UTP_select_model_stellaris = yes
+      set_politics = {
+        ruling_party = technicalism
+        elections_allowed = no
+      }
+      add_popularity = {
+        ideology = technicalism
+        popularity = 0.35
+      }
+      UTP_reality_gap_add_10 = yes
+    }
+  }
+
+  # 6. 神経共感リンク網の構築
+  focus = {
+    id = UTP_stellaris_synaptic_citizenship
+    icon = GFX_goal_generic_intelligence_exchange
+    relative_position_id = UTP_stellaris_technocracy
+    x = -2
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_stellaris_technocracy }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_ideas = UTP_stellaris_synaptic_uplink
+      UTP_happiness_add_10 = yes
+      country_event = {
+        id = utp_scenario.3
+        hours = 6
+      }
+    }
+  }
+
+  # 7. 環礁ハビタット居住計画
+  focus = {
+    id = UTP_stellaris_atoll_ringworld
+    icon = GFX_goal_generic_construct_civ_factory
+    relative_position_id = UTP_stellaris_technocracy
+    x = 2
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_stellaris_technocracy }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_ideas = UTP_stellaris_habitat_domes
+      635 = {
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+      634 = {
+        add_extra_state_shared_building_slots = 2
+      }
+    }
+  }
+
+  # 8. 南洋アノマリー調査局
+  focus = {
+    id = UTP_stellaris_anomaly_bureau
+    icon = GFX_goal_generic_propaganda
+    relative_position_id = UTP_stellaris_technocracy
+    x = 0
+    y = 2
+    cost = 10
+    prerequisite = { focus = UTP_stellaris_synaptic_citizenship }
+    prerequisite = { focus = UTP_stellaris_atoll_ringworld }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      if = {
+        limit = { NOT = { has_idea = bsm_special_research_bureau } }
+        add_ideas = bsm_special_research_bureau
+      }
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.08
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+      UTP_reality_gap_add_5 = yes
+    }
+  }
+
+  # 9. キュレーター知識庫の開放
+  focus = {
+    id = UTP_stellaris_curator_protocol
+    icon = GFX_goal_generic_positive_trade_relations
+    relative_position_id = UTP_stellaris_anomaly_bureau
+    x = 0
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_stellaris_anomaly_bureau }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      bsm_stellaris_anomaly_research_speed_calc = yes
+      add_tech_bonus = {
+        name = UTP_curator_elec_bonus
+        bonus = 1.0
+        uses = 2
+        category = electronics
+      }
+    }
+  }
+
+  # 10. アセンション・パラダイス
+  focus = {
+    id = UTP_stellaris_ascension_paradise
+    icon = GFX_goal_generic_national_unity
+    relative_position_id = UTP_stellaris_curator_protocol
+    x = 0
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_stellaris_curator_protocol }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_research_slot = 1
+      UTP_happiness_add_10 = yes
+      UTP_reality_gap_add_15 = yes
+    }
+  }
+
+  # ============================================================
+  # CK学派 (6本)
+  # ============================================================
+
+  # 11. 南洋封土評議会
+  focus = {
+    id = UTP_ck_feudal_harmony
+    icon = GFX_goal_generic_alliance
+    relative_position_id = UTP_paradox_blueprint_convention
+    x = -4
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_paradox_blueprint_convention }
+    mutually_exclusive = { focus = UTP_stellaris_technocracy }
+    mutually_exclusive = { focus = UTP_vic_social_engineering }
+    mutually_exclusive = { focus = UTP_eu4_happiness_colonialism }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 4 }
+    completion_reward = {
+      UTP_select_model_ck = yes
+      set_politics = {
+        ruling_party = constitutional_monarchy
+        elections_allowed = no
+      }
+      add_popularity = {
+        ideology = constitutional_monarchy
+        popularity = 0.35
+      }
+      add_stability = 0.06
+    }
+  }
+
+  # 12. 15諸島男爵領の認証
+  focus = {
+    id = UTP_ck_island_baronies
+    icon = GFX_goal_generic_fortify_city
+    relative_position_id = UTP_ck_feudal_harmony
+    x = -2
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_ck_feudal_harmony }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_ideas = UTP_ck_feudal_harmony_council
+      UTP_reality_gap_sub_10 = yes
+      if = {
+        limit = { has_idea = UTP_displaced_island_reality }
+        remove_ideas = UTP_displaced_island_reality
+      }
+    }
+  }
+
+  # 13. 祝祭外交と宮廷饗宴
+  focus = {
+    id = UTP_ck_festive_diplomacy
+    icon = GFX_goal_generic_positive_trade_relations
+    relative_position_id = UTP_ck_feudal_harmony
+    x = 2
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_ck_feudal_harmony }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_political_power = 80
+      UTP_happiness_add_5 = yes
+      country_event = {
+        id = utp_scenario.4
+        hours = 6
+      }
+    }
+  }
+
+  # 14. 南洋名門の縁組政治
+  focus = {
+    id = UTP_ck_dynastic_marriages
+    icon = GFX_goal_generic_major_alliance
+    relative_position_id = UTP_ck_feudal_harmony
+    x = 0
+    y = 2
+    cost = 10
+    prerequisite = { focus = UTP_ck_island_baronies }
+    prerequisite = { focus = UTP_ck_festive_diplomacy }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_stability = 0.08
+      add_political_power = 75
+      if = {
+        limit = { AST = { exists = yes } }
+        AST = {
+          add_opinion_modifier = {
+            target = UTP
+            modifier = UTP_pacific_paradise_accord
+          }
+        }
+      }
+    }
+  }
+
+  # 15. 諸島分割相続憲章の制定
+  focus = {
+    id = UTP_ck_gavelkind_succession
+    icon = GFX_goal_generic_allies_build_infantry
+    relative_position_id = UTP_ck_dynastic_marriages
+    x = 0
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_ck_dynastic_marriages }
+    search_filters = { FOCUS_FILTER_MANPOWER }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_ideas = UTP_ck_gavelkind_island_charter
+      add_manpower = 15000
+      UTP_reality_gap_add_10 = yes
+    }
+  }
+
+  # 16. 大太平洋トーナメント王国
+  focus = {
+    id = UTP_ck_grand_tournament_realm
+    icon = GFX_goal_generic_national_unity
+    relative_position_id = UTP_ck_gavelkind_succession
+    x = 0
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_ck_gavelkind_succession }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_research_slot = 1
+      army_experience = 35
+      UTP_happiness_add_10 = yes
+      UTP_reality_gap_add_10 = yes
+    }
+  }
+
+  # ============================================================
+  # Victoria学派 (6本)
+  # ============================================================
+
+  # 17. POP社会工学
+  focus = {
+    id = UTP_vic_social_engineering
+    icon = GFX_goal_generic_consumer_goods
+    relative_position_id = UTP_paradox_blueprint_convention
+    x = 4
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_paradox_blueprint_convention }
+    mutually_exclusive = { focus = UTP_stellaris_technocracy }
+    mutually_exclusive = { focus = UTP_ck_feudal_harmony }
+    mutually_exclusive = { focus = UTP_eu4_happiness_colonialism }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      UTP_select_model_vic = yes
+      set_politics = {
+        ruling_party = civilism
+        elections_allowed = yes
+      }
+      add_popularity = {
+        ideology = civilism
+        popularity = 0.35
+      }
+      UTP_reality_gap_sub_5 = yes
+    }
+  }
+
+  # 18. POP生活水準台帳の導入
+  focus = {
+    id = UTP_vic_pop_satisfaction_census
+    icon = GFX_goal_generic_intelligence_exchange
+    relative_position_id = UTP_vic_social_engineering
+    x = -2
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_vic_social_engineering }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_ideas = UTP_vic_pop_happiness_ledger
+      country_event = {
+        id = utp_scenario.5
+        hours = 6
+      }
+    }
+  }
+
+  # 19. クロム福祉信託基金
+  focus = {
+    id = UTP_vic_chromium_welfare_trust
+    icon = GFX_goal_generic_construct_civ_factory
+    relative_position_id = UTP_vic_social_engineering
+    x = 2
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_vic_social_engineering }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      if = {
+        limit = { has_idea = UTP_chromium_facade_economy }
+        remove_ideas = UTP_chromium_facade_economy
+      }
+      635 = {
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = industrial_complex
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  # 20. 進歩的楽園労働法
+  focus = {
+    id = UTP_vic_progressive_paradise_act
+    icon = GFX_goal_generic_production
+    relative_position_id = UTP_vic_social_engineering
+    x = 0
+    y = 2
+    cost = 10
+    prerequisite = { focus = UTP_vic_pop_satisfaction_census }
+    prerequisite = { focus = UTP_vic_chromium_welfare_trust }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_ideas = UTP_vic_parliamentary_welfare_state
+      UTP_reality_gap_sub_10 = yes
+      add_stability = 0.05
+    }
+  }
+
+  # 21. 島内軽便鉄道と港湾電化
+  focus = {
+    id = UTP_vic_autonomous_atoll_railways
+    icon = GFX_goal_generic_construct_infrastructure
+    relative_position_id = UTP_vic_progressive_paradise_act
+    x = 0
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_vic_progressive_paradise_act }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      635 = {
+        add_building_construction = {
+          type = infrastructure
+          level = 2
+          instant_build = yes
+        }
+      }
+      634 = {
+        add_building_construction = {
+          type = infrastructure
+          level = 2
+          instant_build = yes
+        }
+      }
+      636 = {
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  # 22. 統計的福祉国家の完成
+  focus = {
+    id = UTP_vic_statistical_utopia
+    icon = GFX_goal_generic_national_unity
+    relative_position_id = UTP_vic_autonomous_atoll_railways
+    x = 0
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_vic_autonomous_atoll_railways }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_research_slot = 1
+      UTP_happiness_add_10 = yes
+      UTP_reality_gap_add_10 = yes
+    }
+  }
+
+  # ============================================================
+  # EU4学派 (6本)
+  # ============================================================
+
+  # 23. 幸福勅許会社
+  focus = {
+    id = UTP_eu4_happiness_colonialism
+    icon = GFX_goal_generic_trade
+    relative_position_id = UTP_paradox_blueprint_convention
+    x = 12
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_paradox_blueprint_convention }
+    mutually_exclusive = { focus = UTP_stellaris_technocracy }
+    mutually_exclusive = { focus = UTP_ck_feudal_harmony }
+    mutually_exclusive = { focus = UTP_vic_social_engineering }
+    search_filters = { FOCUS_FILTER_ANNEXATION }
+    ai_will_do = { factor = 4 }
+    completion_reward = {
+      UTP_select_model_eu4 = yes
+      set_politics = {
+        ruling_party = futurism
+        elections_allowed = no
+      }
+      add_popularity = {
+        ideology = futurism
+        popularity = 0.25
+      }
+      add_war_support = 0.10
+      UTP_reality_gap_add_10 = yes
+    }
+  }
+
+  # 24. 南海幸福交易会社の勅許
+  focus = {
+    id = UTP_eu4_chartered_south_seas
+    icon = GFX_goal_generic_construct_naval_dockyard
+    relative_position_id = UTP_eu4_happiness_colonialism
+    x = -2
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_eu4_happiness_colonialism }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_ideas = UTP_eu4_south_seas_company
+      635 = {
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = dockyard
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  # 25. 笑顔の私掠船団と護衛艦隊
+  focus = {
+    id = UTP_eu4_forced_smile_privateers
+    icon = GFX_goal_generic_navy_cruiser
+    relative_position_id = UTP_eu4_happiness_colonialism
+    x = 2
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_eu4_happiness_colonialism }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      navy_experience = 40
+      add_tech_bonus = {
+        name = UTP_eu4_privateer_bonus
+        bonus = 1.0
+        uses = 1
+        category = dd_tech
+      }
+      UTP_reality_gap_add_5 = yes
+    }
+  }
+
+  # 26. 南洋資源交易の独占宣言
+  focus = {
+    id = UTP_eu4_pacific_spice_monopoly
+    icon = GFX_goal_generic_positive_trade_relations
+    relative_position_id = UTP_eu4_happiness_colonialism
+    x = 0
+    y = 2
+    cost = 10
+    prerequisite = { focus = UTP_eu4_chartered_south_seas }
+    prerequisite = { focus = UTP_eu4_forced_smile_privateers }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_political_power = 75
+      635 = {
+        add_resource = {
+          type = chromium
+          amount = 20
+        }
+        add_resource = {
+          type = steel
+          amount = 8
+        }
+      }
+    }
+  }
+
+  # 27. 「幸福の輸出」保護領ドクトリン
+  focus = {
+    id = UTP_eu4_enforced_joy_protectorates
+    icon = GFX_goal_generic_demand_territory
+    relative_position_id = UTP_eu4_pacific_spice_monopoly
+    x = 0
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_eu4_pacific_spice_monopoly }
+    search_filters = { FOCUS_FILTER_ANNEXATION }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_ideas = UTP_eu4_chartered_colonial_mandate
+      UTP_reality_gap_add_15 = yes
+    }
+  }
+
+  # 28. 南洋覇権の勅令
+  focus = {
+    id = UTP_eu4_pacific_hegemony_mandate
+    icon = GFX_goal_generic_major_war
+    relative_position_id = UTP_eu4_enforced_joy_protectorates
+    x = 0
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_eu4_enforced_joy_protectorates }
+    search_filters = { FOCUS_FILTER_ANNEXATION }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_research_slot = 1
+      UTP_reality_gap_add_15 = yes
+      country_event = {
+        id = utp_scenario.14
+        hours = 6
+      }
+    }
+  }
+
+  # ============================================================
+  # 秘密BSOD危機ルート (6本)
+  # ============================================================
+
+  # 29. 幸福OSブルースクリーン危機
+  focus = {
+    id = UTP_bsod_crisis_eruption
+    icon = GFX_goal_generic_political_pressure
+    relative_position_id = UTP_paradox_blueprint_convention
+    x = 0
+    y = 6
+    cost = 5
+    prerequisite = { focus = UTP_paradox_blueprint_convention }
+    available = {
+      OR = {
+        UTP_reality_gap_critical = yes
+        has_completed_focus = UTP_stellaris_ascension_paradise
+        has_completed_focus = UTP_ck_grand_tournament_realm
+        has_completed_focus = UTP_vic_statistical_utopia
+        has_completed_focus = UTP_eu4_pacific_hegemony_mandate
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+      set_country_flag = UTP_bsod_event_fired
+      UTP_activate_bsod_crisis = yes
+      country_event = {
+        id = utp_scenario.9
+        hours = 6
+      }
+    }
+  }
+
+  # 30. 「不幸せになる権利」の承認
+  focus = {
+    id = UTP_right_to_be_unhappy_focus
+    icon = GFX_goal_generic_national_unity
+    relative_position_id = UTP_bsod_crisis_eruption
+    x = -3
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_bsod_crisis_eruption }
+    mutually_exclusive = { focus = UTP_mandatory_smile_reboot }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      country_event = {
+        id = utp_scenario.10
+        hours = 6
+      }
+    }
+  }
+
+  # 31. 微笑み監視局の解体
+  focus = {
+    id = UTP_dismantle_smile_surveillance
+    icon = GFX_goal_generic_multipartism
+    relative_position_id = UTP_right_to_be_unhappy_focus
+    x = 0
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_right_to_be_unhappy_focus }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      UTP_reality_gap_sub_15 = yes
+      add_political_power = 100
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.10
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+  }
+
+  # 32. 幸福OS Ver.98 強制再起動
+  focus = {
+    id = UTP_mandatory_smile_reboot
+    icon = GFX_goal_generic_propaganda
+    relative_position_id = UTP_bsod_crisis_eruption
+    x = 3
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_bsod_crisis_eruption }
+    mutually_exclusive = { focus = UTP_right_to_be_unhappy_focus }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 4 }
+    completion_reward = {
+      country_event = {
+        id = utp_scenario.11
+        hours = 6
+      }
+    }
+  }
+
+  # 33. 残留悲哀データの完全消去
+  focus = {
+    id = UTP_erase_residual_sorrow
+    icon = GFX_goal_generic_political_pressure
+    relative_position_id = UTP_mandatory_smile_reboot
+    x = 0
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_mandatory_smile_reboot }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_stability = 0.08
+      635 = {
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = arms_factory
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  # 34. ヌメアに昇る新たな夜明け
+  focus = {
+    id = UTP_new_dawn_over_noumea
+    icon = GFX_goal_generic_major_alliance
+    relative_position_id = UTP_bsod_crisis_eruption
+    x = 0
+    y = 3
+    cost = 10
+    prerequisite = {
+      focus = UTP_dismantle_smile_surveillance
+      focus = UTP_erase_residual_sorrow
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_political_power = 120
+      635 = {
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+      634 = {
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  # ============================================================
+  # 南太平洋外交 (6本)
+  # ============================================================
+
+  # 35. 南太平洋の地平線を見渡す
+  focus = {
+    id = UTP_pacific_horizon_survey
+    icon = GFX_goal_generic_naval_effort2
+    x = 38
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 12 }
+    completion_reward = {
+      add_political_power = 50
+      navy_experience = 15
+    }
+  }
+
+  # 36. エロマンガ島との型破りな外交
+  focus = {
+    id = UTP_erotopia_island_embassy
+    icon = GFX_goal_generic_positive_trade_relations
+    relative_position_id = UTP_pacific_horizon_survey
+    x = -2
+    y = 1
+    cost = 7
+    prerequisite = { focus = UTP_pacific_horizon_survey }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      if = {
+        limit = {
+          ERO = { exists = yes }
+          NOT = { has_war_with = ERO }
+        }
+        ERO = {
+          country_event = {
+            id = utp_scenario.12
+            days = 3
+          }
+        }
+      }
+      else = {
+        add_political_power = 50
+        UTP_reality_gap_sub_5 = yes
+      }
+    }
+  }
+
+  # 37. オセアニア諸勢力との連絡協定
+  focus = {
+    id = UTP_oceania_emu_aus_liaison
+    icon = GFX_goal_generic_intelligence_exchange
+    relative_position_id = UTP_pacific_horizon_survey
+    x = 2
+    y = 1
+    cost = 7
+    prerequisite = { focus = UTP_pacific_horizon_survey }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = UTP_pacific_security_pact_idea
+      if = {
+        limit = { AUS = { exists = yes } }
+        AUS = {
+          add_opinion_modifier = {
+            target = UTP
+            modifier = UTP_authentic_diplomacy
+          }
+        }
+      }
+      if = {
+        limit = { AST = { exists = yes } }
+        AST = {
+          add_opinion_modifier = {
+            target = UTP
+            modifier = UTP_authentic_diplomacy
+          }
+        }
+      }
+    }
+  }
+
+  # 38. 対日クロム外交の模索
+  focus = {
+    id = UTP_japanese_chromium_accord
+    icon = GFX_goal_generic_trade
+    relative_position_id = UTP_pacific_horizon_survey
+    x = 0
+    y = 2
+    cost = 10
+    prerequisite = { focus = UTP_erotopia_island_embassy }
+    prerequisite = { focus = UTP_oceania_emu_aus_liaison }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      if = {
+        limit = {
+          JPN = { exists = yes }
+          NOT = { has_war_with = JPN }
+        }
+        JPN = {
+          country_event = {
+            id = utp_scenario.6
+            days = 3
+          }
+        }
+      }
+      else = {
+        add_political_power = 75
+      }
+    }
+  }
+
+  # 39. 南洋楽園防衛連盟の樹立
+  focus = {
+    id = UTP_south_seas_alliance_banner
+    icon = GFX_goal_generic_major_alliance
+    relative_position_id = UTP_japanese_chromium_accord
+    x = -2
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_japanese_chromium_accord }
+    mutually_exclusive = { focus = UTP_defend_against_paradise_invasion }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      if = {
+        limit = { is_in_faction = no }
+        create_faction = UTP_pacific_paradise_league
+      }
+      else = {
+        add_political_power = 100
+      }
+      if = {
+        limit = {
+          ERO = {
+            exists = yes
+            is_in_faction = no
+            NOT = { has_war_with = UTP }
+          }
+        }
+        ERO = {
+          add_opinion_modifier = {
+            target = UTP
+            modifier = UTP_pacific_paradise_accord
+          }
+        }
+      }
+    }
+  }
+
+  # 40. 「楽園侵攻」への徹底防衛
+  focus = {
+    id = UTP_defend_against_paradise_invasion
+    icon = GFX_goal_generic_fortification
+    relative_position_id = UTP_japanese_chromium_accord
+    x = 2
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_japanese_chromium_accord }
+    mutually_exclusive = { focus = UTP_south_seas_alliance_banner }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_war_support = 0.15
+      635 = {
+        add_building_construction = {
+          type = coastal_bunker
+          level = 3
+          instant_build = yes
+          province = 4268
+        }
+      }
+      634 = {
+        add_building_construction = {
+          type = coastal_bunker
+          level = 2
+          instant_build = yes
+          province = 1269
+        }
+      }
+      647 = {
+        add_building_construction = {
+          type = coastal_bunker
+          level = 2
+          instant_build = yes
+          province = 4357
+        }
+      }
+    }
+  }
+
+  # ============================================================
+  # 産業・軍事 (8本)
+  # ============================================================
+
+  # 41. ニューカレドニア・クロム鉱業改革
+  focus = {
+    id = UTP_chromium_mining_reform
+    icon = GFX_goal_generic_construct_civ_factory
+    x = 46
+    y = 0
+    cost = 7
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 12 }
+    completion_reward = {
+      635 = {
+        add_extra_state_shared_building_slots = 3
+        add_building_construction = {
+          type = industrial_complex
+          level = 2
+          instant_build = yes
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  # 42. 島嶼軽工業の分散整備
+  focus = {
+    id = UTP_island_industrialization
+    icon = GFX_goal_generic_production
+    relative_position_id = UTP_chromium_mining_reform
+    x = 0
+    y = 1
+    cost = 7
+    prerequisite = { focus = UTP_chromium_mining_reform }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      634 = {
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+      636 = {
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = industrial_complex
+          level = 1
+          instant_build = yes
+        }
+      }
+      add_tech_bonus = {
+        name = UTP_island_industry_bonus
+        bonus = 1.0
+        uses = 1
+        category = concentrated_industry
+      }
+    }
+  }
+
+  # 43. 珊瑚海造船ネットワークの拡張
+  focus = {
+    id = UTP_pacific_dockyard_expansion
+    icon = GFX_goal_generic_construct_naval_dockyard
+    relative_position_id = UTP_island_industrialization
+    x = -1
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_island_industrialization }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      635 = {
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = dockyard
+          level = 2
+          instant_build = yes
+        }
+      }
+      641 = {
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = dockyard
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  # 44. 特殊クロム合金精錬計画
+  focus = {
+    id = UTP_deep_chromium_synthetics
+    icon = GFX_goal_generic_construct_military
+    relative_position_id = UTP_island_industrialization
+    x = 1
+    y = 1
+    cost = 10
+    prerequisite = { focus = UTP_island_industrialization }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      635 = {
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = arms_factory
+          level = 2
+          instant_build = yes
+        }
+      }
+      add_tech_bonus = {
+        name = UTP_alloy_weapons_bonus
+        bonus = 1.0
+        uses = 1
+        category = infantry_weapons
+      }
+    }
+  }
+
+  # 45. 環礁防衛ドクトリン
+  focus = {
+    id = UTP_lagoon_defense_doctrine
+    icon = GFX_goal_generic_army_doctrines
+    x = 51
+    y = 0
+    cost = 7
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      army_experience = 35
+      UTP_spawn_happiness_guard = yes
+      add_doctrine_cost_reduction = {
+        name = UTP_land_doc_bonus
+        cost_reduction = 0.5
+        uses = 1
+        category = land_doctrine
+      }
+    }
+  }
+
+  # 46. 珊瑚海巡洋艦隊の再編
+  focus = {
+    id = UTP_coral_sea_cruiser_fleet
+    icon = GFX_goal_generic_navy_cruiser
+    relative_position_id = UTP_lagoon_defense_doctrine
+    x = -1
+    y = 1
+    cost = 7
+    prerequisite = { focus = UTP_lagoon_defense_doctrine }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      navy_experience = 50
+      add_tech_bonus = {
+        name = UTP_cruiser_bonus
+        bonus = 1.0
+        uses = 1
+        category = cl_tech
+      }
+      add_doctrine_cost_reduction = {
+        name = UTP_naval_doc_bonus
+        cost_reduction = 0.5
+        uses = 1
+        category = naval_doctrine
+      }
+    }
+  }
+
+  # 47. 南洋水上・基地航空隊
+  focus = {
+    id = UTP_atoll_maritime_air_wings
+    icon = GFX_goal_generic_air_bomber
+    relative_position_id = UTP_lagoon_defense_doctrine
+    x = 1
+    y = 1
+    cost = 7
+    prerequisite = { focus = UTP_lagoon_defense_doctrine }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      air_experience = 40
+      635 = {
+        add_building_construction = {
+          type = air_base
+          level = 2
+          instant_build = yes
+        }
+      }
+      add_tech_bonus = {
+        name = UTP_nav_bomber_bonus
+        bonus = 1.0
+        uses = 1
+        category = naval_bomber
+      }
+      add_doctrine_cost_reduction = {
+        name = UTP_air_doc_bonus
+        cost_reduction = 0.5
+        uses = 1
+        category = air_doctrine
+      }
+    }
+  }
+
+  # 48. 楽園上陸海兵師団
+  focus = {
+    id = UTP_amphibious_utopia_corps
+    icon = GFX_goal_generic_special_forces
+    relative_position_id = UTP_lagoon_defense_doctrine
+    x = 0
+    y = 2
+    cost = 10
+    prerequisite = { focus = UTP_coral_sea_cruiser_fleet }
+    prerequisite = { focus = UTP_atoll_maritime_air_wings }
+    search_filters = { FOCUS_FILTER_MANPOWER }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_manpower = 12000
+      add_tech_bonus = {
+        name = UTP_marine_bonus
+        bonus = 1.0
+        uses = 2
+        category = marine_tech
+      }
+      634 = {
+        add_extra_state_shared_building_slots = 1
+        add_building_construction = {
+          type = arms_factory
+          level = 1
+          instant_build = yes
+        }
+      }
+    }
+  }
+}

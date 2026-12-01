@@ -1,12 +1,14 @@
 # ==========================================
 # BSM 経済同盟 GUIアクションエフェクト
 # context_type = player_context (ROOT = プレイヤー国)
-# ターゲット: event_target:bsm_ea_selected_member
+# ターゲット: event_target:bsm_ea_selected_member / bsm_ea_selected_rival_leader
 # prefix: bsm_ea_
 # ==========================================
 
 # ------------------------------------------
-# ODA（政府開発援助）UC:50
+# 1. ODA（政府開発援助）UC:50 / CD:90日
+#   対象: UC+50, 安定度+1%, 工場出力+3%/PP+0.10(180日), 関係+20
+#   実行側: 影響力+10%/PP+0.05(180日), 統合力+15
 # ------------------------------------------
 bsm_ea_action_oda = {
 	if = {
@@ -14,6 +16,7 @@ bsm_ea_action_oda = {
 			check_variable = { Unified_Currency > 49 }
 			check_variable = { bsm_ea_has_selected_member = 1 }
 			has_event_target = bsm_ea_selected_member
+			NOT = { event_target:bsm_ea_selected_member = { tag = ROOT } }
 			check_variable = { bsm_ea_cd_oda = 0 }
 		}
 		add_to_variable = { Unified_Currency = -50 }
@@ -21,16 +24,26 @@ bsm_ea_action_oda = {
 		event_target:bsm_ea_selected_member = {
 			add_to_variable = { Unified_Currency = 50 }
 			add_stability = 0.01
+			add_timed_idea = { idea = bsm_ea_action_oda_buff days = 180 }
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = bsm_ea_oda_sent
+			}
 		}
 		add_opinion_modifier = {
 			target = event_target:bsm_ea_selected_member
 			modifier = bsm_economic_alliance_relation_boost
 		}
+		add_timed_idea = { idea = bsm_ea_sender_patron_buff days = 180 }
+		add_to_variable = { National_Unity_Power = 15 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
 	}
 }
 
 # ------------------------------------------
-# 長期融資 UC:100 → 対象に200UC付与（-30PP 負担）
+# 2. 長期融資 UC:100 / CD:180日
+#   対象: UC+180, PP-20, 工場出力+5%/消費財-2%(180日), 関係+15
+#   実行側: 影響力+8%/UC獲得+5%(180日), 180日後に130UC返済
 # ------------------------------------------
 bsm_ea_action_loan_long = {
 	if = {
@@ -38,19 +51,29 @@ bsm_ea_action_loan_long = {
 			check_variable = { Unified_Currency > 99 }
 			check_variable = { bsm_ea_has_selected_member = 1 }
 			has_event_target = bsm_ea_selected_member
+			NOT = { event_target:bsm_ea_selected_member = { tag = ROOT } }
 			check_variable = { bsm_ea_cd_loan_long = 0 }
 		}
 		add_to_variable = { Unified_Currency = -100 }
 		set_variable = { bsm_ea_cd_loan_long = 180 }
 		event_target:bsm_ea_selected_member = {
-			add_to_variable = { Unified_Currency = 200 }
-			add_political_power = -30
+			add_to_variable = { Unified_Currency = 180 }
+			add_political_power = -20
+			add_timed_idea = { idea = bsm_ea_action_loan_long_buff days = 180 }
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = bsm_ea_loan_sent
+			}
 		}
+		add_timed_idea = { idea = bsm_ea_sender_investor_buff days = 180 }
+		country_event = { id = bsm_ea_diplomatic.6 days = 180 }
 	}
 }
 
 # ------------------------------------------
-# 短期融資 UC:200 → 対象に400UC付与（-50PP 負担）
+# 3. 短期融資 UC:200 / CD:90日
+#   対象: UC+320, PP-35, 工場出力+10%/消費財+2%(90日), 関係+15
+#   実行側: 影響力+8%/UC獲得+5%(90日), 90日後に240UC返済
 # ------------------------------------------
 bsm_ea_action_loan_short = {
 	if = {
@@ -58,19 +81,29 @@ bsm_ea_action_loan_short = {
 			check_variable = { Unified_Currency > 199 }
 			check_variable = { bsm_ea_has_selected_member = 1 }
 			has_event_target = bsm_ea_selected_member
+			NOT = { event_target:bsm_ea_selected_member = { tag = ROOT } }
 			check_variable = { bsm_ea_cd_loan_short = 0 }
 		}
 		add_to_variable = { Unified_Currency = -200 }
 		set_variable = { bsm_ea_cd_loan_short = 90 }
 		event_target:bsm_ea_selected_member = {
-			add_to_variable = { Unified_Currency = 400 }
-			add_political_power = -50
+			add_to_variable = { Unified_Currency = 320 }
+			add_political_power = -35
+			add_timed_idea = { idea = bsm_ea_action_loan_short_buff days = 90 }
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = bsm_ea_loan_sent
+			}
 		}
+		add_timed_idea = { idea = bsm_ea_sender_investor_buff days = 90 }
+		country_event = { id = bsm_ea_diplomatic.7 days = 90 }
 	}
 }
 
 # ------------------------------------------
-# 負債肩代わり UC:300 → 対象の政治力+安定度回復
+# 4. 負債肩代わり UC:300 / CD:365日
+#   対象: PP+100, 安定度+3%, 通貨安定度+15/インフレ-5, 関係+25
+#   実行側: 影響力+10%/PP+0.05(180日), 統合力+40, 威信+15, 同盟危機圧力-10
 # ------------------------------------------
 bsm_ea_action_debt_relief = {
 	if = {
@@ -78,6 +111,7 @@ bsm_ea_action_debt_relief = {
 			check_variable = { Unified_Currency > 299 }
 			check_variable = { bsm_ea_has_selected_member = 1 }
 			has_event_target = bsm_ea_selected_member
+			NOT = { event_target:bsm_ea_selected_member = { tag = ROOT } }
 			check_variable = { bsm_ea_cd_debt_relief = 0 }
 		}
 		add_to_variable = { Unified_Currency = -300 }
@@ -89,12 +123,45 @@ bsm_ea_action_debt_relief = {
 				limit = { has_idea = recently_left_economic_alliance }
 				remove_ideas = recently_left_economic_alliance
 			}
+			if = {
+				limit = { has_variable = bsm_nc_stability }
+				add_to_variable = { bsm_nc_stability = 15 }
+				clamp_variable = { var = bsm_nc_stability min = 0 max = 100 }
+			}
+			if = {
+				limit = { has_variable = bsm_nc_inflation }
+				subtract_from_variable = { bsm_nc_inflation = 5 }
+				clamp_variable = { var = bsm_nc_inflation min = -10 max = 100 }
+			}
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = bsm_ea_debt_relief_sent
+			}
+		}
+		add_timed_idea = { idea = bsm_ea_sender_patron_buff days = 180 }
+		add_to_variable = { National_Unity_Power = 40 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		if = {
+			limit = { has_variable = bsm_prestige }
+			add_to_variable = { bsm_prestige = 15 }
+		}
+		if = {
+			limit = { has_variable = bsm_ea_selected_leader }
+			var:bsm_ea_selected_leader = {
+				if = {
+					limit = { has_variable = bsm_ea_crisis_pressure }
+					subtract_from_variable = { bsm_ea_crisis_pressure = 10 }
+					clamp_variable = { var = bsm_ea_crisis_pressure min = 0 max = 100 }
+				}
+			}
 		}
 	}
 }
 
 # ------------------------------------------
-# インフラ投資 UC:150 → 対象の安定度+戦意向上
+# 5. インフラ投資 UC:150 / CD:180日
+#   対象: UC+100, 安定度+2%, 戦意+1%, インフラ+15%/建設+5%(180日), 関係+15
+#   実行側: 影響力+8%/UC獲得+5%(180日), 統合力+20
 # ------------------------------------------
 bsm_ea_action_infra_invest = {
 	if = {
@@ -102,6 +169,7 @@ bsm_ea_action_infra_invest = {
 			check_variable = { Unified_Currency > 149 }
 			check_variable = { bsm_ea_has_selected_member = 1 }
 			has_event_target = bsm_ea_selected_member
+			NOT = { event_target:bsm_ea_selected_member = { tag = ROOT } }
 			check_variable = { bsm_ea_cd_infra = 0 }
 		}
 		add_to_variable = { Unified_Currency = -150 }
@@ -110,12 +178,22 @@ bsm_ea_action_infra_invest = {
 			add_to_variable = { Unified_Currency = 100 }
 			add_stability = 0.02
 			add_war_support = 0.01
+			add_timed_idea = { idea = bsm_ea_action_infra_buff days = 180 }
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = bsm_ea_infra_invest_sent
+			}
 		}
+		add_timed_idea = { idea = bsm_ea_sender_investor_buff days = 180 }
+		add_to_variable = { National_Unity_Power = 20 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
 	}
 }
 
 # ------------------------------------------
-# 技術支援 UC:250 → 対象の安定度+PP向上
+# 6. 技術支援 UC:250 / CD:365日
+#   対象: UC+100, 安定度+2%, PP+50, 研究速度+5%(180日), 関係+15
+#   実行側: 研究速度+3%/影響力+8%(180日), 文明度+1%
 # ------------------------------------------
 bsm_ea_action_tech_support = {
 	if = {
@@ -123,6 +201,7 @@ bsm_ea_action_tech_support = {
 			check_variable = { Unified_Currency > 249 }
 			check_variable = { bsm_ea_has_selected_member = 1 }
 			has_event_target = bsm_ea_selected_member
+			NOT = { event_target:bsm_ea_selected_member = { tag = ROOT } }
 			check_variable = { bsm_ea_cd_tech = 0 }
 		}
 		add_to_variable = { Unified_Currency = -250 }
@@ -131,6 +210,325 @@ bsm_ea_action_tech_support = {
 			add_to_variable = { Unified_Currency = 100 }
 			add_stability = 0.02
 			add_political_power = 50
+			add_timed_idea = { idea = bsm_ea_action_tech_support_buff days = 180 }
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = bsm_ea_tech_support_sent
+			}
+		}
+		add_timed_idea = { idea = bsm_ea_sender_tech_exchange_buff days = 180 }
+		add_to_variable = { Cultural_Degree = 0.01 }
+		clamp_variable = { var = Cultural_Degree min = -1 max = 1 }
+	}
+}
+
+# ------------------------------------------
+# 7. 同盟準備金への任意拠出 UC:50 / CD:90日
+#   同盟準備金+50, 実行側に影響力+10%/PP+0.05(180日), 統合力+15
+# ------------------------------------------
+bsm_ea_action_contribute_reserve = {
+	if = {
+		limit = {
+			check_variable = { bsm_ea_joined_spheres^num > 0 }
+			has_variable = bsm_ea_selected_token
+			check_variable = { global.bsm_ea_member_list_@var:bsm_ea_selected_token^num > 0 }
+			check_variable = { Unified_Currency > 49 }
+			OR = {
+				NOT = { has_variable = bsm_ea_cd_reserve }
+				check_variable = { bsm_ea_cd_reserve = 0 }
+			}
+		}
+		add_to_variable = { Unified_Currency = -50 }
+		set_variable = { bsm_ea_cd_reserve = 90 }
+		set_temp_variable = { t_leader = global.bsm_ea_member_list_@var:bsm_ea_selected_token^0 }
+		var:t_leader = {
+			if = {
+				limit = { NOT = { has_variable = bsm_ea_reserve_uc } }
+				set_variable = { bsm_ea_reserve_uc = 0 }
+			}
+			add_to_variable = { bsm_ea_reserve_uc = 50 }
+			clamp_variable = { var = bsm_ea_reserve_uc min = 0 max = 5000 }
+		}
+		add_timed_idea = { idea = bsm_ea_sender_patron_buff days = 180 }
+		add_to_variable = { National_Unity_Power = 15 }
+		clamp_variable = { var = National_Unity_Power min = -10000 max = 10000 }
+		bsm_ea_calculate_trust = yes
+	}
+}
+
+# ------------------------------------------
+# 8. 盟主交代要求（議長選）PP:100
+#   条件: bsm_ea_gui_can_claim_leader = 1 (非盟主 かつ 自国影響力 > 盟主影響力 × 1.25)
+# ------------------------------------------
+bsm_ea_claim_leadership = {
+	if = {
+		limit = {
+			check_variable = { bsm_ea_gui_can_claim_leader = 1 }
+			has_political_power > 99
+			NOT = { has_variable = bsm_ea_is_leader }
+			has_variable = bsm_ea_selected_token
+			check_variable = { global.bsm_ea_member_list_@var:bsm_ea_selected_token^num > 1 }
+		}
+		add_political_power = -100
+		set_temp_variable = { t_token = var:bsm_ea_selected_token }
+		set_temp_variable = { t_old_leader = global.bsm_ea_member_list_@var:t_token^0 }
+
+		# 旧盟主から陣営状態を取得して退避
+		set_variable = { global.bsm_ea_g_xfer_gov = 1 }
+		set_variable = { global.bsm_ea_g_xfer_mat = 1 }
+		set_variable = { global.bsm_ea_g_xfer_integ = 50 }
+		set_variable = { global.bsm_ea_g_xfer_reserve = 0 }
+		set_variable = { global.bsm_ea_g_xfer_crisis = 0 }
+		set_variable = { global.bsm_ea_g_xfer_res = 0 }
+		set_variable = { global.bsm_ea_g_xfer_ht = 0 }
+		set_variable = { global.bsm_ea_g_xfer_vact = 0 }
+		set_variable = { global.bsm_ea_g_xfer_vgoal = 0 }
+		set_variable = { global.bsm_ea_g_xfer_vdays = 0 }
+		set_variable = { global.bsm_ea_g_xfer_vyes = 0 }
+		set_variable = { global.bsm_ea_g_xfer_vno = 0 }
+		set_variable = { global.bsm_ea_g_xfer_vabs = 0 }
+
+		var:t_old_leader = {
+			if = { limit = { has_variable = bsm_ea_governance_mode } set_variable = { global.bsm_ea_g_xfer_gov = bsm_ea_governance_mode } }
+			if = { limit = { has_variable = bsm_ea_maturity } set_variable = { global.bsm_ea_g_xfer_mat = bsm_ea_maturity } }
+			if = { limit = { has_variable = bsm_ea_integration_score } set_variable = { global.bsm_ea_g_xfer_integ = bsm_ea_integration_score } }
+			if = { limit = { has_variable = bsm_ea_reserve_uc } set_variable = { global.bsm_ea_g_xfer_reserve = bsm_ea_reserve_uc } }
+			if = { limit = { has_variable = bsm_ea_crisis_pressure } set_variable = { global.bsm_ea_g_xfer_crisis = bsm_ea_crisis_pressure } }
+			if = { limit = { has_variable = bsm_ea_resource_security_score } set_variable = { global.bsm_ea_g_xfer_res = bsm_ea_resource_security_score } }
+			if = { limit = { has_variable = bsm_ea_high_trust_count } set_variable = { global.bsm_ea_g_xfer_ht = bsm_ea_high_trust_count } }
+			if = { limit = { has_variable = bsm_ea_vote_active } set_variable = { global.bsm_ea_g_xfer_vact = bsm_ea_vote_active } }
+			if = { limit = { has_variable = bsm_ea_vote_goal_token } set_variable = { global.bsm_ea_g_xfer_vgoal = bsm_ea_vote_goal_token } }
+			if = { limit = { has_variable = bsm_ea_vote_days } set_variable = { global.bsm_ea_g_xfer_vdays = bsm_ea_vote_days } }
+			if = { limit = { has_variable = bsm_ea_vote_yes } set_variable = { global.bsm_ea_g_xfer_vyes = bsm_ea_vote_yes } }
+			if = { limit = { has_variable = bsm_ea_vote_no } set_variable = { global.bsm_ea_g_xfer_vno = bsm_ea_vote_no } }
+			if = { limit = { has_variable = bsm_ea_vote_abstain } set_variable = { global.bsm_ea_g_xfer_vabs = bsm_ea_vote_abstain } }
+
+			clear_variable = bsm_ea_is_leader
+			clear_variable = bsm_ea_leader_of
+			set_variable = { bsm_ea_vote_active = 0 }
+			clr_country_flag = is_economic_alliance_leader
+			if = {
+				limit = { has_idea = bsm_ea_role_chair }
+				remove_ideas = bsm_ea_role_chair
+			}
+		}
+
+		# メンバー配列を再構築し、ROOT を index 0（盟主）へ移動
+		clear_temp_array = t_old_members
+		for_each_loop = {
+			array = global.bsm_ea_member_list_@var:t_token
+			value = v_m
+			add_to_temp_array = { t_old_members = var:v_m }
+		}
+		clear_array = global.bsm_ea_member_list_@var:t_token
+		add_to_array = { global.bsm_ea_member_list_@var:t_token = ROOT }
+		for_each_loop = {
+			array = t_old_members
+			value = v_m
+			if = {
+				limit = { NOT = { var:v_m = { tag = ROOT } } }
+				add_to_array = { global.bsm_ea_member_list_@var:t_token = var:v_m }
+			}
+		}
+
+		# 新盟主(ROOT)へ状態を移譲
+		set_variable = { bsm_ea_is_leader = 1 }
+		set_variable = { bsm_ea_leader_of = var:t_token }
+		set_variable = { bsm_ea_sphere = var:t_token }
+		set_variable = { bsm_ea_governance_mode = global.bsm_ea_g_xfer_gov }
+		set_variable = { bsm_ea_maturity = global.bsm_ea_g_xfer_mat }
+		set_variable = { bsm_ea_integration_score = global.bsm_ea_g_xfer_integ }
+		set_variable = { bsm_ea_reserve_uc = global.bsm_ea_g_xfer_reserve }
+		set_variable = { bsm_ea_crisis_pressure = global.bsm_ea_g_xfer_crisis }
+		set_variable = { bsm_ea_resource_security_score = global.bsm_ea_g_xfer_res }
+		set_variable = { bsm_ea_high_trust_count = global.bsm_ea_g_xfer_ht }
+		set_variable = { bsm_ea_vote_active = global.bsm_ea_g_xfer_vact }
+		set_variable = { bsm_ea_vote_goal_token = global.bsm_ea_g_xfer_vgoal }
+		set_variable = { bsm_ea_vote_days = global.bsm_ea_g_xfer_vdays }
+		set_variable = { bsm_ea_vote_yes = global.bsm_ea_g_xfer_vyes }
+		set_variable = { bsm_ea_vote_no = global.bsm_ea_g_xfer_vno }
+		set_variable = { bsm_ea_vote_abstain = global.bsm_ea_g_xfer_vabs }
+		set_country_flag = is_economic_alliance_leader
+		if = {
+			limit = { NOT = { has_idea = bsm_ea_role_chair } }
+			add_ideas = bsm_ea_role_chair
+		}
+
+		clear_variable = global.bsm_ea_g_xfer_gov
+		clear_variable = global.bsm_ea_g_xfer_mat
+		clear_variable = global.bsm_ea_g_xfer_integ
+		clear_variable = global.bsm_ea_g_xfer_reserve
+		clear_variable = global.bsm_ea_g_xfer_crisis
+		clear_variable = global.bsm_ea_g_xfer_res
+		clear_variable = global.bsm_ea_g_xfer_ht
+		clear_variable = global.bsm_ea_g_xfer_vact
+		clear_variable = global.bsm_ea_g_xfer_vgoal
+		clear_variable = global.bsm_ea_g_xfer_vdays
+		clear_variable = global.bsm_ea_g_xfer_vyes
+		clear_variable = global.bsm_ea_g_xfer_vno
+		clear_variable = global.bsm_ea_g_xfer_vabs
+
+		set_temp_variable = { bsm_ea_token = var:t_token }
+		bsm_ea_apply_policy = yes
+
+		save_global_event_target_as = bsm_ea_news_new_leader
+		var:t_old_leader = { save_global_event_target_as = bsm_ea_news_old_leader }
+		for_each_loop = {
+			array = global.bsm_ea_member_list_@var:t_token
+			value = v_nm
+			var:v_nm = {
+				news_event = bsm_ea_news.2
+			}
+		}
+
+		bsm_update_ea_gui_data = yes
+	}
+}
+
+# ------------------------------------------
+# 9. ランキングタブから加盟申請 PP:10 / UC:25
+# ------------------------------------------
+bsm_ea_ranking_join_request = {
+	if = {
+		limit = {
+			check_variable = { bsm_ea_has_selected_rival = 1 }
+			has_variable = bsm_ea_selected_rival_leader
+			has_war = no
+			has_political_power > 9
+			check_variable = { Unified_Currency > 24 }
+		}
+		set_temp_variable = { t_tgt = var:bsm_ea_selected_rival_leader }
+		if = {
+			limit = {
+				var:t_tgt = {
+					exists = yes
+					has_variable = bsm_ea_is_leader
+					NOT = { tag = ROOT }
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			set_variable = { global.bsm_ea_g_tgt_tok = 0 }
+			var:t_tgt = {
+				if = {
+					limit = { has_variable = bsm_ea_leader_of }
+					set_variable = { global.bsm_ea_g_tgt_tok = bsm_ea_leader_of }
+				}
+				else_if = {
+					limit = { has_variable = bsm_ea_sphere }
+					set_variable = { global.bsm_ea_g_tgt_tok = bsm_ea_sphere }
+				}
+			}
+			set_temp_variable = { t_tgt_tok = global.bsm_ea_g_tgt_tok }
+			clear_variable = global.bsm_ea_g_tgt_tok
+
+			if = {
+				limit = {
+					NOT = { check_variable = { t_tgt_tok = 0 } }
+					NOT = { is_in_array = { bsm_ea_joined_spheres = var:t_tgt_tok } }
+					NOT = {
+						AND = {
+							has_idea = recently_left_economic_alliance
+							check_variable = { bsm_ea_recently_left_token = var:t_tgt_tok }
+						}
+					}
+				}
+				add_political_power = -10
+				add_to_variable = { Unified_Currency = -25 }
+				var:t_tgt = {
+					country_event = { id = bsm_ea_diplomatic.1 }
+				}
+			}
+		}
+	}
+}
+
+# ------------------------------------------
+# 10. ライバル経済圏への関税報復（経済制裁）PP:50 / UC:75 / CD:180日
+#   対象盟主: UC獲得-10%/消費財+3%(180日), 危機圧力+15
+#   実行側: UC獲得-3%/影響力+10%(180日)
+# ------------------------------------------
+bsm_ea_rival_tariff_retaliation = {
+	if = {
+		limit = {
+			has_variable = bsm_ea_is_leader
+			has_variable = bsm_ea_leader_of
+			check_variable = { bsm_ea_has_selected_rival = 1 }
+			has_variable = bsm_ea_selected_rival_leader
+			has_political_power > 49
+			check_variable = { Unified_Currency > 74 }
+			OR = {
+				NOT = { has_variable = bsm_ea_cd_tariff }
+				check_variable = { bsm_ea_cd_tariff = 0 }
+			}
+		}
+		set_temp_variable = { t_rival = var:bsm_ea_selected_rival_leader }
+		if = {
+			limit = {
+				var:t_rival = {
+					exists = yes
+					has_variable = bsm_ea_is_leader
+					NOT = { tag = ROOT }
+				}
+			}
+			add_political_power = -50
+			add_to_variable = { Unified_Currency = -75 }
+			set_variable = { bsm_ea_cd_tariff = 180 }
+			add_timed_idea = { idea = bsm_ea_tariff_sanction_self days = 180 }
+			save_global_event_target_as = bsm_ea_news_attacker
+			var:t_rival = { save_global_event_target_as = bsm_ea_news_defender }
+			add_opinion_modifier = {
+				target = event_target:bsm_ea_news_defender
+				modifier = bsm_ea_tariff_retaliation
+			}
+
+			set_variable = { global.bsm_ea_g_rival_tok = 0 }
+			var:t_rival = {
+				add_timed_idea = { idea = bsm_ea_tariff_sanction_target days = 180 }
+				if = {
+					limit = { NOT = { has_variable = bsm_ea_crisis_pressure } }
+					set_variable = { bsm_ea_crisis_pressure = 0 }
+				}
+				add_to_variable = { bsm_ea_crisis_pressure = 15 }
+				clamp_variable = { var = bsm_ea_crisis_pressure min = 0 max = 100 }
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = bsm_ea_tariff_retaliation
+				}
+				if = {
+					limit = { has_variable = bsm_ea_leader_of }
+					set_variable = { global.bsm_ea_g_rival_tok = bsm_ea_leader_of }
+				}
+				else_if = {
+					limit = { has_variable = bsm_ea_sphere }
+					set_variable = { global.bsm_ea_g_rival_tok = bsm_ea_sphere }
+				}
+				country_event = { id = bsm_ea_diplomatic.9 }
+			}
+
+			set_temp_variable = { t_my_tok = var:bsm_ea_leader_of }
+			set_temp_variable = { t_rival_tok = global.bsm_ea_g_rival_tok }
+			clear_variable = global.bsm_ea_g_rival_tok
+
+			for_each_loop = {
+				array = global.bsm_ea_member_list_@var:t_my_tok
+				value = v_m1
+				var:v_m1 = {
+					news_event = bsm_ea_news.3
+				}
+			}
+			if = {
+				limit = { NOT = { check_variable = { t_rival_tok = 0 } } }
+				for_each_loop = {
+					array = global.bsm_ea_member_list_@var:t_rival_tok
+					value = v_m2
+					if = {
+						limit = { NOT = { is_in_array = { global.bsm_ea_member_list_@var:t_my_tok = var:v_m2 } } }
+						var:v_m2 = {
+							news_event = bsm_ea_news.3
+						}
+					}
+				}
+			}
 		}
 	}
 }

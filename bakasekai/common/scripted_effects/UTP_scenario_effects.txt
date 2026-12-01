@@ -1,0 +1,265 @@
+# UTP ユートピア (南太平洋「地上最良の共和国」) scripted effects
+# 主要変数:
+#   UTP_happiness    (0-100): 公式幸福度指数
+#   UTP_reality_gap  (0-100): 公表統計と現場実感の乖離度
+#   UTP_model_id     (0-6):   採用体制モデル識別 (1:Stellaris, 2:CK, 3:Vic, 4:EU4, 5:不幸せになる権利, 6:強制OS再起動)
+
+UTP_init_happiness_system = {
+  if = {
+    limit = {
+      NOT = { has_country_flag = UTP_happiness_initialized }
+    }
+    set_country_flag = UTP_happiness_initialized
+    set_variable = {
+      var = UTP_happiness
+      value = 65
+    }
+    set_variable = {
+      var = UTP_reality_gap
+      value = 20
+    }
+    set_variable = {
+      var = UTP_model_id
+      value = 0
+    }
+  }
+}
+
+UTP_clamp_meters = {
+  clamp_variable = {
+    var = UTP_happiness
+    min = 0
+    max = 100
+  }
+  clamp_variable = {
+    var = UTP_reality_gap
+    min = 0
+    max = 100
+  }
+}
+
+UTP_happiness_add_5 = {
+  add_to_variable = {
+    var = UTP_happiness
+    value = 5
+  }
+  UTP_clamp_meters = yes
+  custom_effect_tooltip = UTP_happiness_add_5_tt
+}
+
+UTP_happiness_add_10 = {
+  add_to_variable = {
+    var = UTP_happiness
+    value = 10
+  }
+  UTP_clamp_meters = yes
+  custom_effect_tooltip = UTP_happiness_add_10_tt
+}
+
+UTP_happiness_sub_5 = {
+  subtract_from_variable = {
+    var = UTP_happiness
+    value = 5
+  }
+  UTP_clamp_meters = yes
+  custom_effect_tooltip = UTP_happiness_sub_5_tt
+}
+
+UTP_happiness_sub_10 = {
+  subtract_from_variable = {
+    var = UTP_happiness
+    value = 10
+  }
+  UTP_clamp_meters = yes
+  custom_effect_tooltip = UTP_happiness_sub_10_tt
+}
+
+UTP_reality_gap_add_5 = {
+  add_to_variable = {
+    var = UTP_reality_gap
+    value = 5
+  }
+  UTP_clamp_meters = yes
+  custom_effect_tooltip = UTP_reality_gap_add_5_tt
+}
+
+UTP_reality_gap_add_10 = {
+  add_to_variable = {
+    var = UTP_reality_gap
+    value = 10
+  }
+  UTP_clamp_meters = yes
+  custom_effect_tooltip = UTP_reality_gap_add_10_tt
+}
+
+UTP_reality_gap_add_15 = {
+  add_to_variable = {
+    var = UTP_reality_gap
+    value = 15
+  }
+  UTP_clamp_meters = yes
+  custom_effect_tooltip = UTP_reality_gap_add_15_tt
+}
+
+UTP_reality_gap_sub_5 = {
+  subtract_from_variable = {
+    var = UTP_reality_gap
+    value = 5
+  }
+  UTP_clamp_meters = yes
+  custom_effect_tooltip = UTP_reality_gap_sub_5_tt
+}
+
+UTP_reality_gap_sub_10 = {
+  subtract_from_variable = {
+    var = UTP_reality_gap
+    value = 10
+  }
+  UTP_clamp_meters = yes
+  custom_effect_tooltip = UTP_reality_gap_sub_10_tt
+}
+
+UTP_reality_gap_sub_15 = {
+  subtract_from_variable = {
+    var = UTP_reality_gap
+    value = 15
+  }
+  UTP_clamp_meters = yes
+  custom_effect_tooltip = UTP_reality_gap_sub_15_tt
+}
+
+UTP_clear_model_flags = {
+  clr_country_flag = UTP_model_stellaris
+  clr_country_flag = UTP_model_ck
+  clr_country_flag = UTP_model_vic
+  clr_country_flag = UTP_model_eu4
+}
+
+UTP_select_model_stellaris = {
+  UTP_clear_model_flags = yes
+  set_country_flag = UTP_model_chosen
+  set_country_flag = UTP_model_stellaris
+  set_variable = {
+    var = UTP_model_id
+    value = 1
+  }
+}
+
+UTP_select_model_ck = {
+  UTP_clear_model_flags = yes
+  set_country_flag = UTP_model_chosen
+  set_country_flag = UTP_model_ck
+  set_variable = {
+    var = UTP_model_id
+    value = 2
+  }
+}
+
+UTP_select_model_vic = {
+  UTP_clear_model_flags = yes
+  set_country_flag = UTP_model_chosen
+  set_country_flag = UTP_model_vic
+  set_variable = {
+    var = UTP_model_id
+    value = 3
+  }
+}
+
+UTP_select_model_eu4 = {
+  UTP_clear_model_flags = yes
+  set_country_flag = UTP_model_chosen
+  set_country_flag = UTP_model_eu4
+  set_variable = {
+    var = UTP_model_id
+    value = 4
+  }
+}
+
+UTP_activate_bsod_crisis = {
+  set_country_flag = UTP_bsod_crisis_active
+  if = {
+    limit = { has_idea = UTP_mandatory_happiness_act }
+    swap_ideas = {
+      remove_idea = UTP_mandatory_happiness_act
+      add_idea = UTP_mandatory_happiness_act_glitching
+    }
+  }
+}
+
+UTP_grant_right_to_be_unhappy = {
+  clr_country_flag = UTP_bsod_crisis_active
+  set_country_flag = UTP_unhappy_right_won
+  set_variable = {
+    var = UTP_model_id
+    value = 5
+  }
+  if = {
+    limit = { has_idea = UTP_mandatory_happiness_act_glitching }
+    swap_ideas = {
+      remove_idea = UTP_mandatory_happiness_act_glitching
+      add_idea = UTP_right_to_be_unhappy
+    }
+  }
+  else_if = {
+    limit = { has_idea = UTP_mandatory_happiness_act }
+    swap_ideas = {
+      remove_idea = UTP_mandatory_happiness_act
+      add_idea = UTP_right_to_be_unhappy
+    }
+  }
+  else = {
+    add_ideas = UTP_right_to_be_unhappy
+  }
+  if = {
+    limit = { has_idea = UTP_displaced_island_reality }
+    remove_ideas = UTP_displaced_island_reality
+  }
+  subtract_from_variable = {
+    var = UTP_reality_gap
+    value = 30
+  }
+  UTP_clamp_meters = yes
+}
+
+UTP_force_os_reboot = {
+  clr_country_flag = UTP_bsod_crisis_active
+  set_country_flag = UTP_os_reboot_enforced
+  set_variable = {
+    var = UTP_model_id
+    value = 6
+  }
+  if = {
+    limit = { has_idea = UTP_mandatory_happiness_act_glitching }
+    swap_ideas = {
+      remove_idea = UTP_mandatory_happiness_act_glitching
+      add_idea = UTP_permanent_smile_os
+    }
+  }
+  else_if = {
+    limit = { has_idea = UTP_mandatory_happiness_act }
+    swap_ideas = {
+      remove_idea = UTP_mandatory_happiness_act
+      add_idea = UTP_permanent_smile_os
+    }
+  }
+  else = {
+    add_ideas = UTP_permanent_smile_os
+  }
+  set_variable = {
+    var = UTP_happiness
+    value = 100
+  }
+  add_to_variable = {
+    var = UTP_reality_gap
+    value = 15
+  }
+  UTP_clamp_meters = yes
+}
+
+UTP_spawn_happiness_guard = {
+  if = {
+    limit = { NOT = { has_country_flag = UTP_guard_oob_loaded } }
+    set_country_flag = UTP_guard_oob_loaded
+    load_oob = "UTP_happiness_guard"
+  }
+}

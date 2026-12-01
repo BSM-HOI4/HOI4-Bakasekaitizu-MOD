@@ -1,0 +1,87 @@
+# UTP ユートピア AI ストラテジー
+
+# ERO（エロマンガ島）との関係: EU4覇権拡張ルートでなければ基本的に友好・観光協力
+UTP_ero_friendly = {
+  enable = {
+    original_tag = UTP
+    ERO = { exists = yes }
+    NOT = { has_country_flag = UTP_model_eu4 }
+    NOT = { has_war_with = ERO }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = befriend
+    id = "ERO"
+    value = 75
+  }
+}
+
+# EU4植民地路線では周辺の島嶼国・豪州圏を警戒・圧迫
+UTP_eu4_pacific_ambition = {
+  enable = {
+    original_tag = UTP
+    has_country_flag = UTP_model_eu4
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = antagonize
+    id = "ERO"
+    value = 60
+  }
+  ai_strategy = {
+    type = antagonize
+    id = "AST"
+    value = 50
+  }
+}
+
+# 対日姿勢: 幸福貿易協定が成立していれば協調、破棄・侵略警戒時は抑止
+UTP_jpn_trade_cooperation = {
+  enable = {
+    original_tag = UTP
+    JPN = { exists = yes }
+    has_country_flag = UTP_jpn_accord_signed
+    NOT = { has_war_with = JPN }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = befriend
+    id = "JPN"
+    value = 80
+  }
+}
+
+UTP_jpn_deterrence = {
+  enable = {
+    original_tag = UTP
+    JPN = { exists = yes }
+    NOT = { has_country_flag = UTP_jpn_accord_signed }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = antagonize
+    id = "JPN"
+    value = 35
+  }
+}
+
+# 秘密危機解決後: 不幸せになる権利勝利時は民主的連帯、OS再起動時は防衛的閉鎖
+UTP_post_crisis_unhappy_right = {
+  enable = {
+    original_tag = UTP
+    has_country_flag = UTP_unhappy_right_won
+    AUS = { exists = yes }
+    NOT = { has_war_with = AUS }
+  }
+  abort_when_not_enabled = yes
+
+  ai_strategy = {
+    type = befriend
+    id = "AUS"
+    value = 60
+  }
+}

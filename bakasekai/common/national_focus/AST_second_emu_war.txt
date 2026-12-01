@@ -14,6 +14,7 @@ focus_tree = {
 	}
 
 	default = no
+	continuous_focus_position = { x = 50 y = 1500 }
 
 	# ─────────────────────────────────────────
 	# ルート: 牧歌同盟への応答
@@ -23,7 +24,7 @@ focus_tree = {
 		id = AST_sew_respond_to_hrh
 		icon = GFX_goal_generic_improve_relations
 		cost = 3
-		x = 7
+		x = 5
 		y = 0
 
 		available = {
@@ -54,7 +55,7 @@ focus_tree = {
 		id = AST_sew_supply_hrh
 		icon = GFX_goal_ammunitions
 		cost = 7
-		x = 4
+		x = 1
 		y = 1
 		prerequisite = { focus = AST_sew_respond_to_hrh }
 
@@ -89,7 +90,7 @@ focus_tree = {
 		id = AST_sew_artillery_support
 		icon = GFX_goal_generic_army_artillery2
 		cost = 7
-		x = 3
+		x = 0
 		y = 2
 		prerequisite = { focus = AST_sew_supply_hrh }
 
@@ -120,7 +121,7 @@ focus_tree = {
 		id = AST_sew_naval_support
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		cost = 7
-		x = 5
+		x = 2
 		y = 2
 		prerequisite = { focus = AST_sew_supply_hrh }
 
@@ -151,7 +152,7 @@ focus_tree = {
 		id = AST_sew_send_advisors
 		icon = GFX_goal_generic_military_sphere
 		cost = 7
-		x = 7
+		x = 5
 		y = 1
 		prerequisite = { focus = AST_sew_respond_to_hrh }
 
@@ -175,7 +176,7 @@ focus_tree = {
 		id = AST_sew_joint_training
 		icon = GFX_goal_generic_army_doctrines
 		cost = 7
-		x = 6
+		x = 4
 		y = 2
 		prerequisite = { focus = AST_sew_send_advisors }
 
@@ -196,7 +197,7 @@ focus_tree = {
 		id = AST_sew_combined_ops_plan
 		icon = GFX_goal_generic_political_pressure
 		cost = 7
-		x = 8
+		x = 6
 		y = 2
 		prerequisite = { focus = AST_sew_send_advisors }
 
@@ -222,7 +223,7 @@ focus_tree = {
 		id = AST_sew_contact_gbr
 		icon = GFX_goal_generic_alliance
 		cost = 7
-		x = 10
+		x = 9
 		y = 1
 		prerequisite = { focus = AST_sew_respond_to_hrh }
 
@@ -249,7 +250,7 @@ focus_tree = {
 		id = AST_sew_gbr_military_aid
 		icon = GFX_goal_generic_improve_relations
 		cost = 7
-		x = 9
+		x = 8
 		y = 2
 		prerequisite = { focus = AST_sew_contact_gbr }
 		mutually_exclusive = { focus = AST_sew_gbr_independent }
@@ -279,7 +280,7 @@ focus_tree = {
 		id = AST_sew_gbr_independent
 		icon = GFX_goal_generic_political_pressure
 		cost = 5
-		x = 11
+		x = 10
 		y = 2
 		prerequisite = { focus = AST_sew_contact_gbr }
 		mutually_exclusive = { focus = AST_sew_gbr_military_aid }
@@ -300,7 +301,7 @@ focus_tree = {
 		id = AST_sew_mobilize
 		icon = GFX_goal_generic_national_unity
 		cost = 10
-		x = 7
+		x = 3
 		y = 3
 
 		prerequisite = {
@@ -331,7 +332,7 @@ focus_tree = {
 		id = AST_sew_declare_war
 		icon = GFX_goal_generic_major_war
 		cost = 5
-		x = 7
+		x = 3
 		y = 4
 		prerequisite = { focus = AST_sew_mobilize }
 
@@ -368,7 +369,7 @@ focus_tree = {
 		id = AST_sew_post_war_hrh_recognition
 		icon = GFX_goal_generic_political_pressure
 		cost = 10
-		x = 5
+		x = 1
 		y = 5
 		prerequisite = { focus = AST_sew_declare_war }
 
@@ -394,7 +395,7 @@ focus_tree = {
 		id = AST_sew_reclaim_west
 		icon = GFX_goal_generic_territory_or_war
 		cost = 10
-		x = 7
+		x = 3
 		y = 5
 		prerequisite = { focus = AST_sew_declare_war }
 
@@ -431,7 +432,7 @@ focus_tree = {
 		id = AST_sew_gbr_thank_you
 		icon = GFX_goal_generic_improve_relations
 		cost = 5
-		x = 9
+		x = 5
 		y = 5
 		prerequisite = { focus = AST_sew_declare_war }
 
@@ -452,4 +453,633 @@ focus_tree = {
 			add_political_power = 30
 		}
 	}
+
+  # ============================================================
+  # オーストラリア連邦 1936-1956 総合ツリー (x=16..40, y=0..9)
+  # ※ 第二次エミュー戦争(HRH)条件に依存せず進行可能
+  # ============================================================
+
+  focus = {
+    id = AST_cw_hobart_federal_senate
+    icon = GFX_BSM_cw_ast_charter
+    x = 15
+    y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 9 }
+    completion_reward = {
+      add_political_power = 75
+      if = {
+        limit = { has_idea = AST_great_depression_1 }
+        remove_ideas = AST_great_depression_1
+      }
+      country_event = {
+        id = ast_bsm.1
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_maritime_federation_path
+    icon = GFX_goal_tfv_strengthen_commonwealth_ties
+    x = 13
+    y = 1
+    cost = 5
+    prerequisite = { focus = AST_cw_hobart_federal_senate }
+    mutually_exclusive = { focus = AST_cw_mainland_reclamation_vow }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_ideas = AST_cw_tasman_maritime_commonwealth
+      add_stability = 0.05
+    }
+  }
+
+  focus = {
+    id = AST_cw_mainland_reclamation_vow
+    icon = GFX_goal_AST_australia_first
+    x = 15
+    y = 1
+    cost = 5
+    prerequisite = { focus = AST_cw_hobart_federal_senate }
+    mutually_exclusive = { focus = AST_cw_maritime_federation_path }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 5 }
+    completion_reward = {
+      add_ideas = AST_cw_continental_recovery_league
+      add_war_support = 0.05
+    }
+  }
+
+  focus = {
+    id = AST_cw_curtin_national_charter
+    icon = GFX_goal_AST_john_curtin
+    x = 14
+    y = 2
+    cost = 10
+    prerequisite = {
+      focus = AST_cw_maritime_federation_path
+      focus = AST_cw_mainland_reclamation_vow
+    }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_stability = 0.06
+      country_event = {
+        id = ast_bsm.2
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_metropole_turmoil_response
+    icon = GFX_focus_AST_squander_bug
+    x = 10
+    y = 3
+    cost = 8
+    prerequisite = { focus = AST_cw_curtin_national_charter }
+    available = {
+      OR = {
+        GBR = {
+          OR = {
+            has_government = stupidism
+            has_government = technicalism
+            has_government = fascism_ideology
+            has_government = rightneutrality
+            has_government = anarchism
+            has_government = communism_ideology
+          }
+        }
+        NOT = { country_exists = GBR }
+        date > 1939.6.1
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_political_power = 60
+      country_event = {
+        id = ast_bsm.11
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_antipodean_exile_haven
+    icon = GFX_focus_generic_diplomatic_treaty
+    x = 10
+    y = 4
+    cost = 8
+    prerequisite = { focus = AST_cw_metropole_turmoil_response }
+    available = {
+      OR = {
+        has_global_flag = GBR_crown_exiled_to_canada
+        has_global_flag = GBR_absurd_commonwealth_invited
+        date > 1941.1.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 6 }
+    completion_reward = {
+      add_stability = 0.05
+      country_event = {
+        id = ast_bsm.12
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_chifley_postwar_cabinet
+    icon = GFX_goal_AST_end_white_australia
+    x = 14
+    y = 3
+    cost = 10
+    prerequisite = { focus = AST_cw_curtin_national_charter }
+    available = {
+      OR = {
+        date > 1942.6.1
+        has_war = yes
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      country_event = {
+        id = ast_bsm.3
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_pacific_security_pact_1951
+    icon = GFX_focus_generic_treaty
+    x = 14
+    y = 4
+    cost = 10
+    prerequisite = { focus = AST_cw_chifley_postwar_cabinet }
+    available = {
+      date > 1948.1.1
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = AST_cw_anzus_horizon
+      country_event = {
+        id = ast_bsm.4
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_harold_holt_1953
+    icon = GFX_goal_AST_dreams_of_a_republic
+    x = 16
+    y = 5
+    cost = 10
+    prerequisite = { focus = AST_cw_pacific_security_pact_1951 }
+    available = {
+      date > 1951.1.1
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      promote_character = AST_harold_holt
+      add_political_power = 60
+      add_stability = 0.04
+    }
+  }
+
+  focus = {
+    id = AST_cw_1956_southern_cross_commonwealth
+    icon = GFX_goal_generic_democracy
+    x = 14
+    y = 6
+    cost = 10
+    prerequisite = { focus = AST_cw_pacific_security_pact_1951 }
+    prerequisite = { focus = AST_cw_harold_holt_1953 }
+    available = {
+      date > 1954.6.1
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+      add_ideas = AST_cw_1956_oceanic_bastion
+      add_political_power = 100
+      country_event = {
+        id = ast_bsm.10
+        hours = 6
+      }
+    }
+  }
+
+  # 経済ブランチ (x=26..30)
+  focus = {
+    id = AST_cw_tasmania_hydro_grid
+    icon = GFX_goal_power_plant
+    x = 24
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = AST_cw_hydro_industrial_boom
+      if = {
+        limit = {
+          owns_state = 518
+          controls_state = 518
+        }
+        518 = {
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 2
+            instant_build = yes
+          }
+        }
+      }
+      else = {
+        random_owned_controlled_state = {
+          limit = {
+            free_building_slots = {
+              building = industrial_complex
+              size > 1
+              include_locked = yes
+            }
+          }
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 2
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_new_guinea_and_indian_ports
+    icon = GFX_focus_generic_shipbuilding
+    x = 24
+    y = 1
+    cost = 10
+    prerequisite = { focus = AST_cw_tasmania_hydro_grid }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      if = {
+        limit = { owns_state = 523 }
+        523 = {
+          add_resource = {
+            type = rubber
+            amount = 6
+          }
+        }
+      }
+      random_owned_controlled_state = {
+        limit = {
+          free_building_slots = {
+            building = infrastructure
+            size > 0
+          }
+        }
+        add_building_construction = {
+          type = infrastructure
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_hobart_science_council
+    icon = GFX_goal_generic_education
+    x = 25
+    y = 2
+    cost = 10
+    prerequisite = { focus = AST_cw_new_guinea_and_indian_ports }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_research_slot = 1
+      add_to_variable = {
+        var = Cultural_Degree
+        value = 0.03
+      }
+      clamp_variable = {
+        var = Cultural_Degree
+        min = -1
+        max = 1
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_woomera_and_jet_testing
+    icon = GFX_goal_generic_nuclear_energy
+    x = 25
+    y = 3
+    cost = 10
+    prerequisite = { focus = AST_cw_hobart_science_council }
+    available = {
+      date > 1947.1.1
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = AST_cw_woomera_range
+      add_tech_bonus = {
+        name = AST_cw_woomera_rocket
+        bonus = 1.0
+        uses = 1
+        category = rocketry
+      }
+      add_tech_bonus = {
+        name = AST_cw_woomera_jet
+        bonus = 0.75
+        uses = 1
+        category = jet_technology
+      }
+      country_event = {
+        id = ast_bsm.5
+        hours = 6
+      }
+    }
+  }
+
+  # 軍事ブランチ (x=31..35)
+  focus = {
+    id = AST_cw_island_amphibious_corps
+    icon = GFX_goal_AST_coa_army
+    x = 29
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      army_experience = 25
+      add_ideas = AST_cw_amphibious_diggers
+      add_tech_bonus = {
+        name = AST_cw_marine_tech
+        bonus = 0.75
+        uses = 1
+        category = marine_tech
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_royal_australian_fleet
+    icon = GFX_goal_AST_coa_navy
+    x = 31
+    y = 0
+    cost = 10
+    search_filters = { FOCUS_FILTER_NAVY_XP }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      navy_experience = 25
+      random_owned_controlled_state = {
+        limit = {
+          is_coastal = yes
+          free_building_slots = {
+            building = dockyard
+            size > 1
+            include_locked = yes
+          }
+        }
+        add_extra_state_shared_building_slots = 2
+        add_building_construction = {
+          type = dockyard
+          level = 2
+          instant_build = yes
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_raaf_coral_sea_wings
+    icon = GFX_goal_AST_coa_air_force
+    x = 30
+    y = 1
+    cost = 10
+    prerequisite = { focus = AST_cw_island_amphibious_corps }
+    prerequisite = { focus = AST_cw_royal_australian_fleet }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      air_experience = 25
+      add_tech_bonus = {
+        name = AST_cw_nav_bomber_bonus
+        bonus = 0.75
+        uses = 1
+        category = naval_bomber
+      }
+      add_doctrine_cost_reduction = {
+        name = AST_cw_air_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = air_doctrine
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_tasman_joint_command
+    icon = GFX_focus_AST_never_gallipoli
+    x = 30
+    y = 2
+    cost = 10
+    prerequisite = { focus = AST_cw_raaf_coral_sea_wings }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_ideas = AST_cw_tasman_command_idea
+      add_doctrine_cost_reduction = {
+        name = AST_cw_naval_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = naval_doctrine
+      }
+    }
+  }
+
+  # 外交・没落帝国連動 (x=38..42)
+  focus = {
+    id = AST_cw_south_seas_commonwealth_ties
+    icon = GFX_BSM_cw_pact_ast_hrh
+    x = 19
+    y = 1
+    cost = 5
+    prerequisite = { focus = AST_cw_hobart_federal_senate }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_political_power = 40
+      country_event = {
+        id = ast_bsm.6
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_macquarie_antarctic_watch
+    icon = GFX_BSM_cw_ast_anomaly
+    x = 19
+    y = 2
+    cost = 10
+    prerequisite = { focus = AST_cw_south_seas_commonwealth_ties }
+    available = {
+      OR = {
+        date > 1941.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      add_to_variable = {
+        var = COUNTRY_resource_minor_artifacts
+        value = 2
+      }
+      add_tech_bonus = {
+        name = AST_cw_macquarie_radar
+        bonus = 0.75
+        uses = 1
+        category = radar_tech
+      }
+      country_event = {
+        id = ast_bsm.7
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_spl_south_polar_embassy
+    icon = GFX_goal_generic_foreign_diplomacy
+    x = 19
+    y = 3
+    cost = 10
+    prerequisite = { focus = AST_cw_macquarie_antarctic_watch }
+    available = {
+      OR = {
+        date > 1946.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      country_event = {
+        id = ast_bsm.8
+        hours = 6
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_diego_garcia_reunion_trade
+    icon = GFX_goal_generic_liberty
+    x = 23
+    y = 2
+    cost = 10
+    prerequisite = { focus = AST_cw_new_guinea_and_indian_ports }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_ideas = AST_cw_indian_ocean_hubs
+      add_tech_bonus = {
+        name = AST_cw_ind_port_bonus
+        bonus = 0.5
+        uses = 1
+        category = industry
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_tasman_tank_brigades
+    icon = GFX_goal_AST_dingo_scout_car
+    x = 29
+    y = 3
+    cost = 10
+    prerequisite = { focus = AST_cw_tasman_joint_command }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = AST_cw_armor_bonus
+        bonus = 0.75
+        uses = 1
+        category = armor
+      }
+      add_doctrine_cost_reduction = {
+        name = AST_cw_land_doc
+        cost_reduction = 0.5
+        uses = 1
+        category = land_doctrine
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_sabre_jet_squadrons
+    icon = GFX_goal_generic_air_jet_new
+    x = 31
+    y = 3
+    cost = 10
+    prerequisite = { focus = AST_cw_tasman_joint_command }
+    available = {
+      date > 1948.1.1
+    }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 7 }
+    completion_reward = {
+      add_tech_bonus = {
+        name = AST_cw_avon_sabre_jet
+        bonus = 1.0
+        uses = 1
+        category = light_fighter
+      }
+      add_tech_bonus = {
+        name = AST_cw_jet_engine_50s
+        bonus = 0.75
+        uses = 1
+        category = jet_technology
+      }
+    }
+  }
+
+  focus = {
+    id = AST_cw_non_aligned_pacific_shield
+    icon = GFX_focus_AST_rats_tobruk
+    x = 19
+    y = 4
+    cost = 10
+    prerequisite = { focus = AST_cw_spl_south_polar_embassy }
+    available = {
+      OR = {
+        date > 1950.1.1
+        has_global_flag = bsm_fe_first_awakened
+      }
+    }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    ai_will_do = { factor = 8 }
+    completion_reward = {
+      country_event = {
+        id = ast_bsm.9
+        hours = 6
+      }
+    }
+  }
 }

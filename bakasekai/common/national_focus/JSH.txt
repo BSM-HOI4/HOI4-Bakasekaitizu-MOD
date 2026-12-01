@@ -1,0 +1,517 @@
+focus_tree = {
+  id = JSH_focus
+
+  country = {
+    factor = 0
+    modifier = {
+      add = 20
+      tag = JSH
+    }
+  }
+
+  continuous_focus_position = {
+    x = 50
+    y = 900
+  }
+
+  focus = {
+    id = JSH_83_municipal_assembly
+    icon = GFX_focus_KYU_invite_shikoku
+    x = 6
+    y = 0
+    cost = 5
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+    completion_reward = {
+      country_event = {
+        id = jsh_companion.1
+      }
+    }
+  }
+
+  focus = {
+    id = JSH_sanuki_awa_rail
+    icon = GFX_focus_KYU_set_sail_2
+    x = 2
+    y = 1
+    cost = 7
+    prerequisite = {
+      focus = JSH_83_municipal_assembly
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+    completion_reward = {
+      853 = {
+        if = {
+          limit = {
+            is_owned_by = ROOT
+            is_controlled_by = ROOT
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      854 = {
+        if = {
+          limit = {
+            is_owned_by = ROOT
+            is_controlled_by = ROOT
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      build_railway = {
+        level = 2
+        build_only_on_allied = yes
+        start_province = 14458
+        target_province = 14453
+      }
+    }
+  }
+
+  focus = {
+    id = JSH_petition_to_tokyo
+    icon = GFX_focus_KOB_assure_direct_control
+    x = 6
+    y = 1
+    cost = 5
+    prerequisite = {
+      focus = JSH_83_municipal_assembly
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+    completion_reward = {
+      add_political_power = 40
+      country_event = {
+        id = jsh_companion.2
+      }
+    }
+  }
+
+  focus = {
+    id = JSH_south_pacific_dockyards
+    icon = GFX_focus_HIR_naval
+    x = 10
+    y = 1
+    cost = 7
+    prerequisite = {
+      focus = JSH_83_municipal_assembly
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+    completion_reward = {
+      855 = {
+        if = {
+          limit = {
+            is_owned_by = ROOT
+            is_controlled_by = ROOT
+          }
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = dockyard
+            level = 2
+            instant_build = yes
+          }
+        }
+      }
+      855 = {
+        if = {
+          limit = {
+            is_owned_by = ROOT
+            is_controlled_by = ROOT
+          }
+          add_building_construction = {
+            type = naval_base
+            level = 1
+            instant_build = yes
+            province = 14468
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = JSH_udon_export_council
+    icon = GFX_goal_agrarian_reform
+    x = 0
+    y = 2
+    cost = 5
+    prerequisite = {
+      focus = JSH_sanuki_awa_rail
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+    completion_reward = {
+      set_temp_variable = {
+        add_value = 20
+      }
+      ucs_add_Unified_Currency = yes
+      add_to_variable = {
+        bsm_living_standard = 2
+      }
+      clamp_variable = {
+        var = bsm_living_standard
+        min = 0
+        max = 100
+      }
+    }
+  }
+
+  focus = {
+    id = JSH_iya_iyo_interior_mines
+    icon = GFX_focus_generic_steel
+    x = 4
+    y = 2
+    cost = 7
+    prerequisite = {
+      focus = JSH_sanuki_awa_rail
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+    completion_reward = {
+      if = {
+        limit = {
+          owns_state = 854
+          controls_state = 854
+        }
+        set_temp_variable = {
+          state_id = 854
+        }
+        set_temp_variable = {
+          level = 1
+        }
+        add_gold_mine_level = yes
+      }
+      854 = {
+        if = {
+          limit = {
+            is_owned_by = ROOT
+            is_controlled_by = ROOT
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+      855 = {
+        if = {
+          limit = {
+            is_owned_by = ROOT
+            is_controlled_by = ROOT
+          }
+          add_building_construction = {
+            type = infrastructure
+            level = 1
+            instant_build = yes
+          }
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = JSH_emu_frontier_watch
+    icon = GFX_focus_HIR_army
+    x = 8
+    y = 2
+    cost = 7
+    prerequisite = {
+      focus = JSH_petition_to_tokyo
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+    completion_reward = {
+      856 = {
+        if = {
+          limit = {
+            is_owned_by = ROOT
+            is_controlled_by = ROOT
+          }
+          add_building_construction = {
+            type = bunker
+            level = 1
+            instant_build = yes
+            province = 14441
+          }
+        }
+      }
+      if = {
+        limit = {
+          AUS = {
+            exists = yes
+          }
+        }
+        add_opinion_modifier = {
+          target = AUS
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      army_experience = 10
+    }
+  }
+
+  focus = {
+    id = JSH_coral_sea_patrol
+    icon = GFX_focus_HIR_naval_modernized
+    x = 12
+    y = 2
+    cost = 7
+    prerequisite = {
+      focus = JSH_south_pacific_dockyards
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+    completion_reward = {
+      if = {
+        limit = {
+          ERO = {
+            exists = yes
+          }
+        }
+        add_opinion_modifier = {
+          target = ERO
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      if = {
+        limit = {
+          AST = {
+            exists = yes
+          }
+        }
+        add_opinion_modifier = {
+          target = AST
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      if = {
+        limit = {
+          UTP = {
+            exists = yes
+          }
+        }
+        add_opinion_modifier = {
+          target = UTP
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+      add_tech_bonus = {
+        bonus = 0.75
+        uses = 1
+        category = dd_tech
+      }
+      navy_experience = 15
+    }
+  }
+
+  focus = {
+    id = JSH_federal_prefectural_charter
+    icon = GFX_focus_KYU_claim_shikoku
+    x = 2
+    y = 3
+    cost = 7
+    prerequisite = {
+      focus = JSH_petition_to_tokyo
+    }
+    prerequisite = {
+      focus = JSH_udon_export_council
+      focus = JSH_iya_iyo_interior_mines
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+    completion_reward = {
+      add_stability = 0.05
+      add_to_variable = {
+        bsm_living_standard = 4
+      }
+      clamp_variable = {
+        var = bsm_living_standard
+        min = 0
+        max = 100
+      }
+      if = {
+        limit = {
+          has_country_flag = JSH_prefectural_home_rule
+        }
+        add_political_power = 50
+      }
+    }
+  }
+
+  focus = {
+    id = JSH_southern_fortress_command
+    icon = GFX_focus_KYU_war_preparations
+    x = 6
+    y = 3
+    cost = 7
+    prerequisite = {
+      focus = JSH_emu_frontier_watch
+    }
+    prerequisite = {
+      focus = JSH_coral_sea_patrol
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+    completion_reward = {
+      country_event = {
+        id = jsh_companion.4
+      }
+      navy_experience = 15
+    }
+  }
+
+  focus = {
+    id = JSH_reconcile_third_shikoku
+    icon = GFX_focus_KYU_claim_shikoku_2
+    x = 10
+    y = 3
+    cost = 7
+    prerequisite = {
+      focus = JSH_petition_to_tokyo
+    }
+    prerequisite = {
+      focus = JSH_coral_sea_patrol
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+    completion_reward = {
+      country_event = {
+        id = jsh_companion.5
+      }
+      if = {
+        limit = {
+          FRP = {
+            exists = yes
+          }
+        }
+        add_opinion_modifier = {
+          target = FRP
+          modifier = bsm_economic_alliance_relation_boost
+        }
+      }
+    }
+  }
+
+  focus = {
+    id = JSH_oceania_industrial_heartland
+    icon = GFX_focus_SHI_industrialization
+    x = 4
+    y = 4
+    cost = 7
+    prerequisite = {
+      focus = JSH_federal_prefectural_charter
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+    completion_reward = {
+      854 = {
+        if = {
+          limit = {
+            is_owned_by = ROOT
+            is_controlled_by = ROOT
+          }
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = industrial_complex
+            level = 2
+            instant_build = yes
+          }
+        }
+      }
+      add_tech_bonus = {
+        bonus = 0.75
+        uses = 1
+        category = industry
+      }
+    }
+  }
+
+  focus = {
+    id = JSH_joint_pacific_fleet
+    icon = GFX_focus_KYU_set_sail
+    x = 8
+    y = 4
+    cost = 7
+    prerequisite = {
+      focus = JSH_southern_fortress_command
+      focus = JSH_reconcile_third_shikoku
+    }
+    search_filters = {
+      FOCUS_FILTER_INDUSTRY
+    }
+    completion_reward = {
+      855 = {
+        if = {
+          limit = {
+            is_owned_by = ROOT
+            is_controlled_by = ROOT
+          }
+          add_extra_state_shared_building_slots = 2
+          add_building_construction = {
+            type = dockyard
+            level = 2
+            instant_build = yes
+          }
+        }
+      }
+      855 = {
+        if = {
+          limit = {
+            is_owned_by = ROOT
+            is_controlled_by = ROOT
+          }
+          add_building_construction = {
+            type = naval_base
+            level = 1
+            instant_build = yes
+            province = 14468
+          }
+        }
+      }
+      navy_experience = 25
+    }
+  }
+
+  focus = {
+    id = JSH_shikoku_century
+    icon = GFX_focus_KYU_steady_sailing
+    x = 6
+    y = 5
+    cost = 10
+    prerequisite = {
+      focus = JSH_oceania_industrial_heartland
+      focus = JSH_joint_pacific_fleet
+    }
+    search_filters = {
+      FOCUS_FILTER_POLITICAL
+    }
+    completion_reward = {
+      country_event = {
+        id = jsh_companion.6
+      }
+      add_stability = 0.05
+    }
+  }
+}
