@@ -18,12 +18,13 @@ state_event = { #大規模な落盤事故
 	is_triggered_only = yes
 	option = {
 		name = mine.1.a
-		ROOT = {
+		# 州イベントの ROOT は州。国への効果は OWNER の中で行う
+		OWNER = {
 
 			set_temp_variable = { add_value = -250 }
 			ucs_add_Unified_Currency = yes
 
-			set_temp_variable = { state_id = FROM }
+			set_temp_variable = { state_id = ROOT }
 			set_temp_variable = { level = -2 }
 			add_gold_mine_level = yes
 		}
@@ -37,12 +38,12 @@ state_event = { #中規模な落盤事故
 	is_triggered_only = yes
 	option = {
 		name = mine.2.a
-		ROOT = {
+		OWNER = {
 
 			set_temp_variable = { add_value = -100 }
 			ucs_add_Unified_Currency = yes
 
-			set_temp_variable = { state_id = FROM }
+			set_temp_variable = { state_id = ROOT }
 			set_temp_variable = { level = -1 }
 			add_gold_mine_level = yes
 		}
@@ -56,7 +57,7 @@ state_event = { #軽度な落盤事故
 	is_triggered_only = yes
 	option = {
 		name = mine.3.a
-		ROOT = {
+		OWNER = {
 			set_temp_variable = { add_value = -20 }
 			ucs_add_Unified_Currency = yes
 		}
@@ -123,8 +124,8 @@ state_event = { #国名による解放
 	is_triggered_only = yes
 	option = {
 		name = mine.7.a
-		ROOT = {
-			set_temp_variable = { state_id = FROM }
+		OWNER = {
+			set_temp_variable = { state_id = ROOT }
 			set_temp_variable = { level = 1 }
 			add_gold_mine_level = yes
 		}

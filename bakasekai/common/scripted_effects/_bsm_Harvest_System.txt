@@ -54,7 +54,7 @@ bsm_harvest_init_country = {
 		set_variable = { bsm_harvest_actual = bsm_harvest_expected }
 		set_variable = { bsm_harvest_delta = bsm_harvest_actual }
 		subtract_from_variable = { bsm_harvest_delta = bsm_harvest_planned }
-		round_variable = { var = bsm_harvest_delta }
+		round_variable = bsm_harvest_delta
 
 		if = {
 			limit = {
@@ -93,7 +93,7 @@ bsm_harvest_recalculate_forecasts = {
 		add_to_variable = { bsm_harvest_fishery = num_of_naval_factories }
 		add_to_variable = { bsm_harvest_fishery = bsm_harvest_coastal_bonus }
 		add_to_variable = { bsm_harvest_fishery = bsm_harvest_dev_fishery }
-		round_variable = { var = bsm_harvest_fishery }
+		round_variable = bsm_harvest_fishery
 		clamp_variable = { var = bsm_harvest_fishery min = 1 max = 300 }
 
 		# Expected fishery & livestock yield
@@ -103,7 +103,7 @@ bsm_harvest_recalculate_forecasts = {
 		set_variable = { bsm_harvest_fish_expected = bsm_harvest_fishery }
 		multiply_variable = { bsm_harvest_fish_expected = 6 }
 		multiply_variable = { bsm_harvest_fish_expected = t_hs_fish_mult }
-		round_variable = { var = bsm_harvest_fish_expected }
+		round_variable = bsm_harvest_fish_expected
 		clamp_variable = { var = bsm_harvest_fish_expected min = 1 max = 5000 }
 
 		# Planned harvest target (scales with farmland, ministerial quota stance, and wartime demand)
@@ -116,7 +116,7 @@ bsm_harvest_recalculate_forecasts = {
 		multiply_variable = { bsm_harvest_planned = 10 }
 		multiply_variable = { bsm_harvest_planned = bsm_harvest_quota_factor }
 		multiply_variable = { bsm_harvest_planned = t_hs_war_demand }
-		round_variable = { var = bsm_harvest_planned }
+		round_variable = bsm_harvest_planned
 		clamp_variable = { var = bsm_harvest_planned min = 10 max = 10000 }
 
 		# Expected harvest yield (farmland efficiency + corrected impact + flat bonus + fishery contribution)
@@ -137,7 +137,7 @@ bsm_harvest_recalculate_forecasts = {
 		multiply_variable = { bsm_harvest_expected = t_hs_corr }
 		add_to_variable = { bsm_harvest_expected = modifier@HS_Impact_on_agriculture }
 		add_to_variable = { bsm_harvest_expected = t_hs_fish_share }
-		round_variable = { var = bsm_harvest_expected }
+		round_variable = bsm_harvest_expected
 		clamp_variable = { var = bsm_harvest_expected min = 5 max = 20000 }
 	}
 }
@@ -222,7 +222,7 @@ bsm_harvest_evaluate_country = {
 		set_variable = { bsm_harvest_actual = bsm_harvest_expected }
 		multiply_variable = { bsm_harvest_actual = t_weather_factor }
 		multiply_variable = { bsm_harvest_actual = t_cond_factor }
-		round_variable = { var = bsm_harvest_actual }
+		round_variable = bsm_harvest_actual
 		clamp_variable = { var = bsm_harvest_actual min = 1 max = 25000 }
 
 		set_variable = { bsm_harvest_delta = bsm_harvest_actual }
@@ -242,7 +242,7 @@ bsm_harvest_evaluate_country = {
 			}
 			set_variable = { bsm_harvest_last_uc_delta = bsm_harvest_farmland }
 			multiply_variable = { bsm_harvest_last_uc_delta = 0.8 }
-			round_variable = { var = bsm_harvest_last_uc_delta }
+			round_variable = bsm_harvest_last_uc_delta
 			clamp_variable = { var = bsm_harvest_last_uc_delta min = 8 max = 120 }
 
 			if = {
@@ -268,7 +268,7 @@ bsm_harvest_evaluate_country = {
 			}
 			set_variable = { bsm_harvest_last_uc_delta = bsm_harvest_farmland }
 			multiply_variable = { bsm_harvest_last_uc_delta = 0.25 }
-			round_variable = { var = bsm_harvest_last_uc_delta }
+			round_variable = bsm_harvest_last_uc_delta
 			clamp_variable = { var = bsm_harvest_last_uc_delta min = 2 max = 35 }
 		}
 		else_if = {
@@ -281,7 +281,7 @@ bsm_harvest_evaluate_country = {
 			}
 			set_variable = { bsm_harvest_last_uc_delta = bsm_harvest_farmland }
 			multiply_variable = { bsm_harvest_last_uc_delta = -0.35 }
-			round_variable = { var = bsm_harvest_last_uc_delta }
+			round_variable = bsm_harvest_last_uc_delta
 			clamp_variable = { var = bsm_harvest_last_uc_delta min = -50 max = -5 }
 		}
 		else = {
@@ -293,7 +293,7 @@ bsm_harvest_evaluate_country = {
 			}
 			set_variable = { bsm_harvest_last_uc_delta = bsm_harvest_farmland }
 			multiply_variable = { bsm_harvest_last_uc_delta = -0.60 }
-			round_variable = { var = bsm_harvest_last_uc_delta }
+			round_variable = bsm_harvest_last_uc_delta
 			clamp_variable = { var = bsm_harvest_last_uc_delta min = -80 max = -10 }
 
 			if = {
