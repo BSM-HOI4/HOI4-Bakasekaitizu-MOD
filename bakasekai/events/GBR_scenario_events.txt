@@ -2903,9 +2903,14 @@ country_event = {
       ideology = rightneutrality
       popularity = 0.25
     }
+    # 帝国派(Empires)は王国派(Kingdom)と同じ思想グループなので、役は王国派のまま昇格させ、思想だけを切り替える
     promote_character = {
       character = GBR_edward_viii
-      ideology = Empires
+      ideology = Kingdom
+    }
+    if = {
+      limit = { has_country_leader = { character = GBR_edward_viii ruling_only = yes } }
+      set_country_leader_ideology = Empires
     }
     add_war_support = 0.05
     add_political_power = 75
@@ -3231,9 +3236,10 @@ country_event = {
   option = {
     name = gbr_scenario.934.b
     ai_chance = { factor = 40 }
-    promote_character = {
-      character = ENG_oswald_mosley
-      ideology = coastisim
+    # 海岸主義(coastisim)はファシズムと同じ思想グループなので、役を切り替えず思想だけを切り替える
+    if = {
+      limit = { has_country_leader = { character = ENG_oswald_mosley ruling_only = yes } }
+      set_country_leader_ideology = coastisim
     }
     navy_experience = 25
     add_war_support = 0.06
