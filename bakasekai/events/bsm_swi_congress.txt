@@ -1,0 +1,482 @@
+add_namespace = bsm_swi
+
+country_event = {
+  id = bsm_swi.1
+  title = bsm_swi.1.t
+  desc = bsm_swi.1.d
+  picture = GFX_report_event_SWI_assembly_hall
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi.1.a
+    ai_chance = { factor = 100 }
+    set_country_flag = SWI_bsm_collective
+    set_politics = {
+      ruling_party = ruinism
+      elections_allowed = no
+    }
+    set_popularities = { ruinism = 100 }
+    set_country_leader_ideology = primitivism
+    set_country_leader_name = { name = SWI_bsm_mind }
+    add_ideas = closed_economy
+    add_ideas = SWI_bsm_all_in_one
+    add_ideas = SWI_bsm_suffering
+  }
+}
+
+country_event = {
+  id = bsm_swi.2
+  title = bsm_swi.2.t
+  desc = bsm_swi.2.d
+  picture = GFX_report_event_SWI_soldier_gathering
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi.2.a
+    ai_chance = { factor = 100 }
+    add_manpower = 48000
+    add_stability = 0.10
+  }
+
+  option = {
+    name = bsm_swi.2.b
+    ai_chance = { factor = 100 }
+    add_command_power = 100
+    add_political_power = 200
+  }
+}
+
+country_event = {
+  id = bsm_swi.3
+  title = bsm_swi.3.t
+  desc = bsm_swi.3.d
+  picture = GFX_report_event_generic_ruins
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi.3.b
+    ai_chance = { factor = 100 }
+    remove_ideas = SWI_bsm_empty_library
+    remove_ideas = SWI_bsm_empty_school
+    remove_ideas = SWI_bsm_one_voice
+    add_research_slot = 1
+    add_stability = 0.20
+  }
+  option = {
+    name = bsm_swi.3.a
+    ai_chance = { factor = 0 }
+    trigger = {
+      is_ai = no
+      is_subject = no
+      tag = SWI
+    }
+    SWI_bsm_muster = yes
+    capital_scope = {
+      create_unit = {
+        division = "division_template = \"連邦特別招集師団\" start_experience_factor = 1 start_equipment_factor = 1"
+        count = 48
+        owner = SWI
+      }
+    }
+    SWI_bsm_last_broadcast = yes
+    set_country_flag = SWI_bsm_clock_stopped
+    if = {
+      limit = { has_war = yes }
+      add_ideas = SWI_bsm_last_hour
+    }
+  }
+}
+
+country_event = {
+  id = bsm_swi.10
+  title = bsm_swi.10.t
+  desc = bsm_swi.10.d
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi.10.a
+    ai_chance = { factor = 100 }
+    add_popularity = {
+      ideology = mythologicalism
+      popularity = 0.25
+    }
+    add_ideas = free_trade
+    add_ideas = SWI_bsm_peacemaker
+    add_ideas = SWI_bsm_suffering
+  }
+}
+
+country_event = {
+  id = bsm_swi.11
+  title = bsm_swi.11.t
+  desc = bsm_swi.11.d
+  picture = GFX_report_event_SWI_parliament_members
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi.11.b
+    ai_chance = { factor = 85 }
+    custom_effect_tooltip = SWI_bsm_comet_b_tt
+    set_country_flag = SWI_bsm_resist
+    set_country_flag = SWI_bsm_mandate_sent
+  }
+  option = {
+    name = bsm_swi.11.a
+    ai_chance = { factor = 0 }
+    custom_effect_tooltip = SWI_bsm_comet_a_tt
+    set_country_flag = SWI_bsm_yield
+    set_country_flag = SWI_bsm_mandate_sent
+  }
+
+  option = {
+    name = bsm_swi.11.c
+    ai_chance = { factor = 15 }
+    custom_effect_tooltip = SWI_bsm_comet_c_tt
+    set_country_flag = SWI_bsm_regret
+    set_country_flag = SWI_bsm_mandate_sent
+  }
+}
+
+country_event = {
+  id = bsm_swi.12
+  title = bsm_swi.12.t
+  desc = bsm_swi.12.d
+  picture = GFX_report_event_generic_research_lab
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi.12.a
+    ai_chance = { factor = 100 }
+    trigger = {
+      has_country_flag = SWI_bsm_yield
+    }
+    set_country_flag = SWI_bsm_contact_confirmed
+    add_political_power = 100
+  }
+
+  option = {
+    name = bsm_swi.12.b
+    ai_chance = { factor = 100 }
+    trigger = {
+      has_country_flag = SWI_bsm_resist
+    }
+    set_country_flag = SWI_bsm_contact_confirmed
+    add_command_power = 50
+  }
+
+  option = {
+    name = bsm_swi.12.c
+    ai_chance = { factor = 100 }
+    trigger = {
+      has_country_flag = SWI_bsm_regret
+    }
+    set_country_flag = SWI_bsm_contact_confirmed
+    add_stability = 0.10
+  }
+}
+
+country_event = {
+  id = bsm_swi.13
+  title = bsm_swi.13.t
+  desc = bsm_swi.13.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi.13.a
+    ai_chance = { factor = 100 }
+    trigger = {
+      has_country_flag = SWI_bsm_yield
+    }
+    SWI_bsm_comet_government = yes
+    add_ideas = closed_economy
+    set_country_flag = SWI_bsm_comet_landed
+  }
+
+  option = {
+    name = bsm_swi.13.b
+    ai_chance = { factor = 100 }
+    trigger = {
+      has_country_flag = SWI_bsm_resist
+    }
+    SWI_bsm_comet_landing = yes
+    set_country_flag = SWI_bsm_comet_landed
+  }
+
+  option = {
+    name = bsm_swi.13.c
+    ai_chance = { factor = 100 }
+    trigger = {
+      has_country_flag = SWI_bsm_regret
+    }
+    SWI_bsm_comet_landing = yes
+    set_country_flag = SWI_bsm_comet_landed
+  }
+}
+
+country_event = {
+  id = bsm_swi.14
+  title = bsm_swi.14.t
+  desc = bsm_swi.14.d
+  picture = GFX_report_event_generic_ruins
+  is_triggered_only = yes
+
+  immediate = {
+    add_timed_idea = {
+      idea = SWI_bsm_broken_moon
+      days = 180
+    }
+    every_enemy_country = {
+      limit = { original_tag = SWI }
+      add_timed_idea = {
+        idea = SWI_bsm_broken_moon
+        days = 180
+      }
+    }
+  }
+
+  option = {
+    name = bsm_swi.14.b
+    ai_chance = { factor = 100 }
+    trigger = {
+      has_country_flag = SWI_bsm_yield
+    }
+    add_political_power = 300
+    add_manpower = 66000
+    set_country_flag = SWI_bsm_moon_fell
+  }
+  option = {
+    name = bsm_swi.14.a
+    ai_chance = { factor = 0 }
+    trigger = {
+      has_country_flag = SWI_bsm_yield
+      is_ai = no
+      is_subject = no
+      tag = SWI
+    }
+    SWI_bsm_muster = yes
+    capital_scope = {
+      create_unit = {
+        division = "division_template = \"連邦特別招集師団\" start_experience_factor = 1 start_equipment_factor = 1"
+        count = 66
+        owner = SWI
+      }
+    }
+    SWI_bsm_last_broadcast = yes
+    set_country_flag = SWI_bsm_moon_fell
+  }
+
+  option = {
+    name = bsm_swi.14.c
+    ai_chance = { factor = 100 }
+    trigger = {
+      NOT = { has_country_flag = SWI_bsm_yield }
+    }
+    add_manpower = 35000
+    add_war_support = 0.30
+    set_country_flag = SWI_bsm_moon_fell
+  }
+}
+
+country_event = {
+  id = bsm_swi.20
+  title = bsm_swi.20.t
+  desc = bsm_swi.20.d
+  picture = GFX_report_event_SWI_open_air_gathering
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi.20.b
+    ai_chance = { factor = 95 }
+    set_country_flag = SWI_bsm_mass_finished
+    set_politics = {
+      ruling_party = mythologicalism
+      elections_allowed = no
+    }
+    set_popularities = { mythologicalism = 100 }
+    set_country_leader_ideology = Christianity
+    add_stability = 0.10
+  }
+  option = {
+    name = bsm_swi.20.a
+    ai_chance = { factor = 5 }
+    trigger = {
+      has_civil_war = no
+      has_war = no
+      is_subject = no
+      check_variable = { num_owned_states > 1 }
+      NOT = { has_government = mythologicalism }
+    }
+    set_country_flag = SWI_bsm_mass_finished
+    add_research_slot = 1
+    start_civil_war = {
+      ideology = mythologicalism
+      size = 0.35
+      keep_political_leader = yes
+    }
+  }
+}
+
+country_event = {
+  id = bsm_swi.21
+  title = bsm_swi.21.t
+  desc = bsm_swi.21.d
+  picture = GFX_report_event_SWI_cantons_flags_soldiers
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi.21.a
+    ai_chance = { factor = 100 }
+    set_cosmetic_tag = SWI_bsm_sacred
+    SWI_bsm_muster = yes
+    capital_scope = {
+      create_unit = {
+        division = "division_template = \"連邦特別招集師団\" start_experience_factor = 1 start_equipment_factor = 1"
+        count = 24
+        owner = SWI
+      }
+    }
+  }
+}
+
+country_event = {
+  id = bsm_swi.22
+  title = bsm_swi.22.t
+  desc = bsm_swi.22.d
+  picture = GFX_report_event_generic_funeral
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi.22.a
+    ai_chance = { factor = 80 }
+    trigger = {
+      country_exists = VAT
+      NOT = { has_war_with = VAT }
+    }
+    add_ideas = SWI_bsm_pilgrim
+    give_military_access = VAT
+    VAT = { give_military_access = SWI }
+  }
+
+  option = {
+    name = bsm_swi.22.b
+    ai_chance = { factor = 20 }
+    add_manpower = 12000
+    add_stability = 0.05
+  }
+}
+
+country_event = {
+  id = bsm_swi.23
+  title = bsm_swi.23.t
+  desc = bsm_swi.23.d
+  picture = GFX_report_event_SWI_soldier_gathering
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi.23.a
+    ai_chance = { factor = 20 }
+    trigger = {
+      country_exists = ITA
+      is_subject = no
+      ITA = { is_subject = no }
+      NOT = {
+        OR = {
+          is_ally_with = ITA
+          has_war_with = ITA
+          has_truce_with = ITA
+          has_non_aggression_pact_with = ITA
+          has_wargoal_against = ITA
+        }
+      }
+    }
+    create_wargoal = {
+      type = annex_everything
+      target = ITA
+      expire = 365
+    }
+    add_war_support = 0.30
+  }
+
+  option = {
+    name = bsm_swi.23.b
+    ai_chance = { factor = 80 }
+    add_stability = 0.15
+    add_offsite_building = {
+      type = industrial_complex
+      level = 3
+    }
+  }
+}
+
+country_event = {
+  id = bsm_swi.30
+  title = bsm_swi.30.t
+  desc = bsm_swi.30.d
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi.30.a
+    ai_chance = { factor = 80 }
+    set_country_flag = SWI_bsm_future_decided
+    set_cosmetic_tag = SWI_bsm_next_week
+    add_ideas = SWI_bsm_future_cabinet
+  }
+
+  option = {
+    name = bsm_swi.30.b
+    ai_chance = { factor = 20 }
+    trigger = {
+      has_civil_war = no
+      has_war = no
+      is_subject = no
+      check_variable = { num_owned_states > 1 }
+      NOT = { has_government = civilism }
+    }
+    set_country_flag = SWI_bsm_future_decided
+    add_tech_bonus = {
+      name = SWI_bsm_future_notes
+      bonus = 0.20
+      uses = 10
+      category = industry
+      category = electronics
+    }
+    start_civil_war = {
+      ideology = civilism
+      size = 0.20
+      army_ratio = 0.15
+      keep_political_leader = yes
+    }
+  }
+}
+
+country_event = {
+  id = bsm_swi.31
+  title = bsm_swi.31.t
+  desc = bsm_swi.31.d
+  picture = GFX_report_event_SWI_guisan_soldiers
+  is_triggered_only = yes
+
+  immediate = {
+    if = {
+      limit = { NOT = { has_idea = SWI_bsm_return_receipt } }
+      add_ideas = SWI_bsm_return_receipt
+    }
+  }
+
+  option = {
+    name = bsm_swi.31.a
+    ai_chance = { factor = 70 }
+    add_command_power = 50
+    add_manpower = 10000
+  }
+
+  option = {
+    name = bsm_swi.31.b
+    ai_chance = { factor = 30 }
+    add_stability = 0.10
+    add_political_power = 75
+  }
+}

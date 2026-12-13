@@ -1,0 +1,89 @@
+SWI_bsm_cantons = {
+  SWI_bsm_fortify = {
+    icon = GFX_decision_generic_mountain_fortification
+    cost = 50
+    days_remove = 20
+    available = {
+      any_owned_state = {
+        is_core_of = ROOT
+        is_controlled_by = ROOT
+      }
+    }
+    remove_effect = {
+      if = {
+        limit = {
+          any_owned_state = {
+            is_core_of = ROOT
+            is_controlled_by = ROOT
+          }
+        }
+        random_owned_controlled_state = {
+          limit = { is_core_of = ROOT }
+          add_building_construction = {
+            type = bunker
+            level = 1
+            instant_build = yes
+            province = { all_provinces = no }
+          }
+        }
+      }
+      else = { add_political_power = 50 }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power < 200
+      }
+    }
+  }
+}
+
+SWI_bsm_referendums = {
+  SWI_bsm_persuade = {
+    icon = GFX_decision_generic_speech
+    cost = 50
+    days_re_enable = 30
+    visible = { check_variable = { SWI_bsm_debates < 10 } }
+    complete_effect = {
+      add_to_variable = { SWI_bsm_debates = 1 }
+      add_stability = 0.05
+      add_war_support = 0.05
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_stability > 0.94
+        has_war_support > 0.94
+      }
+    }
+  }
+
+  SWI_bsm_educate = {
+    icon = GFX_decision_generic_political_discourse
+    cost = 100
+    days_re_enable = 30
+    available = {
+      command_power > 9.99
+      NOT = { has_idea = SWI_bsm_civil_school }
+    }
+    complete_effect = {
+      add_command_power = -10
+      add_timed_idea = {
+        idea = SWI_bsm_civil_school
+        days = 180
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        OR = {
+          has_war = no
+          has_manpower > 50000
+        }
+      }
+    }
+  }
+}

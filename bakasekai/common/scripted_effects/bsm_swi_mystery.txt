@@ -1,0 +1,176 @@
+# SWI scope. A survey still counts if the country already exists or the map changed.
+SWI_bsm_request_hungary = {
+  custom_effect_tooltip = SWI_bsm_request_hungary_tt
+  hidden_effect = {
+    if = {
+      limit = { country_exists = HUN }
+      country_event = { id = swi_mystery.9 }
+    }
+    else_if = {
+      limit = {
+        country_exists = MYS
+        MYS = { SWI_bsm_can_release_hungary = yes }
+      }
+      MYS = { country_event = { id = swi_mystery.4 } }
+    }
+    else = { country_event = { id = swi_mystery.8 } }
+  }
+}
+
+SWI_bsm_request_czechia = {
+  custom_effect_tooltip = SWI_bsm_request_czechia_tt
+  hidden_effect = {
+    if = {
+      limit = { country_exists = CZE }
+      country_event = { id = swi_mystery.10 }
+    }
+    else_if = {
+      limit = {
+        country_exists = OZY
+        OZY = { SWI_bsm_can_release_czechia = yes }
+      }
+      OZY = { country_event = { id = swi_mystery.5 } }
+    }
+    else = { country_event = { id = swi_mystery.8 } }
+  }
+}
+
+SWI_bsm_restore_league = {
+  custom_effect_tooltip = SWI_bsm_restore_league_tt
+  hidden_effect = {
+    if = {
+      limit = {
+        country_exists = OZY
+        OZY = { SWI_bsm_can_join_league = yes }
+      }
+      OZY = { country_event = { id = swi_mystery.6 } }
+    }
+    else = { country_event = { id = swi_mystery.8 } }
+  }
+}
+
+SWI_bsm_form_triple_union = {
+  custom_effect_tooltip = SWI_bsm_form_triple_union_tt
+  hidden_effect = {
+    if = {
+      limit = {
+        country_exists = HUN
+        HUN = { SWI_bsm_can_sign_union = yes }
+      }
+      HUN = { country_event = { id = swi_mystery.7 } }
+    }
+    else = { country_event = { id = swi_mystery.8 } }
+  }
+}
+
+# Called by the responding country, including a stale offer accepted after a war began.
+SWI_bsm_table_motion = {
+  if = {
+    limit = { country_exists = SWI }
+    SWI = { country_event = { id = swi_mystery.8 } }
+  }
+}
+
+SWI_bsm_release_hungary = {
+  if = {
+    limit = { SWI_bsm_can_release_hungary = yes }
+    43 = { add_core_of = HUN }
+    154 = { add_core_of = HUN }
+    155 = { add_core_of = HUN }
+    release = HUN
+    if = {
+      limit = { country_exists = HUN }
+      HUN = {
+        set_capital = { state = 43 }
+        if = {
+          limit = { SWI = { has_country_flag = SWI_bsm_hungry } }
+          set_cosmetic_tag = HUN_bsm_hungry
+        }
+        else_if = {
+          limit = { SWI = { has_country_flag = SWI_bsm_han } }
+          set_cosmetic_tag = HUN_bsm_han
+        }
+      }
+      add_political_power = 100
+      SWI = { country_event = { id = swi_mystery.9 } }
+    }
+    else = { SWI_bsm_table_motion = yes }
+  }
+  else = { SWI_bsm_table_motion = yes }
+}
+
+SWI_bsm_release_czechia = {
+  if = {
+    limit = { SWI_bsm_can_release_czechia = yes }
+    9 = { add_core_of = CZE }
+    75 = { add_core_of = CZE }
+    70 = { add_core_of = CZE }
+    71 = { add_core_of = CZE }
+    release = CZE
+    if = {
+      limit = { country_exists = CZE }
+      CZE = {
+        set_capital = { state = 9 }
+        if = {
+          limit = { SWI = { has_country_flag = SWI_bsm_churros } }
+          set_cosmetic_tag = CZE_bsm_churros
+        }
+        else_if = {
+          limit = { SWI = { has_country_flag = SWI_bsm_chaco } }
+          set_cosmetic_tag = CZE_bsm_chaco
+        }
+        else_if = {
+          limit = { SWI = { has_country_flag = SWI_bsm_moravia } }
+          set_cosmetic_tag = CZE_bsm_moravia
+        }
+        else = { set_cosmetic_tag = CZE_bsm_czechoslovakia }
+      }
+      add_political_power = 120
+      SWI = { country_event = { id = swi_mystery.10 } }
+    }
+    else = { SWI_bsm_table_motion = yes }
+  }
+  else = { SWI_bsm_table_motion = yes }
+}
+
+# The Austrian delegation represents OZY, not AUS (the Emus). OZY keeps its other lands.
+SWI_bsm_ratify_league = {
+  if = {
+    limit = { SWI_bsm_can_join_league = yes }
+    if = {
+      limit = { is_subject = no }
+      SWI = { puppet = OZY }
+    }
+    if = {
+      limit = { is_subject_of = SWI }
+      if = {
+        limit = { SWI = { has_country_flag = SWI_bsm_ost } }
+        set_cosmetic_tag = OZY_bsm_ost
+      }
+      else = { set_cosmetic_tag = OZY_bsm_austria }
+      add_stability = 0.10
+      SWI = { country_event = { id = swi_mystery.11 } }
+    }
+    else = { SWI_bsm_table_motion = yes }
+  }
+  else = { SWI_bsm_table_motion = yes }
+}
+
+SWI_bsm_ratify_union = {
+  if = {
+    limit = { SWI_bsm_can_sign_union = yes }
+    SWI = {
+      annex_country = {
+        target = HUN
+        transfer_troops = yes
+      }
+      set_cosmetic_tag = SWI_bsm_triple_empire
+      add_popularity = {
+        ideology = neutrality_ideology
+        popularity = 0.50
+      }
+      country_event = { id = swi_mystery.12 }
+    }
+  }
+  else = { SWI_bsm_table_motion = yes }
+}

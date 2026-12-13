@@ -1,0 +1,107 @@
+# All negotiations are checked both when offered and when signed.
+SWI_bsm_conference_open = {
+  country_exists = SWI
+  SWI = {
+    is_subject = no
+    has_war = no
+    has_completed_focus = SWI_bsm_mystery_research
+  }
+  has_war = no
+  OR = {
+    is_subject = no
+    is_subject_of = SWI
+  }
+}
+
+# release also transfers pre-existing cores. Exclude unlisted territory and capitals.
+SWI_bsm_can_release_hungary = {
+  tag = MYS
+  SWI_bsm_conference_open = yes
+  NOT = { country_exists = HUN }
+  owns_state = 43
+  owns_state = 154
+  owns_state = 155
+  controls_state = 43
+  controls_state = 154
+  controls_state = 155
+  43 = { is_capital = no }
+  154 = { is_capital = no }
+  155 = { is_capital = no }
+  NOT = {
+    any_owned_state = {
+      is_core_of = HUN
+      NOT = {
+        OR = {
+          state = 43
+          state = 154
+          state = 155
+        }
+      }
+    }
+  }
+}
+
+SWI_bsm_can_release_czechia = {
+  tag = OZY
+  SWI_bsm_conference_open = yes
+  NOT = { country_exists = CZE }
+  owns_state = 9
+  owns_state = 75
+  owns_state = 70
+  owns_state = 71
+  controls_state = 9
+  controls_state = 75
+  controls_state = 70
+  controls_state = 71
+  9 = { is_capital = no }
+  75 = { is_capital = no }
+  70 = { is_capital = no }
+  71 = { is_capital = no }
+  NOT = {
+    any_owned_state = {
+      is_core_of = CZE
+      NOT = {
+        OR = {
+          state = 9
+          state = 75
+          state = 70
+          state = 71
+        }
+      }
+    }
+  }
+}
+
+SWI_bsm_can_join_league = {
+  tag = OZY
+  SWI_bsm_conference_open = yes
+  owns_state = 4
+  controls_state = 4
+  OR = {
+    is_in_faction = no
+    is_subject_of = SWI
+  }
+}
+
+SWI_bsm_can_sign_union = {
+  tag = HUN
+  SWI_bsm_conference_open = yes
+  is_in_faction = no
+  owns_state = 43
+  controls_state = 43
+  all_owned_state = {
+    is_controlled_by = HUN
+    OR = {
+      state = 43
+      state = 154
+      state = 155
+    }
+  }
+  country_exists = OZY
+  OZY = {
+    is_subject_of = SWI
+    has_war = no
+    owns_state = 4
+    controls_state = 4
+  }
+}

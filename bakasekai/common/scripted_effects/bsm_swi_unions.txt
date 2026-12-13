@@ -1,0 +1,95 @@
+# 大スイス主義の各国家方針。呼び出し元はスイス。
+SWI_bsm_cagliostro_reward = {
+  add_ideas = SWI_bsm_goat_notes
+  country_event = { id = bsm_swi_unions.1 }
+}
+
+SWI_bsm_print_goat_reward = {
+  swap_ideas = {
+    remove_idea = SWI_bsm_goat_notes
+    add_idea = SWI_bsm_goat_press
+  }
+  add_political_power = 300
+}
+
+SWI_bsm_economic_control_reward = {
+  country_event = { id = bsm_swi_unions.2 }
+}
+
+SWI_bsm_goat_rearmament_reward = {
+  swap_ideas = {
+    remove_idea = SWI_bsm_goat_press
+    add_idea = SWI_bsm_goat_industry
+  }
+  army_experience = 100
+  navy_experience = 100
+  air_experience = 100
+}
+
+# 一度きりの経済攻勢。欧州に首都のある第三国だけを対象にする。
+SWI_bsm_export_goat = {
+  custom_effect_tooltip = SWI_bsm_goat_influx_tt
+  hidden_effect = {
+    every_country = {
+      limit = {
+        capital_scope = { is_on_continent = europe }
+        NOT = { tag = SWI }
+        NOT = { is_subject_of = SWI }
+        NOT = { is_in_faction_with = SWI }
+        NOT = { has_idea = SWI_bsm_goat_influx }
+      }
+      add_timed_idea = {
+        idea = SWI_bsm_goat_influx
+        days = 180
+      }
+    }
+  }
+}
+
+SWI_bsm_neighbor_pressure_reward = {
+  custom_effect_tooltip = SWI_bsm_swiss_pressure_tt
+  hidden_effect = {
+    every_country = {
+      limit = {
+        capital_scope = { is_on_continent = europe }
+        NOT = { tag = SWI }
+        NOT = { is_subject_of = SWI }
+        NOT = { is_in_faction_with = SWI }
+        NOT = { has_idea = SWI_bsm_swiss_pressure }
+      }
+      add_timed_idea = {
+        idea = SWI_bsm_swiss_pressure
+        days = 180
+      }
+    }
+  }
+}
+
+SWI_bsm_italian_union_reward = {
+  if = {
+    limit = {
+      country_exists = ITA
+      is_subject = no
+      has_war = no
+      ITA = {
+        has_war = no
+        is_subject = no
+        is_in_faction = no
+      }
+    }
+    custom_effect_tooltip = SWI_bsm_union_offer_tt
+    ITA = { country_event = { id = bsm_swi_unions.3 } }
+  }
+  else = {
+    custom_effect_tooltip = SWI_bsm_union_closed_tt
+    add_political_power = 100
+  }
+}
+
+SWI_bsm_duce_reward = {
+  country_event = { id = bsm_swi_unions.5 }
+}
+
+SWI_bsm_italian_control_reward = {
+  country_event = { id = bsm_swi_unions.6 }
+}
