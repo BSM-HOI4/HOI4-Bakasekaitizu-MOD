@@ -1,0 +1,35 @@
+on_actions = {
+  # ROOT is the declarant. Only a direct attack on the neutral confederation counts.
+  on_declare_war = {
+    effect = {
+      if = {
+        limit = {
+          FROM = {
+            tag = SWI
+            has_idea = SWI_bsm_permanent_neutrality
+          }
+        }
+        FROM = {
+          if = {
+            limit = { NOT = { has_completed_focus = SWI_bsm_retaliation } }
+            complete_national_focus = SWI_bsm_retaliation
+          }
+          country_event = { id = bsm_swi.31 }
+        }
+      }
+    }
+  }
+
+  on_war = {
+    effect = {
+      if = {
+        limit = {
+          tag = SWI
+          has_country_flag = SWI_bsm_clock_stopped
+          NOT = { has_idea = SWI_bsm_last_hour }
+        }
+        add_ideas = SWI_bsm_last_hour
+      }
+    }
+  }
+}

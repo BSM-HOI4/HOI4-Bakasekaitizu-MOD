@@ -1,0 +1,280 @@
+add_namespace = bsm_swi_unions
+
+# KALの既存中核には露領の237がある。履歴上の首都859だけを移す。
+country_event = {
+  id = bsm_swi_unions.1
+  title = bsm_swi_unions.1.t
+  desc = bsm_swi_unions.1.d
+  picture = GFX_report_event_generic_sign_treaty2
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi_unions.1.b
+    ai_chance = { factor = 30 }
+    add_stability = 0.05
+  }
+  option = {
+    name = bsm_swi_unions.1.a
+    ai_chance = { factor = 70 }
+    trigger = {
+      has_war = no
+      is_subject = no
+      NOT = { country_exists = KAL }
+      NOT = { country_exists = LIH }
+      owns_state = 859
+      controls_state = 859
+      859 = { is_capital = no }
+      check_variable = { num_owned_states > 1 }
+    }
+    859 = {
+      add_core_of = KAL
+      transfer_state_to = KAL
+    }
+    puppet = KAL
+    add_offsite_building = {
+      type = industrial_complex
+      level = 2
+    }
+  }
+}
+
+country_event = {
+  id = bsm_swi_unions.2
+  title = bsm_swi_unions.2.t
+  desc = bsm_swi_unions.2.d
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi_unions.2.a
+    ai_chance = { factor = 50 }
+    SWI_bsm_export_goat = yes
+    add_political_power = 100
+  }
+  option = {
+    name = bsm_swi_unions.2.b
+    ai_chance = { factor = 50 }
+    add_stability = 0.10
+    add_offsite_building = {
+      type = industrial_complex
+      level = 1
+    }
+  }
+}
+
+# ローマが決定する。平時は統合35・拒絶60・対決5。
+# 政変後は統合40・保護国30・対決30。人間はどちらでも拒絶可能。
+country_event = {
+  id = bsm_swi_unions.3
+  title = bsm_swi_unions.3.t
+  desc = bsm_swi_unions.3.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  trigger = { SWI_bsm_italian_offer_open = yes }
+
+  option = {
+    name = bsm_swi_unions.3.b
+    ai_chance = {
+      factor = 60
+      modifier = {
+        factor = 0
+        has_idea = SWI_bsm_italian_chaos
+      }
+    }
+    add_political_power = 50
+    if = {
+      limit = { country_exists = SWI }
+      SWI = { country_event = { id = bsm_swi_unions.4 } }
+    }
+  }
+  option = {
+    name = bsm_swi_unions.3.a
+    ai_chance = {
+      factor = 35
+      modifier = {
+        add = 5
+        has_idea = SWI_bsm_italian_chaos
+      }
+    }
+    trigger = { SWI_bsm_italian_offer_open = yes }
+    custom_effect_tooltip = SWI_bsm_union_consent_tt
+    SWI = { puppet = ITA }
+    if = {
+      limit = { is_subject_of = SWI }
+      set_country_flag = {
+        flag = SWI_bsm_italian_consent
+        value = 1
+        days = 365
+      }
+    }
+    SWI = { country_event = { id = bsm_swi_unions.4 } }
+  }
+  option = {
+    name = bsm_swi_unions.3.c
+    ai_chance = {
+      factor = 5
+      modifier = {
+        factor = 6
+        has_idea = SWI_bsm_italian_chaos
+      }
+    }
+    trigger = {
+      SWI_bsm_italian_offer_open = yes
+      NOT = { has_wargoal_against = SWI }
+    }
+    create_wargoal = {
+      type = puppet_wargoal_focus
+      target = SWI
+    }
+    if = {
+      limit = { country_exists = SWI }
+      SWI = { country_event = { id = bsm_swi_unions.4 } }
+    }
+  }
+  option = {
+    name = bsm_swi_unions.3.e
+    ai_chance = { factor = 30 }
+    trigger = {
+      SWI_bsm_italian_offer_open = yes
+      has_idea = SWI_bsm_italian_chaos
+    }
+    SWI = {
+      puppet = ITA
+      country_event = { id = bsm_swi_unions.4 }
+    }
+  }
+}
+
+country_event = {
+  id = bsm_swi_unions.4
+  title = bsm_swi_unions.4.t
+  desc = bsm_swi_unions.4.d
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi_unions.4.a
+    trigger = {
+      ITA = {
+        is_subject_of = SWI
+        has_country_flag = SWI_bsm_italian_consent
+      }
+    }
+    add_stability = 0.05
+  }
+  option = {
+    name = bsm_swi_unions.4.b
+    trigger = {
+      NOT = { ITA = { is_subject_of = SWI } }
+      NOT = { ITA = { has_wargoal_against = SWI } }
+    }
+    add_war_support = 0.05
+  }
+  option = {
+    name = bsm_swi_unions.4.c
+    trigger = {
+      NOT = { ITA = { is_subject_of = SWI } }
+      ITA = { has_wargoal_against = SWI }
+    }
+    add_war_support = 0.10
+  }
+  option = {
+    name = bsm_swi_unions.4.e
+    trigger = {
+      ITA = {
+        is_subject_of = SWI
+        NOT = { has_country_flag = SWI_bsm_italian_consent }
+      }
+    }
+    add_stability = 0.05
+  }
+}
+
+country_event = {
+  id = bsm_swi_unions.5
+  title = bsm_swi_unions.5.t
+  desc = bsm_swi_unions.5.d
+  picture = GFX_report_event_generic_riot
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi_unions.5.b
+    ai_chance = { factor = 60 }
+    add_political_power = 100
+    add_stability = 0.05
+  }
+  option = {
+    name = bsm_swi_unions.5.a
+    ai_chance = { factor = 40 }
+    trigger = {
+      is_subject = no
+      has_war = no
+      country_exists = ITA
+      ITA = {
+        is_subject = no
+        is_in_faction = no
+        has_war = no
+        has_country_leader = {
+          character = ITA_benito_mussolini
+          ruling_only = yes
+        }
+      }
+    }
+    add_stability = -0.05
+    custom_effect_tooltip = SWI_bsm_italian_crisis_tt
+    ITA = {
+      kill_country_leader = yes
+      add_timed_idea = {
+        idea = SWI_bsm_italian_chaos
+        days = 300
+      }
+      country_event = {
+        id = bsm_swi_unions.3
+        days = 30
+      }
+    }
+  }
+}
+
+# 保護のみを選んだ国や、第三国の従属国・戦時の国は統合できない。
+country_event = {
+  id = bsm_swi_unions.6
+  title = bsm_swi_unions.6.t
+  desc = bsm_swi_unions.6.d
+  picture = GFX_report_event_generic_sign_treaty3
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi_unions.6.b
+    ai_chance = { factor = 20 }
+    if = {
+      limit = { country_exists = ITA }
+      ITA = { clr_country_flag = SWI_bsm_italian_consent }
+    }
+    add_political_power = 150
+    add_offsite_building = {
+      type = industrial_complex
+      level = 2
+    }
+  }
+  option = {
+    name = bsm_swi_unions.6.a
+    ai_chance = { factor = 80 }
+    trigger = {
+      is_subject = no
+      has_war = no
+      country_exists = ITA
+      ITA = {
+        has_war = no
+        is_subject_of = SWI
+        has_country_flag = SWI_bsm_italian_consent
+      }
+    }
+    ITA = { clr_country_flag = SWI_bsm_italian_consent }
+    annex_country = {
+      target = ITA
+      transfer_troops = yes
+    }
+    add_political_power = 600
+  }
+}
