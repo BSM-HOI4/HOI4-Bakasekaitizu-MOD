@@ -109,10 +109,11 @@ def main():
     events = {one(e, "id"): e for e in values(load("events/bsm_school_events.txt"), "country_event")}
     options = {one(o, "name").removeprefix("bsm_school."): o
                for e in events.values() for o in values(e, "option")}
-    loc = MOD / "localisation/japanese/bsm_school_l_japanese.yml"
-    keys = LOC.findall(loc.read_text(encoding="utf-8-sig"))
-    for key in ("bsm_school.1.lapsed", "bsm_school.61.lapsed"):
-        assert keys.count(key) == 1, key
+    for language in ("japanese", "english"):
+        loc = MOD / "localisation" / language / f"bsm_school_l_{language}.yml"
+        keys = LOC.findall(loc.read_text(encoding="utf-8-sig"))
+        for key in ("bsm_school.1.lapsed", "bsm_school.61.lapsed"):
+            assert keys.count(key) == 1, (language, key)
     verify_marriages(decisions, triggers, options, effects)
     verify_intervention(decisions, effects, events, options)
 
