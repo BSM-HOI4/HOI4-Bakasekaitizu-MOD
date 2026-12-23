@@ -12,9 +12,16 @@ jobs:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 差分の注釈には push 前のコミットと PR 両側の履歴が必要。
+          fetch-depth: 0
+      # CWTools の HOI4 設定だけでは日本語の形式を検査できない。
+      - name: Validate MOD scripts and Japanese localisation
+        run: python3 tools/validate_mod.py bakasekai
       - uses: cwtools/cwtools-action@v1.1.0
         with:
           game: hoi4
+          modPath: bakasekai
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Upload artifact
@@ -23,3 +30,33 @@ jobs:
         with:
           name: cwtools_output
           path: output.json
+
+  verify_coverage:
+    needs: cwtools_job
+    runs-on: ubuntu-latest
+    steps:
+      # output.json の files は診断があるファイルだけ。実際の検査件数は CLI のログにある。
+      - name: Require nonzero CWTools script and localisation counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          jobs="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs"
+          job_id=$(gh api "$jobs" --jq '.jobs[] | select(.name == "cwtools_job") | .id')
+          [[ "$job_id" =~ ^[0-9]+$ ]] || { echo "::error::CWTools job not found"; exit 1; }
+          # ログは端末に流さず、awk で件数だけを出力する。
+          for attempt in 1 2 3; do
+            if gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/$job_id/logs" | awk '
+              /Validating [0-9]+ files/ { scripts = $(NF-1) }
+              /Localisation check [0-9]+ files/ { loc = $(NF-1) }
+              END {
+                printf "CWTools checked %d scripts and %d localisation files\n", scripts, loc
+                exit !(scripts + 0 > 0 && loc + 0 > 0)
+              }'; then
+              exit 0
+            fi
+            if [[ "$attempt" != 3 ]]; then sleep 5; fi
+          done
+          echo "::error::CWTools did not report positive counts for both checks"
+          exit 1
