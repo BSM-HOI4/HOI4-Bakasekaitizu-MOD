@@ -25,7 +25,7 @@ bsm_school_diplomacy_category = {
       has_country_flag = bsm_school_ck
       bsm_school_target_is_free = yes
       NOT = { is_in_array = { bsm_ck_spouses = FROM } }
-      FROM = { NOT = { check_variable = { bsm_ck_spouses^num > 2 } } }
+      FROM = { bsm_ck_has_spouse_slot = yes }
       # UTPは、海の向こうの王朝へは求婚使節を通して申し込む
       NOT = {
         AND = {
@@ -37,11 +37,11 @@ bsm_school_diplomacy_category = {
     available = {
       custom_trigger_tooltip = {
         tooltip = bsm_ck_spouse_limit_tt
-        NOT = { check_variable = { bsm_ck_spouses^num > 2 } }
+        bsm_ck_has_spouse_slot = yes
       }
       custom_trigger_tooltip = {
         tooltip = bsm_ck_courtship_pending_tt
-        NOT = { has_country_flag = bsm_ck_courtship_pending }
+        bsm_ck_no_pending_proposal = yes
       }
     }
     cost = 40
@@ -232,7 +232,7 @@ bsm_school_diplomacy_category = {
       has_country_flag = bsm_school_ck
       bsm_school_target_is_free = yes
       NOT = { is_in_array = { bsm_ck_spouses = FROM } }
-      FROM = { NOT = { check_variable = { bsm_ck_spouses^num > 2 } } }
+      FROM = { bsm_ck_has_spouse_slot = yes }
       bsm_ck_utp_has_outremer_court = no
     }
     available = {
@@ -242,11 +242,11 @@ bsm_school_diplomacy_category = {
       }
       custom_trigger_tooltip = {
         tooltip = bsm_ck_spouse_limit_tt
-        NOT = { check_variable = { bsm_ck_spouses^num > 2 } }
+        bsm_ck_has_spouse_slot = yes
       }
       custom_trigger_tooltip = {
         tooltip = bsm_ck_embassy_pending_tt
-        NOT = { has_country_flag = bsm_ck_embassy_pending }
+        bsm_ck_no_pending_proposal = yes
       }
       has_war = no
     }
@@ -442,6 +442,7 @@ bsm_school_diplomacy_category = {
     complete_effect = {
       custom_effect_tooltip = bsm_vic_demand_market_tt
       hidden_effect = {
+        bsm_vic_clear_intervention = yes
         set_country_flag = { flag = bsm_vic_play_active days = 40 value = 1 }
         set_variable = { bsm_vic_demand = 1 }
         FROM = { country_event = { id = bsm_school.20 days = 1 } }
@@ -488,6 +489,7 @@ bsm_school_diplomacy_category = {
     complete_effect = {
       custom_effect_tooltip = bsm_vic_demand_protectorate_tt
       hidden_effect = {
+        bsm_vic_clear_intervention = yes
         set_country_flag = { flag = bsm_vic_play_active days = 40 value = 1 }
         set_variable = { bsm_vic_demand = 2 }
         FROM = { country_event = { id = bsm_school.20 days = 1 } }

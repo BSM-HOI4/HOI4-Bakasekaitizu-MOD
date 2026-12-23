@@ -37,11 +37,18 @@ country_event = {
 
   option = {
     name = bsm_school.1.ck
-    trigger = { bsm_school_reads_ck = yes }
-    bsm_ck_marry_root_and_from = yes
-    ROOT = { add_political_power = 25 }
-    FROM = { add_political_power = 25 }
-    FROM = { country_event = { id = bsm_school.2 days = 1 } }
+    trigger = {
+      bsm_school_reads_ck = yes
+      bsm_ck_can_accept_proposal = yes
+    }
+    if = {
+      limit = { bsm_ck_can_accept_proposal = yes }
+      bsm_ck_marry_root_and_from = yes
+      ROOT = { add_political_power = 25 }
+      FROM = { add_political_power = 25 }
+      FROM = { country_event = { id = bsm_school.2 days = 1 } }
+    }
+    else = { bsm_ck_lapse_proposal = yes }
     ai_chance = {
       factor = 60
       modifier = {
@@ -53,18 +60,25 @@ country_event = {
 
   option = {
     name = bsm_school.1.vic
-    trigger = { bsm_school_reads_vic = yes }
-    bsm_ck_marry_root_and_from = yes
-    add_timed_idea = { idea = bsm_ck_work_contract days = 730 }
-    FROM = { add_timed_idea = { idea = bsm_ck_work_contract days = 730 } }
-    if = {
-      limit = {
-        has_dlc = "Arms Against Tyranny"
-        NOT = { has_market_access_with = FROM }
-      }
-      give_market_access = FROM
+    trigger = {
+      bsm_school_reads_vic = yes
+      bsm_ck_can_accept_proposal = yes
     }
-    FROM = { country_event = { id = bsm_school.2 days = 1 } }
+    if = {
+      limit = { bsm_ck_can_accept_proposal = yes }
+      bsm_ck_marry_root_and_from = yes
+      add_timed_idea = { idea = bsm_ck_work_contract days = 730 }
+      FROM = { add_timed_idea = { idea = bsm_ck_work_contract days = 730 } }
+      if = {
+        limit = {
+          has_dlc = "Arms Against Tyranny"
+          NOT = { has_market_access_with = FROM }
+        }
+        give_market_access = FROM
+      }
+      FROM = { country_event = { id = bsm_school.2 days = 1 } }
+    }
+    else = { bsm_ck_lapse_proposal = yes }
     ai_chance = {
       factor = 60
       modifier = {
@@ -76,18 +90,25 @@ country_event = {
 
   option = {
     name = bsm_school.1.eu
-    trigger = { bsm_school_reads_eu = yes }
-    bsm_ck_marry_root_and_from = yes
-    FROM = {
-      random_owned_controlled_state = {
-        limit = {
-          NOT = { is_capital = yes }
-          NOT = { is_claimed_by = ROOT }
-        }
-        add_claim_by = ROOT
-      }
+    trigger = {
+      bsm_school_reads_eu = yes
+      bsm_ck_can_accept_proposal = yes
     }
-    FROM = { country_event = { id = bsm_school.2 days = 1 } }
+    if = {
+      limit = { bsm_ck_can_accept_proposal = yes }
+      bsm_ck_marry_root_and_from = yes
+      FROM = {
+        random_owned_controlled_state = {
+          limit = {
+            NOT = { is_capital = yes }
+            NOT = { is_claimed_by = ROOT }
+          }
+          add_claim_by = ROOT
+        }
+      }
+      FROM = { country_event = { id = bsm_school.2 days = 1 } }
+    }
+    else = { bsm_ck_lapse_proposal = yes }
     ai_chance = {
       factor = 60
       modifier = {
@@ -99,23 +120,30 @@ country_event = {
 
   option = {
     name = bsm_school.1.stellaris
-    trigger = { bsm_school_reads_stellaris = yes }
-    bsm_ck_marry_root_and_from = yes
-    add_tech_bonus = {
-      name = bsm_ck_gene_exchange_bonus
-      bonus = 0.5
-      uses = 1
-      category = electronics
+    trigger = {
+      bsm_school_reads_stellaris = yes
+      bsm_ck_can_accept_proposal = yes
     }
-    FROM = {
+    if = {
+      limit = { bsm_ck_can_accept_proposal = yes }
+      bsm_ck_marry_root_and_from = yes
       add_tech_bonus = {
         name = bsm_ck_gene_exchange_bonus
         bonus = 0.5
         uses = 1
         category = electronics
       }
+      FROM = {
+        add_tech_bonus = {
+          name = bsm_ck_gene_exchange_bonus
+          bonus = 0.5
+          uses = 1
+          category = electronics
+        }
+      }
+      FROM = { country_event = { id = bsm_school.2 days = 1 } }
     }
-    FROM = { country_event = { id = bsm_school.2 days = 1 } }
+    else = { bsm_ck_lapse_proposal = yes }
     ai_chance = {
       factor = 60
       modifier = {
@@ -127,16 +155,23 @@ country_event = {
 
   option = {
     name = bsm_school.1.hoi
-    trigger = { bsm_school_reads_hoi = yes }
-    bsm_ck_marry_root_and_from = yes
-    army_experience = 15
-    FROM = { army_experience = 15 }
-    diplomatic_relation = {
-      country = FROM
-      relation = non_aggression_pact
-      active = yes
+    trigger = {
+      bsm_school_reads_hoi = yes
+      bsm_ck_can_accept_proposal = yes
     }
-    FROM = { country_event = { id = bsm_school.2 days = 1 } }
+    if = {
+      limit = { bsm_ck_can_accept_proposal = yes }
+      bsm_ck_marry_root_and_from = yes
+      army_experience = 15
+      FROM = { army_experience = 15 }
+      diplomatic_relation = {
+        country = FROM
+        relation = non_aggression_pact
+        active = yes
+      }
+      FROM = { country_event = { id = bsm_school.2 days = 1 } }
+    }
+    else = { bsm_ck_lapse_proposal = yes }
     ai_chance = {
       factor = 60
       modifier = {
@@ -148,6 +183,7 @@ country_event = {
 
   option = {
     name = bsm_school.1.refuse
+    trigger = { bsm_ck_can_accept_proposal = yes }
     FROM = {
       add_opinion_modifier = { target = ROOT modifier = bsm_ck_marriage_refused }
       country_event = { id = bsm_school.3 days = 1 }
@@ -163,6 +199,12 @@ country_event = {
         has_war = yes
       }
     }
+  }
+  option = {
+    name = bsm_school.1.lapsed
+    trigger = { bsm_ck_can_accept_proposal = no }
+    bsm_ck_lapse_proposal = yes
+    ai_chance = { factor = 100 }
   }
 }
 
@@ -941,32 +983,53 @@ country_event = {
   # 対等の縁組
   option = {
     name = bsm_school.61.a
-    bsm_ck_marry_root_and_outremer = yes
-    add_political_power = 25
+    trigger = { bsm_ck_can_accept_embassy = yes }
+    if = {
+      limit = { bsm_ck_can_accept_embassy = yes }
+      bsm_ck_marry_root_and_outremer = yes
+      add_political_power = 25
+    }
+    else = { bsm_ck_lapse_embassy = yes }
     ai_chance = { factor = 40 }
   }
   # 寄港地を差し出し、後ろ盾を得る
   option = {
     name = bsm_school.61.b
-    bsm_ck_marry_root_and_outremer = yes
-    event_target:bsm_ck_outremer = {
-      ROOT = { give_military_access = PREV }
-      give_guarantee = ROOT
+    trigger = { bsm_ck_can_accept_embassy = yes }
+    if = {
+      limit = { bsm_ck_can_accept_embassy = yes }
+      bsm_ck_marry_root_and_outremer = yes
+      event_target:bsm_ck_outremer = {
+        ROOT = { give_military_access = PREV }
+        give_guarantee = ROOT
+      }
     }
+    else = { bsm_ck_lapse_embassy = yes }
     ai_chance = { factor = 40 }
   }
   # 次の当主を婚家から迎えると約束する
   option = {
     name = bsm_school.61.c
     trigger = {
+      bsm_ck_can_accept_embassy = yes
       NOT = { has_country_flag = bsm_ck_succession_resolved }
     }
-    bsm_ck_marry_root_and_outremer = yes
-    add_political_power = 75
-    event_target:bsm_ck_outremer = { give_guarantee = ROOT }
-    custom_effect_tooltip = bsm_ck_outremer_heir_promised_tt
-    hidden_effect = { set_country_flag = bsm_ck_outremer_heir_promised }
+    if = {
+      limit = { bsm_ck_can_accept_embassy = yes }
+      bsm_ck_marry_root_and_outremer = yes
+      add_political_power = 75
+      event_target:bsm_ck_outremer = { give_guarantee = ROOT }
+      custom_effect_tooltip = bsm_ck_outremer_heir_promised_tt
+      hidden_effect = { set_country_flag = bsm_ck_outremer_heir_promised }
+    }
+    else = { bsm_ck_lapse_embassy = yes }
     ai_chance = { factor = 20 }
+  }
+  option = {
+    name = bsm_school.61.lapsed
+    trigger = { bsm_ck_can_accept_embassy = no }
+    bsm_ck_lapse_embassy = yes
+    ai_chance = { factor = 100 }
   }
 }
 
@@ -1202,7 +1265,11 @@ country_event = {
     custom_effect_tooltip = bsm_vic_refuse_tt
     hidden_effect = {
       ROOT = { save_event_target_as = bsm_vic_defender }
-      FROM = { save_event_target_as = bsm_vic_challenger }
+      FROM = {
+        save_event_target_as = bsm_vic_challenger
+        # この時点の ROOT が、列強の返答と最終判断の FROM にあたる。
+        set_country_flag = { flag = bsm_vic_waiting_for_gp@ROOT days = 14 value = 1 }
+      }
       random_other_country = {
         limit = {
           is_major = yes
@@ -1229,6 +1296,7 @@ country_event = {
 
   option = {
     name = bsm_school.21.a
+    bsm_vic_clear_intervention = yes
     clr_country_flag = bsm_vic_play_active
     add_political_power = 40
   }
@@ -1245,11 +1313,20 @@ country_event = {
 
   option = {
     name = bsm_school.22.a
-    give_guarantee = event_target:bsm_vic_defender
-    event_target:bsm_vic_defender = {
-      add_timed_idea = { idea = bsm_vic_great_power_backing days = 365 }
-      add_opinion_modifier = { target = ROOT modifier = bsm_vic_backed_us }
-      set_country_flag = { flag = bsm_vic_gp_backed days = 60 value = 1 }
+    if = {
+      limit = {
+        event_target:bsm_vic_challenger = {
+          has_country_flag = bsm_vic_waiting_for_gp@FROM
+        }
+      }
+      give_guarantee = event_target:bsm_vic_defender
+      event_target:bsm_vic_defender = {
+        add_timed_idea = { idea = bsm_vic_great_power_backing days = 365 }
+        add_opinion_modifier = { target = ROOT modifier = bsm_vic_backed_us }
+      }
+      event_target:bsm_vic_challenger = {
+        set_country_flag = { flag = bsm_vic_gp_backed@FROM days = 60 value = 1 }
+      }
     }
     ai_chance = {
       factor = 35
@@ -1261,10 +1338,17 @@ country_event = {
   }
   option = {
     name = bsm_school.22.b
-    event_target:bsm_vic_challenger = {
-      add_timed_idea = { idea = bsm_vic_great_power_backing days = 365 }
-      add_opinion_modifier = { target = ROOT modifier = bsm_vic_backed_us }
-      set_country_flag = { flag = bsm_vic_gp_supports_me days = 60 value = 1 }
+    if = {
+      limit = {
+        event_target:bsm_vic_challenger = {
+          has_country_flag = bsm_vic_waiting_for_gp@FROM
+        }
+      }
+      event_target:bsm_vic_challenger = {
+        add_timed_idea = { idea = bsm_vic_great_power_backing days = 365 }
+        add_opinion_modifier = { target = ROOT modifier = bsm_vic_backed_us }
+        set_country_flag = { flag = bsm_vic_gp_supports_me@FROM days = 60 value = 1 }
+      }
     }
     ai_chance = {
       factor = 25
@@ -1287,15 +1371,21 @@ country_event = {
   title = bsm_school.23.t
   desc = {
     text = bsm_school.23.d_against
-    trigger = { FROM = { has_country_flag = bsm_vic_gp_backed } }
+    trigger = { has_country_flag = bsm_vic_gp_backed@FROM }
   }
   desc = {
     text = bsm_school.23.d_for
-    trigger = { has_country_flag = bsm_vic_gp_supports_me NOT = { FROM = { has_country_flag = bsm_vic_gp_backed } } }
+    trigger = {
+      has_country_flag = bsm_vic_gp_supports_me@FROM
+      NOT = { has_country_flag = bsm_vic_gp_backed@FROM }
+    }
   }
   desc = {
     text = bsm_school.23.d_neutral
-    trigger = { NOT = { has_country_flag = bsm_vic_gp_supports_me } NOT = { FROM = { has_country_flag = bsm_vic_gp_backed } } }
+    trigger = {
+      NOT = { has_country_flag = bsm_vic_gp_supports_me@FROM }
+      NOT = { has_country_flag = bsm_vic_gp_backed@FROM }
+    }
   }
   picture = GFX_report_event_generic_army
 
@@ -1309,6 +1399,7 @@ country_event = {
 
   option = {
     name = bsm_school.23.a
+    bsm_vic_clear_intervention = yes
     clr_country_flag = bsm_vic_play_active
     if = {
       limit = { check_variable = { bsm_vic_demand = 2 } }
@@ -1334,16 +1425,17 @@ country_event = {
       }
       modifier = {
         factor = 0.2
-        FROM = { has_country_flag = bsm_vic_gp_backed }
+        has_country_flag = bsm_vic_gp_backed@FROM
       }
       modifier = {
         factor = 2
-        has_country_flag = bsm_vic_gp_supports_me
+        has_country_flag = bsm_vic_gp_supports_me@FROM
       }
     }
   }
   option = {
     name = bsm_school.23.b
+    bsm_vic_clear_intervention = yes
     clr_country_flag = bsm_vic_play_active
     add_timed_idea = { idea = bsm_vic_lost_face days = 365 }
     ai_chance = { factor = 60 }

@@ -91,6 +91,40 @@ bsm_school_target_is_free = {
   }
 }
 
+# 通常の縁談と海外使節は、申込側の同じ枠を使う。
+bsm_ck_has_spouse_slot = {
+  NOT = { check_variable = { bsm_ck_spouses^num > 2 } }
+}
+
+bsm_ck_no_pending_proposal = {
+  NOT = { has_country_flag = bsm_ck_courtship_pending }
+  NOT = { has_country_flag = bsm_ck_embassy_pending }
+}
+
+# 選択肢の表示後にも他家との縁組が成立し得る。相手国から双方を再確認する。
+bsm_ck_can_marry_root = {
+  exists = yes
+  NOT = { tag = ROOT }
+  NOT = { has_war_with = ROOT }
+  bsm_ck_has_spouse_slot = yes
+  NOT = { is_in_array = { bsm_ck_spouses = ROOT } }
+  ROOT = {
+    bsm_ck_has_spouse_slot = yes
+    NOT = { is_in_array = { bsm_ck_spouses = PREV } }
+  }
+}
+
+# 通常の受諾時は ROOT が受け手、FROM が申込国。
+bsm_ck_can_accept_proposal = {
+  FROM = { bsm_ck_can_marry_root = yes }
+}
+
+# 謁見時は ROOT が申込国。待機経由では FROM を婚家とみなせない。
+bsm_ck_can_accept_embassy = {
+  bsm_ck_utp_has_outremer_court = no
+  event_target:bsm_ck_outremer = { bsm_ck_can_marry_root = yes }
+}
+
 # 縁組の候補になる国（scope: 相手国）。王家のある国、主要国、オセアニアの国に絞る
 bsm_ck_is_candidate_house = {
   OR = {
