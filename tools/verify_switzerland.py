@@ -6,7 +6,7 @@ from itertools import combinations
 from pathlib import Path
 import re
 
-from verify_jpn_scenario import Verification, blocks, field, sprite_texture
+from collections import defaultdict
 from verify_london_scenario import LOC, bare, parse, positive_conditions, scalar, values, walk
 from verify_scenario_focus_layout import boxes_too_close, resolve
 
@@ -171,6 +171,61 @@ def verify_mercenaries(decisions, ideas):
     print(f"PASS mercenaries: {population:,} inhabitants, contract 164, 90-day payments")
 
 
+def field(nodes, key):
+    return bare(scalar(nodes, key))
+
+
+def blocks(nodes, key):
+    return [v for v in values(nodes, key) if isinstance(v, list)]
+
+
+def sprite_texture(nodes):
+    return next((bare(n.value) for n in nodes if n.key.lower() == "texturefile"), None)
+
+
+class SwissSprites:
+    def __init__(self, game_dir):
+        self.game_dir = game_dir
+
+    def sprite_index(self, requests):
+        index = defaultdict(list)
+        mod_paths = {p.relative_to(MOD).as_posix(): p for p in (MOD / "interface").rglob("*.gfx")}
+        roots = [(MOD, mod_paths)]
+        if self.game_dir:
+            vanilla = {p.relative_to(self.game_dir).as_posix(): p
+                       for p in (self.game_dir / "interface").rglob("*.gfx")}
+            roots.append((self.game_dir, {k: p for k, p in vanilla.items() if k not in mod_paths}))
+        sprite_name = re.compile(r'\bname\s*=\s*"?([^\s"#{}]+)', re.I)
+        for root, paths in roots:
+            for relative, path in sorted(paths.items()):
+                try:
+                    source = path.read_text(encoding="utf-8-sig")
+                    if not any(name in requests
+                               for name in sprite_name.findall(source)):
+                        continue
+                    nodes = parse(source)
+                except (OSError, ValueError, UnicodeError, RecursionError):
+                    continue
+                for n in walk(nodes):
+                    if isinstance(n.value, list) and n.key.lower().endswith("spritetype"):
+                        name = field(n.value, "name")
+                        if isinstance(name, str):
+                            index[name].append((relative, n.value))
+        # Mod declarations take precedence over vanilla sprite names.
+        for name, matches in index.items():
+            if any(relative in mod_paths for relative, _ in matches):
+                index[name] = [(relative, node) for relative, node in matches if relative in mod_paths]
+        return index
+
+    def texture_exists(self, texture):
+        if not isinstance(texture, str):
+            return False
+        key = Path(texture.replace("\\", "/"))
+        return not key.is_absolute() and ".." not in key.parts and any(
+            (root / key).is_file() and (root / key).stat().st_size > 0
+            for root in (MOD, self.game_dir) if root is not None
+        )
+
 def verify_icons(focuses, ideas, decisions, categories, game_dir):
     # Check the actual mod / game sprite resolution, including the focus shine.
     # The two original focus paintings and their spirits keep their own IDs.
@@ -181,7 +236,7 @@ def verify_icons(focuses, ideas, decisions, categories, game_dir):
     assert refs["swi_chosa"] == "GFX_idea_swi_1" and refs["swi_hakuai"] == "GFX_idea_swi_2"
     assert len(refs) == len(set(refs.values())) == 144
     names = set(refs.values()) | {refs[k] + "_shine" for k in focuses}
-    audit = Verification(game_dir)
+    audit = SwissSprites(game_dir)
     sprites = audit.sprite_index(names)
     missing = names - sprites.keys()
     if game_dir:
