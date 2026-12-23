@@ -1,0 +1,468 @@
+# 5学派システム 共通効果
+# 設計: documents/PARADOX_SCHOOLS_design.md
+
+# ============================================================
+# 学派の採用
+# ============================================================
+bsm_school_clear = {
+  clr_country_flag = bsm_school_ck
+  clr_country_flag = bsm_school_vic
+  clr_country_flag = bsm_school_eu
+  clr_country_flag = bsm_school_stellaris
+}
+
+bsm_school_adopt_ck = {
+  bsm_school_clear = yes
+  set_country_flag = bsm_school_ck
+}
+
+bsm_school_adopt_vic = {
+  bsm_school_clear = yes
+  set_country_flag = bsm_school_vic
+}
+
+bsm_school_adopt_eu = {
+  bsm_school_clear = yes
+  set_country_flag = bsm_school_eu
+}
+
+bsm_school_adopt_stellaris = {
+  bsm_school_clear = yes
+  set_country_flag = bsm_school_stellaris
+}
+
+# ============================================================
+# クルセイダー学派: 縁戚関係
+# ============================================================
+# 縁戚の数から補正を計算し直す（scope: 国）
+bsm_ck_refresh_kinship = {
+  hidden_effect = {
+    set_variable = { bsm_ck_kinship_stability = bsm_ck_spouses^num }
+    multiply_variable = { bsm_ck_kinship_stability = 0.02 }
+    set_variable = { bsm_ck_kinship_pp = bsm_ck_spouses^num }
+    multiply_variable = { bsm_ck_kinship_pp = 0.03 }
+    if = {
+      limit = {
+        check_variable = { bsm_ck_spouses^num > 0 }
+        NOT = { has_dynamic_modifier = { modifier = bsm_ck_kinship } }
+      }
+      add_dynamic_modifier = { modifier = bsm_ck_kinship }
+    }
+    if = {
+      limit = {
+        check_variable = { bsm_ck_spouses^num < 1 }
+        has_dynamic_modifier = { modifier = bsm_ck_kinship }
+      }
+      remove_dynamic_modifier = { modifier = bsm_ck_kinship }
+    }
+    force_update_dynamic_modifier = yes
+  }
+}
+
+# ROOT と FROM を縁戚にする
+bsm_ck_marry_root_and_from = {
+  custom_effect_tooltip = bsm_ck_marry_tt
+  hidden_effect = {
+    ROOT = {
+      if = {
+        limit = { NOT = { is_in_array = { bsm_ck_spouses = FROM } } }
+        add_to_array = { bsm_ck_spouses = FROM }
+      }
+      set_country_flag = { flag = bsm_ck_honeymoon days = 180 value = 1 }
+      bsm_ck_refresh_kinship = yes
+    }
+    FROM = {
+      if = {
+        limit = { NOT = { is_in_array = { bsm_ck_spouses = ROOT } } }
+        add_to_array = { bsm_ck_spouses = ROOT }
+      }
+      set_country_flag = { flag = bsm_ck_honeymoon days = 180 value = 1 }
+      bsm_ck_refresh_kinship = yes
+    }
+  }
+  add_opinion_modifier = { target = FROM modifier = bsm_ck_royal_marriage }
+  FROM = {
+    add_opinion_modifier = { target = ROOT modifier = bsm_ck_royal_marriage }
+  }
+}
+
+# ROOT と FROM の縁戚関係を解く
+bsm_ck_divorce_root_and_from = {
+  custom_effect_tooltip = bsm_ck_divorce_tt
+  hidden_effect = {
+    ROOT = {
+      if = {
+        limit = { is_in_array = { bsm_ck_spouses = FROM } }
+        remove_from_array = { array = bsm_ck_spouses value = FROM }
+      }
+      remove_opinion_modifier = { target = FROM modifier = bsm_ck_royal_marriage }
+      bsm_ck_refresh_kinship = yes
+    }
+    FROM = {
+      if = {
+        limit = { is_in_array = { bsm_ck_spouses = ROOT } }
+        remove_from_array = { array = bsm_ck_spouses value = ROOT }
+      }
+      remove_opinion_modifier = { target = ROOT modifier = bsm_ck_royal_marriage }
+      bsm_ck_refresh_kinship = yes
+    }
+  }
+}
+
+# ROOT と event_target:bsm_ck_outremer を縁戚にする（求婚使節の筋。FROM に頼らない）
+bsm_ck_marry_root_and_outremer = {
+  custom_effect_tooltip = bsm_ck_marry_outremer_tt
+  hidden_effect = {
+    event_target:bsm_ck_outremer = {
+      ROOT = {
+        if = {
+          limit = { NOT = { is_in_array = { bsm_ck_spouses = PREV } } }
+          add_to_array = { bsm_ck_spouses = PREV }
+        }
+        add_opinion_modifier = { target = PREV modifier = bsm_ck_royal_marriage }
+      }
+      if = {
+        limit = { NOT = { is_in_array = { bsm_ck_spouses = ROOT } } }
+        add_to_array = { bsm_ck_spouses = ROOT }
+      }
+      set_country_flag = { flag = bsm_ck_honeymoon days = 180 value = 1 }
+      set_country_flag = bsm_ck_outremer_court
+      add_opinion_modifier = { target = ROOT modifier = bsm_ck_royal_marriage }
+      bsm_ck_refresh_kinship = yes
+    }
+    ROOT = {
+      set_country_flag = { flag = bsm_ck_honeymoon days = 180 value = 1 }
+      clr_country_flag = bsm_ck_embassy_pending
+      clr_country_flag = bsm_ck_embassy_waited
+      bsm_ck_refresh_kinship = yes
+      country_event = { id = bsm_school.64 days = 30 }
+    }
+  }
+}
+
+# 滅んだ国を縁戚と観測所の配列から外す（scope: 国。月次、配列を持つ国だけ）
+bsm_school_prune_partners = {
+  if = {
+    limit = { check_variable = { bsm_ck_spouses^num > 0 } }
+    clear_temp_array = bsm_school_keep
+    for_each_scope_loop = {
+      array = bsm_ck_spouses
+      if = {
+        limit = { exists = yes }
+        add_to_temp_array = { bsm_school_keep = THIS }
+      }
+    }
+    if = {
+      limit = { NOT = { check_variable = { bsm_school_keep^num = bsm_ck_spouses^num } } }
+      clear_array = bsm_ck_spouses
+      for_each_scope_loop = {
+        array = bsm_school_keep
+        PREV = { add_to_array = { bsm_ck_spouses = PREV } }
+      }
+      bsm_ck_refresh_kinship = yes
+    }
+  }
+  if = {
+    limit = { check_variable = { bsm_st_posts^num > 0 } }
+    clear_temp_array = bsm_school_keep
+    for_each_scope_loop = {
+      array = bsm_st_posts
+      if = {
+        limit = { exists = yes }
+        add_to_temp_array = { bsm_school_keep = THIS }
+      }
+    }
+    if = {
+      limit = { NOT = { check_variable = { bsm_school_keep^num = bsm_st_posts^num } } }
+      clear_array = bsm_st_posts
+      for_each_scope_loop = {
+        array = bsm_school_keep
+        PREV = { add_to_array = { bsm_st_posts = PREV } }
+      }
+    }
+  }
+}
+
+# 分割相続: 島々を従兄弟の国として切り出す（UTP）
+bsm_ck_utp_partition = {
+  custom_effect_tooltip = bsm_ck_utp_partition_tt
+  hidden_effect = {
+    if = {
+      limit = {
+        owns_state = 636
+        controls_state = 636
+        FIJ = { exists = no }
+      }
+      636 = { add_core_of = FIJ }
+      release_autonomy = { target = FIJ autonomy_state = bsm_eu4_vassal freedom_level = 0.5 }
+      FIJ = { bsm_ck_setup_cousin = yes }
+    }
+    if = {
+      limit = {
+        owns_state = 641
+        controls_state = 641
+        TAH = { exists = no }
+      }
+      641 = { add_core_of = TAH }
+      if = {
+        limit = { owns_state = 270 controls_state = 270 }
+        270 = { add_core_of = TAH }
+      }
+      release_autonomy = { target = TAH autonomy_state = bsm_eu4_vassal freedom_level = 0.5 }
+      TAH = { bsm_ck_setup_cousin = yes }
+    }
+    if = {
+      limit = {
+        owns_state = 684
+        controls_state = 684
+        FSM = { exists = no }
+      }
+      684 = { add_core_of = FSM }
+      if = {
+        limit = { owns_state = 647 controls_state = 647 }
+        647 = { add_core_of = FSM }
+      }
+      if = {
+        limit = { owns_state = 633 controls_state = 633 }
+        633 = { add_core_of = FSM }
+      }
+      release_autonomy = { target = FSM autonomy_state = bsm_eu4_vassal freedom_level = 0.5 }
+      FSM = { bsm_ck_setup_cousin = yes }
+    }
+  }
+}
+
+# 切り出した従兄弟の国の初期設定（scope: 従兄弟国 / ROOT: 本家）
+bsm_ck_setup_cousin = {
+  set_country_flag = bsm_ck_cousin
+  set_country_flag = { flag = bsm_ck_cousin_settling days = 365 value = 1 }
+  set_politics = {
+    ruling_party = constitutional_monarchy
+    elections_allowed = no
+  }
+  add_popularity = { ideology = constitutional_monarchy popularity = 0.40 }
+  add_equipment_to_stockpile = {
+    type = infantry_equipment
+    amount = 2500
+    producer = ROOT
+  }
+  division_template = {
+    name = "従兄弟近衛隊"
+    regiments = {
+      infantry = { x = 0 y = 0 }
+      infantry = { x = 0 y = 1 }
+      infantry = { x = 1 y = 0 }
+      infantry = { x = 1 y = 1 }
+    }
+  }
+  capital_scope = {
+    create_unit = {
+      division = "name = \"従兄弟近衛隊\" division_template = \"従兄弟近衛隊\" start_experience_factor = 0.2"
+      owner = PREV
+    }
+    create_unit = {
+      division = "name = \"従兄弟近衛第二隊\" division_template = \"従兄弟近衛隊\" start_experience_factor = 0.2"
+      owner = PREV
+    }
+  }
+}
+
+# 当主の交代（UTP）: 後継者を一人引く
+bsm_ck_utp_draw_heir = {
+  custom_effect_tooltip = bsm_ck_draw_heir_tt
+  hidden_effect = {
+    retire_character = UTP_regent_ck
+    random_list = {
+      40 = {
+        promote_character = {
+          character = UTP_heir_marguerite
+          ideology = constitutional_royal_government
+        }
+        set_country_flag = bsm_ck_heir_marguerite
+      }
+      40 = {
+        promote_character = {
+          character = UTP_heir_henri
+          ideology = constitutional_royal_government
+        }
+        set_country_flag = bsm_ck_heir_henri
+      }
+      20 = {
+        promote_character = {
+          character = UTP_heir_philippe
+          ideology = constitutional_royal_government
+        }
+        set_country_flag = bsm_ck_heir_philippe
+      }
+    }
+  }
+}
+
+# ============================================================
+# クルセイダー学派: 島の王家（UTP）
+# ============================================================
+# 縁を結んだ島の王家から補正を計算し直す（scope: UTP）
+bsm_ck_utp_refresh_island_houses = {
+  hidden_effect = {
+    set_variable = { bsm_ck_island_houses = 0 }
+    set_variable = { bsm_ck_island_stability = 0 }
+    set_variable = { bsm_ck_island_defence = 0 }
+    set_variable = { bsm_ck_island_range = 0 }
+    set_variable = { bsm_ck_island_opinion = 0 }
+    set_variable = { bsm_ck_island_pp = 0 }
+    if = {
+      limit = { has_country_flag = bsm_ck_house_tupou }
+      add_to_variable = { bsm_ck_island_houses = 1 }
+      set_variable = { bsm_ck_island_stability = 0.04 }
+    }
+    if = {
+      limit = { has_country_flag = bsm_ck_house_kingitanga }
+      add_to_variable = { bsm_ck_island_houses = 1 }
+      set_variable = { bsm_ck_island_defence = 0.08 }
+    }
+    if = {
+      limit = { has_country_flag = bsm_ck_house_makea }
+      add_to_variable = { bsm_ck_island_houses = 1 }
+      set_variable = { bsm_ck_island_range = 0.10 }
+    }
+    if = {
+      limit = { has_country_flag = bsm_ck_house_rimatara }
+      add_to_variable = { bsm_ck_island_houses = 1 }
+      set_variable = { bsm_ck_island_opinion = 0.15 }
+    }
+    if = {
+      limit = { has_country_flag = bsm_ck_house_uvea }
+      add_to_variable = { bsm_ck_island_houses = 1 }
+      set_variable = { bsm_ck_island_pp = 0.10 }
+    }
+    if = {
+      limit = {
+        check_variable = { bsm_ck_island_houses > 0 }
+        NOT = { has_dynamic_modifier = { modifier = bsm_ck_island_courts } }
+      }
+      add_dynamic_modifier = { modifier = bsm_ck_island_courts }
+    }
+    force_update_dynamic_modifier = yes
+  }
+}
+
+# 当主の交代（UTP）: 縁を結んだ島の王家の血筋から一人選ぶ
+bsm_ck_utp_draw_island_heir = {
+  custom_effect_tooltip = bsm_ck_draw_island_heir_tt
+  hidden_effect = {
+    retire_character = UTP_regent_ck
+    random_list = {
+      10 = {
+        modifier = {
+          factor = 0
+          NOT = { has_country_flag = bsm_ck_house_tupou }
+        }
+        promote_character = {
+          character = UTP_heir_mele
+          ideology = constitutional_royal_government
+        }
+        set_country_flag = bsm_ck_heir_mele
+      }
+      10 = {
+        modifier = {
+          factor = 0
+          NOT = { has_country_flag = bsm_ck_house_kingitanga }
+        }
+        promote_character = {
+          character = UTP_heir_rangi
+          ideology = constitutional_royal_government
+        }
+        set_country_flag = bsm_ck_heir_rangi
+      }
+      10 = {
+        modifier = {
+          factor = 0
+          NOT = { has_country_flag = bsm_ck_house_makea }
+        }
+        promote_character = {
+          character = UTP_heir_teremoana
+          ideology = constitutional_royal_government
+        }
+        set_country_flag = bsm_ck_heir_teremoana
+      }
+    }
+  }
+}
+
+# 婚家に約束した継承を破る（scope: UTP）
+bsm_ck_utp_break_outremer_promise = {
+  if = {
+    limit = {
+      has_country_flag = bsm_ck_outremer_heir_promised
+      bsm_ck_utp_has_outremer_court = yes
+    }
+    custom_effect_tooltip = bsm_ck_broken_promise_tt
+    hidden_effect = {
+      clr_country_flag = bsm_ck_outremer_heir_promised
+      for_each_scope_loop = {
+        array = bsm_ck_spouses
+        if = {
+          limit = { has_country_flag = bsm_ck_outremer_court }
+          add_opinion_modifier = { target = ROOT modifier = bsm_ck_broken_promise }
+        }
+      }
+    }
+  }
+}
+
+# ============================================================
+# ヨーロッパ学派: 過剰拡張
+# ============================================================
+bsm_eu_ae_add_10 = {
+  custom_effect_tooltip = bsm_eu_ae_add_10_tt
+  hidden_effect = {
+    add_to_variable = { bsm_eu_ae = 10 }
+    bsm_eu_ae_check = yes
+  }
+}
+
+bsm_eu_ae_add_15 = {
+  custom_effect_tooltip = bsm_eu_ae_add_15_tt
+  hidden_effect = {
+    add_to_variable = { bsm_eu_ae = 15 }
+    bsm_eu_ae_check = yes
+  }
+}
+
+bsm_eu_ae_add_20 = {
+  custom_effect_tooltip = bsm_eu_ae_add_20_tt
+  hidden_effect = {
+    add_to_variable = { bsm_eu_ae = 20 }
+    bsm_eu_ae_check = yes
+  }
+}
+
+bsm_eu_ae_sub_15 = {
+  custom_effect_tooltip = bsm_eu_ae_sub_15_tt
+  hidden_effect = {
+    subtract_from_variable = { bsm_eu_ae = 15 }
+    clamp_variable = { var = bsm_eu_ae min = 0 max = 100 }
+  }
+}
+
+# しきい値を超えたら包囲網のイベントを一度だけ予約する
+bsm_eu_ae_check = {
+  clamp_variable = { var = bsm_eu_ae min = 0 max = 100 }
+  if = {
+    limit = {
+      check_variable = { bsm_eu_ae > 49.9 }
+      NOT = { has_country_flag = bsm_eu_coalition_formed }
+    }
+    set_country_flag = { flag = bsm_eu_coalition_formed days = 730 value = 1 }
+    country_event = { id = bsm_school.33 days = 5 }
+  }
+}
+
+# 月次の自然減（過剰拡張を持つ国だけ）
+bsm_eu_ae_monthly_decay = {
+  if = {
+    limit = { check_variable = { bsm_eu_ae > 0 } }
+    subtract_from_variable = { bsm_eu_ae = 1 }
+    clamp_variable = { var = bsm_eu_ae min = 0 max = 100 }
+  }
+}

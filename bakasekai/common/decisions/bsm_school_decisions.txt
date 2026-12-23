@@ -1,0 +1,735 @@
+# 5学派システム ディシジョン
+# 設計: documents/PARADOX_SCHOOLS_design.md
+# 対象選択式は ROOT: 仕掛ける国 / FROM: 相手国
+
+bsm_school_diplomacy_category = {
+
+  # ============================================================
+  # クルセイダー学派
+  # ============================================================
+
+  # 政略結婚を申し込む
+  bsm_ck_propose_marriage = {
+    icon = GFX_decision_generic_monarchy
+    target_root_trigger = {
+      has_country_flag = bsm_ck_marriage_unlocked
+      has_country_flag = bsm_school_ck
+    }
+    target_trigger = {
+      FROM = {
+        exists = yes
+        bsm_ck_is_marriage_candidate = yes
+      }
+    }
+    visible = {
+      has_country_flag = bsm_school_ck
+      bsm_school_target_is_free = yes
+      NOT = { is_in_array = { bsm_ck_spouses = FROM } }
+      FROM = { NOT = { check_variable = { bsm_ck_spouses^num > 2 } } }
+      # UTPは、海の向こうの王朝へは求婚使節を通して申し込む
+      NOT = {
+        AND = {
+          original_tag = UTP
+          FROM = { bsm_ck_is_overseas_dynasty = yes }
+        }
+      }
+    }
+    available = {
+      custom_trigger_tooltip = {
+        tooltip = bsm_ck_spouse_limit_tt
+        NOT = { check_variable = { bsm_ck_spouses^num > 2 } }
+      }
+      custom_trigger_tooltip = {
+        tooltip = bsm_ck_courtship_pending_tt
+        NOT = { has_country_flag = bsm_ck_courtship_pending }
+      }
+    }
+    cost = 40
+    days_re_enable = 180
+    fire_only_once = no
+    complete_effect = {
+      custom_effect_tooltip = bsm_ck_propose_marriage_tt
+      hidden_effect = {
+        set_country_flag = { flag = bsm_ck_courtship_pending days = 10 value = 1 }
+        set_country_flag = { flag = bsm_ck_courtship_cooldown days = 60 value = 1 }
+        FROM = { country_event = { id = bsm_school.1 days = 1 } }
+      }
+    }
+    ai_will_do = {
+      factor = 2
+      modifier = {
+        factor = 4
+        FROM = { bsm_school_reads_ck = yes }
+      }
+      modifier = {
+        factor = 2
+        FROM = { is_major = yes }
+      }
+      modifier = {
+        factor = 0
+        FROM = { has_opinion = { target = ROOT value < -20 } }
+      }
+      # AIは60日に一度だけ申し込む（断られ続けて政治力を使い切らないように）
+      modifier = {
+        factor = 0
+        has_country_flag = bsm_ck_courtship_cooldown
+      }
+    }
+  }
+
+  # 島の王家と結ぶ: トゥポウ家（トンガ）
+  bsm_ck_utp_house_tupou = {
+    icon = GFX_decision_generic_monarchy
+    visible = {
+      original_tag = UTP
+      has_country_flag = bsm_school_ck
+      has_country_flag = bsm_ck_marriage_unlocked
+      NOT = { has_country_flag = bsm_ck_house_tupou }
+    }
+    available = {
+      custom_trigger_tooltip = {
+        tooltip = bsm_ck_island_limit_tt
+        NOT = { check_variable = { bsm_ck_island_houses > 2 } }
+      }
+    }
+    cost = 50
+    fire_only_once = yes
+    complete_effect = {
+      custom_effect_tooltip = bsm_ck_house_tupou_tt
+      hidden_effect = {
+        set_country_flag = bsm_ck_house_tupou
+        bsm_ck_utp_refresh_island_houses = yes
+        country_event = { id = bsm_school.50 days = 1 }
+      }
+    }
+    ai_will_do = { factor = 12 }
+  }
+
+  # 島の王家と結ぶ: キーンギタンガ（マオリ王の家）
+  bsm_ck_utp_house_kingitanga = {
+    icon = GFX_decision_generic_monarchy
+    visible = {
+      original_tag = UTP
+      has_country_flag = bsm_school_ck
+      has_country_flag = bsm_ck_marriage_unlocked
+      NOT = { has_country_flag = bsm_ck_house_kingitanga }
+    }
+    available = {
+      custom_trigger_tooltip = {
+        tooltip = bsm_ck_island_limit_tt
+        NOT = { check_variable = { bsm_ck_island_houses > 2 } }
+      }
+    }
+    cost = 50
+    fire_only_once = yes
+    complete_effect = {
+      custom_effect_tooltip = bsm_ck_house_kingitanga_tt
+      hidden_effect = {
+        set_country_flag = bsm_ck_house_kingitanga
+        bsm_ck_utp_refresh_island_houses = yes
+        country_event = { id = bsm_school.51 days = 1 }
+      }
+    }
+    ai_will_do = { factor = 12 }
+  }
+
+  # 島の王家と結ぶ: マケア・ヌイ家（ラロトンガ）
+  bsm_ck_utp_house_makea = {
+    icon = GFX_decision_generic_monarchy
+    visible = {
+      original_tag = UTP
+      has_country_flag = bsm_school_ck
+      has_country_flag = bsm_ck_marriage_unlocked
+      NOT = { has_country_flag = bsm_ck_house_makea }
+    }
+    available = {
+      custom_trigger_tooltip = {
+        tooltip = bsm_ck_island_limit_tt
+        NOT = { check_variable = { bsm_ck_island_houses > 2 } }
+      }
+    }
+    cost = 50
+    fire_only_once = yes
+    complete_effect = {
+      custom_effect_tooltip = bsm_ck_house_makea_tt
+      hidden_effect = {
+        set_country_flag = bsm_ck_house_makea
+        bsm_ck_utp_refresh_island_houses = yes
+        country_event = { id = bsm_school.52 days = 1 }
+      }
+    }
+    ai_will_do = { factor = 12 }
+  }
+
+  # 島の王家と結ぶ: リマタラ王家（オーストラル諸島）
+  bsm_ck_utp_house_rimatara = {
+    icon = GFX_decision_generic_monarchy
+    visible = {
+      original_tag = UTP
+      has_country_flag = bsm_school_ck
+      has_country_flag = bsm_ck_marriage_unlocked
+      NOT = { has_country_flag = bsm_ck_house_rimatara }
+    }
+    available = {
+      custom_trigger_tooltip = {
+        tooltip = bsm_ck_island_limit_tt
+        NOT = { check_variable = { bsm_ck_island_houses > 2 } }
+      }
+    }
+    cost = 50
+    fire_only_once = yes
+    complete_effect = {
+      custom_effect_tooltip = bsm_ck_house_rimatara_tt
+      hidden_effect = {
+        set_country_flag = bsm_ck_house_rimatara
+        bsm_ck_utp_refresh_island_houses = yes
+        country_event = { id = bsm_school.53 days = 1 }
+      }
+    }
+    ai_will_do = { factor = 10 }
+  }
+
+  # 島の王家と結ぶ: ウベア王家（ウォリス島）
+  bsm_ck_utp_house_uvea = {
+    icon = GFX_decision_generic_monarchy
+    visible = {
+      original_tag = UTP
+      has_country_flag = bsm_school_ck
+      has_country_flag = bsm_ck_marriage_unlocked
+      NOT = { has_country_flag = bsm_ck_house_uvea }
+    }
+    available = {
+      custom_trigger_tooltip = {
+        tooltip = bsm_ck_island_limit_tt
+        NOT = { check_variable = { bsm_ck_island_houses > 2 } }
+      }
+    }
+    cost = 50
+    fire_only_once = yes
+    complete_effect = {
+      custom_effect_tooltip = bsm_ck_house_uvea_tt
+      hidden_effect = {
+        set_country_flag = bsm_ck_house_uvea
+        bsm_ck_utp_refresh_island_houses = yes
+        country_event = { id = bsm_school.54 days = 1 }
+      }
+    }
+    ai_will_do = { factor = 10 }
+  }
+
+  # 海の向こうの王朝へ求婚使節を送る（UTP）
+  bsm_ck_utp_overseas_embassy = {
+    icon = GFX_decision_generic_naval
+    target_root_trigger = {
+      original_tag = UTP
+      has_country_flag = bsm_school_ck
+      has_country_flag = bsm_ck_marriage_unlocked
+    }
+    target_trigger = {
+      FROM = { bsm_ck_is_overseas_dynasty = yes }
+    }
+    visible = {
+      has_country_flag = bsm_school_ck
+      bsm_school_target_is_free = yes
+      NOT = { is_in_array = { bsm_ck_spouses = FROM } }
+      FROM = { NOT = { check_variable = { bsm_ck_spouses^num > 2 } } }
+      bsm_ck_utp_has_outremer_court = no
+    }
+    available = {
+      custom_trigger_tooltip = {
+        tooltip = bsm_ck_embassy_guide_tt
+        bsm_ck_utp_has_island_house = yes
+      }
+      custom_trigger_tooltip = {
+        tooltip = bsm_ck_spouse_limit_tt
+        NOT = { check_variable = { bsm_ck_spouses^num > 2 } }
+      }
+      custom_trigger_tooltip = {
+        tooltip = bsm_ck_embassy_pending_tt
+        NOT = { has_country_flag = bsm_ck_embassy_pending }
+      }
+      has_war = no
+    }
+    cost = 75
+    days_re_enable = 180
+    fire_only_once = no
+    complete_effect = {
+      custom_effect_tooltip = bsm_ck_utp_overseas_embassy_tt
+      hidden_effect = {
+        set_country_flag = { flag = bsm_ck_embassy_pending days = 120 value = 1 }
+        clr_country_flag = bsm_ck_embassy_waited
+        FROM = { country_event = { id = bsm_school.60 days = 20 } }
+      }
+    }
+    ai_will_do = {
+      factor = 15
+      modifier = {
+        factor = 2
+        FROM = { is_major = yes }
+      }
+      modifier = {
+        factor = 0
+        FROM = { has_opinion = { target = ROOT value < -20 } }
+      }
+    }
+  }
+
+  # 血縁を根拠に継承権を主張する
+  bsm_ck_press_succession = {
+    icon = GFX_decision_generic_form_nation
+    target_root_trigger = { has_country_flag = bsm_school_ck }
+    target_array = ROOT.bsm_ck_spouses
+    visible = {
+      has_country_flag = bsm_school_ck
+      bsm_school_target_is_free = yes
+      is_in_array = { bsm_ck_spouses = FROM }
+    }
+    available = {
+      custom_trigger_tooltip = {
+        tooltip = bsm_ck_honeymoon_tt
+        FROM = { NOT = { has_country_flag = bsm_ck_honeymoon } }
+      }
+      has_war = no
+    }
+    cost = 75
+    days_re_enable = 365
+    fire_only_once = no
+    complete_effect = {
+      custom_effect_tooltip = bsm_ck_press_succession_tt
+      hidden_effect = {
+        FROM = { country_event = { id = bsm_school.4 days = 1 } }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        NOT = { strength_ratio = { tag = FROM ratio > 1.3 } }
+      }
+    }
+  }
+
+  # 離縁する
+  bsm_ck_annul_marriage = {
+    icon = GFX_decision_generic_ignite_civil_war
+    target_root_trigger = { has_country_flag = bsm_school_ck }
+    target_array = ROOT.bsm_ck_spouses
+    visible = {
+      has_country_flag = bsm_school_ck
+      is_in_array = { bsm_ck_spouses = FROM }
+    }
+    cost = 25
+    fire_only_once = no
+    complete_effect = {
+      bsm_ck_divorce_root_and_from = yes
+      FROM = {
+        add_opinion_modifier = { target = ROOT modifier = bsm_ck_broken_engagement }
+      }
+    }
+    ai_will_do = { factor = 0 }
+  }
+
+  # 大競技祭を開く
+  bsm_ck_host_tournament = {
+    icon = GFX_decision_generic_political_address
+    visible = {
+      has_country_flag = bsm_school_ck
+      has_country_flag = bsm_ck_tournament_unlocked
+    }
+    available = {
+      has_war = no
+    }
+    cost = 60
+    days_remove = 30
+    days_re_enable = 365
+    fire_only_once = no
+    modifier = {
+      stability_factor = 0.05
+    }
+    complete_effect = {
+      army_experience = 10
+      custom_effect_tooltip = bsm_ck_host_tournament_tt
+      hidden_effect = {
+        for_each_scope_loop = {
+          array = bsm_ck_spouses
+          add_opinion_modifier = { target = ROOT modifier = bsm_ck_tournament_guest }
+        }
+      }
+    }
+    remove_effect = {
+      custom_effect_tooltip = bsm_ck_tournament_risk_tt
+      hidden_effect = {
+        if = {
+          limit = {
+            original_tag = UTP
+            NOT = { has_country_flag = bsm_ck_succession_resolved }
+            UTP_crisis_resolved = no
+          }
+          random_list = {
+            15 = { country_event = { id = bsm_school.10 days = 1 } }
+            85 = { country_event = { id = bsm_school.9 days = 1 } }
+          }
+        }
+        else = {
+          country_event = { id = bsm_school.9 days = 1 }
+        }
+      }
+    }
+    ai_will_do = { factor = 2 }
+  }
+
+  # 従兄弟会議で再統合する
+  bsm_ck_reunite_cousin = {
+    icon = GFX_decision_generic_form_nation
+    target_root_trigger = {
+      has_country_flag = bsm_ck_partitioned
+    }
+    target_array = subjects
+    visible = {
+      FROM = {
+        exists = yes
+        is_subject_of = ROOT
+        has_country_flag = bsm_ck_cousin
+      }
+    }
+    available = {
+      has_war = no
+      custom_trigger_tooltip = {
+        tooltip = bsm_ck_cousin_settling_tt
+        FROM = { NOT = { has_country_flag = bsm_ck_cousin_settling } }
+      }
+    }
+    cost = 100
+    fire_only_once = no
+    complete_effect = {
+      annex_country = { target = FROM transfer_troops = yes }
+    }
+    ai_will_do = { factor = 3 }
+  }
+
+  # ============================================================
+  # ヴィクトリア学派
+  # ============================================================
+
+  # 外交戦: 市場開放を要求する
+  bsm_vic_demand_market = {
+    icon = GFX_decision_generic_political_address
+    target_root_trigger = {
+      has_country_flag = bsm_school_vic
+      has_country_flag = bsm_vic_play_unlocked
+    }
+    target_trigger = {
+      FROM = {
+        exists = yes
+        bsm_ck_is_candidate_house = yes
+      }
+    }
+    visible = {
+      has_country_flag = bsm_school_vic
+      bsm_school_target_is_free = yes
+      FROM = { NOT = { has_idea = bsm_vic_opened_market } }
+    }
+    available = {
+      has_war = no
+      custom_trigger_tooltip = {
+        tooltip = bsm_vic_play_active_tt
+        NOT = { has_country_flag = bsm_vic_play_active }
+      }
+    }
+    cost = 50
+    days_re_enable = 365
+    fire_only_once = no
+    complete_effect = {
+      custom_effect_tooltip = bsm_vic_demand_market_tt
+      hidden_effect = {
+        set_country_flag = { flag = bsm_vic_play_active days = 40 value = 1 }
+        set_variable = { bsm_vic_demand = 1 }
+        FROM = { country_event = { id = bsm_school.20 days = 1 } }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        NOT = { strength_ratio = { tag = FROM ratio > 0.8 } }
+      }
+    }
+  }
+
+  # 外交戦: 保護国化を要求する
+  bsm_vic_demand_protectorate = {
+    icon = GFX_decision_generic_form_nation
+    target_root_trigger = {
+      has_country_flag = bsm_school_vic
+      has_country_flag = bsm_vic_protectorate_unlocked
+    }
+    target_trigger = {
+      FROM = {
+        exists = yes
+        bsm_school_is_small_country = yes
+        bsm_ck_is_candidate_house = yes
+      }
+    }
+    visible = {
+      has_country_flag = bsm_school_vic
+      bsm_school_target_is_free = yes
+      FROM = { is_subject = no }
+    }
+    available = {
+      has_war = no
+      custom_trigger_tooltip = {
+        tooltip = bsm_vic_play_active_tt
+        NOT = { has_country_flag = bsm_vic_play_active }
+      }
+    }
+    cost = 90
+    days_re_enable = 365
+    fire_only_once = no
+    complete_effect = {
+      custom_effect_tooltip = bsm_vic_demand_protectorate_tt
+      hidden_effect = {
+        set_country_flag = { flag = bsm_vic_play_active days = 40 value = 1 }
+        set_variable = { bsm_vic_demand = 2 }
+        FROM = { country_event = { id = bsm_school.20 days = 1 } }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        NOT = { strength_ratio = { tag = FROM ratio > 1.3 } }
+      }
+    }
+  }
+
+  # ============================================================
+  # ヨーロッパ学派
+  # ============================================================
+
+  # 勅許状を送る
+  bsm_eu_send_charter = {
+    icon = GFX_decision_generic_naval
+    target_root_trigger = {
+      has_country_flag = bsm_school_eu
+      has_country_flag = bsm_eu_charter_unlocked
+    }
+    target_trigger = {
+      FROM = {
+        exists = yes
+        capital_scope = {
+          OR = {
+            is_on_continent = australia
+            is_on_continent = shikoku
+            is_on_continent = asia
+          }
+        }
+      }
+    }
+    visible = {
+      has_country_flag = bsm_school_eu
+      bsm_school_target_is_free = yes
+      FROM = {
+        NOT = { any_owned_state = { is_claimed_by = ROOT } }
+        any_owned_state = {
+          is_coastal = yes
+          NOT = { is_core_of = ROOT }
+        }
+      }
+    }
+    cost = 35
+    days_re_enable = 365
+    fire_only_once = no
+    complete_effect = {
+      custom_effect_tooltip = bsm_eu_send_charter_tt
+      hidden_effect = {
+        FROM = {
+          # 資源のある沿岸州を優先し、なければ沿岸州、それもなければ首都
+          random_owned_controlled_state = {
+            limit = {
+              is_coastal = yes
+              NOT = { is_core_of = ROOT }
+              NOT = { is_capital = yes }
+              OR = {
+                has_resources_amount = { resource = oil amount > 0 }
+                has_resources_amount = { resource = steel amount > 0 }
+                has_resources_amount = { resource = aluminium amount > 0 }
+                has_resources_amount = { resource = rubber amount > 0 }
+                has_resources_amount = { resource = tungsten amount > 0 }
+                has_resources_amount = { resource = chromium amount > 0 }
+              }
+            }
+            save_event_target_as = bsm_eu_charter_state
+          }
+          if = {
+            limit = { NOT = { has_event_target = bsm_eu_charter_state } }
+            random_owned_controlled_state = {
+              limit = {
+                is_coastal = yes
+                NOT = { is_core_of = ROOT }
+                NOT = { is_capital = yes }
+              }
+              save_event_target_as = bsm_eu_charter_state
+            }
+          }
+          if = {
+            limit = { NOT = { has_event_target = bsm_eu_charter_state } }
+            capital_scope = { save_event_target_as = bsm_eu_charter_state }
+          }
+          country_event = { id = bsm_school.30 days = 1 }
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 2
+      modifier = {
+        factor = 0
+        check_variable = { bsm_eu_ae > 39 }
+      }
+    }
+  }
+
+  # 請求権を執行する
+  bsm_eu_enforce_claim = {
+    icon = GFX_decision_generic_ignite_civil_war
+    target_root_trigger = {
+      has_country_flag = bsm_school_eu
+      has_country_flag = bsm_eu_enforce_unlocked
+    }
+    target_trigger = {
+      FROM = {
+        exists = yes
+        any_owned_state = { is_claimed_by = ROOT }
+      }
+    }
+    visible = {
+      has_country_flag = bsm_school_eu
+      bsm_school_target_is_free = yes
+      FROM = { any_owned_state = { is_claimed_by = ROOT } }
+    }
+    available = {
+      has_war = no
+      NOT = { has_wargoal_against = FROM }
+    }
+    cost = 60
+    days_re_enable = 180
+    fire_only_once = no
+    complete_effect = {
+      create_wargoal = {
+        type = take_claimed_state
+        target = FROM
+        expire = 365
+      }
+      bsm_eu_ae_add_20 = yes
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        NOT = { strength_ratio = { tag = FROM ratio > 1.3 } }
+      }
+    }
+  }
+
+  # 弁明の使節を送る
+  bsm_eu_send_apology = {
+    icon = GFX_decision_generic_political_discourse
+    visible = {
+      has_country_flag = bsm_school_eu
+      has_country_flag = bsm_eu_charter_unlocked
+    }
+    available = {
+      check_variable = { bsm_eu_ae > 0 }
+    }
+    cost = 35
+    days_re_enable = 60
+    fire_only_once = no
+    complete_effect = {
+      bsm_eu_ae_sub_15 = yes
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 6
+        check_variable = { bsm_eu_ae > 29 }
+      }
+    }
+  }
+
+  # ============================================================
+  # ステラリス学派
+  # ============================================================
+
+  # 観測所の設置を持ちかける
+  bsm_st_build_post = {
+    icon = GFX_decision_generic_research
+    target_root_trigger = {
+      has_country_flag = bsm_school_stellaris
+      has_country_flag = bsm_st_posts_unlocked
+    }
+    target_trigger = {
+      FROM = {
+        exists = yes
+        bsm_ck_is_candidate_house = yes
+      }
+    }
+    visible = {
+      has_country_flag = bsm_school_stellaris
+      bsm_school_target_is_free = yes
+      NOT = { is_in_array = { bsm_st_posts = FROM } }
+    }
+    available = {
+      custom_trigger_tooltip = {
+        tooltip = bsm_st_post_limit_tt
+        NOT = { check_variable = { bsm_st_posts^num > 3 } }
+      }
+    }
+    cost = 40
+    days_re_enable = 180
+    fire_only_once = no
+    complete_effect = {
+      custom_effect_tooltip = bsm_st_build_post_tt
+      hidden_effect = {
+        FROM = { country_event = { id = bsm_school.40 days = 1 } }
+      }
+    }
+    ai_will_do = { factor = 2 }
+  }
+
+  # 文明の引き上げを提案する
+  bsm_st_uplift = {
+    icon = GFX_decision_generic_form_nation
+    target_root_trigger = {
+      has_country_flag = bsm_school_stellaris
+      has_country_flag = bsm_st_uplift_unlocked
+    }
+    target_array = ROOT.bsm_st_posts
+    visible = {
+      has_country_flag = bsm_school_stellaris
+      bsm_school_target_is_free = yes
+      is_in_array = { bsm_st_posts = FROM }
+      FROM = {
+        is_subject = no
+        is_major = no
+      }
+    }
+    available = {
+      has_war = no
+    }
+    cost = 100
+    days_re_enable = 365
+    fire_only_once = no
+    complete_effect = {
+      custom_effect_tooltip = bsm_st_uplift_tt
+      hidden_effect = {
+        FROM = { country_event = { id = bsm_school.43 days = 1 } }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        NOT = { strength_ratio = { tag = FROM ratio > 1.0 } }
+      }
+    }
+  }
+}

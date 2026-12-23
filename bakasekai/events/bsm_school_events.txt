@@ -1,0 +1,1684 @@
+add_namespace = bsm_school
+
+# 5学派システム イベント
+# 設計: documents/PARADOX_SCHOOLS_design.md
+
+# ============================================================
+# クルセイダー学派: 政略結婚
+# ============================================================
+
+# .1 受け手: 縁組の申し込み（ROOT: 受け手 / FROM: 申し込んだ国）
+country_event = {
+  id = bsm_school.1
+  title = bsm_school.1.t
+  desc = {
+    text = bsm_school.1.d_ck
+    trigger = { bsm_school_reads_ck = yes }
+  }
+  desc = {
+    text = bsm_school.1.d_vic
+    trigger = { bsm_school_reads_vic = yes }
+  }
+  desc = {
+    text = bsm_school.1.d_eu
+    trigger = { bsm_school_reads_eu = yes }
+  }
+  desc = {
+    text = bsm_school.1.d_stellaris
+    trigger = { bsm_school_reads_stellaris = yes }
+  }
+  desc = {
+    text = bsm_school.1.d_hoi
+    trigger = { bsm_school_reads_hoi = yes }
+  }
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.1.ck
+    trigger = { bsm_school_reads_ck = yes }
+    bsm_ck_marry_root_and_from = yes
+    ROOT = { add_political_power = 25 }
+    FROM = { add_political_power = 25 }
+    FROM = { country_event = { id = bsm_school.2 days = 1 } }
+    ai_chance = {
+      factor = 60
+      modifier = {
+        factor = 2
+        has_opinion = { target = FROM value > 30 }
+      }
+    }
+  }
+
+  option = {
+    name = bsm_school.1.vic
+    trigger = { bsm_school_reads_vic = yes }
+    bsm_ck_marry_root_and_from = yes
+    add_timed_idea = { idea = bsm_ck_work_contract days = 730 }
+    FROM = { add_timed_idea = { idea = bsm_ck_work_contract days = 730 } }
+    if = {
+      limit = {
+        has_dlc = "Arms Against Tyranny"
+        NOT = { has_market_access_with = FROM }
+      }
+      give_market_access = FROM
+    }
+    FROM = { country_event = { id = bsm_school.2 days = 1 } }
+    ai_chance = {
+      factor = 60
+      modifier = {
+        factor = 2
+        has_opinion = { target = FROM value > 30 }
+      }
+    }
+  }
+
+  option = {
+    name = bsm_school.1.eu
+    trigger = { bsm_school_reads_eu = yes }
+    bsm_ck_marry_root_and_from = yes
+    FROM = {
+      random_owned_controlled_state = {
+        limit = {
+          NOT = { is_capital = yes }
+          NOT = { is_claimed_by = ROOT }
+        }
+        add_claim_by = ROOT
+      }
+    }
+    FROM = { country_event = { id = bsm_school.2 days = 1 } }
+    ai_chance = {
+      factor = 60
+      modifier = {
+        factor = 2
+        has_opinion = { target = FROM value > 30 }
+      }
+    }
+  }
+
+  option = {
+    name = bsm_school.1.stellaris
+    trigger = { bsm_school_reads_stellaris = yes }
+    bsm_ck_marry_root_and_from = yes
+    add_tech_bonus = {
+      name = bsm_ck_gene_exchange_bonus
+      bonus = 0.5
+      uses = 1
+      category = electronics
+    }
+    FROM = {
+      add_tech_bonus = {
+        name = bsm_ck_gene_exchange_bonus
+        bonus = 0.5
+        uses = 1
+        category = electronics
+      }
+    }
+    FROM = { country_event = { id = bsm_school.2 days = 1 } }
+    ai_chance = {
+      factor = 60
+      modifier = {
+        factor = 2
+        has_opinion = { target = FROM value > 30 }
+      }
+    }
+  }
+
+  option = {
+    name = bsm_school.1.hoi
+    trigger = { bsm_school_reads_hoi = yes }
+    bsm_ck_marry_root_and_from = yes
+    army_experience = 15
+    FROM = { army_experience = 15 }
+    diplomatic_relation = {
+      country = FROM
+      relation = non_aggression_pact
+      active = yes
+    }
+    FROM = { country_event = { id = bsm_school.2 days = 1 } }
+    ai_chance = {
+      factor = 60
+      modifier = {
+        factor = 2
+        has_opinion = { target = FROM value > 30 }
+      }
+    }
+  }
+
+  option = {
+    name = bsm_school.1.refuse
+    FROM = {
+      add_opinion_modifier = { target = ROOT modifier = bsm_ck_marriage_refused }
+      country_event = { id = bsm_school.3 days = 1 }
+    }
+    ai_chance = {
+      factor = 40
+      modifier = {
+        factor = 3
+        has_opinion = { target = FROM value < 0 }
+      }
+      modifier = {
+        factor = 2
+        has_war = yes
+      }
+    }
+  }
+}
+
+# .2 申し込んだ国: 縁組成立（ROOT: 申し込んだ国 / FROM: 相手）
+country_event = {
+  id = bsm_school.2
+  title = bsm_school.2.t
+  desc = {
+    text = bsm_school.2.d_emu
+    trigger = { FROM = { original_tag = AUS } }
+  }
+  desc = {
+    text = bsm_school.2.d_ero
+    trigger = { FROM = { original_tag = ERO } }
+  }
+  desc = {
+    text = bsm_school.2.d_ck
+    trigger = { NOT = { FROM = { original_tag = AUS } } NOT = { FROM = { original_tag = ERO } } FROM = { bsm_school_reads_ck = yes } }
+  }
+  desc = {
+    text = bsm_school.2.d_vic
+    trigger = { NOT = { FROM = { original_tag = AUS } } NOT = { FROM = { original_tag = ERO } } FROM = { bsm_school_reads_vic = yes } }
+  }
+  desc = {
+    text = bsm_school.2.d_eu
+    trigger = { NOT = { FROM = { original_tag = AUS } } NOT = { FROM = { original_tag = ERO } } FROM = { bsm_school_reads_eu = yes } }
+  }
+  desc = {
+    text = bsm_school.2.d_stellaris
+    trigger = { NOT = { FROM = { original_tag = AUS } } NOT = { FROM = { original_tag = ERO } } FROM = { bsm_school_reads_stellaris = yes } }
+  }
+  desc = {
+    text = bsm_school.2.d_hoi
+    trigger = { NOT = { FROM = { original_tag = AUS } } NOT = { FROM = { original_tag = ERO } } FROM = { bsm_school_reads_hoi = yes } }
+  }
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.2.a
+    clr_country_flag = bsm_ck_courtship_pending
+    custom_effect_tooltip = bsm_ck_marry_tt
+    if = {
+      limit = { original_tag = UTP }
+      UTP_happiness_add_5 = yes
+    }
+  }
+}
+
+# .3 申し込んだ国: 縁組を断られた
+country_event = {
+  id = bsm_school.3
+  title = bsm_school.3.t
+  desc = bsm_school.3.d
+  picture = GFX_report_event_generic_read_write
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.3.a
+    clr_country_flag = bsm_ck_courtship_pending
+    add_political_power = 15
+  }
+  option = {
+    name = bsm_school.3.b
+    clr_country_flag = bsm_ck_courtship_pending
+    add_war_support = 0.02
+    add_opinion_modifier = { target = FROM modifier = bsm_ck_marriage_refused }
+  }
+}
+
+# .4 受け手: 継承権を主張された（ROOT: 受け手 / FROM: 主張した国）
+country_event = {
+  id = bsm_school.4
+  title = bsm_school.4.t
+  desc = bsm_school.4.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  # 認めて同君連合に入る
+  option = {
+    name = bsm_school.4.a
+    trigger = { bsm_school_is_small_country = yes }
+    FROM = {
+      set_autonomy = {
+        target = ROOT
+        autonomy_state = bsm_eu4_real_union
+      }
+      country_event = { id = bsm_school.5 days = 1 }
+    }
+    ai_chance = {
+      factor = 20
+      modifier = {
+        factor = 3
+        has_opinion = { target = FROM value > 60 }
+      }
+    }
+  }
+  # 金で解決する
+  option = {
+    name = bsm_school.4.b
+    add_political_power = -60
+    FROM = {
+      add_political_power = 60
+      country_event = { id = bsm_school.6 days = 1 }
+    }
+    ai_chance = { factor = 40 }
+  }
+  # 拒む
+  option = {
+    name = bsm_school.4.c
+    bsm_ck_divorce_root_and_from = yes
+    add_opinion_modifier = { target = FROM modifier = bsm_ck_broken_engagement }
+    add_war_support = 0.05
+    FROM = { country_event = { id = bsm_school.7 days = 1 } }
+    ai_chance = {
+      factor = 40
+      modifier = {
+        factor = 2
+        is_major = yes
+      }
+    }
+  }
+}
+
+# .5 主張した国: 同君連合が成立
+country_event = {
+  id = bsm_school.5
+  title = bsm_school.5.t
+  desc = bsm_school.5.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.5.a
+    add_stability = 0.05
+    add_political_power = 50
+  }
+}
+
+# .6 主張した国: 金で解決された
+country_event = {
+  id = bsm_school.6
+  title = bsm_school.6.t
+  desc = bsm_school.6.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.6.a
+    add_stability = 0.02
+  }
+}
+
+# .7 主張した国: 拒まれた
+country_event = {
+  id = bsm_school.7
+  title = bsm_school.7.t
+  desc = bsm_school.7.d
+  picture = GFX_report_event_generic_army
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.7.a
+    create_wargoal = {
+      type = puppet_wargoal_focus
+      target = FROM
+      expire = 365
+    }
+    add_war_support = 0.05
+    ai_chance = {
+      factor = 50
+      modifier = {
+        factor = 0
+        NOT = { strength_ratio = { tag = FROM ratio > 1.2 } }
+      }
+    }
+  }
+  option = {
+    name = bsm_school.7.b
+    add_stability = -0.03
+    ai_chance = { factor = 50 }
+  }
+}
+
+# ============================================================
+# クルセイダー学派: 当主の死と継承
+# ============================================================
+
+# .8 当主の自然死の印を付けて .10 へ渡す（非表示）
+country_event = {
+  id = bsm_school.8
+  hidden = yes
+  is_triggered_only = yes
+
+  trigger = {
+    has_country_flag = bsm_school_ck
+    NOT = { has_country_flag = bsm_ck_succession_resolved }
+  }
+
+  immediate = {
+    set_country_flag = bsm_ck_natural_death
+    country_event = { id = bsm_school.10 hours = 6 }
+  }
+}
+
+# .9 大競技祭が無事に終わる
+country_event = {
+  id = bsm_school.9
+  title = bsm_school.9.t
+  desc = bsm_school.9.d
+  picture = GFX_report_event_generic_rally
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.9.a
+    add_stability = 0.02
+    add_war_support = 0.02
+    if = {
+      limit = { original_tag = UTP }
+      UTP_happiness_add_5 = yes
+    }
+  }
+}
+
+# .10 当主の死（UTP）
+country_event = {
+  id = bsm_school.10
+  title = bsm_school.10.t
+  desc = {
+    text = bsm_school.10.d_natural
+    trigger = { has_country_flag = bsm_ck_natural_death }
+  }
+  desc = {
+    text = bsm_school.10.d_tournament
+    trigger = { NOT = { has_country_flag = bsm_ck_natural_death } }
+  }
+  picture = GFX_report_event_generic_funeral
+
+  is_triggered_only = yes
+
+  trigger = {
+    original_tag = UTP
+    has_country_flag = bsm_school_ck
+    NOT = { has_country_flag = bsm_ck_succession_resolved }
+    UTP_crisis_resolved = no
+  }
+
+  immediate = {
+    hidden_effect = { set_country_flag = bsm_ck_succession_resolved }
+  }
+
+  # 分割相続
+  option = {
+    name = bsm_school.10.a
+    trigger = {
+      OR = {
+        AND = { owns_state = 636 controls_state = 636 }
+        AND = { owns_state = 641 controls_state = 641 }
+        AND = { owns_state = 684 controls_state = 684 }
+      }
+    }
+    bsm_ck_utp_draw_heir = yes
+    bsm_ck_utp_partition = yes
+    bsm_ck_utp_break_outremer_promise = yes
+    UTP_reality_gap_sub_10 = yes
+    add_stability = 0.05
+    set_country_flag = bsm_ck_partitioned
+    hidden_effect = {
+      country_event = { id = bsm_school.14 days = 540 random_days = 360 }
+      country_event = { id = bsm_school.18 days = 2 }
+    }
+    ai_chance = { factor = 40 }
+  }
+  # 長子相続を強行
+  option = {
+    name = bsm_school.10.b
+    bsm_ck_utp_draw_heir = yes
+    if = {
+      limit = { has_country_flag = bsm_ck_house_tupou }
+      add_timed_idea = { idea = bsm_ck_disputed_throne days = 365 }
+    }
+    else = {
+      add_timed_idea = { idea = bsm_ck_disputed_throne days = 730 }
+    }
+    bsm_ck_utp_break_outremer_promise = yes
+    custom_effect_tooltip = bsm_ck_spouses_may_claim_tt
+    hidden_effect = {
+      for_each_scope_loop = {
+        array = bsm_ck_spouses
+        country_event = { id = bsm_school.11 days = 5 }
+      }
+      country_event = { id = bsm_school.18 days = 2 }
+    }
+    ai_chance = { factor = 40 }
+  }
+  # 縁戚から当主を迎える
+  option = {
+    name = bsm_school.10.c
+    trigger = {
+      any_of_scopes = {
+        array = bsm_ck_spouses
+        exists = yes
+      }
+    }
+    custom_effect_tooltip = bsm_ck_foreign_heir_tt
+    hidden_effect = {
+      if = {
+        limit = { bsm_ck_utp_has_outremer_court = yes }
+        random_scope_in_array = {
+          array = bsm_ck_spouses
+          limit = {
+            exists = yes
+            has_country_flag = bsm_ck_outremer_court
+          }
+          save_event_target_as = bsm_ck_patron
+        }
+        retire_character = UTP_regent_ck
+        promote_character = {
+          character = UTP_heir_outremer
+          ideology = constitutional_royal_government
+        }
+        set_country_flag = bsm_ck_heir_outremer
+        clr_country_flag = bsm_ck_outremer_heir_promised
+      }
+      else = {
+        random_scope_in_array = {
+          array = bsm_ck_spouses
+          limit = { exists = yes }
+          save_event_target_as = bsm_ck_patron
+        }
+        bsm_ck_utp_draw_heir = yes
+      }
+      event_target:bsm_ck_patron = { give_guarantee = ROOT }
+      if = {
+        limit = { owns_state = 636 }
+        636 = { add_claim_by = event_target:bsm_ck_patron }
+      }
+      country_event = { id = bsm_school.18 days = 2 }
+    }
+    ai_chance = {
+      factor = 20
+      modifier = {
+        factor = 4
+        has_country_flag = bsm_ck_outremer_heir_promised
+        bsm_ck_utp_has_outremer_court = yes
+      }
+    }
+  }
+  # 島の王家の合議に委ねる
+  option = {
+    name = bsm_school.10.island
+    trigger = { bsm_ck_utp_has_island_heir_house = yes }
+    bsm_ck_utp_draw_island_heir = yes
+    add_stability = 0.04
+    if = {
+      limit = { NOT = { has_country_flag = bsm_ck_house_uvea } }
+      add_political_power = -40
+    }
+    bsm_ck_utp_break_outremer_promise = yes
+    hidden_effect = {
+      country_event = { id = bsm_school.18 days = 2 }
+    }
+    ai_chance = { factor = 30 }
+  }
+}
+
+# .11 縁戚国: 長子相続に異を唱えるか（ROOT: 縁戚国 / FROM: 本家）
+country_event = {
+  id = bsm_school.11
+  title = bsm_school.11.t
+  desc = bsm_school.11.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.11.a
+    bsm_ck_divorce_root_and_from = yes
+    create_wargoal = {
+      type = puppet_wargoal_focus
+      target = FROM
+      expire = 365
+    }
+    FROM = { country_event = { id = bsm_school.12 days = 1 } }
+    ai_chance = {
+      factor = 30
+      modifier = {
+        factor = 2
+        OR = {
+          bsm_school_reads_ck = yes
+          bsm_school_reads_eu = yes
+        }
+      }
+      modifier = {
+        factor = 0
+        has_war = yes
+      }
+    }
+  }
+  option = {
+    name = bsm_school.11.b
+    add_political_power = 25
+    ai_chance = { factor = 70 }
+  }
+}
+
+# .12 本家: 縁戚国が継承権を主張した
+country_event = {
+  id = bsm_school.12
+  title = bsm_school.12.t
+  desc = bsm_school.12.d
+  picture = GFX_report_event_generic_army
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.12.a
+    add_war_support = 0.08
+  }
+}
+
+# .14 従兄弟が本家の座を求める
+country_event = {
+  id = bsm_school.14
+  title = bsm_school.14.t
+  desc = bsm_school.14.d
+  picture = GFX_report_event_gathering_protest
+
+  is_triggered_only = yes
+
+  trigger = {
+    any_subject_country = { has_country_flag = bsm_ck_cousin }
+  }
+
+  immediate = {
+    hidden_effect = {
+      random_subject_country = {
+        limit = { has_country_flag = bsm_ck_cousin }
+        save_event_target_as = bsm_ck_rebel_cousin
+      }
+    }
+  }
+
+  # 独立を認める
+  option = {
+    name = bsm_school.14.a
+    set_autonomy = {
+      target = event_target:bsm_ck_rebel_cousin
+      autonomy_state = autonomy_free
+    }
+    add_stability = -0.03
+    ai_chance = { factor = 35 }
+  }
+  # 金と称号でなだめる
+  option = {
+    name = bsm_school.14.b
+    add_political_power = -80
+    hidden_effect = { country_event = { id = bsm_school.14 days = 720 random_days = 360 } }
+    ai_chance = { factor = 35 }
+  }
+  # 拒む
+  option = {
+    name = bsm_school.14.c
+    custom_effect_tooltip = bsm_ck_cousin_war_tt
+    hidden_effect = {
+      set_autonomy = {
+        target = event_target:bsm_ck_rebel_cousin
+        autonomy_state = autonomy_free
+      }
+      capital_scope = { add_claim_by = event_target:bsm_ck_rebel_cousin }
+      event_target:bsm_ck_rebel_cousin = {
+        declare_war_on = {
+          target = ROOT
+          type = take_claimed_state
+        }
+      }
+    }
+    ai_chance = { factor = 30 }
+  }
+}
+
+# .17 親族殺し
+country_event = {
+  id = bsm_school.17
+  title = bsm_school.17.t
+  desc = bsm_school.17.d
+  picture = GFX_report_event_generic_funeral
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.17.a
+    add_war_support = 0.03
+  }
+}
+
+# .18 新しい当主の紹介（UTP）
+country_event = {
+  id = bsm_school.18
+  title = bsm_school.18.t
+  desc = {
+    text = bsm_school.18.d_marguerite
+    trigger = { has_country_flag = bsm_ck_heir_marguerite }
+  }
+  desc = {
+    text = bsm_school.18.d_henri
+    trigger = { has_country_flag = bsm_ck_heir_henri }
+  }
+  desc = {
+    text = bsm_school.18.d_philippe
+    trigger = { has_country_flag = bsm_ck_heir_philippe }
+  }
+  desc = {
+    text = bsm_school.18.d_outremer
+    trigger = { has_country_flag = bsm_ck_heir_outremer }
+  }
+  desc = {
+    text = bsm_school.18.d_mele
+    trigger = { has_country_flag = bsm_ck_heir_mele }
+  }
+  desc = {
+    text = bsm_school.18.d_rangi
+    trigger = { has_country_flag = bsm_ck_heir_rangi }
+  }
+  desc = {
+    text = bsm_school.18.d_teremoana
+    trigger = { has_country_flag = bsm_ck_heir_teremoana }
+  }
+  picture = GFX_report_event_generic_rally
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.18.marguerite
+    trigger = { has_country_flag = bsm_ck_heir_marguerite }
+    add_political_power = 60
+    add_stability = 0.03
+  }
+  option = {
+    name = bsm_school.18.henri
+    trigger = { has_country_flag = bsm_ck_heir_henri }
+    army_experience = 25
+    add_war_support = 0.05
+  }
+  option = {
+    name = bsm_school.18.philippe
+    trigger = { has_country_flag = bsm_ck_heir_philippe }
+    UTP_happiness_add_10 = yes
+    UTP_reality_gap_add_15 = yes
+    navy_experience = 25
+  }
+  option = {
+    name = bsm_school.18.outremer
+    trigger = { has_country_flag = bsm_ck_heir_outremer }
+    add_political_power = 80
+  }
+  option = {
+    name = bsm_school.18.mele
+    trigger = { has_country_flag = bsm_ck_heir_mele }
+    add_stability = 0.05
+    add_political_power = 40
+  }
+  option = {
+    name = bsm_school.18.rangi
+    trigger = { has_country_flag = bsm_ck_heir_rangi }
+    army_experience = 20
+    add_war_support = 0.03
+  }
+  option = {
+    name = bsm_school.18.teremoana
+    trigger = { has_country_flag = bsm_ck_heir_teremoana }
+    navy_experience = 30
+    add_stability = 0.02
+  }
+}
+
+# ============================================================
+# クルセイダー学派: 島の王家との婚礼（UTP）
+# ============================================================
+
+# .50 トゥポウ家（トンガ）
+country_event = {
+  id = bsm_school.50
+  title = bsm_school.50.t
+  desc = bsm_school.50.d
+  picture = GFX_report_event_royal_visit
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.50.a
+    add_stability = 0.03
+  }
+}
+
+# .51 キーンギタンガ（マオリ王の家）
+country_event = {
+  id = bsm_school.51
+  title = bsm_school.51.t
+  desc = bsm_school.51.d
+  picture = GFX_report_event_royal_visit
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.51.a
+    add_manpower = 5000
+    if = {
+      limit = { ERO = { exists = yes } }
+      ERO = {
+        add_opinion_modifier = { target = ROOT modifier = bsm_ck_kingitanga_recognized }
+      }
+    }
+  }
+}
+
+# .52 マケア・ヌイ家（ラロトンガ）
+country_event = {
+  id = bsm_school.52
+  title = bsm_school.52.t
+  desc = bsm_school.52.d
+  picture = GFX_report_event_merchant_ship_01
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.52.a
+    add_equipment_to_stockpile = {
+      type = convoy
+      amount = 15
+    }
+    navy_experience = 15
+  }
+}
+
+# .53 リマタラ王家（オーストラル諸島）
+country_event = {
+  id = bsm_school.53
+  title = bsm_school.53.t
+  desc = bsm_school.53.d
+  picture = GFX_report_event_generic_read_write
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.53.a
+    add_political_power = 40
+  }
+}
+
+# .54 ウベア王家（ウォリス島）
+country_event = {
+  id = bsm_school.54
+  title = bsm_school.54.t
+  desc = bsm_school.54.d
+  picture = GFX_report_event_generic_conference
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.54.a
+    add_political_power = 25
+    UTP_happiness_add_5 = yes
+  }
+}
+
+# ============================================================
+# クルセイダー学派: 海の向こうの王朝への求婚使節（UTP）
+# ============================================================
+
+# .60 相手の宮廷: 使節の到着（ROOT: 宮廷 / FROM: 使節を送った国）
+country_event = {
+  id = bsm_school.60
+  title = bsm_school.60.t
+  desc = {
+    text = bsm_school.60.d_gbr
+    trigger = { original_tag = GBR }
+  }
+  desc = {
+    text = bsm_school.60.d
+    trigger = { NOT = { original_tag = GBR } }
+  }
+  picture = GFX_report_event_royal_palace
+
+  is_triggered_only = yes
+
+  trigger = {
+    FROM = {
+      exists = yes
+      NOT = { has_war_with = ROOT }
+    }
+  }
+
+  # 謁見を許す
+  option = {
+    name = bsm_school.60.a
+    custom_effect_tooltip = bsm_ck_audience_granted_tt
+    hidden_effect = {
+      save_event_target_as = bsm_ck_outremer
+      FROM = { country_event = { id = bsm_school.61 days = 2 } }
+    }
+    ai_chance = {
+      factor = 50
+      modifier = {
+        factor = 1.5
+        has_opinion = { target = FROM value > 20 }
+      }
+      modifier = {
+        factor = 1.5
+        FROM = { has_country_flag = bsm_ck_house_rimatara }
+      }
+      modifier = {
+        factor = 2
+        FROM = { has_country_flag = bsm_ck_embassy_waited }
+      }
+    }
+  }
+  # 待たせる
+  option = {
+    name = bsm_school.60.b
+    trigger = {
+      FROM = { NOT = { has_country_flag = bsm_ck_embassy_waited } }
+    }
+    custom_effect_tooltip = bsm_ck_audience_delayed_tt
+    hidden_effect = {
+      FROM = { country_event = { id = bsm_school.62 days = 2 } }
+    }
+    ai_chance = { factor = 30 }
+  }
+  # 断る
+  option = {
+    name = bsm_school.60.c
+    FROM = {
+      add_opinion_modifier = { target = ROOT modifier = bsm_ck_marriage_refused }
+    }
+    hidden_effect = {
+      FROM = { country_event = { id = bsm_school.63 days = 2 } }
+    }
+    ai_chance = {
+      factor = 20
+      modifier = {
+        factor = 3
+        has_opinion = { target = FROM value < 0 }
+      }
+      modifier = {
+        factor = 2
+        has_war = yes
+      }
+    }
+  }
+}
+
+# .61 本家: 謁見。縁組の条件を選ぶ（相手は event_target:bsm_ck_outremer）
+country_event = {
+  id = bsm_school.61
+  title = bsm_school.61.t
+  desc = bsm_school.61.d
+  picture = GFX_report_event_royal_visit
+
+  is_triggered_only = yes
+
+  trigger = {
+    event_target:bsm_ck_outremer = {
+      exists = yes
+      NOT = { has_war_with = ROOT }
+    }
+  }
+
+  # 対等の縁組
+  option = {
+    name = bsm_school.61.a
+    bsm_ck_marry_root_and_outremer = yes
+    add_political_power = 25
+    ai_chance = { factor = 40 }
+  }
+  # 寄港地を差し出し、後ろ盾を得る
+  option = {
+    name = bsm_school.61.b
+    bsm_ck_marry_root_and_outremer = yes
+    event_target:bsm_ck_outremer = {
+      ROOT = { give_military_access = PREV }
+      give_guarantee = ROOT
+    }
+    ai_chance = { factor = 40 }
+  }
+  # 次の当主を婚家から迎えると約束する
+  option = {
+    name = bsm_school.61.c
+    trigger = {
+      NOT = { has_country_flag = bsm_ck_succession_resolved }
+    }
+    bsm_ck_marry_root_and_outremer = yes
+    add_political_power = 75
+    event_target:bsm_ck_outremer = { give_guarantee = ROOT }
+    custom_effect_tooltip = bsm_ck_outremer_heir_promised_tt
+    hidden_effect = { set_country_flag = bsm_ck_outremer_heir_promised }
+    ai_chance = { factor = 20 }
+  }
+}
+
+# .62 本家: 控えの間で待たされる（ROOT: 本家 / FROM: 宮廷）
+country_event = {
+  id = bsm_school.62
+  title = bsm_school.62.t
+  desc = bsm_school.62.d
+  picture = GFX_report_event_generic_read_write
+
+  is_triggered_only = yes
+
+  # 待つ
+  option = {
+    name = bsm_school.62.a
+    add_political_power = -20
+    custom_effect_tooltip = bsm_ck_embassy_wait_tt
+    hidden_effect = {
+      set_country_flag = bsm_ck_embassy_waited
+      FROM = { country_event = { id = bsm_school.60 days = 45 } }
+    }
+    ai_chance = { factor = 60 }
+  }
+  # トゥポウ家の作法
+  option = {
+    name = bsm_school.62.b
+    trigger = { has_country_flag = bsm_ck_house_tupou }
+    custom_effect_tooltip = bsm_ck_embassy_rain_tt
+    hidden_effect = {
+      FROM = { save_event_target_as = bsm_ck_outremer }
+      country_event = { id = bsm_school.61 days = 5 }
+    }
+    ai_chance = { factor = 100 }
+  }
+  # 帰国する
+  option = {
+    name = bsm_school.62.c
+    add_war_support = 0.02
+    hidden_effect = { clr_country_flag = bsm_ck_embassy_pending }
+    ai_chance = { factor = 20 }
+  }
+}
+
+# .63 本家: 断られた（ROOT: 本家 / FROM: 宮廷）
+country_event = {
+  id = bsm_school.63
+  title = bsm_school.63.t
+  desc = bsm_school.63.d
+  picture = GFX_report_event_generic_read_write
+
+  is_triggered_only = yes
+
+  immediate = {
+    hidden_effect = {
+      clr_country_flag = bsm_ck_embassy_pending
+      clr_country_flag = bsm_ck_embassy_waited
+    }
+  }
+
+  option = {
+    name = bsm_school.63.a
+    add_political_power = 15
+  }
+  option = {
+    name = bsm_school.63.b
+    add_war_support = 0.02
+  }
+}
+
+# .64 本家: 婚礼の航海（相手は event_target:bsm_ck_outremer）
+country_event = {
+  id = bsm_school.64
+  title = bsm_school.64.t
+  desc = bsm_school.64.d
+  picture = GFX_report_event_merchant_ship_01
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.64.a
+    navy_experience = 20
+    ai_chance = { factor = 50 }
+  }
+  option = {
+    name = bsm_school.64.b
+    trigger = { has_country_flag = bsm_ck_house_makea }
+    add_stability = 0.03
+    UTP_happiness_add_5 = yes
+    ai_chance = { factor = 50 }
+  }
+}
+
+# .67 本家: 婚家の戦争（ROOT: 本家 / FROM: 婚家へ宣戦した国）
+country_event = {
+  id = bsm_school.67
+  title = bsm_school.67.t
+  desc = bsm_school.67.d
+  picture = GFX_report_event_generic_army
+
+  is_triggered_only = yes
+
+  trigger = {
+    FROM = { exists = yes }
+    NOT = { has_war_with = FROM }
+    any_of_scopes = {
+      array = bsm_ck_spouses
+      exists = yes
+      has_country_flag = bsm_ck_outremer_court
+      has_war_with = FROM
+      NOT = { has_war_with = ROOT }
+    }
+  }
+
+  immediate = {
+    hidden_effect = {
+      random_scope_in_array = {
+        array = bsm_ck_spouses
+        limit = {
+          exists = yes
+          has_country_flag = bsm_ck_outremer_court
+          has_war_with = FROM
+        }
+        save_event_target_as = bsm_ck_outremer
+      }
+    }
+  }
+
+  # 参戦する
+  option = {
+    name = bsm_school.67.a
+    event_target:bsm_ck_outremer = {
+      ROOT = {
+        add_to_war = {
+          targeted_alliance = PREV
+          enemy = FROM
+          hostility_reason = asked_to_join
+        }
+      }
+    }
+    add_war_support = 0.05
+    ai_chance = {
+      factor = 30
+      modifier = {
+        factor = 0
+        has_war = yes
+      }
+    }
+  }
+  # 義勇兵と小銃を送る
+  option = {
+    name = bsm_school.67.b
+    add_political_power = -40
+    event_target:bsm_ck_outremer = {
+      add_equipment_to_stockpile = {
+        type = infantry_equipment
+        amount = 1500
+        producer = ROOT
+      }
+      add_opinion_modifier = { target = ROOT modifier = bsm_ck_inlaw_aid }
+    }
+    ai_chance = { factor = 50 }
+  }
+  # 見送る
+  option = {
+    name = bsm_school.67.c
+    add_stability = -0.03
+    event_target:bsm_ck_outremer = {
+      add_opinion_modifier = { target = ROOT modifier = bsm_ck_inlaw_abandoned }
+    }
+    ai_chance = { factor = 20 }
+  }
+}
+
+# ============================================================
+# ヴィクトリア学派: 外交戦
+# ============================================================
+
+# .20 受け手: 要求を突きつけられた（ROOT: 受け手 / FROM: 要求した国）
+country_event = {
+  id = bsm_school.20
+  title = bsm_school.20.t
+  desc = {
+    text = bsm_school.20.d_market
+    trigger = { FROM = { check_variable = { bsm_vic_demand = 1 } } }
+  }
+  desc = {
+    text = bsm_school.20.d_protectorate
+    trigger = { FROM = { check_variable = { bsm_vic_demand = 2 } } }
+  }
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.20.a
+    if = {
+      limit = { FROM = { check_variable = { bsm_vic_demand = 2 } } }
+      FROM = {
+        set_autonomy = {
+          target = ROOT
+          autonomy_state = bsm_eu4_protectorate
+        }
+      }
+    }
+    else = {
+      add_timed_idea = { idea = bsm_vic_opened_market days = 1095 }
+      FROM = { add_timed_idea = { idea = bsm_vic_open_market days = 1095 } }
+      if = {
+        limit = {
+        has_dlc = "Arms Against Tyranny"
+        NOT = { has_market_access_with = FROM }
+      }
+        give_market_access = FROM
+      }
+    }
+    add_opinion_modifier = { target = FROM modifier = bsm_vic_gunboat_resentment }
+    FROM = { country_event = { id = bsm_school.21 days = 1 } }
+    ai_chance = {
+      factor = 40
+      modifier = {
+        factor = 2
+        FROM = { strength_ratio = { tag = ROOT ratio > 2 } }
+      }
+      modifier = {
+        factor = 0.2
+        FROM = { check_variable = { bsm_vic_demand = 2 } }
+      }
+    }
+  }
+  option = {
+    name = bsm_school.20.b
+    add_war_support = 0.03
+    custom_effect_tooltip = bsm_vic_refuse_tt
+    hidden_effect = {
+      ROOT = { save_event_target_as = bsm_vic_defender }
+      FROM = { save_event_target_as = bsm_vic_challenger }
+      random_other_country = {
+        limit = {
+          is_major = yes
+          NOT = { tag = FROM }
+          NOT = { has_war_with = FROM }
+          NOT = { has_war_with = ROOT }
+        }
+        country_event = { id = bsm_school.22 days = 3 }
+      }
+      FROM = { country_event = { id = bsm_school.23 days = 14 } }
+    }
+    ai_chance = { factor = 60 }
+  }
+}
+
+# .21 要求した国: 相手が譲歩した
+country_event = {
+  id = bsm_school.21
+  title = bsm_school.21.t
+  desc = bsm_school.21.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.21.a
+    clr_country_flag = bsm_vic_play_active
+    add_political_power = 40
+  }
+}
+
+# .22 列強: どちらにつくか（FROM: 要求された国）
+country_event = {
+  id = bsm_school.22
+  title = bsm_school.22.t
+  desc = bsm_school.22.d
+  picture = GFX_report_event_generic_conference
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.22.a
+    give_guarantee = event_target:bsm_vic_defender
+    event_target:bsm_vic_defender = {
+      add_timed_idea = { idea = bsm_vic_great_power_backing days = 365 }
+      add_opinion_modifier = { target = ROOT modifier = bsm_vic_backed_us }
+      set_country_flag = { flag = bsm_vic_gp_backed days = 60 value = 1 }
+    }
+    ai_chance = {
+      factor = 35
+      modifier = {
+        factor = 2
+        has_opinion = { target = event_target:bsm_vic_challenger value < 0 }
+      }
+    }
+  }
+  option = {
+    name = bsm_school.22.b
+    event_target:bsm_vic_challenger = {
+      add_timed_idea = { idea = bsm_vic_great_power_backing days = 365 }
+      add_opinion_modifier = { target = ROOT modifier = bsm_vic_backed_us }
+      set_country_flag = { flag = bsm_vic_gp_supports_me days = 60 value = 1 }
+    }
+    ai_chance = {
+      factor = 25
+      modifier = {
+        factor = 2
+        has_opinion = { target = event_target:bsm_vic_challenger value > 25 }
+      }
+    }
+  }
+  option = {
+    name = bsm_school.22.c
+    add_political_power = 10
+    ai_chance = { factor = 40 }
+  }
+}
+
+# .23 要求した国: 期限が来た（FROM: 拒んだ国）
+country_event = {
+  id = bsm_school.23
+  title = bsm_school.23.t
+  desc = {
+    text = bsm_school.23.d_against
+    trigger = { FROM = { has_country_flag = bsm_vic_gp_backed } }
+  }
+  desc = {
+    text = bsm_school.23.d_for
+    trigger = { has_country_flag = bsm_vic_gp_supports_me NOT = { FROM = { has_country_flag = bsm_vic_gp_backed } } }
+  }
+  desc = {
+    text = bsm_school.23.d_neutral
+    trigger = { NOT = { has_country_flag = bsm_vic_gp_supports_me } NOT = { FROM = { has_country_flag = bsm_vic_gp_backed } } }
+  }
+  picture = GFX_report_event_generic_army
+
+  is_triggered_only = yes
+
+  trigger = {
+    FROM = { exists = yes }
+    NOT = { has_war_with = FROM }
+    NOT = { FROM = { is_subject_of = ROOT } }
+  }
+
+  option = {
+    name = bsm_school.23.a
+    clr_country_flag = bsm_vic_play_active
+    if = {
+      limit = { check_variable = { bsm_vic_demand = 2 } }
+      create_wargoal = {
+        type = puppet_wargoal_focus
+        target = FROM
+        expire = 180
+      }
+    }
+    else = {
+      create_wargoal = {
+        type = topple_government
+        target = FROM
+        expire = 180
+      }
+    }
+    FROM = { add_opinion_modifier = { target = ROOT modifier = bsm_vic_gunboat_resentment } }
+    ai_chance = {
+      factor = 40
+      modifier = {
+        factor = 0
+        NOT = { strength_ratio = { tag = FROM ratio > 1.2 } }
+      }
+      modifier = {
+        factor = 0.2
+        FROM = { has_country_flag = bsm_vic_gp_backed }
+      }
+      modifier = {
+        factor = 2
+        has_country_flag = bsm_vic_gp_supports_me
+      }
+    }
+  }
+  option = {
+    name = bsm_school.23.b
+    clr_country_flag = bsm_vic_play_active
+    add_timed_idea = { idea = bsm_vic_lost_face days = 365 }
+    ai_chance = { factor = 60 }
+  }
+}
+
+# ============================================================
+# ヨーロッパ学派: 勅許状と包囲網
+# ============================================================
+
+# .30 受け手: 勅許状が届いた（ROOT: 受け手 / FROM: 送った国）
+country_event = {
+  id = bsm_school.30
+  title = bsm_school.30.t
+  desc = {
+    text = bsm_school.30.d_eu
+    trigger = { bsm_school_reads_eu = yes }
+  }
+  desc = {
+    text = bsm_school.30.d
+    trigger = { bsm_school_reads_eu = no }
+  }
+  picture = GFX_report_event_generic_read_write
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.30.a
+    give_resource_rights = {
+      receiver = FROM
+      state = event_target:bsm_eu_charter_state
+    }
+    event_target:bsm_eu_charter_state = { add_claim_by = FROM }
+    add_political_power = 40
+    FROM = { country_event = { id = bsm_school.31 days = 1 } }
+    ai_chance = {
+      factor = 40
+      modifier = {
+        factor = 2
+        has_opinion = { target = FROM value > 20 }
+      }
+    }
+  }
+  option = {
+    name = bsm_school.30.b
+    add_opinion_modifier = { target = FROM modifier = bsm_eu_charter_insult }
+    event_target:bsm_eu_charter_state = { add_claim_by = FROM }
+    FROM = { country_event = { id = bsm_school.32 days = 1 } }
+    ai_chance = { factor = 60 }
+  }
+}
+
+# .31 送った国: 受け入れられた
+country_event = {
+  id = bsm_school.31
+  title = bsm_school.31.t
+  desc = bsm_school.31.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.31.a
+    navy_experience = 10
+    bsm_eu_ae_add_10 = yes
+  }
+}
+
+# .32 送った国: 断られた。だが請求権は残る
+country_event = {
+  id = bsm_school.32
+  title = bsm_school.32.t
+  desc = bsm_school.32.d
+  picture = GFX_report_event_generic_read_write
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.32.a
+    bsm_eu_ae_add_15 = yes
+  }
+}
+
+# .33 包囲網の結成（ROOT: 過剰拡張した国）
+country_event = {
+  id = bsm_school.33
+  title = bsm_school.33.t
+  desc = {
+    text = bsm_school.33.d_guarantor
+    trigger = { has_event_target = bsm_eu_guarantor }
+  }
+  desc = {
+    text = bsm_school.33.d
+    trigger = { NOT = { has_event_target = bsm_eu_guarantor } }
+  }
+  picture = GFX_report_event_generic_conference
+
+  is_triggered_only = yes
+
+  immediate = {
+    hidden_effect = {
+      random_other_country = {
+        limit = {
+          is_major = yes
+          NOT = { has_war_with = ROOT }
+          NOT = { is_in_faction_with = ROOT }
+          NOT = { any_owned_state = { is_claimed_by = ROOT } }
+        }
+        save_event_target_as = bsm_eu_guarantor
+      }
+      every_other_country = {
+        limit = {
+          any_owned_state = { is_claimed_by = ROOT }
+          NOT = { is_subject_of = ROOT }
+        }
+        add_timed_idea = { idea = bsm_eu_coalition_member days = 730 }
+        add_opinion_modifier = { target = ROOT modifier = bsm_eu_coalition_hostility }
+        if = {
+          limit = { has_event_target = bsm_eu_guarantor }
+          event_target:bsm_eu_guarantor = { give_guarantee = PREV }
+        }
+      }
+    }
+  }
+
+  option = {
+    name = bsm_school.33.a
+    add_timed_idea = { idea = bsm_eu_coalition_target days = 730 }
+    add_war_support = 0.08
+    ai_chance = { factor = 50 }
+  }
+  option = {
+    name = bsm_school.33.b
+    add_political_power = -75
+    bsm_eu_ae_sub_15 = yes
+    add_war_support = -0.05
+    ai_chance = { factor = 50 }
+  }
+}
+
+# ============================================================
+# ステラリス学派: 観測所と文明の引き上げ
+# ============================================================
+
+# .40 受け手: 観測所の設置を持ちかけられた（ROOT: 受け手 / FROM: 持ちかけた国）
+country_event = {
+  id = bsm_school.40
+  title = bsm_school.40.t
+  desc = {
+    text = bsm_school.40.d_stellaris
+    trigger = { bsm_school_reads_stellaris = yes }
+  }
+  desc = {
+    text = bsm_school.40.d_hoi
+    trigger = { bsm_school_reads_hoi = yes }
+  }
+  desc = {
+    text = bsm_school.40.d
+    trigger = { bsm_school_reads_stellaris = no bsm_school_reads_hoi = no }
+  }
+  picture = GFX_report_event_generic_conference
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.40.a
+    add_timed_idea = { idea = bsm_st_observation_data days = 730 }
+    add_opinion_modifier = { target = FROM modifier = bsm_st_first_contact }
+    FROM = {
+      add_to_array = { bsm_st_posts = ROOT }
+      country_event = { id = bsm_school.41 days = 1 }
+    }
+    ai_chance = {
+      factor = 50
+      modifier = {
+        factor = 2
+        has_opinion = { target = FROM value > 20 }
+      }
+    }
+  }
+  option = {
+    name = bsm_school.40.b
+    FROM = { country_event = { id = bsm_school.42 days = 1 } }
+    ai_chance = { factor = 50 }
+  }
+}
+
+# .41 持ちかけた国: 受け入れられた
+country_event = {
+  id = bsm_school.41
+  title = bsm_school.41.t
+  desc = bsm_school.41.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.41.a
+    add_timed_idea = { idea = bsm_st_observation_data days = 730 }
+    add_intel = { target = FROM civilian_intel = 10 }
+  }
+}
+
+# .42 持ちかけた国: 断られた
+country_event = {
+  id = bsm_school.42
+  title = bsm_school.42.t
+  desc = bsm_school.42.d
+  picture = GFX_report_event_generic_read_write
+
+  is_triggered_only = yes
+
+  # 無断で受動的観察を始める
+  option = {
+    name = bsm_school.42.a
+    add_intel = { target = FROM civilian_intel = 10 army_intel = 10 }
+    custom_effect_tooltip = bsm_st_passive_risk_tt
+    hidden_effect = {
+      add_to_array = { bsm_st_posts = FROM }
+      random = {
+        chance = 35
+        FROM = { add_opinion_modifier = { target = ROOT modifier = bsm_st_abduction_rumor } }
+        country_event = { id = bsm_school.46 days = 30 random_days = 60 }
+      }
+    }
+    ai_chance = { factor = 60 }
+  }
+  option = {
+    name = bsm_school.42.b
+    add_political_power = 20
+    ai_chance = { factor = 40 }
+  }
+}
+
+# .43 受け手: 文明の引き上げを提案された
+country_event = {
+  id = bsm_school.43
+  title = bsm_school.43.t
+  desc = bsm_school.43.d
+  picture = GFX_report_event_generic_sign_treaty1
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.43.a
+    trigger = { bsm_school_is_small_country = yes }
+    FROM = {
+      set_autonomy = {
+        target = ROOT
+        autonomy_state = bsm_eu4_protectorate
+      }
+      country_event = { id = bsm_school.44 days = 1 }
+    }
+    add_tech_bonus = {
+      name = bsm_st_uplift_bonus
+      bonus = 1.0
+      uses = 2
+      category = industry
+    }
+    ai_chance = {
+      factor = 20
+      modifier = {
+        factor = 3
+        has_opinion = { target = FROM value > 50 }
+      }
+    }
+  }
+  option = {
+    name = bsm_school.43.b
+    add_war_support = 0.03
+    FROM = { country_event = { id = bsm_school.45 days = 1 } }
+    ai_chance = { factor = 60 }
+  }
+}
+
+# .44 提案した国: 受け入れられた
+country_event = {
+  id = bsm_school.44
+  title = bsm_school.44.t
+  desc = bsm_school.44.d
+  picture = GFX_report_event_generic_handshake
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.44.a
+    add_stability = 0.04
+    add_political_power = 40
+  }
+}
+
+# .45 提案した国: 断られた
+country_event = {
+  id = bsm_school.45
+  title = bsm_school.45.t
+  desc = bsm_school.45.d
+  picture = GFX_report_event_generic_conference
+
+  is_triggered_only = yes
+
+  # 銀河共同体で決議する
+  option = {
+    name = bsm_school.45.a
+    create_wargoal = {
+      type = topple_government
+      target = FROM
+      expire = 365
+    }
+    add_political_power = -25
+    ai_chance = {
+      factor = 40
+      modifier = {
+        factor = 0
+        NOT = { strength_ratio = { tag = FROM ratio > 1.2 } }
+      }
+    }
+  }
+  option = {
+    name = bsm_school.45.b
+    add_political_power = 30
+    ai_chance = { factor = 60 }
+  }
+}
+
+# .46 受動的観察がばれた（ROOT: 観察した国 / FROM: 自国）
+country_event = {
+  id = bsm_school.46
+  title = bsm_school.46.t
+  desc = bsm_school.46.d
+  picture = GFX_report_event_gathering_protest
+
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_school.46.a
+    add_political_power = -20
+  }
+}

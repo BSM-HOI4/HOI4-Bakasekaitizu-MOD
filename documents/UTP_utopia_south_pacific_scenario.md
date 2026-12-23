@@ -33,3 +33,9 @@
 - ディシジョン (8本): `bakasekai/common/decisions/categories/UTP_decision_categories.txt`, `bakasekai/common/decisions/UTP_decisions.txt`
 - 外交・AI: `bakasekai/common/opinion_modifiers/UTP_opinion_modifiers.txt`, `bakasekai/common/ai_strategy/UTP_strategies.txt`
 - 日本語ローカライズ: `bakasekai/localisation/japanese/UTP_*_l_japanese.yml`
+
+## 6. 5学派システムとの接続（2026-12-18）
+- 4つの設計路線は、共通の学派フラグ `bsm_school_*` も立てる。学派ごとの外交（政略結婚、外交戦、勅許状、観測所）は「学派外交」カテゴリに出る。
+- 解禁する方針の一覧と全体の設計は [PARADOX_SCHOOLS_design.md](./PARADOX_SCHOOLS_design.md) を正とする。
+- CK路線では当主ルイ＝ヴァロワ＝ヌメアの死で継承危機 (`bsm_school.10`) が一度だけ起きる。後継者7人は `common/characters/UTP.txt` にあり、分割相続ではフィジー、タヒチ、ミクロネシアが従兄弟国になる。
+- CK路線の縁組は、オセアニアに実在した5つの王家（トゥポウ家、マオリ王の家、マケア・ヌイ家、リマタラ王家、ウベア王家）と、海の向こうの王朝への求婚使節 (`bsm_school.60`〜`.67`) で進む。ハプスブルク家と東伏見家は題材にしない。

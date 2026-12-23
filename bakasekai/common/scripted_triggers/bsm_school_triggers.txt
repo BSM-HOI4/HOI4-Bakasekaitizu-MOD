@@ -1,0 +1,163 @@
+# 5学派システム 共通トリガー
+# 設計: documents/PARADOX_SCHOOLS_design.md
+
+# 学派を採用しているか（scope: 国）
+bsm_school_has_any = {
+  OR = {
+    has_country_flag = bsm_school_ck
+    has_country_flag = bsm_school_vic
+    has_country_flag = bsm_school_eu
+    has_country_flag = bsm_school_stellaris
+  }
+}
+
+# ---- 読み方: 外交の提案をどのゲームの言葉で受け取るか ----
+# 学派フラグを優先し、なければ統治形態で決める。どれでもなければHoI（常識派）
+bsm_school_reads_ck = {
+  OR = {
+    has_country_flag = bsm_school_ck
+    AND = {
+      bsm_school_has_any = no
+      OR = {
+        has_government = constitutional_monarchy
+        has_government = conservative_democracy
+        has_government = rightneutrality
+        has_government = mythologicalism
+      }
+    }
+  }
+}
+
+bsm_school_reads_vic = {
+  OR = {
+    has_country_flag = bsm_school_vic
+    AND = {
+      bsm_school_has_any = no
+      OR = {
+        has_government = democratic_ideology
+        has_government = communism_ideology
+        has_government = civilism
+        has_government = direct_democracy
+        has_government = philanthropy
+      }
+    }
+  }
+}
+
+bsm_school_reads_eu = {
+  OR = {
+    has_country_flag = bsm_school_eu
+    AND = {
+      bsm_school_has_any = no
+      OR = {
+        has_government = fascism_ideology
+        has_government = futurism
+        has_government = longitudinalism
+        has_government = horizontalism
+      }
+    }
+  }
+}
+
+bsm_school_reads_stellaris = {
+  OR = {
+    has_country_flag = bsm_school_stellaris
+    AND = {
+      bsm_school_has_any = no
+      OR = {
+        has_government = technicalism
+        has_government = intellectualism
+        has_government = transformationism
+      }
+    }
+  }
+}
+
+bsm_school_reads_hoi = {
+  bsm_school_reads_ck = no
+  bsm_school_reads_vic = no
+  bsm_school_reads_eu = no
+  bsm_school_reads_stellaris = no
+}
+
+# ---- 外交相手の共通条件（ROOT: 仕掛ける国 / FROM: 相手国） ----
+bsm_school_target_is_free = {
+  FROM = {
+    exists = yes
+    NOT = { tag = ROOT }
+    NOT = { has_war_with = ROOT }
+    NOT = { is_subject_of = ROOT }
+    NOT = { ROOT = { is_subject_of = FROM } }
+  }
+}
+
+# 縁組の候補になる国（scope: 相手国）。王家のある国、主要国、オセアニアの国に絞る
+bsm_ck_is_candidate_house = {
+  OR = {
+    is_major = yes
+    bsm_school_reads_ck = yes
+    capital_scope = {
+      OR = {
+        is_on_continent = australia
+        is_on_continent = shikoku
+      }
+    }
+  }
+}
+
+# 縁組を申し込める相手（scope: 相手国）
+# オージー（ハプスブルク家）とハワイ（東伏見家）は縁組の題材にしない
+bsm_ck_is_marriage_candidate = {
+  bsm_ck_is_candidate_house = yes
+  NOT = { original_tag = OZY }
+  NOT = { original_tag = HAW }
+}
+
+# 海の向こうの王朝（scope: 相手国）。オセアニアの外にある、独立した君主国
+bsm_ck_is_overseas_dynasty = {
+  exists = yes
+  has_government = constitutional_monarchy
+  is_subject = no
+  NOT = { original_tag = OZY }
+  NOT = { original_tag = HAW }
+  NOT = { original_tag = UTP }
+  capital_scope = {
+    NOT = { is_on_continent = australia }
+    NOT = { is_on_continent = shikoku }
+  }
+}
+
+# 島の王家のどれかと縁を結んでいるか（scope: UTP）
+bsm_ck_utp_has_island_house = {
+  OR = {
+    has_country_flag = bsm_ck_house_tupou
+    has_country_flag = bsm_ck_house_kingitanga
+    has_country_flag = bsm_ck_house_makea
+    has_country_flag = bsm_ck_house_rimatara
+    has_country_flag = bsm_ck_house_uvea
+  }
+}
+
+# 当主を出せる島の王家と縁を結んでいるか（scope: UTP）
+bsm_ck_utp_has_island_heir_house = {
+  OR = {
+    has_country_flag = bsm_ck_house_tupou
+    has_country_flag = bsm_ck_house_kingitanga
+    has_country_flag = bsm_ck_house_makea
+  }
+}
+
+# 海の向こうの婚家が、いまも縁戚にいるか（scope: UTP）
+bsm_ck_utp_has_outremer_court = {
+  any_of_scopes = {
+    array = bsm_ck_spouses
+    exists = yes
+    has_country_flag = bsm_ck_outremer_court
+  }
+}
+
+# 小国か（scope: 国）
+bsm_school_is_small_country = {
+  is_major = no
+  num_of_controlled_states < 7
+}

@@ -1,0 +1,44 @@
+on_actions = {
+  # ROOT: 宣戦した国 / FROM: 宣戦された国
+  on_declare_war = {
+    effect = {
+      if = {
+        limit = {
+          ROOT = { is_in_array = { bsm_ck_spouses = FROM } }
+        }
+        ROOT = {
+          bsm_ck_divorce_root_and_from = yes
+          add_timed_idea = { idea = bsm_ck_kinslayer days = 365 }
+          country_event = { id = bsm_school.17 hours = 6 }
+        }
+      }
+      # 海の向こうの婚家が攻められた: 縁戚の本家へ知らせる（.67 の FROM は宣戦した国）
+      if = {
+        limit = {
+          FROM = { has_country_flag = bsm_ck_outremer_court }
+        }
+        FROM = {
+          for_each_scope_loop = {
+            array = bsm_ck_spouses
+            if = {
+              limit = {
+                has_country_flag = bsm_school_ck
+                NOT = { tag = ROOT }
+                NOT = { has_war_with = ROOT }
+                NOT = { has_country_flag = bsm_ck_inlaw_called }
+              }
+              set_country_flag = { flag = bsm_ck_inlaw_called days = 365 value = 1 }
+              country_event = { id = bsm_school.67 days = 2 }
+            }
+          }
+        }
+      }
+    }
+  }
+  on_monthly = {
+    effect = {
+      bsm_eu_ae_monthly_decay = yes
+      bsm_school_prune_partners = yes
+    }
+  }
+}
