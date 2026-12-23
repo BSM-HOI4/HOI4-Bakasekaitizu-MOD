@@ -1,0 +1,133 @@
+SWI_bsm_mercenary_exchange = {
+  # 人員の買い切り。統一通貨で維持する既存の傭兵大隊とは別契約。
+  SWI_bsm_hire_mercenaries = {
+    icon = GFX_decision_generic_army_support
+    allowed = {
+      NOT = { original_tag = SWI }
+    }
+    visible = {
+      NOT = { tag = SWI }
+      country_exists = SWI
+      SWI = {
+        has_capitulated = no
+        NOT = { has_completed_focus = SWI_bsm_no_instinct }
+      }
+    }
+    available = {
+      has_capitulated = no
+      NOT = { has_war_with = SWI }
+      num_of_civilian_factories_available_for_projects > 0
+      NOT = {
+        OR = {
+          has_idea = SWI_bsm_mercenary_installments
+          has_idea = SWI_bsm_mercenary_major_installments
+        }
+      }
+    }
+    cost = 35
+    complete_effect = {
+      # 契約後の交戦・窓口閉鎖で支払いが消えないよう、債務は雇用国に付与する。
+      if = {
+        limit = { is_major = yes }
+        add_timed_idea = {
+          idea = SWI_bsm_mercenary_major_installments
+          days = 90
+        }
+      }
+      else = {
+        add_timed_idea = {
+          idea = SWI_bsm_mercenary_installments
+          days = 90
+        }
+      }
+      add_manpower = 25000
+      custom_effect_tooltip = SWI_bsm_mercenary_fee_tt
+      hidden_effect = {
+        set_country_flag = {
+          flag = SWI_bsm_mercenary_recent_customer
+          value = 1
+          days = 365
+        }
+        SWI = {
+          set_temp_variable = { add_value = 5 }
+          ucs_add_Unified_Currency = yes
+        }
+
+        # 単位は万人。開幕の3州（3、151、859）の人口は計4,096,400人。
+        add_to_variable = { global.SWI_bsm_mercenary_total = 2.5 }
+        if = {
+          limit = {
+            NOT = { has_global_flag = SWI_bsm_census_audited }
+            check_variable = { global.SWI_bsm_mercenary_total > 409.64 }
+          }
+          set_global_flag = SWI_bsm_census_audited
+          SWI = {
+            country_event = { id = bsm_swi_mercenaries.1 }
+          }
+          country_event = { id = bsm_swi_mercenaries.2 }
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        OR = {
+          is_major = yes
+          has_country_flag = SWI_bsm_mercenary_recent_customer
+          num_of_civilian_factories_available_for_projects < 2
+          has_political_power < 100
+          NOT = {
+            OR = {
+              AND = {
+                has_war = yes
+                has_manpower < 25000
+              }
+              AND = {
+                SWI = { has_country_flag = SWI_bsm_mercenary_fair_open }
+                num_of_factories < 35
+                has_manpower < 150000
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  SWI_bsm_mercenary_fair = {
+    icon = GFX_decision_generic_fundraising
+    allowed = { original_tag = SWI }
+    visible = {
+      tag = SWI
+      NOT = { has_completed_focus = SWI_bsm_no_instinct }
+    }
+    available = {
+      has_capitulated = no
+      has_war = no
+    }
+    cost = 35
+    days_remove = 120
+    days_re_enable = 245
+    modifier = {
+      consumer_goods_factor = 0.05
+    }
+    complete_effect = {
+      custom_effect_tooltip = SWI_bsm_mercenary_fair_tt
+      hidden_effect = {
+        set_country_flag = {
+          flag = SWI_bsm_mercenary_fair_open
+          value = 1
+          days = 120
+        }
+      }
+    }
+    ai_will_do = {
+      factor = 1
+      modifier = {
+        factor = 0
+        has_political_power < 175
+      }
+    }
+  }
+}

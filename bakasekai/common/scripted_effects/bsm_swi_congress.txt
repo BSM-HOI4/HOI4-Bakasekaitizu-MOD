@@ -1,0 +1,100 @@
+# A dedicated reserve template survives player edits to the opening OOB.
+SWI_bsm_muster = {
+  if = {
+    limit = { NOT = { has_template = "連邦特別招集師団" } }
+    division_template = {
+      name = "連邦特別招集師団"
+      regiments = {
+        infantry = { x = 0 y = 0 }
+        infantry = { x = 0 y = 1 }
+        infantry = { x = 0 y = 2 }
+        infantry = { x = 0 y = 3 }
+        infantry = { x = 0 y = 4 }
+        infantry = { x = 1 y = 0 }
+        infantry = { x = 1 y = 1 }
+        infantry = { x = 1 y = 2 }
+        infantry = { x = 1 y = 3 }
+        infantry = { x = 1 y = 4 }
+      }
+    }
+  }
+}
+
+# The human player can take the apocalyptic ending. Keep allies, subjects,
+# existing wars, non-aggression pacts, and truces out of the target list.
+SWI_bsm_last_broadcast = {
+  custom_effect_tooltip = SWI_bsm_last_broadcast_tt
+  hidden_effect = {
+    every_other_country = {
+      limit = {
+        is_subject = no
+        has_capitulated = no
+        NOT = {
+          OR = {
+            is_ally_with = SWI
+            has_war_with = SWI
+            has_non_aggression_pact_with = SWI
+            has_truce_with = SWI
+            original_tag = SWI
+          }
+        }
+      }
+      SWI = {
+        create_wargoal = {
+          type = annex_everything
+          target = PREV
+          expire = 365
+        }
+      }
+    }
+  }
+}
+
+SWI_bsm_comet_government = {
+  set_cosmetic_tag = SWI_bsm_white_comet
+  set_politics = {
+    ruling_party = ruinism
+    elections_allowed = no
+  }
+  set_popularities = { ruinism = 100 }
+  set_country_leader_ideology = eradicationism
+  set_country_leader_name = { name = SWI_bsm_postmaster }
+}
+
+# Refusal keeps the player in Switzerland. The visitor cannot start a second
+# civil war, or take the last remaining state of an occupied confederation.
+SWI_bsm_comet_landing = {
+  if = {
+    limit = {
+      has_civil_war = no
+      is_subject = no
+      has_war = no
+      check_variable = { num_owned_states > 1 }
+      NOT = { has_government = ruinism }
+    }
+    if = {
+      limit = { has_country_flag = SWI_bsm_regret }
+      start_civil_war = {
+        ideology = ruinism
+        size = 0.70
+        army_ratio = 0.70
+        keep_political_leader = yes
+        SWI_bsm_comet_government = yes
+      }
+    }
+    else = {
+      start_civil_war = {
+        ideology = ruinism
+        size = 0.50
+        army_ratio = 0.50
+        keep_political_leader = yes
+        SWI_bsm_comet_government = yes
+      }
+    }
+  }
+  else = {
+    custom_effect_tooltip = SWI_bsm_landing_blocked_tt
+    add_stability = -0.15
+    add_war_support = 0.20
+  }
+}

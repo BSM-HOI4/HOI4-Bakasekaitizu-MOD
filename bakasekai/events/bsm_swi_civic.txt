@@ -1,0 +1,67 @@
+add_namespace = bsm_swi_civic
+
+country_event = {
+  id = bsm_swi_civic.1
+  title = bsm_swi_civic.1.t
+  desc = bsm_swi_civic.1.d
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi_civic.1.a
+    ai_chance = { factor = 50 }
+    set_country_flag = SWI_bsm_civ_mobile_box
+    add_political_power = 50
+  }
+
+  option = {
+    name = bsm_swi_civic.1.b
+    ai_chance = { factor = 50 }
+    set_temp_variable = { add_value = 30 }
+    ucs_add_Unified_Currency = yes
+  }
+}
+
+country_event = {
+  id = bsm_swi_civic.2
+  title = bsm_swi_civic.2.t
+  desc = {
+    trigger = { has_country_flag = SWI_bsm_civ_mobile_box }
+    text = bsm_swi_civic.2.mobile
+  }
+  desc = {
+    trigger = { NOT = { has_country_flag = SWI_bsm_civ_mobile_box } }
+    text = bsm_swi_civic.2.mail
+  }
+  picture = GFX_report_event_SWI_open_air_gathering
+  is_triggered_only = yes
+
+  option = {
+    name = bsm_swi_civic.2.a
+    trigger = { has_completed_focus = SWI_bsm_civ_cantons }
+    ai_chance = { factor = 70 }
+    custom_effect_tooltip = SWI_bsm_civ_unity_tt
+    hidden_effect = {
+      add_to_variable = { National_Unity_Power = 25 }
+      clamp_variable = {
+        var = National_Unity_Power
+        min = -10000
+        max = 10000
+      }
+    }
+  }
+
+  option = {
+    name = bsm_swi_civic.2.b
+    trigger = { has_completed_focus = SWI_bsm_civ_federation }
+    ai_chance = { factor = 70 }
+    set_temp_variable = { add_value = 35 }
+    ucs_add_Unified_Currency = yes
+  }
+
+  option = {
+    name = bsm_swi_civic.2.c
+    ai_chance = { factor = 30 }
+    add_political_power = 50
+  }
+}
