@@ -1,0 +1,394 @@
+add_namespace = nmr
+
+country_event = {
+  id = nmr.1
+  title = nmr.1.t
+  desc = nmr.1.d
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+  option = {
+    name = nmr.1.a
+    add_stability = 0.03
+  }
+  option = {
+    name = nmr.1.b
+    add_political_power = 40
+  }
+}
+
+country_event = {
+  id = nmr.2
+  title = nmr.2.t
+  desc = nmr.2.d
+  picture = GFX_report_event_generic_factory
+  is_triggered_only = yes
+  option = {
+    name = nmr.2.a
+    add_stability = 0.04
+  }
+  option = {
+    name = nmr.2.b
+    add_political_power = 55
+  }
+}
+
+country_event = {
+  id = nmr.3
+  title = nmr.3.t
+  desc = nmr.3.d
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+  option = {
+    name = nmr.3.a
+    add_political_power = 30
+  }
+  option = {
+    name = nmr.3.b
+    add_stability = 0.02
+  }
+}
+
+country_event = {
+  id = nmr.4
+  title = nmr.4.t
+  desc = nmr.4.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  option = {
+    name = nmr.4.a
+    add_political_power = 60
+  }
+  option = {
+    name = nmr.4.b
+    add_stability = 0.05
+  }
+}
+
+country_event = {
+  id = nmr.5
+  title = nmr.5.t
+  desc = nmr.5.d
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+  option = {
+    name = nmr.5.a
+    add_political_power = 45
+  }
+  option = {
+    name = nmr.5.b
+    add_tech_bonus = {
+      bonus = 0.5
+      uses = 1
+      category = electronics
+    }
+  }
+}
+
+country_event = {
+  id = nmr.6
+  title = nmr.6.t
+  desc = nmr.6.d
+  picture = GFX_report_event_generic_conference
+  is_triggered_only = yes
+  option = {
+    name = nmr.6.a
+    add_stability = 0.06
+  }
+}
+
+country_event = {
+  id = nmr.7
+  title = nmr.7.t
+  desc = nmr.7.d
+  picture = GFX_report_event_generic_factory
+  is_triggered_only = yes
+  option = {
+    name = nmr.7.a
+    add_offsite_building = {
+      type = industrial_complex
+      level = 1
+    }
+  }
+}
+
+country_event = {
+  id = nmr.8
+  title = nmr.8.t
+  desc = nmr.8.d
+  picture = GFX_report_event_generic_rally
+  is_triggered_only = yes
+  option = {
+    name = nmr.8.a
+    add_political_power = 100
+  }
+  option = {
+    name = nmr.8.b
+    add_research_slot = 1
+  }
+}
+
+country_event = {
+  id = nmr.9
+  title = nmr.9.t
+  desc = nmr.9.d
+  picture = GFX_report_event_generic_sign_treaty1
+  is_triggered_only = yes
+  option = {
+    name = nmr.9.a
+    ai_chance = {
+      factor = 70
+    }
+    trigger = {
+      country_exists = NMR
+      NOT = {
+        has_war_with = NMR
+      }
+    }
+    if = {
+      limit = {
+        NOT = {
+          has_non_aggression_pact_with = NMR
+        }
+      }
+      diplomatic_relation = {
+        country = NMR
+        relation = non_aggression_pact
+        active = yes
+      }
+    }
+    add_opinion_modifier = {
+      target = NMR
+      modifier = NMR_good_post
+    }
+    NMR = {
+      country_event = {
+        id = nmr.10
+      }
+    }
+  }
+  option = {
+    name = nmr.9.b
+    ai_chance = {
+      factor = 30
+    }
+    if = {
+      limit = {
+        country_exists = NMR
+      }
+      NMR = {
+        country_event = {
+          id = nmr.11
+        }
+      }
+    }
+  }
+}
+
+country_event = {
+  id = nmr.10
+  title = nmr.10.t
+  desc = nmr.10.d
+  picture = GFX_report_event_generic_conference
+  is_triggered_only = yes
+  option = {
+    name = nmr.10.a
+    add_political_power = 30
+  }
+}
+
+country_event = {
+  id = nmr.11
+  title = nmr.11.t
+  desc = nmr.11.d
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+  option = {
+    name = nmr.11.a
+    add_political_power = 15
+  }
+}
+
+country_event = {
+  id = nmr.12
+  title = nmr.12.t
+  desc = nmr.12.d
+  picture = GFX_report_event_generic_rally
+  is_triggered_only = yes
+  option = {
+    name = nmr.12.a
+    add_manpower = 120
+  }
+  option = {
+    name = nmr.12.b
+    add_stability = 0.04
+  }
+}
+
+country_event = {
+  id = nmr.13
+  title = nmr.13.t
+  desc = nmr.13.d
+  picture = GFX_report_event_generic_conference
+  is_triggered_only = yes
+  option = {
+    name = nmr.13.a
+    if = {
+      limit = {
+        has_non_aggression_pact_with = BLX
+        has_non_aggression_pact_with = DEU
+      }
+      add_offsite_building = {
+        type = industrial_complex
+        level = 1
+      }
+    }
+    else_if = {
+      limit = {
+        OR = {
+          has_non_aggression_pact_with = BLX
+          has_non_aggression_pact_with = DEU
+        }
+      }
+      add_tech_bonus = {
+        bonus = 0.5
+        uses = 1
+        category = electronics
+      }
+    }
+    else = {
+      add_political_power = 55
+    }
+  }
+}
+
+country_event = {
+  id = nmr.14
+  title = nmr.14.t
+  desc = nmr.14.d
+  picture = GFX_report_event_generic_rally
+  is_triggered_only = yes
+  fire_only_once = yes
+  option = {
+    name = nmr.14.a
+    trigger = {
+      has_government = civilism
+    }
+    add_country_leader_role = {
+      character = NMR_peter_kofferschlager
+      country_leader = {
+        ideology = urban_civicism
+        desc = NMR_peter_kofferschlager_desc
+        traits = {
+          NMR_local_mandate
+        }
+      }
+      promote_leader = yes
+    }
+  }
+  option = {
+    name = nmr.14.b
+    add_stability = 0.03
+  }
+}
+
+country_event = {
+  id = nmr.15
+  title = nmr.15.t
+  desc = nmr.15.d
+  picture = GFX_report_event_generic_read_write
+  is_triggered_only = yes
+  fire_only_once = yes
+  option = {
+    name = nmr.15.a
+    trigger = {
+      has_government = civilism
+    }
+    add_country_leader_role = {
+      character = NMR_wilhelm_kyll
+      country_leader = {
+        ideology = urban_civicism
+        desc = NMR_wilhelm_kyll_desc
+        traits = {
+          NMR_old_seal
+        }
+      }
+      promote_leader = yes
+    }
+  }
+  option = {
+    name = nmr.15.b
+    add_political_power = 45
+  }
+}
+
+country_event = {
+  id = nmr.16
+  title = nmr.16.t
+  desc = nmr.16.d
+  picture = GFX_report_event_NMR_pierre
+  is_triggered_only = yes
+  fire_only_once = yes
+  option = {
+    name = nmr.16.a
+    add_political_power = 30
+  }
+  option = {
+    name = nmr.16.b
+    add_tech_bonus = {
+      bonus = 0.5
+      uses = 1
+      category = industry
+    }
+  }
+}
+
+country_event = {
+  id = nmr.17
+  title = nmr.17.t
+  desc = nmr.17.d
+  picture = GFX_report_event_generic_conference
+  is_triggered_only = yes
+  fire_only_once = yes
+  option = {
+    name = nmr.17.a
+    add_political_power = 25
+  }
+  option = {
+    name = nmr.17.b
+    add_stability = 0.02
+  }
+}
+
+country_event = {
+  id = nmr.18
+  title = nmr.18.t
+  desc = nmr.18.d
+  picture = GFX_report_event_NMR_molly
+  is_triggered_only = yes
+  fire_only_once = yes
+  option = {
+    name = nmr.18.a
+    add_stability = 0.02
+  }
+  option = {
+    name = nmr.18.b
+    add_political_power = 25
+  }
+}
+
+country_event = {
+  id = nmr.19
+  title = nmr.19.t
+  desc = nmr.19.d
+  picture = GFX_report_event_NMR_ad
+  is_triggered_only = yes
+  fire_only_once = yes
+  option = {
+    name = nmr.19.a
+    add_stability = 0.02
+  }
+  option = {
+    name = nmr.19.b
+    add_political_power = 25
+  }
+}
