@@ -19,8 +19,9 @@ BSM modは独自マップ。マップ編集は**1回目の起動では動いて2
 ## 編集後の必須手順(順番厳守)
 
 ```bash
-# 1. 整合性チェック(0.5秒で完了。NGなら起動前に修正)
-python3 .claude/skills/hoi4-map-editing/scripts/check_map.py
+# 1. 整合性チェック(画像込みで約3秒。NGなら起動前に修正。WARN/SKIPは終了コードに影響しない)
+uv run --no-project --with numpy python3 .claude/skills/hoi4-map-editing/scripts/check_map.py
+#    numpyなしの python3 直接実行ではテキスト検査だけ行い、画像検査は SKIP と表示する
 
 # 2. キャッシュを必ず「両方一緒に」削除
 rm -f "$HOME/Documents/Paradox Interactive/Hearts of Iron IV/naval_dist.cache" \
@@ -46,6 +47,16 @@ rm -f "$HOME/Documents/Paradox Interactive/Hearts of Iron IV/naval_dist.cache" \
 3. `definition.csv` にprovince IDとRGB色の重複なし
 4. 各provinceは1つのstateのみに所属
 5. state/戦略地域が参照するprovinceは definition.csv に存在する
+6. 陸provinceはどれかのstateに、全provinceはどれかの戦略地域に所属し、海provinceはstateに入らない(湖はstateに入っていてよい)
+7. provinces.bmp は24bit、terrain/heightmap/rivers.bmp は8bitで同じ寸法
+8. provinces.bmp の色はすべて definition.csv にあり、definition.csv の行(id>0)はすべて画像に現れる
+9. X字交差(2x2の1点で4つのprovinceが接する)がない。左右端は折り返して検査する
+10. 1つのstateのprovinceはすべて同じ戦略地域に入る(違反はクラッシュ)
+11. province の外接矩形が地図の幅・高さの1/8以下(超えると TOO LARGE BOX で不安定。左右端をまたぐprovinceは折り返して測る)
+- WARN のみ: definition.csv の coastal と画像の不一致(1.11以降はゲームが画像から判定する)、極小province(8px未満、現状39件は許容)
+- 座標は nudge と同じ左下原点で表示する
+- 総面積の上限: Wiki によると縦横とも256の倍数で、総面積は約13,238,272px まで。現行の5120x2560は上限の99%で、縦だけを伸ばす拡大はできない(上限を超えたときの症状は未確認)
+- Wiki の「definition.csv はCRLF必須」は、BSMがLFのまま起動できているので検査していない
 
 ## 編集作業のガイド
 
