@@ -21,6 +21,8 @@ uv run --no-project --with numpy --with scipy --with h5py python3 place_moved.py
 uv run --no-project --with numpy --with scipy --with h5py python3 drain_rivers.py ETOPO.nc OUT
 uv run --no-project --with numpy --with scipy python3 make_heightmap.py REF elev_fin.npy OUT
 uv run --no-project --with numpy --with scipy python3 make_terrain.py REF OUT/heightmap.bmp OUT/terrain.bmp
+cp OUT/terrain.bmp REF/map/terrain.bmp
+uv run --no-project --with numpy --with scipy --with h5py python3 terrain_jsh.py REF elev_fin.npy OUT/moved_mask.npy OUT    # definition.csv と terrain.bmp を書く
 uv run --no-project --with numpy --with scipy --with scikit-image --with pyshp python3 make_rivers.py REF ne_10m_rivers_lake_centerlines elev_fin.npy OUT
 uv run --no-project --with numpy --with scipy python3 make_positions.py REF OUT OUT
 uv run --no-project --with numpy --with scipy python3 check_positions.py <OUTのファイルを入れたMODフォルダ>
@@ -62,6 +64,8 @@ provinces を細分化したあとは、`make_rivers.py`（川を新しい境界
 ## terrain.bmp の規則
 
 陸地の約15%（日本・朝鮮・ポーランド・グリーンランド沿岸など）が、海の番号15のままだった。`make_terrain.py` は、その画素だけを `definition.csv` の地形種別に合う番号で塗る。番号の割合はバニラ1.20.2の実測値で、乾燥地の山は砂色、湿潤な山は高さで塗り分ける。`definition.csv` は変えないので、戦闘の地形には影響しない。
+
+四国連邦（JSH）だけは `terrain_jsh.py` で、`definition.csv` の地形種別も実在の標高から決める。80m未満を平地、400m超を山岳、間を丘陵とし、province 内で過半を占める区分を採る（400m は、日本本土の丘陵 約270m と山岳 約530m の中間）。
 
 ## unitstacks / buildings の規則
 
