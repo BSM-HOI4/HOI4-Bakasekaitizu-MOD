@@ -19,8 +19,11 @@ Image checks (need numpy; skipped with a SKIP line when it is missing):
      (id>0) has pixels
   9. X crossings: 4 different provinces meeting at one 2x2 pixel point
      (the map wraps horizontally)
- 10. province bounding box over 1/8 of map width or height (TOO LARGE BOX)
- 11. WARN only: definition.csv coastal flag differs from the pixels (the game
+ 10. province bounding box over 1/8 of map width or height (TOO LARGE BOX);
+     no province may lie on both sides of the left/right edge
+ 12. a strategic region with sea in it is one connected piece (the game shows
+     "map failed to load" otherwise and an unattended run never starts)
+ 11. WARN only: single-pixel pieces of a province, definition.csv coastal flag differs from the pixels (the game
      derives coastal from the bitmap since 1.11), provinces smaller than
      --min-pixels (MINIMUM_PROVINCE_SIZE_IN_PIXELS = 8)
 
@@ -171,8 +174,8 @@ def check_images(base, defs, report, warn, min_pixels):
             bad_coast.append(f'province {pid}: coastal={p[5].strip()}, pixels say {want}')
     warn('definition.csv coastal flag vs provinces.bmp', bad_coast)
 
-    # 11. bounding boxes; a province crossing the left/right edge is measured
-    # on the map rolled by half its width, and the narrower result is kept
+    # 11. bounding boxes; the game does not wrap them, so a province on both
+    # sides of the left/right edge is as wide as the map
     flat = ids.ravel()
     keep = flat >= 0
     pid_s = flat[keep]
@@ -186,14 +189,53 @@ def check_images(base, defs, report, warn, min_pixels):
         np.minimum.at(lo, pid_s, v)
         np.maximum.at(hi, pid_s, v)
         return hi - lo + 1
-    bw = np.minimum(span(xx), span((xx + w // 2) % w))
+    bw = span(xx)
     bh = span(yy)
     big = [f'province {pid}: box {int(bw[pid])}x{int(bh[pid])} px'
            for pid in sorted(present)
            if bw[pid] > w // 8 or bh[pid] > h // 8]
     report(f'province box over 1/8 of map ({w // 8}x{h // 8} px)', big)
 
-    # 11. tiny provinces (warning only)
+    # 12. strategic regions with sea in them must hang together
+    prov = np.where(ids < 0, 0, ids)
+    region, parent = {}, {}
+    for f in sorted((mapdir / 'strategicregions').glob('*.txt')):
+        t = strip_comments(read(f))
+        m = ID_RE.search(t)
+        for p in collect_provinces(t) if m else ():
+            region[p] = int(m.group(1))
+            parent[p] = p
+
+    def root(p):
+        while parent[p] != p:
+            parent[p] = parent[parent[p]]
+            p = parent[p]
+        return p
+    links = [np.unique(np.stack([a[a != b], b[a != b]], 1), axis=0)
+             for a, b in ((prov, np.roll(prov, -1, 1)), (prov[:-1], prov[1:]))]
+    for p, q in np.concatenate(links).tolist():
+        if p in region and region.get(q) == region[p]:
+            parent[root(p)] = root(q)
+    for ln in read(mapdir / 'adjacencies.csv').splitlines()[1:]:
+        q = [int(v) if v.strip().isdigit() else 0 for v in ln.split(';')[:2]]
+        if len(q) == 2 and q[0] in region and region.get(q[1]) == region[q[0]]:
+            parent[root(q[0])] = root(q[1])
+    groups = defaultdict(lambda: defaultdict(list))
+    for p, r in region.items():
+        if p in present:
+            groups[r][root(p)].append(p)
+    report('strategic region with sea in separate pieces',
+           [f'region {r}: {sorted(map(len, g.values()))} provinces, apart: {sorted(min(g.values(), key=len))[:6]}'
+            for r, g in sorted(groups.items())
+            if len(g) > 1 and any(typ.get(p) == 'sea' for v in g.values() for p in v)])
+
+    # 11. single-pixel pieces and tiny provinces (warning only)
+    lone = np.ones(prov.shape, bool)
+    lone[1:] &= prov[1:] != prov[:-1]
+    lone[:-1] &= prov[1:] != prov[:-1]
+    lone[:, 1:] &= prov[:, 1:] != prov[:, :-1]
+    lone[:, :-1] &= prov[:, 1:] != prov[:, :-1]
+    warn('single-pixel pieces', [f'province {prov[y, x]} at {at(y, x)}' for y, x in np.argwhere(lone)])
     warn(f'provinces under {min_pixels} px',
          [f'province {pid} ({typ.get(pid)}): {n} px'
           for n, pid in sorted((n, pid) for pid, n in pixels.items() if n < min_pixels)])

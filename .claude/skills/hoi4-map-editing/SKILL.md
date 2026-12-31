@@ -52,7 +52,8 @@ rm -f "$HOME/Documents/Paradox Interactive/Hearts of Iron IV/naval_dist.cache" \
 8. provinces.bmp の色はすべて definition.csv にあり、definition.csv の行(id>0)はすべて画像に現れる
 9. X字交差(2x2の1点で4つのprovinceが接する)がない。左右端は折り返して検査する
 10. 1つのstateのprovinceはすべて同じ戦略地域に入る(違反はクラッシュ)
-11. province の外接矩形が地図の幅・高さの1/8以下(超えると TOO LARGE BOX で不安定。左右端をまたぐprovinceは折り返して測る)
+11. province の外接矩形が地図の幅・高さの1/8以下(超えると TOO LARGE BOX で不安定。ゲームは折り返して測らないので、1つのprovinceを左右端の両側に置かない)
+12. 海を含む戦略地域は一続き(離れたprovinceがあると「マップのロードに失敗」の警告が出て、放置起動は始まらない)
 - WARN のみ: definition.csv の coastal と画像の不一致(1.11以降はゲームが画像から判定する)、極小province(8px未満、現状39件は許容)
 - 座標は nudge と同じ左下原点で表示する
 - 総面積の上限: Wiki によると縦横とも256の倍数で、総面積は約13,238,272px まで。現行の5120x2560は上限の99%で、縦だけを伸ばす拡大はできない(上限を超えたときの症状は未確認)
