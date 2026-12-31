@@ -29,6 +29,13 @@ python3 tools/state_split/make_owner_names.py MOD HOI4のフォルダ  # 本体�
 - `principalities.txt` は新しい国の一覧（名前・種類・首都・旗を探した記事）。新しいタグは本体の旗や国名とも重ならないようにする。
 - 旗は Wikimedia Commons の自由なライセンスの画像だけを使う（`fetch_flags.py`、出典は `flags.tsv`）。作者とライセンスは `bakasekai/gfx/flags/CREDITS_historic_flags.md`。
 
+## 北方と南極の巨大な州
+
+`split_north.py`（表は `north_table.txt`）で、4万pxを超える16州を47州に分けた。一度だけ実行する道具。
+バフィン島は3プロビンスしかなく、分けると1プロビンス州ができるので、13532 を先に2つ（13532・15827）に切っている。
+資源と工場は元の番号の州に残し、人口は面積で割ってから `state_balance/population.txt` で直す。
+ベーリング海峡の東岸は、アラスカ463ではなくノーム1749になった（北極圏航路の条件もこの番号）。
+
 ## ヴェストファーレン条約
 
 `bakasekai/events/_bsm_westphalia_events.txt` と `bakasekai/common/on_actions/_bsm_westphalia_on_actions.txt` は手書き。

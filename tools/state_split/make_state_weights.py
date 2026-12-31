@@ -19,8 +19,10 @@ for m in re.finditer(r'\bid\s*=\s*(\d+)(.*?)(?=\bstate\s*=\s*\{|\Z)', re.sub(r'#
         if x.isdigit(): old[int(x)] = int(m[1])
 size = collections.Counter(old.values())
 states = json.load(open(here / 'states.json'))
+CUT = {15827}                                               # split_north.py が 13532 から切り分けたプロビンス。元の1つとして数える
 weight, fresh, used = {}, [], set()
 for s in states:
+    s['provs'] = [p for p in s['provs'] if p not in CUT]
     if any(p not in old for p in s['provs']): fresh.append(s); continue   # プロビンスを作り直した朝鮮
     weight[s['id']] = sum(1 / size[old[p]] for p in s['provs'])
     used |= {old[p] for p in s['provs']}
