@@ -221,6 +221,7 @@ SEEDS = """
 @218 ロストフ＝ナ＝ドヌ|Rostov-on-Don|DON|47.2|39.6; ノヴォシャフチンスク|Novoshakhtinsk|DON|47.9|39.7
 @238 ヴォルゴドンスク|Volgodonsk|DON|47.3|42.0; サリスク|Salsk|DON|46.5|41.6
 @237 エリスタ|Elista|KLM|46.3|44.0; ラガニ|Lagan|ATR|46.2|46.9; チョールヌイ・ヤル|Chyorny Yar|ATR|47.6|45.8
+@236 アストラハン|Astrakhan|ATR|46.3|48.0
 @137 シンフェロポリ|Simferopol|CRI|45.4|34.0; ケルチ|Kerch|CRI|45.3|35.8; テオドロ|Theodoro|THD|44.7|33.9
 @234 エカテリノダール|Yekaterinodar|KUB|45.1|39.0; ノヴォロシースク|Novorossiysk|CRK|44.7|37.9; エイスク|Yeysk|KUB|46.3|38.7; アルマヴィル|Armavir|KUB|45.0|40.9
 @235 スタヴロポリ|Stavropol|STV|45.1|41.9; ピャチゴルスク|Pyatigorsk|STV|44.2|43.1; ブジョンノフスク|Budyonnovsk|STV|44.9|44.2
