@@ -55,13 +55,14 @@ mercenary_minor_relief_setup = {
 	set_variable = { mercenary_maintenance = 0 }
 	# 国家規模に応じた傭兵雇用上限（中小国ほど手厚く救済する）
 	set_variable = { MS_max = 6 }
+	bsm_count_full_states = yes # 分けた州は旧来の1州として数える
 	if = {
 		# 極小国（首都州しか持たないような国）はより多くの傭兵を雇用可能
-		limit = { num_of_controlled_states < 3 }
+		limit = { check_variable = { bsm_full_states < 3 } }
 		set_variable = { MS_max = 10 }
 	}
 	else_if = {
-		limit = { num_of_controlled_states < 8 }
+		limit = { check_variable = { bsm_full_states < 8 } }
 		set_variable = { MS_max = 8 }
 	}
 }

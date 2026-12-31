@@ -265,14 +265,15 @@ ucs_on_monthly = {
 			}
 		}
 
-		# ステート超過ペナルティ判定
+		# ステート超過ペナルティ判定 (分けた州は旧来の1州として数える)
+		bsm_count_full_states = yes
 		if = {
-			limit = { check_variable = { num_owned_states > ucs_state_limit } }
+			limit = { check_variable = { bsm_full_states > ucs_state_limit } }
 			set_country_flag = ucs_over_state_limit_penalty
 			set_variable = {
 				var = ucs_state_overage
 				value = {
-					value = num_owned_states
+					value = bsm_full_states
 					subtract = ucs_state_limit
 				}
 			}
@@ -334,6 +335,10 @@ ucs_on_dairy_effects = {
 				multiply = Unified_Currency
 			}
 		}
+		# 分けた州は、旧来の1州ぶんの減少を分けた数で割る
+		set_temp_variable = { uc_StateLoss_share = 1 }
+		subtract_from_temp_variable = { uc_StateLoss_share = FROM.FROM.bsm_state_excess }
+		multiply_temp_variable = { uc_StateLoss_effect = uc_StateLoss_share }
 		subtract_from_variable = { Unified_Currency = uc_StateLoss_effect } #減少
 		set_variable = { uc_land_loss_effect = uc_StateLoss_effect } #ログ用
 		add_to_variable = { Unified_Currency_state_loss = uc_StateLoss_effect } #ログ用

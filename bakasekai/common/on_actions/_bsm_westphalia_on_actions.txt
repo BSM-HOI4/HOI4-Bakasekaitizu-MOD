@@ -1,0 +1,48 @@
+# ヴェストファーレン条約: 欧州の国が降伏するか、国土を大きく失って講和会議で敗れると、その国が持っていた歴史的な領邦・司教領・自由都市が独立する
+on_actions = {
+	# ROOT = 勝者, FROM = 敗者（勝者と敗者の組ごとに呼ばれる）
+	on_peaceconference_started = {
+		effect = {
+			if = {
+				limit = {
+					FROM = {
+						bsm_westphalia_can_break_up = yes
+						# 白紙講和や小さな限定講和では分裂しない
+						OR = {
+							has_capitulated = yes
+							surrender_progress > 0.3
+						}
+					}
+					# 自国の内戦は対象外
+					NOT = { FROM = { original_tag = ROOT } }
+				}
+				set_country_flag = bsm_westphalia_winner
+				FROM = {
+					set_country_flag = bsm_westphalia_loser
+					# 敗者が会議の前に持っていた領邦だけに印を付ける。勝者がもともと持つ州は独立しない
+					# 首都は残すので、敗者は消滅しない
+					every_owned_state = {
+						limit = {
+							is_capital = no
+							bsm_is_westphalia_state = yes
+						}
+						set_state_flag = bsm_westphalia_land
+					}
+				}
+			}
+		}
+	}
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = bsm_westphalia_winner
+					FROM = { has_country_flag = bsm_westphalia_loser }
+					NOT = { has_global_flag = bsm_westphalia_pending }
+				}
+				set_global_flag = bsm_westphalia_pending
+				country_event = { id = westphalia.1 days = 1 }
+			}
+		}
+	}
+}

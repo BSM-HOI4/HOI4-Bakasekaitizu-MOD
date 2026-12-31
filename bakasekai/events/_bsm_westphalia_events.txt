@@ -1,0 +1,82 @@
+add_namespace = westphalia
+
+# 講和の翌日: 最も工業力のある勝者を選び、条約の判断を任せる
+country_event = {
+	id = westphalia.1
+	title = westphalia.2.t
+	desc = westphalia.2.d
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		save_global_event_target_as = bsm_westphalia_victor
+		set_temp_variable = { best_factories = -1 }
+		every_country = {
+			limit = {
+				has_country_flag = bsm_westphalia_winner
+				is_subject = no
+				check_variable = { num_of_factories > best_factories }
+			}
+			set_temp_variable = { best_factories = num_of_factories }
+			save_global_event_target_as = bsm_westphalia_victor
+		}
+		if = {
+			limit = {
+				any_state = { has_state_flag = bsm_westphalia_land }
+			}
+			event_target:bsm_westphalia_victor = {
+				country_event = { id = westphalia.2 }
+			}
+		}
+		else = {
+			bsm_westphalia_clean_up = yes
+		}
+	}
+
+	option = {
+		name = westphalia.2.a
+	}
+}
+
+# ヴェストファーレン条約
+country_event = {
+	id = westphalia.2
+	title = westphalia.2.t
+	desc = westphalia.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	# 領邦を独立させる
+	option = {
+		name = westphalia.2.a
+		ai_chance = { factor = 80 }
+		custom_effect_tooltip = westphalia_partition_tt
+		hidden_effect = {
+			bsm_westphalia_partition = yes
+			news_event = { id = westphalia.3 hours = 6 }
+			bsm_westphalia_clean_up = yes
+		}
+	}
+
+	# 領土はこのまま
+	option = {
+		name = westphalia.2.b
+		ai_chance = { factor = 20 }
+		hidden_effect = {
+			bsm_westphalia_clean_up = yes
+		}
+	}
+}
+
+news_event = {
+	id = westphalia.3
+	title = westphalia.3.t
+	desc = westphalia.3.d
+	picture = GFX_news_event_eng_churchill_sign_treaty
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = westphalia.3.a
+	}
+}
