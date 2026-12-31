@@ -57,6 +57,32 @@ provinces を細分化したあとは、`make_rivers.py`（川を新しい境界
 
 登録していない架空の陸地（北極海の STATE_850〜852、香港府、新シンガポール群島など）は、元の高さのまま。海にある実在の陸地の跡（元の日本など）は、元の海底のまま。
 
+## 島の移動（`move_islands.py`）
+
+ガーンジー・ジャージー・レドンダ・ココス諸島を実在の位置に移した一度だけのスクリプト。provinces / heightmap / terrain / rivers と `definition.csv` の coastal を書き換える。再実行しない。
+
+## 南米の描き直し（`samerica_states.py`、`reshape_samerica.py`、`apply_samerica.py`、`tidy_provinces.py`）
+
+州を細かく分けるのではなく、州と province の輪郭を実在の第1級行政区画（県・州）に合わせる方針（2026-12-31、ユーザー指定）。州は 79 → 98。province の数と番号は変わらない。
+
+- 元データは Natural Earth 10m `ne_10m_admin_1_states_provinces`（パブリックドメイン）と川の線。
+- `samerica_states.py` が、どの行政区画をどの州にまとめるかの表。首都や港など48都市は、その province を実在の座標に固定する。
+- province の境界は、州の輪郭、大きな川、行政区画の境界の順に沿わせる。BSM の国どうしの国境も、実在の境界に動いた。
+- 299 フォークランド諸島と 996 チョノス諸島は対象外。
+- 順番は `reshape_samerica.py MOD ADMIN1 RIVERS OUT` → `make_rivers.py`（南米の範囲だけ貼る）→ `apply_samerica.py MOD OUT` → `tidy_provinces.py MOD` → `make_state_weights.py` → `make_owner_names.py` → `make_positions.py`。一度だけのスクリプトなので再実行しない。
+
+## 海の描き直し（`reshape_sea.py`、`apply_sea.py`）
+
+海岸線は動かさず、海の province 3,464個を戦略地域ごとに並べ直した（2026-12-31）。海峡・運河・川・湖と、`adjacencies.csv` や `adjacency_rules.txt` に出てくる province は形を残す。
+
+- 大きさをそろえ、海岸から25px以内は約2.2倍の密度にした。縦横比が3:1を超える province は187個から4個に減った。
+- 地図の左右端（x=0）では必ず province を分ける。ゲームは外接矩形を折り返して測らないので、またぐと TOO LARGE BOX になる。
+- 海を含む戦略地域は一続きにする。離れた province があると「マップのロードに失敗」の警告が出る。
+- バレンツ海（46）をスヴァールバルとフランツ・ヨシフまで広げ、南米南端の63を太平洋側だけにし、大西洋側を新しい 284 アルゼンチン海にした。陸の地域に入っていた海は、隣の海に移した。
+- `naval_terrain` は、本体と同じ海なら本体の値を残す（指定なしも本体どおり）。BSM が加えた海と、実際の水深と合わない海だけを直した。値は `apply_sea.py` の `TERRAIN`。
+- `terrain.bmp` は本体と同じく、陸の模様が海に及ぶのは海岸から約3pxまで。その先は海の番号15。
+- 順番は `reshape_sea.py MOD OUT` → `apply_sea.py MOD OUT` → `make_positions.py`。再実行しない。
+
 ## rivers.bmp の規則
 
 バニラ1.20.2の実データに合わせた。1px幅で上下左右につながり、水系ごとに始点（0）が1つ、支流の終点は合流（1）で本流の1画素に接する。太さは上流の長さで決め、割合をバニラに揃えた。川は province 境界を優先し、そのために実際の流路から約14pxまで離れてよい。境界に接する割合は 87%（バニラ 86%。境界の両側の画素を数える）。日本（本州・北海道・九州・四国）は Natural Earth に川がほとんどないので、`drain_rivers.py` が標高から水の流れを計算して補う。本数は同ファイルの `START` で変えられる（小さいほど多い）。運河は描かない。
