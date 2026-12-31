@@ -1,5 +1,25 @@
 # 北極圏航路。フラグの意味は common/scripted_triggers/_bsm_arctic_route_triggers.txt
 
+# 冬季（11月〜4月）は海峡を閉じる。月初めに呼ぶ。
+# global.month は開始日を1月とみなして数えるだけなので使わず、通算日数から年内の日を出す（ゲームの1年は常に365日）。
+# 1月1日が0、5月1日が120、11月1日が304
+bsm_arctic_update_season = {
+	set_temp_variable = { bsm_arctic_day = global.num_days }
+	modulo_temp_variable = { bsm_arctic_day = 365 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { bsm_arctic_day < 120 }
+				check_variable = { bsm_arctic_day > 303 }
+			}
+		}
+		set_global_flag = BSM_ARCTIC_ROUTE_ICEBOUND
+	}
+	else = {
+		clr_global_flag = BSM_ARCTIC_ROUTE_ICEBOUND
+	}
+}
+
 # 運営国と通航停止をすべて解除する。滅んだ国のフラグも残さない
 bsm_arctic_clear_countries = {
 	# 評価の補正は運営国のフラグを消す前に外す
