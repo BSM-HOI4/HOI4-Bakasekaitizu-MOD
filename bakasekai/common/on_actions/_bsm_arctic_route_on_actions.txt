@@ -1,0 +1,22 @@
+# 北極圏航路。国ごとに週1回。航路が閉じている間はフラグ1つの判定だけで終わる
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = BSM_ARCTIC_ROUTE_OPEN
+					bsm_arctic_controls_base = yes
+				}
+				# 基地の州を奪った国が、航路ごと引き継ぐ
+				if = {
+					limit = { NOT = { has_country_flag = bsm_arctic_operator } }
+					bsm_arctic_become_operator = yes
+					news_event = { id = bsm_arctic.5 hours = 6 }
+				}
+				else = {
+					bsm_arctic_weekly_upkeep = yes
+				}
+			}
+		}
+	}
+}

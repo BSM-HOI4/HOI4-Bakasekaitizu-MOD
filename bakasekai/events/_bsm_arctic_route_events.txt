@@ -1,0 +1,128 @@
+add_namespace = bsm_arctic
+
+# 開通
+news_event = {
+	id = bsm_arctic.1
+	title = bsm_arctic.1.t
+	desc = bsm_arctic.1.d
+	picture = GFX_news_event_ast_navy
+	major = yes
+	is_triggered_only = yes
+	option = { name = bsm_arctic.1.a }
+}
+
+# 基地の破壊
+news_event = {
+	id = bsm_arctic.2
+	title = bsm_arctic.2.t
+	desc = bsm_arctic.2.d
+	picture = GFX_news_event_ast_navy
+	major = yes
+	is_triggered_only = yes
+	option = { name = bsm_arctic.2.a }
+}
+
+# 運営国: 安定度の低下で砕氷船団が止まりかける
+country_event = {
+	id = bsm_arctic.3
+	title = bsm_arctic.3.t
+	desc = bsm_arctic.3.d
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+
+	# 手当を出す
+	option = {
+		name = bsm_arctic.3.a
+		trigger = { has_political_power > 49 }
+		ai_chance = { factor = 60 }
+		add_political_power = -50
+		set_country_flag = { flag = bsm_arctic_crisis_settled days = 180 value = 1 }
+	}
+	# 海軍に運航させる
+	option = {
+		name = bsm_arctic.3.b
+		ai_chance = { factor = 25 }
+		add_stability = -0.03
+		add_war_support = -0.02
+		set_country_flag = { flag = bsm_arctic_crisis_settled days = 120 value = 1 }
+	}
+	# 休止する
+	option = {
+		name = bsm_arctic.3.c
+		ai_chance = { factor = 15 }
+		add_stability = 0.02
+		custom_effect_tooltip = bsm_arctic_suspend_tt
+		hidden_effect = {
+			if = {
+				limit = { has_country_flag = bsm_arctic_operator }
+				bsm_arctic_suspend_route = yes
+			}
+		}
+	}
+}
+
+# 運営国: 維持できずに閉鎖
+country_event = {
+	id = bsm_arctic.4
+	title = bsm_arctic.4.t
+	desc = bsm_arctic.4.d
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+	option = {
+		name = bsm_arctic.4.a
+		custom_effect_tooltip = bsm_arctic_suspend_tt
+	}
+}
+
+# 基地の占領で運営国が替わる
+news_event = {
+	id = bsm_arctic.5
+	title = bsm_arctic.5.t
+	desc = bsm_arctic.5.d
+	picture = GFX_news_event_ast_navy
+	major = yes
+	is_triggered_only = yes
+	option = { name = bsm_arctic.5.a }
+}
+
+# 通航を止められた国
+country_event = {
+	id = bsm_arctic.6
+	title = bsm_arctic.6.t
+	desc = bsm_arctic.6.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	option = {
+		name = bsm_arctic.6.a
+		custom_effect_tooltip = bsm_arctic_banned_tt
+	}
+}
+
+# 運営国: 通航の申し入れ（FROM = 申し入れた国）
+country_event = {
+	id = bsm_arctic.7
+	title = bsm_arctic.7.t
+	desc = bsm_arctic.7.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_arctic.7.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0.2
+				has_opinion = { target = FROM value < -50 }
+			}
+		}
+		add_political_power = 25
+		bsm_arctic_admit_from = yes
+	}
+	option = {
+		name = bsm_arctic.7.b
+		ai_chance = { factor = 40 }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = bsm_arctic_petition_refused }
+		}
+	}
+}

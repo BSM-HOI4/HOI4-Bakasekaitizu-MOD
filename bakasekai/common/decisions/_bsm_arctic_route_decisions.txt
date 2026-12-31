@@ -1,0 +1,267 @@
+bsm_arctic_route_category = {
+
+	# ---------------------------------------------------------------- 開設・再開・再建
+	bsm_arctic_open = {
+		icon = GFX_decision_generic_construction
+		visible = {
+			bsm_arctic_controls_coast = yes
+			NOT = { has_global_flag = BSM_ARCTIC_ROUTE_OPEN }
+			NOT = { has_global_flag = BSM_ARCTIC_ROUTE_IDLE }
+			NOT = { has_global_flag = BSM_ARCTIC_ROUTE_WRECKED }
+		}
+		available = {
+			bsm_arctic_holds_coast = yes
+			bsm_arctic_route_is_needed = yes
+			has_stability > 0.4
+			num_of_civilian_factories > 2
+		}
+		cancel_if_not_visible = yes
+		fire_only_once = no
+		days_remove = 180
+		cost = 75
+		modifier = { civilian_factory_use = 2 }
+		remove_effect = {
+			custom_effect_tooltip = bsm_arctic_open_tt
+			hidden_effect = {
+				if = {
+					limit = { bsm_arctic_controls_coast = yes }
+					bsm_arctic_open_route = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 5
+				OR = {
+					has_global_flag = SUEZ_CANAL_BLOCKED
+					has_global_flag = PANAMA_CANAL_BLOCKED
+				}
+			}
+			modifier = {
+				factor = 0
+				surrender_progress > 0.1
+			}
+		}
+	}
+
+	bsm_arctic_resume = {
+		icon = GFX_decision_generic_naval
+		visible = {
+			bsm_arctic_controls_base = yes
+			has_global_flag = BSM_ARCTIC_ROUTE_IDLE
+		}
+		available = {
+			bsm_arctic_holds_coast = yes
+			has_stability > 0.4
+		}
+		cancel_if_not_visible = yes
+		fire_only_once = no
+		days_remove = 60
+		cost = 30
+		modifier = { civilian_factory_use = 1 }
+		remove_effect = {
+			custom_effect_tooltip = bsm_arctic_open_tt
+			hidden_effect = {
+				if = {
+					limit = { bsm_arctic_controls_base = yes }
+					bsm_arctic_open_route = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	bsm_arctic_rebuild = {
+		icon = GFX_decision_generic_construction
+		visible = {
+			bsm_arctic_controls_coast = yes
+			has_global_flag = BSM_ARCTIC_ROUTE_WRECKED
+		}
+		available = {
+			bsm_arctic_holds_coast = yes
+			has_stability > 0.4
+			num_of_civilian_factories > 2
+		}
+		cancel_if_not_visible = yes
+		fire_only_once = no
+		days_remove = 365
+		cost = 100
+		modifier = { civilian_factory_use = 2 }
+		remove_effect = {
+			custom_effect_tooltip = bsm_arctic_open_tt
+			hidden_effect = {
+				if = {
+					limit = { bsm_arctic_controls_coast = yes }
+					bsm_arctic_open_route = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				surrender_progress > 0.1
+			}
+		}
+	}
+
+	# ---------------------------------------------------------------- 休止と破壊
+	bsm_arctic_suspend = {
+		icon = GFX_decision_generic_naval
+		visible = {
+			has_country_flag = bsm_arctic_operator
+			has_global_flag = BSM_ARCTIC_ROUTE_OPEN
+		}
+		fire_only_once = no
+		cost = 0
+		complete_effect = {
+			custom_effect_tooltip = bsm_arctic_suspend_tt
+			hidden_effect = { bsm_arctic_suspend_route = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 対岸を持つ敵国が壊すか、運営国が奪われる前に自分で壊す
+	bsm_arctic_wreck = {
+		icon = GFX_decision_generic_ignite_civil_war
+		visible = {
+			has_global_flag = BSM_ARCTIC_ROUTE_OPEN
+			has_war = yes
+			bsm_arctic_controls_coast = yes
+			OR = {
+				has_country_flag = bsm_arctic_operator
+				any_enemy_country = { has_country_flag = bsm_arctic_operator }
+			}
+		}
+		available = {
+			bsm_arctic_holds_coast = yes
+		}
+		cancel_if_not_visible = yes
+		fire_only_once = no
+		days_remove = 30
+		cost = 75
+		modifier = { civilian_factory_use = 1 }
+		remove_effect = {
+			custom_effect_tooltip = bsm_arctic_wreck_tt
+			hidden_effect = {
+				if = {
+					limit = { bsm_arctic_controls_coast = yes }
+					bsm_arctic_wreck_route = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				has_country_flag = bsm_arctic_operator
+				surrender_progress < 0.3
+			}
+		}
+	}
+
+	# ---------------------------------------------------------------- 外交: 通航の停止と許可
+	bsm_arctic_ban = {
+		icon = GFX_decision_generic_break_treaty
+		target_root_trigger = {
+			has_country_flag = bsm_arctic_operator
+		}
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				NOT = { has_country_flag = BSM_ARCTIC_ROUTE_BLOCKED_FOR_COUNTRY }
+				# 一覧が長くならないよう、海に出る力か争いのある国だけ
+				OR = {
+					is_major = yes
+					has_navy_size = { size > 9 }
+					has_war_with = ROOT
+				}
+			}
+		}
+		visible = {
+			has_country_flag = bsm_arctic_operator
+			FROM = { NOT = { has_country_flag = BSM_ARCTIC_ROUTE_BLOCKED_FOR_COUNTRY } }
+		}
+		available = {
+			NOT = { is_in_faction_with = FROM }
+			NOT = { is_subject_of = FROM }
+			NOT = { FROM = { is_subject_of = ROOT } }
+		}
+		fire_only_once = no
+		cost = 25
+		complete_effect = {
+			custom_effect_tooltip = bsm_arctic_ban_tt
+			bsm_arctic_ban_from = yes
+			hidden_effect = {
+				FROM = { country_event = { id = bsm_arctic.6 hours = 6 } }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 20
+				has_war_with = FROM
+			}
+			modifier = {
+				add = 5
+				has_opinion = { target = FROM value < -50 }
+			}
+		}
+	}
+
+	bsm_arctic_admit = {
+		icon = GFX_decision_generic_political_discourse
+		target_root_trigger = {
+			has_country_flag = bsm_arctic_operator
+		}
+		target_trigger = {
+			FROM = { has_country_flag = BSM_ARCTIC_ROUTE_BLOCKED_FOR_COUNTRY }
+		}
+		visible = {
+			has_country_flag = bsm_arctic_operator
+			FROM = { has_country_flag = BSM_ARCTIC_ROUTE_BLOCKED_FOR_COUNTRY }
+		}
+		fire_only_once = no
+		cost = 0
+		complete_effect = {
+			custom_effect_tooltip = bsm_arctic_admit_tt
+			bsm_arctic_admit_from = yes
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 5
+				NOT = { has_war_with = FROM }
+				has_opinion = { target = FROM value > 0 }
+			}
+		}
+	}
+
+	# 止められた側から掛け合う
+	bsm_arctic_petition = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			has_country_flag = BSM_ARCTIC_ROUTE_BLOCKED_FOR_COUNTRY
+			has_global_flag = BSM_ARCTIC_ROUTE_OPEN
+		}
+		available = {
+			NOT = {
+				any_enemy_country = { has_country_flag = bsm_arctic_operator }
+			}
+		}
+		fire_only_once = no
+		days_re_enable = 90
+		cost = 40
+		complete_effect = {
+			custom_effect_tooltip = bsm_arctic_petition_tt
+			hidden_effect = {
+				random_other_country = {
+					limit = { has_country_flag = bsm_arctic_operator }
+					country_event = { id = bsm_arctic.7 hours = 6 }
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+}

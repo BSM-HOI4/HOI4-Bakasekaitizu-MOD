@@ -1,0 +1,136 @@
+# 北極圏航路。フラグの意味は common/scripted_triggers/_bsm_arctic_route_triggers.txt
+
+# 運営国と通航停止をすべて解除する。滅んだ国のフラグも残さない
+bsm_arctic_clear_countries = {
+	# 評価の補正は運営国のフラグを消す前に外す
+	every_possible_country = {
+		limit = { has_country_flag = BSM_ARCTIC_ROUTE_BLOCKED_FOR_COUNTRY }
+		event_target:bsm_arctic_operator_country = {
+			remove_opinion_modifier = { target = PREV modifier = bsm_arctic_trade_cut }
+		}
+		remove_opinion_modifier = { target = event_target:bsm_arctic_operator_country modifier = bsm_arctic_trade_cut }
+		remove_opinion_modifier = { target = event_target:bsm_arctic_operator_country modifier = bsm_arctic_passage_denied }
+	}
+	every_possible_country = {
+		limit = {
+			OR = {
+				has_country_flag = bsm_arctic_operator
+				has_country_flag = BSM_ARCTIC_ROUTE_BLOCKED_FOR_COUNTRY
+			}
+		}
+		clr_country_flag = bsm_arctic_operator
+		clr_country_flag = bsm_arctic_crisis_settled
+		clr_country_flag = BSM_ARCTIC_ROUTE_BLOCKED_FOR_COUNTRY
+		if = {
+			limit = { has_idea = bsm_arctic_operation }
+			remove_ideas = bsm_arctic_operation
+		}
+		if = {
+			limit = { has_idea = bsm_arctic_operation_strained }
+			remove_ideas = bsm_arctic_operation_strained
+		}
+	}
+}
+
+# この国が運営国になる。前の運営国が決めた通航停止は消える
+bsm_arctic_become_operator = {
+	bsm_arctic_clear_countries = yes
+	set_country_flag = bsm_arctic_operator
+	save_global_event_target_as = bsm_arctic_operator_country
+	add_ideas = bsm_arctic_operation
+}
+
+# 開設・再建・運航再開が終わったとき
+bsm_arctic_open_route = {
+	if = {
+		limit = { NOT = { has_global_flag = BSM_ARCTIC_ROUTE_OPEN } }
+		clr_global_flag = BSM_ARCTIC_ROUTE_IDLE
+		clr_global_flag = BSM_ARCTIC_ROUTE_WRECKED
+		clr_global_flag = BSM_ARCTIC_BASE_822
+		clr_global_flag = BSM_ARCTIC_BASE_463
+		if = {
+			limit = { has_full_control_of_state = 822 }
+			set_global_flag = BSM_ARCTIC_BASE_822
+		}
+		else = {
+			set_global_flag = BSM_ARCTIC_BASE_463
+		}
+		set_global_flag = BSM_ARCTIC_ROUTE_OPEN
+		bsm_arctic_become_operator = yes
+		news_event = { id = bsm_arctic.1 hours = 6 }
+	}
+}
+
+# 基地を残して閉じる
+bsm_arctic_suspend_route = {
+	clr_global_flag = BSM_ARCTIC_ROUTE_OPEN
+	set_global_flag = BSM_ARCTIC_ROUTE_IDLE
+	bsm_arctic_clear_countries = yes
+}
+
+# 基地を壊して閉じる
+bsm_arctic_wreck_route = {
+	if = {
+		limit = { has_global_flag = BSM_ARCTIC_ROUTE_OPEN }
+		clr_global_flag = BSM_ARCTIC_ROUTE_OPEN
+		clr_global_flag = BSM_ARCTIC_ROUTE_IDLE
+		set_global_flag = BSM_ARCTIC_ROUTE_WRECKED
+		bsm_arctic_clear_countries = yes
+		news_event = { id = bsm_arctic.2 hours = 6 }
+	}
+}
+
+# 運営国の内政。週に1回
+bsm_arctic_weekly_upkeep = {
+	if = {
+		limit = { has_stability < 0.2 }
+		bsm_arctic_suspend_route = yes
+		country_event = { id = bsm_arctic.4 }
+	}
+	else_if = {
+		limit = {
+			has_stability < 0.4
+			NOT = { has_country_flag = bsm_arctic_crisis_settled }
+		}
+		if = {
+			limit = { has_idea = bsm_arctic_operation }
+			swap_ideas = {
+				remove_idea = bsm_arctic_operation
+				add_idea = bsm_arctic_operation_strained
+			}
+		}
+		# 返事を待つ間、同じ事件を重ねない
+		set_country_flag = { flag = bsm_arctic_crisis_settled days = 30 value = 1 }
+		country_event = { id = bsm_arctic.3 }
+	}
+	else_if = {
+		limit = {
+			has_stability > 0.45
+			has_idea = bsm_arctic_operation_strained
+		}
+		swap_ideas = {
+			remove_idea = bsm_arctic_operation_strained
+			add_idea = bsm_arctic_operation
+		}
+		clr_country_flag = bsm_arctic_crisis_settled
+	}
+}
+
+# FROM の通航を止める / 認める（ROOT = 運営国）
+bsm_arctic_ban_from = {
+	FROM = {
+		set_country_flag = BSM_ARCTIC_ROUTE_BLOCKED_FOR_COUNTRY
+		add_opinion_modifier = { target = ROOT modifier = bsm_arctic_passage_denied }
+		add_opinion_modifier = { target = ROOT modifier = bsm_arctic_trade_cut }
+	}
+	add_opinion_modifier = { target = FROM modifier = bsm_arctic_trade_cut }
+}
+bsm_arctic_admit_from = {
+	FROM = {
+		clr_country_flag = BSM_ARCTIC_ROUTE_BLOCKED_FOR_COUNTRY
+		remove_opinion_modifier = { target = ROOT modifier = bsm_arctic_passage_denied }
+		remove_opinion_modifier = { target = ROOT modifier = bsm_arctic_trade_cut }
+		add_opinion_modifier = { target = ROOT modifier = bsm_arctic_passage_granted }
+	}
+	remove_opinion_modifier = { target = FROM modifier = bsm_arctic_trade_cut }
+}

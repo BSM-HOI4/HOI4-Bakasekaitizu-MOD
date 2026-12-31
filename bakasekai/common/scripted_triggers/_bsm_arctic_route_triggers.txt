@@ -1,0 +1,49 @@
+# 北極圏航路
+# 全体フラグ: BSM_ARCTIC_ROUTE_OPEN = 運航中（無い間は map/adjacency_rules.txt の Bering_Strait が閉じる）
+#             BSM_ARCTIC_ROUTE_IDLE = 休止（基地は残っている） / BSM_ARCTIC_ROUTE_WRECKED = 基地が破壊された
+#             BSM_ARCTIC_BASE_822 / BSM_ARCTIC_BASE_463 = 基地のある側（チュクチ / アラスカ）
+# 国フラグ:   bsm_arctic_operator = 運営国 / BSM_ARCTIC_ROUTE_BLOCKED_FOR_COUNTRY = 通航を止められた国
+
+# ベーリング海峡の沿岸を支配している
+bsm_arctic_controls_coast = {
+	OR = {
+		controls_state = 822
+		controls_state = 463
+	}
+}
+
+bsm_arctic_holds_coast = {
+	custom_trigger_tooltip = {
+		tooltip = bsm_arctic_holds_coast_tt
+		OR = {
+			has_full_control_of_state = 822
+			has_full_control_of_state = 463
+		}
+	}
+}
+
+# 今の運航基地がある州を支配している
+bsm_arctic_controls_base = {
+	OR = {
+		AND = {
+			has_global_flag = BSM_ARCTIC_BASE_822
+			controls_state = 822
+		}
+		AND = {
+			has_global_flag = BSM_ARCTIC_BASE_463
+			controls_state = 463
+		}
+	}
+}
+
+# 航路が必要とされる情勢: 自国の戦争か、運河の閉鎖
+bsm_arctic_route_is_needed = {
+	custom_trigger_tooltip = {
+		tooltip = bsm_arctic_route_is_needed_tt
+		OR = {
+			has_war = yes
+			has_global_flag = SUEZ_CANAL_BLOCKED
+			has_global_flag = PANAMA_CANAL_BLOCKED
+		}
+	}
+}
