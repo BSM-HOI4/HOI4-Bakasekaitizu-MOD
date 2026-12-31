@@ -32,7 +32,14 @@ on_actions = {
 
 	on_monthly = {
 		effect = {
-			bsm_ea_monthly_update = yes
+			# 国ごとに発火するので、全陣営分の更新はその日の最初の国が1回だけ行う
+			if = {
+				limit = {
+					NOT = { check_variable = { global.bsm_ea_monthly_done_day = global.num_days } }
+				}
+				set_variable = { global.bsm_ea_monthly_done_day = global.num_days }
+				bsm_ea_monthly_update = yes
+			}
 		}
 	}
 }

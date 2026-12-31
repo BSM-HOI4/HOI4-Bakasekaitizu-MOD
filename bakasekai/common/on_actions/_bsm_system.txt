@@ -395,63 +395,71 @@ on_actions = {
     }
     on_monthly = {
         effect = {
-            add_to_variable = { global.passed_month = 1 }  #経過月数
+            # on_monthly は国ごとに発火する（開始時で97回）。月数と全国分の処理は、その日の最初の国が1回だけ行う
             if = {
-                #12月
                 limit = {
-                    check_variable = {
-                        global.month = 12
-                    }
+                    NOT = { check_variable = { global.bsm_monthly_done_day = global.num_days } }
                 }
-                set_variable = {
-                    global.month = 0
-                } #1月にリセット
-            }
-            add_to_variable = { global.month = 1 }
-
-            ucs_on_monthly = yes #通貨 月毎処理
-
-            # パフォーマンス: 月次の per-country 処理を最小本数の every_country パスに統合する。
-            #   every_country は非存在の動的/形成可能タグも走査するため、各パスに limit = { exists = yes }
-            #   を付けて空タグを除外する(約347タグ → 存在国のみ)。
-            #   パス分割の理由はパス間の依存(順序)のみ:
-            #     (2) per-country 月次更新 → (3) 全メンバー更新後に通貨同盟を集計 → world平均 → (4) ランク判定
-            #   ※旧(1) leader_apply_strongest パスは固有通貨化(2026-06-20)で退役・削除
-
-            # (2) メイン per-country パス: 順序非依存の月次処理を1回の全国走査に集約
-            every_country = {
-                limit = { exists = yes }
-                bsm_nc_monthly_update = yes
-                bsm_econ_update_gdp = yes  # GDP(System A)
-                bsm_prestige_compute = yes # 威信(System C) パワー合算(GDPの後)
-                # Stellaris Elements monthly
-                bsm_stellaris_monthly_essence = yes
-                bsm_stellaris_update_tradition_count = yes
-                bsm_stellaris_update_tradition_cost = yes
-                bsm_stellaris_update_trait_slots = yes
-                bsm_stellaris_calculate_anomaly_bonus = yes
-                bsm_AS_monthly_upkeep = yes # アノマリー探検隊 維持費徴収
-                # 傭兵の維持費処理(フラグ国のみ)
+                set_variable = { global.bsm_monthly_done_day = global.num_days }
+                add_to_variable = { global.passed_month = 1 }  #経過月数
                 if = {
-                    limit = { has_country_flag = Mercenary_System_Allowed }
-                    mercenary_monthly_maintenance = yes
+                    #12月
+                    limit = {
+                        check_variable = {
+                            global.month = 12
+                        }
+                    }
+                    set_variable = {
+                        global.month = 0
+                    } #1月にリセット
                 }
-                # 汎用modifierの月次イベント処理
-                bsm_generic_modifiers_monthly_events = yes
-            }
-            # (3) 通貨同盟の集計は全メンバーの月次更新後に実行する必要があるため別パス
-            every_country = {
-                limit = { exists = yes }
-                bsm_nc_currency_union_monthly = yes
+                add_to_variable = { global.month = 1 }
+
+                #   パス分割の理由はパス間の依存(順序):
+                #     (1) 全国の通貨収入 → (2) per-country 月次更新 → (3) 全メンバー更新後に通貨同盟を集計 → world平均 → (4) ランク判定
+
+                # (1) 通貨の月次収入。(2)以降が全国の結果を使うので先に終わらせる
+                every_country = {
+                    limit = { exists = yes }
+                    ucs_on_monthly = yes #通貨 月毎処理
+                }
+
+                # (2) メイン per-country パス: 順序非依存の月次処理を1回の全国走査に集約
+                every_country = {
+                    limit = { exists = yes }
+                    bsm_nc_monthly_update = yes
+                    bsm_econ_update_gdp = yes  # GDP(System A)
+                    bsm_prestige_compute = yes # 威信(System C) パワー合算(GDPの後)
+                    # Stellaris Elements monthly
+                    bsm_stellaris_monthly_essence = yes
+                    bsm_stellaris_update_tradition_count = yes
+                    bsm_stellaris_update_tradition_cost = yes
+                    bsm_stellaris_update_trait_slots = yes
+                    bsm_stellaris_calculate_anomaly_bonus = yes
+                    bsm_AS_monthly_upkeep = yes # アノマリー探検隊 維持費徴収
+                    # 傭兵の維持費処理(フラグ国のみ)
+                    if = {
+                        limit = { has_country_flag = Mercenary_System_Allowed }
+                        mercenary_monthly_maintenance = yes
+                    }
+                    # 汎用modifierの月次イベント処理
+                    bsm_generic_modifiers_monthly_events = yes
+                }
+                # (3) 通貨同盟の集計は全メンバーの月次更新後に実行する必要があるため別パス
+                every_country = {
+                    limit = { exists = yes }
+                    bsm_nc_currency_union_monthly = yes
+                }
+
+                # (4) 威信(System C) 月次: 世界平均 → 全国ランク判定 + rank連動modifier更新
+                bsm_prestige_update_world = yes
+                every_country = {
+                    limit = { exists = yes }
+                    bsm_prestige_assign_rank = yes
+                }
             }
 
-            # (4) 威信(System C) 月次: 世界平均 → 全国ランク判定 + rank連動modifier更新
-            bsm_prestige_update_world = yes
-            every_country = {
-                limit = { exists = yes }
-                bsm_prestige_assign_rank = yes
-            }
-
+            # ここから下は、発火した国が自国の分だけを処理する
             mine_on_monthly = yes #鉱山 月毎処理
         }
     }

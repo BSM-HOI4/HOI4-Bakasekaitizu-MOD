@@ -24,7 +24,12 @@ on_actions = {
   on_monthly = {
     effect = {
       if = {
-        limit = { date > 1936.12.1 }
+        # 国ごとに発火するので、その日の最初の国が1回だけ配る
+        limit = {
+          date > 1936.12.1
+          NOT = { check_variable = { global.bsm_fe_gift_done_day = global.num_days } }
+        }
+        set_variable = { global.bsm_fe_gift_done_day = global.num_days }
         every_country = {
           limit = { _bsm_fe_can_give_gift = yes }
           random_country = {
