@@ -14,6 +14,7 @@ python3 tools/state_split/make_countries.py MOD    # 新しい国
 python3 tools/state_split/make_state_weights.py MOD 分割前のコミット  # 州の数を分割前の数え方に直す重み
 python3 tools/state_split/make_treaty.py MOD       # 条約の scripted_trigger / scripted_effect
 uv run --no-project --with pillow python3 tools/state_split/draw_flags.py MOD 画像の置き場
+python3 tools/state_split/make_owner_names.py MOD HOI4のフォルダ  # 本体の所有国ごとの州名を止める。本体の更新後にも実行
 ```
 
 続けて `tools/map_terrain/make_rivers.py` と `make_positions.py`、最後に `check_map.py` と `check_positions.py`。

@@ -193,14 +193,14 @@ SEEDS = """
 @135 コーク|Cork|MSR|51.9|-8.7; ケリー|Kerry|MSR|52.0|-9.8; リムリック|Limerick|MSR|52.7|-8.8; ウォーターフォード|Waterford|MSR|52.3|-7.8
 @195 サンクトペテルブルク|Saint Petersburg|ING|59.9|30.5
 @244 ヴォルホフ|Volkhov|NOV|59.5|32.3
-@264 チフヴィン|Tikhvin|NOV|59.8|33.7; ベロオーゼロ|Beloozero|BLO|60.0|36.2; ボロヴィチ|Borovichi|NOV|58.7|33.8; チェレポヴェツ|Cherepovets|BLO|59.0|36.3
+@264 チフヴィン|Tikhvin|NOV|59.8|33.7; ポドポロジエ|Podporozhye|BLO|60.0|36.2; ボロヴィチ|Borovichi|NOV|58.7|33.8; チェレポヴェツ|Cherepovets|BLO|59.0|36.3
 @208 ルーガ|Luga|NOV|58.9|30.1; グドフ|Gdov|PSK|58.9|28.3; ヤンブルク|Yamburg|ING|59.7|29.2
 @263 ノヴゴロド|Novgorod|NOV|58.5|31.2; スターラヤ・ルッサ|Staraya Russa|NOV|57.8|31.3; ヴァルダイ|Valdai|NOV|58.1|32.8
 @209 プスコフ|Pskov|PSK|58.1|28.4; オストロフ|Ostrov|PSK|57.4|28.5; ポルホフ|Porkhov|PSK|57.9|29.6
 @210 ヴェリーキエ・ルーキ|Velikiye Luki|PSK|56.4|30.8; オポチカ|Opochka|PSK|56.6|29.0
 @247 トヴェリ|Tver|TVR|56.9|35.8; カシン|Kashin|TVR|57.3|37.2; ヴィシニー・ヴォロチョーク|Vyshny Volochyok|TVR|57.9|35.4
 @246 ルジェフ|Rzhev|TVR|56.4|33.9; トロペツ|Toropets|SML|56.5|32.0; ヴォロコラムスク|Volokolamsk|-|56.1|34.9; オスタシコフ|Ostashkov|TVR|57.3|33.0
-@248 ヤロスラヴリ|Yaroslavl|YAR|57.7|39.8; ロストフ・ヴェリーキー|Rostov Veliky|YAR|57.1|39.0; ウグリチ|Uglich|YAR|57.9|38.2; ヴォログダ|Vologda|BLO|58.6|39.6; コストロマ|Kostroma|YAR|57.9|40.9
+@248 ヤロスラヴリ|Yaroslavl|YAR|57.7|39.8; ロストフ・ヴェリーキー|Rostov Veliky|YAR|57.1|39.0; ウグリチ|Uglich|YAR|57.9|38.2; ポシェホニエ|Poshekhonye|BLO|58.6|39.6; コストロマ|Kostroma|YAR|57.9|40.9
 @253 ウラジーミル|Vladimir|VSD|55.9|40.0; スーズダリ|Suzdal|VSD|56.6|39.7; イヴァノヴォ|Ivanovo|VSD|57.1|41.2; ニジニ・ノヴゴロド|Nizhny Novgorod|NZN|56.4|42.7; ムーロム|Murom|NZN|55.6|42.0
 @219 モスクワ|Moscow|-|55.7|37.6; ドミトロフ|Dmitrov|-|56.4|37.6; コロムナ|Kolomna|-|55.2|38.9; セルプホフ|Serpukhov|-|54.9|37.4; モジャイスク|Mozhaysk|-|55.6|35.9
 @242 スモレンスク|Smolensk|SML|54.9|32.0; ヴャジマ|Vyazma|SML|55.3|34.1
@@ -220,7 +220,7 @@ SEEDS = """
 @217 ツァリーツィン|Tsaritsyn|TSR|48.7|45.0; カラチ|Kalach|DON|48.7|43.4
 @218 ロストフ＝ナ＝ドヌ|Rostov-on-Don|DON|47.2|39.6; ノヴォシャフチンスク|Novoshakhtinsk|DON|47.9|39.7
 @238 ヴォルゴドンスク|Volgodonsk|DON|47.3|42.0; サリスク|Salsk|DON|46.5|41.6
-@237 エリスタ|Elista|KLM|46.3|44.0; アストラハン|Astrakhan|ATR|46.2|46.9; チョールヌイ・ヤル|Chyorny Yar|ATR|47.6|45.8
+@237 エリスタ|Elista|KLM|46.3|44.0; ラガニ|Lagan|ATR|46.2|46.9; チョールヌイ・ヤル|Chyorny Yar|ATR|47.6|45.8
 @137 シンフェロポリ|Simferopol|CRI|45.4|34.0; ケルチ|Kerch|CRI|45.3|35.8; テオドロ|Theodoro|THD|44.7|33.9
 @234 エカテリノダール|Yekaterinodar|KUB|45.1|39.0; ノヴォロシースク|Novorossiysk|CRK|44.7|37.9; エイスク|Yeysk|KUB|46.3|38.7; アルマヴィル|Armavir|KUB|45.0|40.9
 @235 スタヴロポリ|Stavropol|STV|45.1|41.9; ピャチゴルスク|Pyatigorsk|STV|44.2|43.1; ブジョンノフスク|Budyonnovsk|STV|44.9|44.2
