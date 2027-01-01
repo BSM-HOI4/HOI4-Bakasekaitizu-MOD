@@ -45,12 +45,22 @@ FITS = json.load(open(OUT / 'moved_fits.json'))
 RAW = np.load(OUT / 'moved_raw.npy')                         # ELEV before plateau shores were lowered
 DRAINED = {int(k): v for k, v in json.load(open(OUT / 'drained.json')).items()}
 water = ~land
-border = np.zeros((H, W), bool)
-border[:, :-1] |= pid[:, :-1] != pid[:, 1:]
-border[:-1] |= pid[:-1] != pid[1:]
+NORTH = np.s_[330:870, 100:1760]                             # northern North America: straight borders do not attract rivers
+RUN = 10                                                     # px: such a border is at least this long
+
+
+def drop_runs(e, line):
+    lab, _ = nd.label(e[NORTH], line)
+    e[NORTH] &= np.bincount(lab.ravel())[lab] < RUN
+    return e
+
+
+east = drop_runs(np.pad(pid[:, :-1] != pid[:, 1:], ((0, 0), (0, 1))), [[0, 1, 0]] * 3)
+south = drop_runs(np.pad(pid[:-1] != pid[1:], ((0, 1), (0, 0))), [[0] * 3, [1] * 3, [0] * 3])
+border = east | south
 side = border.copy()                                         # both sides of every border
-side[:, 1:] |= border[:, :-1] & (pid[:, :-1] != pid[:, 1:])
-side[1:] |= border[:-1] & (pid[:-1] != pid[1:])
+side[:, 1:] |= east[:, :-1]
+side[1:] |= south[:-1]
 wet4 = nd.binary_dilation(water, [[0, 1, 0], [1, 1, 1], [0, 1, 0]])
 
 # ---------------------------------------------------------------- vertex graph
@@ -242,6 +252,8 @@ def route(i, corridor, wide=False, hug=OFF_BORDER):
     occ = riv[sl] > 0
     block8 = nd.binary_dilation(occ, np.ones((3, 3)))
     soft = 2.5 if hug < 2 else 6.0
+    if NORTH[1].start < xy[:, 0].mean() < NORTH[1].stop and NORTH[0].start < xy[:, 1].mean() < NORTH[0].stop:
+        soft, hug = 1.0, min(hug, 1.0)                       # the borders were moved on to the rivers: keep to the real course
     cost = 1 + (d / soft) ** 2 + hug * ~side[sl] + 0.3 * ~border[sl] + climb
     free = land[sl] & ~block8 & (d <= corridor)
     if parent is None:

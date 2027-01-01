@@ -18,7 +18,6 @@ focus_tree = {
 		}
 	}
 	default = no
-	shared_focus = ABDA_abdacom
 
 	focus = {
 		id = crypto_bomb_focus
@@ -936,9 +935,6 @@ focus_tree = {
 						has_war_with = ROOT
 						num_of_factories > 30
 					}
-					DEU = {
-						has_completed_focus = GER_remilitarize_the_rhineland
-					}
 					threat > 0.2
 					has_idea = ENG_no_further_appeasement_idea
 					NOT = { has_government = democratic_ideology }
@@ -952,9 +948,6 @@ focus_tree = {
 					any_other_country = {
 						has_war_with = ROOT
 						num_of_factories > 30
-					}
-					DEU = {
-						has_completed_focus = GER_remilitarize_the_rhineland
 					}
 					threat > 0.2
 					NOT = { has_government = democratic_ideology }
@@ -2430,9 +2423,6 @@ focus_tree = {
 			if = {
 				limit = {
 					has_government = neutrality_ideology
-					NOT = {
-						has_completed_focus = SPR_regional_defense_council_of_aragon
-					}
 				}
 				every_other_country = {
 					limit = {
@@ -3699,9 +3689,13 @@ focus_tree = {
 				}
 				YEM = {
 					transfer_state = 659
+					transfer_state = 2084
 					add_opinion_modifier = { target = GBR modifier = ENG_returned_our_territory }
 				}
 				659 = {
+					add_core_of = FSA
+				}
+				2084 = {
 					add_core_of = FSA
 				}
 			}
@@ -6094,12 +6088,6 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_war_support = 0.05
 			custom_effect_tooltip = generic_skip_one_line_tt
-			if = {
-				limit = {
-					has_dlc = "Waking the Tiger"
-				}
-				unlock_decision_tooltip = CHI_expand_the_burma_road
-			}
 			CHI = {
 				add_opinion_modifier = { target = GBR modifier = burma_road_good } 
 				country_event = britain.4
@@ -9167,18 +9155,6 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					ZAF = { has_completed_focus = SAF_police_windhoek }
-				}
-				every_state = {
-					limit = {
-						is_core_of = ZAF
-						NOT = { state = 275 }
-					}
-					add_core_of = GBR
-				}
-			}
-			if = {
-				limit = {
 					IND = { has_country_flag = ENG_accepted_federation }
 				}
 				IND = {
@@ -9823,7 +9799,11 @@ focus_tree = {
 			add_state_claim = 309
 			add_state_claim = 695
 			add_state_claim = 413
+			add_state_claim = 2115
 			add_state_claim = 412
+			add_state_claim = 2114
+			add_state_claim = 2058
+			add_state_claim = 2059
 
 		}
 
@@ -10243,8 +10223,8 @@ focus_tree = {
 		available = {
 			IRQ = {
 				OR = { 
-					communism > 0.2
-			 		fascism > 0.2
+					communism_ideology > 0.2
+			 		fascism_ideology > 0.2
 			 	} 
 			}
 		} #UK at war with fascist/commie. iraq is fascist/commie
@@ -10280,7 +10260,7 @@ focus_tree = {
 			create_wargoal = {
 				type = take_state_focus
 				target = IRQ
-				generator = { 291 }
+				generator = { 291 2063 2064 }
 				expire = 0
 			}
 		}
@@ -10328,36 +10308,11 @@ focus_tree = {
 		search_filters = {}
 
 		completion_reward = {
-			IF = {
-				limit = {
-					has_dlc = "Graveyard of Empires"
-				}
-				IRN = {
-					set_country_flag = SOV_ultimatum_sent_flag
-					country_event = { id = 	PER_foreign_policy_events.1 hours = 16 	random_hours = 8 }
-				}
-	
-				effect_tooltip = {
-					custom_effect_tooltip = if_they_accept_tt
-					ROOT = {
-						puppet = IRN
-					}
-	
-					custom_effect_tooltip = if_they_refuse_tt
-					effect_tooltip = {
-						activate_mission = 	SOV_preparations_for_operation_countenance
-						custom_effect_tooltip = 	SOV_preparations_for_operation_countenance_tt
-					}
-					custom_effect_tooltip = PER_preemptive_invasion_of_iran_tt
-				}
-			}
-			ELSE = {
-				create_wargoal = {
-					type = take_state_focus
-					target = IRN
-					generator = { 266 }
-					expire = 0
-				}
+			create_wargoal = {
+				type = take_state_focus
+				target = IRN
+				generator = { 266 }
+				expire = 0
 			}
 		}
 	}
@@ -10576,22 +10531,22 @@ focus_tree = {
 				SWE = { 
 					exists = yes
 					OR = { 
-						communism > 0.1
-				 		fascism > 0.1
+						communism_ideology > 0.1
+				 		fascism_ideology > 0.1
 				 	} 
 				}
 				NOR = { 
 					exists = yes
 					OR = { 
-						communism > 0.1
-				 		fascism > 0.1
+						communism_ideology > 0.1
+				 		fascism_ideology > 0.1
 				 	} 
 				}
 				DEN = {
 					exists = yes
 					OR = { 
-						communism > 0.1
-				 		fascism > 0.1
+						communism_ideology > 0.1
+				 		fascism_ideology > 0.1
 				 	} 
 				}				
 			}			
@@ -10655,8 +10610,8 @@ focus_tree = {
 			SWE = {
 				exists = yes
 				OR = {
-					communism > 0.2
-					fascism > 0.2
+					communism_ideology > 0.2
+					fascism_ideology > 0.2
 				}
 			}		
 		}
@@ -10698,8 +10653,8 @@ focus_tree = {
 			NOR = {
 				exists = yes
 				OR = {
-					communism > 0.2
-					fascism > 0.2
+					communism_ideology > 0.2
+					fascism_ideology > 0.2
 				}
 			}
 		}	
@@ -10743,8 +10698,8 @@ focus_tree = {
 
 				exists = yes
 				OR = {
-					communism > 0.2
-					fascism > 0.2
+					communism_ideology > 0.2
+					fascism_ideology > 0.2
 				}
 			}
 		}	
@@ -10838,15 +10793,15 @@ focus_tree = {
 				BEL = {
 					exists = yes
 					OR = { 
-						communism > 0.15
-				 		fascism > 0.15
+						communism_ideology > 0.15
+				 		fascism_ideology > 0.15
 				 	} 
 				}
 				HOL = { 
 					exists = yes
 					OR = { 
-						communism > 0.15
-				 		fascism > 0.15
+						communism_ideology > 0.15
+				 		fascism_ideology > 0.15
 				 	} 
 				}								
 			}			
@@ -10890,8 +10845,8 @@ focus_tree = {
 			BEL = {
 				exists = yes
 				OR = {
-					communism > 0.2
-					fascism > 0.2
+					communism_ideology > 0.2
+					fascism_ideology > 0.2
 				}
 			}
 		}		
@@ -10922,8 +10877,8 @@ focus_tree = {
 			HOL = {
 				exists = yes
 				OR = {
-					communism > 0.2
-					fascism > 0.2
+					communism_ideology > 0.2
+					fascism_ideology > 0.2
 				}
 			}
 		}		
@@ -11695,7 +11650,6 @@ focus_tree = {
 					}
 					ITA = {
 						OR = {
-							has_completed_focus = ITA_defy_the_duce
 							custom_trigger_tooltip = {
 								tooltip = ITA_RDS_exists_tt
 								tag = RDS

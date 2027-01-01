@@ -70,17 +70,20 @@ country_event = {
 
 	option = {
 		name = bsm_ind.2b.a
-		# 要求を受諾する
-		FROM = {
-			if = {
-				limit = {
-					is_subject = yes
-				}
-				set_autonomy = {
-					target = FROM
-					autonomy_state = dominion
+		# 要求を受諾する（既に自治領なので、独立へ近づける）
+		if = {
+			limit = {
+				has_dlc = "Together for Victory"
+				FROM = { is_subject_of = ROOT }
+			}
+			FROM = {
+				add_autonomy_score = {
+					value = 250
+					localization = bsm_ind_self_rule_granted
 				}
 			}
+		}
+		FROM = {
 			add_opinion_modifier = { target = GBR modifier = medium_increase }
 			add_political_power = 50
 		}
@@ -111,6 +114,10 @@ country_event = {
 	option = {
 		name = bsm_ind.2c.a
 		# 独立を認める
+		if = {
+			limit = { FROM = { is_subject_of = ROOT } }
+			end_puppet = FROM
+		}
 		FROM = {
 			add_political_power = 100
 			add_stability = 0.05
@@ -177,10 +184,10 @@ country_event = {
 		# 枢軸国の支援を受け入れる
 		if = {
 			limit = {
-				GER = { exists = yes has_government = fascism_ideology }
+				DEU = { exists = yes has_government = fascism_ideology }
 				is_in_faction = no
 			}
-			GER = { country_event = { id = bsm_ind.4b days = 7 } }
+			DEU = { country_event = { id = bsm_ind.4b days = 7 } }
 		}
 		add_political_power = 50
 		ai_chance = { factor = 40 }
@@ -194,7 +201,7 @@ country_event = {
 	}
 }
 
-# bsm_ind.4b - GERへの通知
+# bsm_ind.4b - DEUへの通知
 country_event = {
 	id = bsm_ind.4b
 	title = bsm_ind.4b.t
@@ -447,18 +454,213 @@ country_event = {
 
 	option = {
 		name = bsm_ind.16.a
-		# 寛大な条件で統合する
+		# 寛大な条件で統合する: 藩王ごとに帰属を選ばせる
 		if = { limit = { has_idea = RAJ_princely_states } remove_ideas = RAJ_princely_states }
-		add_political_power = 75
+		add_political_power = -50
 		add_stability = 0.05
+		hidden_effect = {
+			every_subject_country = {
+				limit = { has_country_flag = monarchy_state_flag }
+				set_country_flag = bsm_ind_generous_terms
+				country_event = { id = bsm_ind.40 days = 5 random_days = 20 }
+			}
+		}
 		ai_chance = { factor = 70 }
 	}
 	option = {
 		name = bsm_ind.16.b
-		# 即時統合を要求する
+		# 即時統合を要求する: 拒む藩王が増える
 		add_stability = -0.05
 		add_manpower = 20000
+		hidden_effect = {
+			every_subject_country = {
+				limit = { has_country_flag = monarchy_state_flag }
+				clr_country_flag = bsm_ind_generous_terms
+				country_event = { id = bsm_ind.40 days = 5 random_days = 20 }
+			}
+		}
 		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = bsm_ind.16.c
+		# 藩王国の自治を今後も保障する
+		add_political_power = 25
+		every_subject_country = {
+			limit = { has_country_flag = monarchy_state_flag }
+			add_opinion_modifier = { target = ROOT modifier = medium_increase }
+		}
+		ai_chance = { factor = 10 }
+	}
+}
+
+###########################################################################
+# bsm_ind.40 - 帰属文書（藩王国側。ROOT = 藩王国, FROM = インド）
+###########################################################################
+country_event = {
+	id = bsm_ind.40
+	title = bsm_ind.40.t
+	desc = bsm_ind.40.d
+	picture = GFX_report_event_RAJ_political
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_subject_of = IND
+	}
+
+	option = {
+		name = bsm_ind.40.a
+		# 帰属文書に署名する
+		custom_effect_tooltip = bsm_ind.40.a.tt
+		hidden_effect = {
+			IND = { country_event = { id = bsm_ind.41 days = 1 } }
+			every_owned_state = {
+				add_core_of = IND
+			}
+			IND = {
+				annex_country = {
+					target = ROOT
+					transfer_troops = yes
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+			modifier = {
+				factor = 0.4
+				NOT = { has_country_flag = bsm_ind_generous_terms }
+			}
+			# ハイデラバードは最後まで独立を望んだ
+			modifier = {
+				factor = 0.4
+				tag = HYD
+			}
+			modifier = {
+				factor = 0.6
+				tag = KAS
+			}
+			modifier = {
+				factor = 0.5
+				IND = { has_stability < 0.4 }
+			}
+			modifier = {
+				factor = 2
+				IND = { has_war = no strength_ratio = { tag = ROOT ratio > 10 } }
+			}
+		}
+	}
+	option = {
+		name = bsm_ind.40.b
+		# 藩王国のまま、インドの宗主権を認める
+		add_political_power = 25
+		IND = { country_event = { id = bsm_ind.42 days = 1 } }
+		ai_chance = {
+			base = 25
+			modifier = {
+				factor = 2
+				has_country_flag = bsm_ind_generous_terms
+			}
+		}
+	}
+	option = {
+		name = bsm_ind.40.c
+		# 独立を宣言する
+		custom_effect_tooltip = bsm_ind.40.c.tt
+		hidden_effect = {
+			clr_country_flag = bsm_prince_of_india
+			IND = { end_puppet = ROOT }
+		}
+		add_war_support = 0.2
+		IND = { country_event = { id = bsm_ind.43 days = 1 } }
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 3
+				NOT = { has_country_flag = bsm_ind_generous_terms }
+			}
+			modifier = {
+				factor = 2.5
+				tag = HYD
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					tag = KAS
+					tag = TVC
+				}
+			}
+			modifier = {
+				factor = 2
+				IND = { has_war = yes }
+			}
+		}
+	}
+}
+
+# bsm_ind.41 - 帰属の知らせ（FROM は併合で消えているので名前を出さない）
+country_event = {
+	id = bsm_ind.41
+	title = bsm_ind.41.t
+	desc = bsm_ind.41.d
+	picture = GFX_report_event_RAJ_political
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_ind.41.a
+		add_stability = 0.02
+	}
+}
+
+# bsm_ind.42 - 自治の継続を望む藩王（FROM = 藩王国）
+country_event = {
+	id = bsm_ind.42
+	title = bsm_ind.42.t
+	desc = bsm_ind.42.d
+	picture = GFX_report_event_RAJ_political
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_ind.42.a
+		add_political_power = 10
+		add_opinion_modifier = { target = FROM modifier = small_increase }
+	}
+}
+
+# bsm_ind.43 - 独立を宣言した藩王（FROM = 藩王国）
+country_event = {
+	id = bsm_ind.43
+	title = bsm_ind.43.t
+	desc = bsm_ind.43.d
+	picture = GFX_report_event_RAJ_political
+
+	is_triggered_only = yes
+
+	option = {
+		name = bsm_ind.43.a
+		# 「警察行動」の準備をする
+		add_opinion_modifier = { target = FROM modifier = large_decrease }
+		create_wargoal = {
+			type = annex_everything
+			target = FROM
+			expire = 365
+		}
+		ai_chance = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				has_war = yes
+			}
+		}
+	}
+	option = {
+		name = bsm_ind.43.b
+		# 独立を認める
+		add_stability = -0.03
+		add_political_power = 50
+		add_opinion_modifier = { target = FROM modifier = small_increase }
+		ai_chance = { base = 40 }
 	}
 }
 

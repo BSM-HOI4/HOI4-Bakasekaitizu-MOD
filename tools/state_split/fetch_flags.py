@@ -1,4 +1,4 @@
-"""Get the flag (or arms) of every principality from Wikimedia Commons.  usage: fetch_flags.py CHOICE.json WORK_DIR
+"""Get the flag (or arms) of every principality from Wikimedia Commons.  usage: fetch_flags.py CHOICE.json WORK_DIR [LIST.tsv]
 
 CHOICE.json: {tag: [kind, Commons file name]} with kind 'flag' or 'arms'. Only files under a free licence are taken.
 Writes WORK_DIR/<tag>.png and flags.tsv here (tag, kind, file, licence, author), the source for the credits.
@@ -47,5 +47,5 @@ for tag, (kind, n) in sorted(choice.items()):
         f.write_bytes(get(url, 1.0))
         src.write_text(title)
     rows.append((tag, kind, title, licence, author))
-(HERE / 'flags.tsv').write_text(''.join('\t'.join(r) + '\n' for r in rows), encoding='utf-8')
+(HERE / (sys.argv[3] if len(sys.argv) > 3 else 'flags.tsv')).write_text(''.join('\t'.join(r) + '\n' for r in rows), encoding='utf-8')
 print(len(rows), 'flags of', len(choice), flush=True)

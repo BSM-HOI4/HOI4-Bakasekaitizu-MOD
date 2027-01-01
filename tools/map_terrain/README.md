@@ -109,3 +109,24 @@ provinces を細分化したあとは、`make_rivers.py`（川を新しい境界
 
 - unitstacks: 0=中心、1〜8=隣接provinceの境界までの半分（南から順）、9・10・38=左右、11〜18=海戦用。距離はprovinceの大きさに比例する。
 - buildings: 港と海provinceの組は元の `buildings.txt` を引き継ぐ。1.20で増えた `naval_supply_hub` と `naval_headquarters` も置く。末尾に改行を付けると、ゲームが不正な行として数える。
+
+## 海岸の仕上げ（`soften_coast.py`）
+
+`make_heightmap.py` は実際の水深を使うので、移動した日本・朝鮮・四国や南極の岸が深海（71）に直接落ち、海岸線がゲームで階段状に見えた。
+岸から離れるほど1pxにつき1ずつ深くなる浅瀬を付け（最低でも 93 − 距離）、海にはみ出した都市の模様も消す。陸の高さと海岸線は変えない。
+何度実行してもよい。`make_heightmap.py` を使った後は、これも実行してから `make_positions.py` を実行する。
+
+## 北米北部の境界を川に合わせる（`borders_to_rivers.py`）
+
+アラスカとカナダ（北緯48度以北）は province 境が四角く、境に寄せた川が直角に曲がっていた。境のほうを Natural Earth の川へ寄せ直した（一度だけ実行、2026-12-31）。
+
+- 川から24px以内の境だけを引き直す。海岸・湖・番号・色は変えない。西経141度や州境など実在の直線の境と、アラスカ・ブリティッシュコロンビアの外周は残す。
+- 隣り合わなくなった province を通る鉄道は、間の province を経由させる（2本）。
+- `make_rivers.py` は、この範囲（`NORTH`）では直線の境に寄せず、実際の流路を優先する。ほかの地域の川は変わらない。
+- 順番は `borders_to_rivers.py MOD NE_RIVERS NE_ADMIN1` → `make_rivers.py` → `soften_coast.py` → `make_positions.py`。
+
+## 朝鮮の海岸（`reshape_korea.py`）
+
+朝鮮の海岸線を実際の1000万分の1の海岸線から引き直し、島を足した（一度だけ実行、2027-01-01）。地図上の朝鮮は拡大してあるので、位置は `moved_fits.json` で合わせる。
+済州島と鬱陵島は独立した province にした。中国との陸の境は変えない。
+順番は `reshape_korea.py MOD NE_ADMIN1 ETOPO.nc` → `make_rivers.py` → `soften_coast.py` → `make_positions.py`。

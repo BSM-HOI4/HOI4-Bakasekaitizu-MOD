@@ -1,4 +1,4 @@
-"""Add the new pieces of the European states wherever a script lists or hands over whole states.  usage: ... MOD_DIR
+"""Add the new pieces of the European states wherever a script lists or hands over whole states.  usage: ... MOD_DIR [asia [FIRST_ID]]
 
 Run once after split_states.py. Only these forms change; conditions on one state (controls_state = N and so on) still
 mean the piece that keeps the old id, which holds the chief town:
@@ -16,15 +16,22 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 MOD = Path(sys.argv[1])
-new = {s['ja']: s['id'] for s in json.load(open(HERE / 'states.json'))}
+states = json.load(open(HERE / 'states.json'))
 PIECES, last = {}, None
-for line in (HERE / 'europe_table.txt').read_text(encoding='utf-8').splitlines():
-    i, ja = line.split(' | ')[:2]
-    if i == '+':
-        PIECES[last].append(new[ja])
-    else:
-        last = int(i)
-        PIECES[last] = []
+FROM = int(sys.argv[3]) if len(sys.argv) > 3 else 0         # 2085: only the pieces of split_history.py
+if 'asia' in sys.argv[2:]:                                    # split_asia.py notes the old state of every piece
+    for s in states:
+        if s.get('old') and s['new'] and s['id'] >= FROM:
+            PIECES.setdefault(s['old'], []).append(s['id'])
+else:
+    new = {s['ja']: s['id'] for s in states}
+    for line in (HERE / 'europe_table.txt').read_text(encoding='utf-8').splitlines():
+        i, ja = line.split(' | ')[:2]
+        if i == '+':
+            PIECES[last].append(new[ja])
+        else:
+            last = int(i)
+            PIECES[last] = []
 PIECES = {k: v for k, v in PIECES.items() if v}
 SCOPED = {'add_core_of', 'remove_core_of', 'add_claim_by', 'remove_claim_by', 'transfer_state_to', 'set_state_owner_to',
           'set_state_controller_to', 'set_state_flag'}

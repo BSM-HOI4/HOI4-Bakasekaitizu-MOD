@@ -20,6 +20,7 @@ for m in re.finditer(r'\bid\s*=\s*(\d+)(.*?)(?=\bstate\s*=\s*\{|\Z)', re.sub(r'#
 size = collections.Counter(old.values())
 states = json.load(open(here / 'states.json'))
 CUT = {15827}                                               # split_north.py が 13532 から切り分けたプロビンス。元の1つとして数える
+CUT |= {int(p) for p in json.load(open(here / 'history_provinces.json'))}   # split_history.py が切り分けた分も同じ
 weight, fresh, used = {}, [], set()
 for s in states:
     s['provs'] = [p for p in s['provs'] if p not in CUT]

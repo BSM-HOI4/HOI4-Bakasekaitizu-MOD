@@ -1,0 +1,66 @@
+# tools/port_goe_india/port.py が本体の common/scripted_triggers/RAJ_GOE_scripted_triggers.txt から生成（手で直さず、スクリプトを直して作り直す）
+is_raj_or_raj_inheritor = {
+	OR = {
+		original_tag = IND
+		original_tag = BAN
+		original_tag = PAK
+	}
+}
+
+is_raj_releasable = {
+	OR = {
+		original_tag = MPU
+		original_tag = KAS
+		original_tag = HYD
+		original_tag = MYE
+		original_tag = BWP
+		original_tag = RAJ
+		original_tag = KLH
+		original_tag = BDA
+		original_tag = GWL
+		original_tag = TVC
+		original_tag = SKM
+		original_tag = KLT
+		original_tag = PTL
+		original_tag = SND
+		original_tag = PAK
+		original_tag = KLT
+		original_tag = SKM 
+		original_tag = BAN
+		original_tag = SND
+		is_in_array = { #mostly as failsafe
+			array = IND.raj_releasables
+			value = THIS
+		}
+	} 
+}
+
+RAJ_swaraj_branch_open = {
+	NOT = {
+		has_completed_focus = RAJ_great_depression_price_controls
+		has_completed_focus = RAJ_his_majestys_loyal_government
+	}
+}
+
+RAJ_gandhian_branch_open = {
+	RAJ_swaraj_branch_open = yes
+	NOT = { has_completed_focus = RAJ_league_against_gandhism }
+}
+
+RAJ_league_branch_open = {
+	RAJ_swaraj_branch_open = yes
+	NOT = { has_completed_focus = RAJ_mahatma }
+}
+
+RAJ_forward_bloc_branch_open = {
+	RAJ_league_branch_open = yes
+	NOT = { has_completed_focus = RAJ_red_in_the_shadows }
+}
+
+RAJ_eic_branch_open = {
+	NOT = {
+		has_completed_focus = RAJ_his_majestys_loyal_government
+		has_completed_focus = RAJ_look_to_the_past
+		has_completed_focus = RAJ_provincial_autonomy
+	}
+}

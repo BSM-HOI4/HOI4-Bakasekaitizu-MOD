@@ -29,6 +29,28 @@ python3 tools/state_split/make_owner_names.py MOD HOI4のフォルダ  # 本体�
 - `principalities.txt` は新しい国の一覧（名前・種類・首都・旗を探した記事）。新しいタグは本体の旗や国名とも重ならないようにする。
 - 旗は Wikimedia Commons の自由なライセンスの画像だけを使う（`fetch_flags.py`、出典は `flags.tsv`）。作者とライセンスは `bakasekai/gfx/flags/CREDITS_historic_flags.md`。
 
+## アジアの州（`split_asia.py`）
+
+`asia_seeds.txt` の都市で、アジアの州を欧州と同じ細かさに分けた（2027-01-01、一度だけ実行）。
+順番は `split_asia.py MOD` → `update_refs_europe.py MOD asia` → `make_state_weights.py` → `make_owner_names.py` → `make_positions.py`。
+条約（`make_treaty.py`）は欧州だけを対象にする。`states.json` にはアジアの州も入っているので、所有国の一覧 `EUROPE` で絞っている。
+
+## インドの藩王国（`make_princes.py`）
+
+一覧は `princes.txt`。印 `S` の藩王国は開始時から IND の従属国で、残りは独立のイベント（`bsm_ind_independence_events.txt`）で現れる。旗の出典は `flags_princes.tsv` と `bakasekai/gfx/flags/CREDITS_princely_flags.md`。
+ゲーム本体は、ある国を従属国にすると、その国の従属国をすべて解放する。そのため開始時の従属は `GBR - Britain.txt` で、IND を GBR の従属国にした後に設定する。途中で IND の自治度が変わったときは、`_bsm_india_on_actions.txt` が印 `bsm_prince_of_india` の付いた藩王国を翌日戻す。
+
+## 歴史的国境（`split_history.py`）
+
+38度線・17度線、ポーランド分割（1772・1795）、立憲王国、1914年・1922年の独波国境、リガ条約、独ソ1939、ズデーテン、南北戦争、イランの英露協商などを、州の境でなぞれるようにした（2027-01-01、一度だけ実行）。
+
+- 線と行政区画の組は `history_lines.py`、切り分けた州の名前は `history_table.txt`。現代の国境も線として使う。
+- 線の両側に一定以上（面積の15%かつ80px、強い線は8%かつ55px）残る州だけを割る。それより小さい食い違いは残る。
+- プロビンスの境も線に合わせて引き直す。1プロビンスの州ができないように、新しいプロビンスを切り出す（番号は `history_provinces.json`）。
+- 位置は実在の緯度経度で測り、移動した朝鮮・ポーランド・にゃーメキシコは `moved_fits.json` で合わせる。南米は粗いままにする方針なので対象外。
+- ペツァモ（722）は、地図の海岸が実際の国境より東にしかないので割らない。
+- 順番は `split_history.py MOD NE_ADMIN1 apply` → `update_refs_europe.py MOD asia 2085` → `make_treaty.py` → `make_state_weights.py` → `make_owner_names.py` → `state_balance/apply_victory_points.py` → `make_positions.py`。`table` を付けると、今の州がまたいでいる線だけを表示する。
+
 ## 北方と南極の巨大な州
 
 `split_north.py`（表は `north_table.txt`）で、4万pxを超える16州を47州に分けた。一度だけ実行する道具。
@@ -41,3 +63,5 @@ python3 tools/state_split/make_owner_names.py MOD HOI4のフォルダ  # 本体�
 `bakasekai/events/_bsm_westphalia_events.txt` と `bakasekai/common/on_actions/_bsm_westphalia_on_actions.txt` は手書き。
 欧州の国が降伏するか、国土を大きく失って（surrender_progress が 0.3 超）講和会議で敗れると、翌日、勝者のうち工業力が最大の国に条約のイベントが出る。承認すると、敗者が会議の前に持っていた領邦の州が
 それぞれの国として独立する（敗者・その勝者・AIの勝者が持つ州が対象で、ほかのプレイヤーの取り分には触れない）。敗者の首都の州は残る。
+
+`make_countries.py` と `make_princes.py` は国のファイルを書き直すので、動かしたあとに `python3 tools/characters/make_characters.py` で国家元首と将軍の登用を戻す。

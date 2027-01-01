@@ -8,9 +8,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MOD = Path(sys.argv[1])
+# the treaty is about Europe; states.json also holds the states of Asia
+EUROPE = 'BLX BTL DEU EUR FRA GBR GRC ITA LON MYS NKA OZY PAL RUS SWI'.split()
 by, owners = {}, set()
 for s in json.load(open(HERE / 'states.json')):
-    if s['tag']:
+    if s['tag'] and s['owner'] in EUROPE:
         by.setdefault(s['tag'], []).append(s['id'])
         owners.add(s['owner'])
 owners = sorted(owners)
